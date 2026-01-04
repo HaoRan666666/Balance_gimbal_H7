@@ -1,0 +1,2733 @@
+ARM GAS  /tmp/ccr5b1g0.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"referee_task.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "modules/referee/referee_task.c"
+  19              		.section	.text.DeterminRobotID,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	DeterminRobotID:
+  26              	.LFB402:
+   1:modules/referee/referee_task.c **** /**
+   2:modules/referee/referee_task.c ****  * @file referee.C
+   3:modules/referee/referee_task.c ****  * @author kidneygood (you@domain.com)
+   4:modules/referee/referee_task.c ****  * @brief
+   5:modules/referee/referee_task.c ****  * @version 0.1
+   6:modules/referee/referee_task.c ****  * @date 2022-11-18
+   7:modules/referee/referee_task.c ****  *
+   8:modules/referee/referee_task.c ****  * @copyright Copyright (c) 2022
+   9:modules/referee/referee_task.c ****  *
+  10:modules/referee/referee_task.c ****  */
+  11:modules/referee/referee_task.c **** #include "referee_task.h"
+  12:modules/referee/referee_task.c **** #include "robot_def.h"
+  13:modules/referee/referee_task.c **** #include "rm_referee.h"
+  14:modules/referee/referee_task.c **** #include "referee_UI.h"
+  15:modules/referee/referee_task.c **** #include "string.h"
+  16:modules/referee/referee_task.c **** #include "cmsis_os.h"
+  17:modules/referee/referee_task.c **** 
+  18:modules/referee/referee_task.c **** static Referee_Interactive_info_t *Interactive_data; // UI绘制需要的机器人状态数据
+  19:modules/referee/referee_task.c **** static referee_info_t *referee_recv_info;            // 接收到的裁判系统数据
+  20:modules/referee/referee_task.c **** uint8_t UI_Seq;                                      // 包序号，供整个referee文件使用
+  21:modules/referee/referee_task.c **** // @todo 不应该使用全局变量
+  22:modules/referee/referee_task.c **** 
+  23:modules/referee/referee_task.c **** /**
+  24:modules/referee/referee_task.c ****  * @brief  判断各种ID，选择客户端ID
+  25:modules/referee/referee_task.c ****  * @param  referee_info_t *referee_recv_info
+  26:modules/referee/referee_task.c ****  * @retval none
+  27:modules/referee/referee_task.c ****  * @attention
+  28:modules/referee/referee_task.c ****  */
+  29:modules/referee/referee_task.c **** static void DeterminRobotID()
+  30:modules/referee/referee_task.c **** {
+  27              		.loc 1 30 1 view -0
+  28              		.cfi_startproc
+ARM GAS  /tmp/ccr5b1g0.s 			page 2
+
+
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		@ link register save eliminated.
+  31:modules/referee/referee_task.c ****     // id小于7是红色,大于7是蓝色,0为红色，1为蓝色   #define Robot_Red 0    #define
+  32:modules/referee/referee_task.c ****     referee_recv_info->referee_id.Robot_Color = referee_recv_info->GameRobotState.robot_id > 7 ? Ro
+  32              		.loc 1 32 5 view .LVU1
+  33              		.loc 1 32 66 is_stmt 0 view .LVU2
+  34 0000 094B     		ldr	r3, .L2
+  35 0002 1B68     		ldr	r3, [r3]
+  36              		.loc 1 32 82 view .LVU3
+  37 0004 93F83A20 		ldrb	r2, [r3, #58]	@ zero_extendqisi2
+  38              		.loc 1 32 109 view .LVU4
+  39 0008 072A     		cmp	r2, #7
+  40 000a 94BF     		ite	ls
+  41 000c 0021     		movls	r1, #0
+  42 000e 0121     		movhi	r1, #1
+  43              		.loc 1 32 47 view .LVU5
+  44 0010 1970     		strb	r1, [r3]
+  33:modules/referee/referee_task.c ****     referee_recv_info->referee_id.Robot_ID = referee_recv_info->GameRobotState.robot_id;
+  45              		.loc 1 33 5 is_stmt 1 view .LVU6
+  46              		.loc 1 33 44 is_stmt 0 view .LVU7
+  47 0012 A3F80120 		strh	r2, [r3, #1]	@ unaligned
+  34:modules/referee/referee_task.c ****     referee_recv_info->referee_id.Cilent_ID = 0x0100 + referee_recv_info->referee_id.Robot_ID; // �
+  48              		.loc 1 34 5 is_stmt 1 view .LVU8
+  49              		.loc 1 34 54 is_stmt 0 view .LVU9
+  50 0016 02F58072 		add	r2, r2, #256
+  51              		.loc 1 34 45 view .LVU10
+  52 001a A3F80320 		strh	r2, [r3, #3]	@ unaligned
+  35:modules/referee/referee_task.c ****     referee_recv_info->referee_id.Receiver_Robot_ID = 0;
+  53              		.loc 1 35 5 is_stmt 1 view .LVU11
+  54              		.loc 1 35 53 is_stmt 0 view .LVU12
+  55 001e 0022     		movs	r2, #0
+  56 0020 5A71     		strb	r2, [r3, #5]
+  57 0022 9A71     		strb	r2, [r3, #6]
+  36:modules/referee/referee_task.c **** }
+  58              		.loc 1 36 1 view .LVU13
+  59 0024 7047     		bx	lr
+  60              	.L3:
+  61 0026 00BF     		.align	2
+  62              	.L2:
+  63 0028 00000000 		.word	referee_recv_info
+  64              		.cfi_endproc
+  65              	.LFE402:
+  67              		.section	.text.RobotModeTest,"ax",%progbits
+  68              		.align	1
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	RobotModeTest:
+  74              	.LVL0:
+  75              	.LFB406:
+  37:modules/referee/referee_task.c **** 
+  38:modules/referee/referee_task.c **** static void MyUIRefresh(referee_info_t *referee_recv_info, Referee_Interactive_info_t *_Interactive
+  39:modules/referee/referee_task.c **** static void UIChangeCheck(Referee_Interactive_info_t *_Interactive_data); // 模式切换检测
+  40:modules/referee/referee_task.c **** static void RobotModeTest(Referee_Interactive_info_t *_Interactive_data); // 测试用函数，实�
+  41:modules/referee/referee_task.c **** 
+  42:modules/referee/referee_task.c **** referee_info_t *UITaskInit(UART_HandleTypeDef *referee_usart_handle, Referee_Interactive_info_t *UI
+ARM GAS  /tmp/ccr5b1g0.s 			page 3
+
+
+  43:modules/referee/referee_task.c **** {
+  44:modules/referee/referee_task.c ****     referee_recv_info = RefereeInit(referee_usart_handle); // 初始化裁判系统的串口,并返
+  45:modules/referee/referee_task.c ****     Interactive_data = UI_data;                            // 获取UI绘制需要的机器人状�
+  46:modules/referee/referee_task.c ****     referee_recv_info->init_flag = 1;
+  47:modules/referee/referee_task.c ****     return referee_recv_info;
+  48:modules/referee/referee_task.c **** }
+  49:modules/referee/referee_task.c **** 
+  50:modules/referee/referee_task.c **** void UITask()
+  51:modules/referee/referee_task.c **** {
+  52:modules/referee/referee_task.c ****     RobotModeTest(Interactive_data); // 测试用函数，实现模式自动变化,用于检查该�
+  53:modules/referee/referee_task.c ****     MyUIRefresh(referee_recv_info, Interactive_data);
+  54:modules/referee/referee_task.c **** }
+  55:modules/referee/referee_task.c **** 
+  56:modules/referee/referee_task.c **** static Graph_Data_t UI_shoot_line[10]; // 射击准线
+  57:modules/referee/referee_task.c **** static Graph_Data_t UI_Energy[3];      // 电容能量条
+  58:modules/referee/referee_task.c **** static String_Data_t UI_State_sta[6];  // 机器人状态,静态只需画一次
+  59:modules/referee/referee_task.c **** static String_Data_t UI_State_dyn[6];  // 机器人状态,动态先add才能change
+  60:modules/referee/referee_task.c **** static uint32_t shoot_line_location[10] = {540, 960, 490, 515, 565};
+  61:modules/referee/referee_task.c **** 
+  62:modules/referee/referee_task.c **** void MyUIInit()
+  63:modules/referee/referee_task.c **** {
+  64:modules/referee/referee_task.c ****     if (!referee_recv_info->init_flag)
+  65:modules/referee/referee_task.c ****         vTaskDelete(NULL); // 如果没有初始化裁判系统则直接删除ui任务
+  66:modules/referee/referee_task.c ****     while (referee_recv_info->GameRobotState.robot_id == 0)
+  67:modules/referee/referee_task.c ****         osDelay(100); // 若还未收到裁判系统数据,等待一段时间后再检查
+  68:modules/referee/referee_task.c **** 
+  69:modules/referee/referee_task.c ****     DeterminRobotID();                                            // 确定ui要发送到的目标�
+  70:modules/referee/referee_task.c ****     UIDelete(&referee_recv_info->referee_id, UI_Data_Del_ALL, 0); // 清空UI
+  71:modules/referee/referee_task.c **** 
+  72:modules/referee/referee_task.c ****     // 绘制发射基准线
+  73:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[0], "sl0", UI_Graph_ADD, 7, UI_Color_White, 3, 710, shoot_line_locati
+  74:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[1], "sl1", UI_Graph_ADD, 7, UI_Color_White, 3, shoot_line_location[1]
+  75:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[2], "sl2", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+  76:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[3], "sl3", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+  77:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[4], "sl4", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+  78:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 5, UI_shoot_line[0], UI_shoot_line[1], UI_shoot_
+  79:modules/referee/referee_task.c **** 
+  80:modules/referee/referee_task.c ****     // 绘制车辆状态标志指示
+  81:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[0], "ss0", UI_Graph_ADD, 8, UI_Color_Main, 15, 2, 150, 750, "chassis:"
+  82:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[0]);
+  83:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[1], "ss1", UI_Graph_ADD, 8, UI_Color_Yellow, 15, 2, 150, 700, "gimbal:
+  84:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[1]);
+  85:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[2], "ss2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 150, 650, "shoot:"
+  86:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[2]);
+  87:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[3], "ss3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 600, "frict:");
+  88:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[3]);
+  89:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[4], "ss4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 550, "lid:");
+  90:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[4]);
+  91:modules/referee/referee_task.c **** 
+  92:modules/referee/referee_task.c ****     // 绘制车辆状态标志，动态
+  93:modules/referee/referee_task.c ****     // 由于初始化时xxx_last_mode默认为0，所以此处对应UI也应该设为0时对应的
+  94:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[0], "sd0", UI_Graph_ADD, 8, UI_Color_Main, 15, 2, 270, 750, "zeroforce
+  95:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[0]);
+  96:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[1], "sd1", UI_Graph_ADD, 8, UI_Color_Yellow, 15, 2, 270, 700, "zerofor
+  97:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[1]);
+  98:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[2], "sd2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 270, 650, "off");
+  99:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ARM GAS  /tmp/ccr5b1g0.s 			page 4
+
+
+ 100:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[3], "sd3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 600, "off");
+ 101:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 102:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[4], "sd4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 550, "open ");
+ 103:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 104:modules/referee/referee_task.c **** 
+ 105:modules/referee/referee_task.c ****     // 底盘功率显示，静态
+ 106:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[5], "ss5", UI_Graph_ADD, 7, UI_Color_Green, 18, 2, 620, 230, "Power:")
+ 107:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[5]);
+ 108:modules/referee/referee_task.c ****     // 能量条框
+ 109:modules/referee/referee_task.c ****     UIRectangleDraw(&UI_Energy[0], "ss6", UI_Graph_ADD, 7, UI_Color_Green, 2, 720, 140, 1220, 180);
+ 110:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 1, UI_Energy[0]);
+ 111:modules/referee/referee_task.c **** 
+ 112:modules/referee/referee_task.c ****     // 底盘功率显示,动态
+ 113:modules/referee/referee_task.c ****     UIFloatDraw(&UI_Energy[1], "sd5", UI_Graph_ADD, 8, UI_Color_Green, 18, 2, 2, 750, 230, 24000);
+ 114:modules/referee/referee_task.c ****     // 能量条初始状态
+ 115:modules/referee/referee_task.c ****     UILineDraw(&UI_Energy[2], "sd6", UI_Graph_ADD, 8, UI_Color_Pink, 30, 720, 160, 1020, 160);
+ 116:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 117:modules/referee/referee_task.c **** }
+ 118:modules/referee/referee_task.c **** 
+ 119:modules/referee/referee_task.c **** // 测试用函数，实现模式自动变化,用于检查该任务和裁判系统是否连接正�
+ 120:modules/referee/referee_task.c **** static uint8_t count = 0;
+ 121:modules/referee/referee_task.c **** static uint16_t count1 = 0;
+ 122:modules/referee/referee_task.c **** static void RobotModeTest(Referee_Interactive_info_t *_Interactive_data) // 测试用函数，实�
+ 123:modules/referee/referee_task.c **** {
+  76              		.loc 1 123 1 is_stmt 1 view -0
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  80              		@ link register save eliminated.
+ 124:modules/referee/referee_task.c ****     count++;
+  81              		.loc 1 124 5 view .LVU15
+  82              		.loc 1 124 10 is_stmt 0 view .LVU16
+  83 0000 274A     		ldr	r2, .L15
+  84 0002 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+  85 0004 0133     		adds	r3, r3, #1
+  86 0006 DBB2     		uxtb	r3, r3
+  87 0008 1370     		strb	r3, [r2]
+ 125:modules/referee/referee_task.c ****     if (count >= 50)
+  88              		.loc 1 125 5 is_stmt 1 view .LVU17
+  89              		.loc 1 125 8 is_stmt 0 view .LVU18
+  90 000a 312B     		cmp	r3, #49
+  91 000c 06D9     		bls	.L5
+ 126:modules/referee/referee_task.c ****     {
+ 127:modules/referee/referee_task.c ****         count = 0;
+  92              		.loc 1 127 9 is_stmt 1 view .LVU19
+  93              		.loc 1 127 15 is_stmt 0 view .LVU20
+  94 000e 1346     		mov	r3, r2
+  95 0010 0022     		movs	r2, #0
+  96 0012 1A70     		strb	r2, [r3]
+ 128:modules/referee/referee_task.c ****         count1++;
+  97              		.loc 1 128 9 is_stmt 1 view .LVU21
+  98              		.loc 1 128 15 is_stmt 0 view .LVU22
+  99 0014 234A     		ldr	r2, .L15+4
+ 100 0016 1388     		ldrh	r3, [r2]
+ 101 0018 0133     		adds	r3, r3, #1
+ 102 001a 1380     		strh	r3, [r2]	@ movhi
+ 103              	.L5:
+ARM GAS  /tmp/ccr5b1g0.s 			page 5
+
+
+ 129:modules/referee/referee_task.c ****     }
+ 130:modules/referee/referee_task.c ****     switch (count1 % 4)
+ 104              		.loc 1 130 5 is_stmt 1 view .LVU23
+ 105              		.loc 1 130 20 is_stmt 0 view .LVU24
+ 106 001c 214B     		ldr	r3, .L15+4
+ 107 001e 1B88     		ldrh	r3, [r3]
+ 108              		.loc 1 130 5 view .LVU25
+ 109 0020 03F00303 		and	r3, r3, #3
+ 110 0024 032B     		cmp	r3, #3
+ 111 0026 3AD8     		bhi	.L4
+ 112 0028 DFE803F0 		tbb	[pc, r3]
+ 113              	.L8:
+ 114 002c 02       		.byte	(.L11-.L8)/2
+ 115 002d 20       		.byte	(.L10-.L8)/2
+ 116 002e 28       		.byte	(.L9-.L8)/2
+ 117 002f 31       		.byte	(.L7-.L8)/2
+ 118              		.p2align 1
+ 119              	.L11:
+ 131:modules/referee/referee_task.c ****     {
+ 132:modules/referee/referee_task.c ****     case 0:
+ 133:modules/referee/referee_task.c ****     {
+ 134:modules/referee/referee_task.c ****         _Interactive_data->chassis_mode = CHASSIS_ZERO_FORCE;
+ 120              		.loc 1 134 9 is_stmt 1 view .LVU26
+ 121              		.loc 1 134 41 is_stmt 0 view .LVU27
+ 122 0030 0023     		movs	r3, #0
+ 123 0032 4370     		strb	r3, [r0, #1]
+ 135:modules/referee/referee_task.c ****         _Interactive_data->gimbal_mode = GIMBAL_ZERO_FORCE;
+ 124              		.loc 1 135 9 is_stmt 1 view .LVU28
+ 125              		.loc 1 135 40 is_stmt 0 view .LVU29
+ 126 0034 8370     		strb	r3, [r0, #2]
+ 136:modules/referee/referee_task.c ****         _Interactive_data->shoot_mode = SHOOT_ON;
+ 127              		.loc 1 136 9 is_stmt 1 view .LVU30
+ 128              		.loc 1 136 39 is_stmt 0 view .LVU31
+ 129 0036 0122     		movs	r2, #1
+ 130 0038 C270     		strb	r2, [r0, #3]
+ 137:modules/referee/referee_task.c ****         _Interactive_data->friction_mode = FRICTION_ON;
+ 131              		.loc 1 137 9 is_stmt 1 view .LVU32
+ 132              		.loc 1 137 42 is_stmt 0 view .LVU33
+ 133 003a 0271     		strb	r2, [r0, #4]
+ 138:modules/referee/referee_task.c ****         _Interactive_data->lid_mode = LID_OPEN;
+ 134              		.loc 1 138 9 is_stmt 1 view .LVU34
+ 135              		.loc 1 138 37 is_stmt 0 view .LVU35
+ 136 003c 4371     		strb	r3, [r0, #5]
+ 139:modules/referee/referee_task.c ****         _Interactive_data->Chassis_Power_Data.chassis_power_mx += 3.5;
+ 137              		.loc 1 139 9 is_stmt 1 view .LVU36
+ 138              		.loc 1 139 46 is_stmt 0 view .LVU37
+ 139 003e D0F80630 		ldr	r3, [r0, #6]	@ unaligned
+ 140 0042 07EE903A 		vmov	s15, r3	@ int
+ 141              		.loc 1 139 64 view .LVU38
+ 142 0046 B0EE0C7A 		vmov.f32	s14, #3.5e+0
+ 143 004a 77EE877A 		vadd.f32	s15, s15, s14
+ 144 004e 17EE903A 		vmov	r3, s15
+ 145 0052 C0F80630 		str	r3, [r0, #6]	@ unaligned
+ 140:modules/referee/referee_task.c ****         if (_Interactive_data->Chassis_Power_Data.chassis_power_mx >= 18)
+ 146              		.loc 1 140 9 is_stmt 1 view .LVU39
+ 147              		.loc 1 140 12 is_stmt 0 view .LVU40
+ 148 0056 B3EE027A 		vmov.f32	s14, #1.8e+1
+ARM GAS  /tmp/ccr5b1g0.s 			page 6
+
+
+ 149 005a F4EEC77A 		vcmpe.f32	s15, s14
+ 150 005e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 151 0062 1CDB     		blt	.L4
+ 141:modules/referee/referee_task.c ****             _Interactive_data->Chassis_Power_Data.chassis_power_mx = 0;
+ 152              		.loc 1 141 13 is_stmt 1 view .LVU41
+ 153              		.loc 1 141 68 is_stmt 0 view .LVU42
+ 154 0064 0023     		movs	r3, #0
+ 155 0066 C0F80630 		str	r3, [r0, #6]	@ unaligned
+ 156 006a 7047     		bx	lr
+ 157              	.L10:
+ 142:modules/referee/referee_task.c ****         break;
+ 143:modules/referee/referee_task.c ****     }
+ 144:modules/referee/referee_task.c ****     case 1:
+ 145:modules/referee/referee_task.c ****     {
+ 146:modules/referee/referee_task.c ****         _Interactive_data->chassis_mode = CHASSIS_ROTATE;
+ 158              		.loc 1 146 9 is_stmt 1 view .LVU43
+ 159              		.loc 1 146 41 is_stmt 0 view .LVU44
+ 160 006c 0123     		movs	r3, #1
+ 161 006e 4370     		strb	r3, [r0, #1]
+ 147:modules/referee/referee_task.c ****         _Interactive_data->gimbal_mode = GIMBAL_FREE_MODE;
+ 162              		.loc 1 147 9 is_stmt 1 view .LVU45
+ 163              		.loc 1 147 40 is_stmt 0 view .LVU46
+ 164 0070 8370     		strb	r3, [r0, #2]
+ 148:modules/referee/referee_task.c ****         _Interactive_data->shoot_mode = SHOOT_OFF;
+ 165              		.loc 1 148 9 is_stmt 1 view .LVU47
+ 166              		.loc 1 148 39 is_stmt 0 view .LVU48
+ 167 0072 0022     		movs	r2, #0
+ 168 0074 C270     		strb	r2, [r0, #3]
+ 149:modules/referee/referee_task.c ****         _Interactive_data->friction_mode = FRICTION_OFF;
+ 169              		.loc 1 149 9 is_stmt 1 view .LVU49
+ 170              		.loc 1 149 42 is_stmt 0 view .LVU50
+ 171 0076 0271     		strb	r2, [r0, #4]
+ 150:modules/referee/referee_task.c ****         _Interactive_data->lid_mode = LID_CLOSE;
+ 172              		.loc 1 150 9 is_stmt 1 view .LVU51
+ 173              		.loc 1 150 37 is_stmt 0 view .LVU52
+ 174 0078 4371     		strb	r3, [r0, #5]
+ 151:modules/referee/referee_task.c ****         break;
+ 175              		.loc 1 151 9 is_stmt 1 view .LVU53
+ 176 007a 7047     		bx	lr
+ 177              	.L9:
+ 152:modules/referee/referee_task.c ****     }
+ 153:modules/referee/referee_task.c ****     case 2:
+ 154:modules/referee/referee_task.c ****     {
+ 155:modules/referee/referee_task.c ****         _Interactive_data->chassis_mode = CHASSIS_NO_FOLLOW;
+ 178              		.loc 1 155 9 view .LVU54
+ 179              		.loc 1 155 41 is_stmt 0 view .LVU55
+ 180 007c 0223     		movs	r3, #2
+ 181 007e 4370     		strb	r3, [r0, #1]
+ 156:modules/referee/referee_task.c ****         _Interactive_data->gimbal_mode = GIMBAL_GYRO_MODE;
+ 182              		.loc 1 156 9 is_stmt 1 view .LVU56
+ 183              		.loc 1 156 40 is_stmt 0 view .LVU57
+ 184 0080 8370     		strb	r3, [r0, #2]
+ 157:modules/referee/referee_task.c ****         _Interactive_data->shoot_mode = SHOOT_ON;
+ 185              		.loc 1 157 9 is_stmt 1 view .LVU58
+ 186              		.loc 1 157 39 is_stmt 0 view .LVU59
+ 187 0082 0123     		movs	r3, #1
+ 188 0084 C370     		strb	r3, [r0, #3]
+ARM GAS  /tmp/ccr5b1g0.s 			page 7
+
+
+ 158:modules/referee/referee_task.c ****         _Interactive_data->friction_mode = FRICTION_ON;
+ 189              		.loc 1 158 9 is_stmt 1 view .LVU60
+ 190              		.loc 1 158 42 is_stmt 0 view .LVU61
+ 191 0086 0371     		strb	r3, [r0, #4]
+ 159:modules/referee/referee_task.c ****         _Interactive_data->lid_mode = LID_OPEN;
+ 192              		.loc 1 159 9 is_stmt 1 view .LVU62
+ 193              		.loc 1 159 37 is_stmt 0 view .LVU63
+ 194 0088 0023     		movs	r3, #0
+ 195 008a 4371     		strb	r3, [r0, #5]
+ 160:modules/referee/referee_task.c ****         break;
+ 196              		.loc 1 160 9 is_stmt 1 view .LVU64
+ 197 008c 7047     		bx	lr
+ 198              	.L7:
+ 161:modules/referee/referee_task.c ****     }
+ 162:modules/referee/referee_task.c ****     case 3:
+ 163:modules/referee/referee_task.c ****     {
+ 164:modules/referee/referee_task.c ****         _Interactive_data->chassis_mode = CHASSIS_FOLLOW_GIMBAL_YAW;
+ 199              		.loc 1 164 9 view .LVU65
+ 200              		.loc 1 164 41 is_stmt 0 view .LVU66
+ 201 008e 0323     		movs	r3, #3
+ 202 0090 4370     		strb	r3, [r0, #1]
+ 165:modules/referee/referee_task.c ****         _Interactive_data->gimbal_mode = GIMBAL_ZERO_FORCE;
+ 203              		.loc 1 165 9 is_stmt 1 view .LVU67
+ 204              		.loc 1 165 40 is_stmt 0 view .LVU68
+ 205 0092 0023     		movs	r3, #0
+ 206 0094 8370     		strb	r3, [r0, #2]
+ 166:modules/referee/referee_task.c ****         _Interactive_data->shoot_mode = SHOOT_OFF;
+ 207              		.loc 1 166 9 is_stmt 1 view .LVU69
+ 208              		.loc 1 166 39 is_stmt 0 view .LVU70
+ 209 0096 C370     		strb	r3, [r0, #3]
+ 167:modules/referee/referee_task.c ****         _Interactive_data->friction_mode = FRICTION_OFF;
+ 210              		.loc 1 167 9 is_stmt 1 view .LVU71
+ 211              		.loc 1 167 42 is_stmt 0 view .LVU72
+ 212 0098 0371     		strb	r3, [r0, #4]
+ 168:modules/referee/referee_task.c ****         _Interactive_data->lid_mode = LID_CLOSE;
+ 213              		.loc 1 168 9 is_stmt 1 view .LVU73
+ 214              		.loc 1 168 37 is_stmt 0 view .LVU74
+ 215 009a 0123     		movs	r3, #1
+ 216 009c 4371     		strb	r3, [r0, #5]
+ 169:modules/referee/referee_task.c ****         break;
+ 217              		.loc 1 169 9 is_stmt 1 view .LVU75
+ 218              	.L4:
+ 170:modules/referee/referee_task.c ****     }
+ 171:modules/referee/referee_task.c ****     default:
+ 172:modules/referee/referee_task.c ****         break;
+ 173:modules/referee/referee_task.c ****     }
+ 174:modules/referee/referee_task.c **** }
+ 219              		.loc 1 174 1 is_stmt 0 view .LVU76
+ 220 009e 7047     		bx	lr
+ 221              	.L16:
+ 222              		.align	2
+ 223              	.L15:
+ 224 00a0 00000000 		.word	count
+ 225 00a4 00000000 		.word	count1
+ 226              		.cfi_endproc
+ 227              	.LFE406:
+ 229              		.section	.text.UIChangeCheck,"ax",%progbits
+ARM GAS  /tmp/ccr5b1g0.s 			page 8
+
+
+ 230              		.align	1
+ 231              		.syntax unified
+ 232              		.thumb
+ 233              		.thumb_func
+ 235              	UIChangeCheck:
+ 236              	.LVL1:
+ 237              	.LFB408:
+ 175:modules/referee/referee_task.c **** 
+ 176:modules/referee/referee_task.c **** static void MyUIRefresh(referee_info_t *referee_recv_info, Referee_Interactive_info_t *_Interactive
+ 177:modules/referee/referee_task.c **** {
+ 178:modules/referee/referee_task.c ****     UIChangeCheck(_Interactive_data);
+ 179:modules/referee/referee_task.c ****     // chassis
+ 180:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.chassis_flag == 1)
+ 181:modules/referee/referee_task.c ****     {
+ 182:modules/referee/referee_task.c ****         switch (_Interactive_data->chassis_mode)
+ 183:modules/referee/referee_task.c ****         {
+ 184:modules/referee/referee_task.c ****         case CHASSIS_ZERO_FORCE:
+ 185:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[0], "sd0", UI_Graph_Change, 8, UI_Color_Main, 15, 2, 270, 750,
+ 186:modules/referee/referee_task.c ****             break;
+ 187:modules/referee/referee_task.c ****         case CHASSIS_ROTATE:
+ 188:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[0], "sd0", UI_Graph_Change, 8, UI_Color_Main, 15, 2, 270, 750,
+ 189:modules/referee/referee_task.c ****             // 此处注意字数对齐问题，字数相同才能覆盖掉
+ 190:modules/referee/referee_task.c ****             break;
+ 191:modules/referee/referee_task.c ****         case CHASSIS_NO_FOLLOW:
+ 192:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[0], "sd0", UI_Graph_Change, 8, UI_Color_Main, 15, 2, 270, 750,
+ 193:modules/referee/referee_task.c ****             break;
+ 194:modules/referee/referee_task.c ****         case CHASSIS_FOLLOW_GIMBAL_YAW:
+ 195:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[0], "sd0", UI_Graph_Change, 8, UI_Color_Main, 15, 2, 270, 750,
+ 196:modules/referee/referee_task.c ****             break;
+ 197:modules/referee/referee_task.c ****         }
+ 198:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[0]);
+ 199:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.chassis_flag = 0;
+ 200:modules/referee/referee_task.c ****     }
+ 201:modules/referee/referee_task.c ****     // gimbal
+ 202:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.gimbal_flag == 1)
+ 203:modules/referee/referee_task.c ****     {
+ 204:modules/referee/referee_task.c ****         switch (_Interactive_data->gimbal_mode)
+ 205:modules/referee/referee_task.c ****         {
+ 206:modules/referee/referee_task.c ****         case GIMBAL_ZERO_FORCE:
+ 207:modules/referee/referee_task.c ****         {
+ 208:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[1], "sd1", UI_Graph_Change, 8, UI_Color_Yellow, 15, 2, 270, 70
+ 209:modules/referee/referee_task.c ****             break;
+ 210:modules/referee/referee_task.c ****         }
+ 211:modules/referee/referee_task.c ****         case GIMBAL_FREE_MODE:
+ 212:modules/referee/referee_task.c ****         {
+ 213:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[1], "sd1", UI_Graph_Change, 8, UI_Color_Yellow, 15, 2, 270, 70
+ 214:modules/referee/referee_task.c ****             break;
+ 215:modules/referee/referee_task.c ****         }
+ 216:modules/referee/referee_task.c ****         case GIMBAL_GYRO_MODE:
+ 217:modules/referee/referee_task.c ****         {
+ 218:modules/referee/referee_task.c ****             UICharDraw(&UI_State_dyn[1], "sd1", UI_Graph_Change, 8, UI_Color_Yellow, 15, 2, 270, 70
+ 219:modules/referee/referee_task.c ****             break;
+ 220:modules/referee/referee_task.c ****         }
+ 221:modules/referee/referee_task.c ****         }
+ 222:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[1]);
+ 223:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.gimbal_flag = 0;
+ 224:modules/referee/referee_task.c ****     }
+ARM GAS  /tmp/ccr5b1g0.s 			page 9
+
+
+ 225:modules/referee/referee_task.c ****     // shoot
+ 226:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.shoot_flag == 1)
+ 227:modules/referee/referee_task.c ****     {
+ 228:modules/referee/referee_task.c ****         UICharDraw(&UI_State_dyn[2], "sd2", UI_Graph_Change, 8, UI_Color_Pink, 15, 2, 270, 650, _In
+ 229:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 230:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.shoot_flag = 0;
+ 231:modules/referee/referee_task.c ****     }
+ 232:modules/referee/referee_task.c ****     // friction
+ 233:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.friction_flag == 1)
+ 234:modules/referee/referee_task.c ****     {
+ 235:modules/referee/referee_task.c ****         UICharDraw(&UI_State_dyn[3], "sd3", UI_Graph_Change, 8, UI_Color_Pink, 15, 2, 270, 600, _In
+ 236:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 237:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.friction_flag = 0;
+ 238:modules/referee/referee_task.c ****     }
+ 239:modules/referee/referee_task.c ****     // lid
+ 240:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.lid_flag == 1)
+ 241:modules/referee/referee_task.c ****     {
+ 242:modules/referee/referee_task.c ****         UICharDraw(&UI_State_dyn[4], "sd4", UI_Graph_Change, 8, UI_Color_Pink, 15, 2, 270, 550, _In
+ 243:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 244:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.lid_flag = 0;
+ 245:modules/referee/referee_task.c ****     }
+ 246:modules/referee/referee_task.c ****     // power
+ 247:modules/referee/referee_task.c ****     if (_Interactive_data->Referee_Interactive_Flag.Power_flag == 1)
+ 248:modules/referee/referee_task.c ****     {
+ 249:modules/referee/referee_task.c ****         UIFloatDraw(&UI_Energy[1], "sd5", UI_Graph_Change, 8, UI_Color_Green, 18, 2, 2, 750, 230, _
+ 250:modules/referee/referee_task.c ****         UILineDraw(&UI_Energy[2], "sd6", UI_Graph_Change, 8, UI_Color_Pink, 30, 720, 160, (uint32_t
+ 251:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 252:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.Power_flag = 0;
+ 253:modules/referee/referee_task.c ****     }
+ 254:modules/referee/referee_task.c **** }
+ 255:modules/referee/referee_task.c **** 
+ 256:modules/referee/referee_task.c **** /**
+ 257:modules/referee/referee_task.c ****  * @brief  模式切换检测,模式发生切换时，对flag置位
+ 258:modules/referee/referee_task.c ****  * @param  Referee_Interactive_info_t *_Interactive_data
+ 259:modules/referee/referee_task.c ****  * @retval none
+ 260:modules/referee/referee_task.c ****  * @attention
+ 261:modules/referee/referee_task.c ****  */
+ 262:modules/referee/referee_task.c **** static void UIChangeCheck(Referee_Interactive_info_t *_Interactive_data)
+ 263:modules/referee/referee_task.c **** {
+ 238              		.loc 1 263 1 is_stmt 1 view -0
+ 239              		.cfi_startproc
+ 240              		@ args = 0, pretend = 0, frame = 0
+ 241              		@ frame_needed = 0, uses_anonymous_args = 0
+ 242              		@ link register save eliminated.
+ 264:modules/referee/referee_task.c ****     if (_Interactive_data->chassis_mode != _Interactive_data->chassis_last_mode)
+ 243              		.loc 1 264 5 view .LVU78
+ 244              		.loc 1 264 26 is_stmt 0 view .LVU79
+ 245 0000 4378     		ldrb	r3, [r0, #1]	@ zero_extendqisi2
+ 246              		.loc 1 264 61 view .LVU80
+ 247 0002 827A     		ldrb	r2, [r0, #10]	@ zero_extendqisi2
+ 248              		.loc 1 264 8 view .LVU81
+ 249 0004 9342     		cmp	r3, r2
+ 250 0006 04D0     		beq	.L18
+ 265:modules/referee/referee_task.c ****     {
+ 266:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.chassis_flag = 1;
+ 251              		.loc 1 266 9 is_stmt 1 view .LVU82
+ 252              		.loc 1 266 66 is_stmt 0 view .LVU83
+ARM GAS  /tmp/ccr5b1g0.s 			page 10
+
+
+ 253 0008 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 254 000a 42F00102 		orr	r2, r2, #1
+ 255 000e 0270     		strb	r2, [r0]
+ 267:modules/referee/referee_task.c ****         _Interactive_data->chassis_last_mode = _Interactive_data->chassis_mode;
+ 256              		.loc 1 267 9 is_stmt 1 view .LVU84
+ 257              		.loc 1 267 46 is_stmt 0 view .LVU85
+ 258 0010 8372     		strb	r3, [r0, #10]
+ 259              	.L18:
+ 268:modules/referee/referee_task.c ****     }
+ 269:modules/referee/referee_task.c **** 
+ 270:modules/referee/referee_task.c ****     if (_Interactive_data->gimbal_mode != _Interactive_data->gimbal_last_mode)
+ 260              		.loc 1 270 5 is_stmt 1 view .LVU86
+ 261              		.loc 1 270 26 is_stmt 0 view .LVU87
+ 262 0012 8378     		ldrb	r3, [r0, #2]	@ zero_extendqisi2
+ 263              		.loc 1 270 60 view .LVU88
+ 264 0014 C27A     		ldrb	r2, [r0, #11]	@ zero_extendqisi2
+ 265              		.loc 1 270 8 view .LVU89
+ 266 0016 9342     		cmp	r3, r2
+ 267 0018 04D0     		beq	.L19
+ 271:modules/referee/referee_task.c ****     {
+ 272:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.gimbal_flag = 1;
+ 268              		.loc 1 272 9 is_stmt 1 view .LVU90
+ 269              		.loc 1 272 65 is_stmt 0 view .LVU91
+ 270 001a 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 271 001c 42F00202 		orr	r2, r2, #2
+ 272 0020 0270     		strb	r2, [r0]
+ 273:modules/referee/referee_task.c ****         _Interactive_data->gimbal_last_mode = _Interactive_data->gimbal_mode;
+ 273              		.loc 1 273 9 is_stmt 1 view .LVU92
+ 274              		.loc 1 273 45 is_stmt 0 view .LVU93
+ 275 0022 C372     		strb	r3, [r0, #11]
+ 276              	.L19:
+ 274:modules/referee/referee_task.c ****     }
+ 275:modules/referee/referee_task.c **** 
+ 276:modules/referee/referee_task.c ****     if (_Interactive_data->shoot_mode != _Interactive_data->shoot_last_mode)
+ 277              		.loc 1 276 5 is_stmt 1 view .LVU94
+ 278              		.loc 1 276 26 is_stmt 0 view .LVU95
+ 279 0024 C378     		ldrb	r3, [r0, #3]	@ zero_extendqisi2
+ 280              		.loc 1 276 59 view .LVU96
+ 281 0026 027B     		ldrb	r2, [r0, #12]	@ zero_extendqisi2
+ 282              		.loc 1 276 8 view .LVU97
+ 283 0028 9342     		cmp	r3, r2
+ 284 002a 04D0     		beq	.L20
+ 277:modules/referee/referee_task.c ****     {
+ 278:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.shoot_flag = 1;
+ 285              		.loc 1 278 9 is_stmt 1 view .LVU98
+ 286              		.loc 1 278 64 is_stmt 0 view .LVU99
+ 287 002c 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 288 002e 42F00402 		orr	r2, r2, #4
+ 289 0032 0270     		strb	r2, [r0]
+ 279:modules/referee/referee_task.c ****         _Interactive_data->shoot_last_mode = _Interactive_data->shoot_mode;
+ 290              		.loc 1 279 9 is_stmt 1 view .LVU100
+ 291              		.loc 1 279 44 is_stmt 0 view .LVU101
+ 292 0034 0373     		strb	r3, [r0, #12]
+ 293              	.L20:
+ 280:modules/referee/referee_task.c ****     }
+ 281:modules/referee/referee_task.c **** 
+ 282:modules/referee/referee_task.c ****     if (_Interactive_data->friction_mode != _Interactive_data->friction_last_mode)
+ARM GAS  /tmp/ccr5b1g0.s 			page 11
+
+
+ 294              		.loc 1 282 5 is_stmt 1 view .LVU102
+ 295              		.loc 1 282 26 is_stmt 0 view .LVU103
+ 296 0036 0379     		ldrb	r3, [r0, #4]	@ zero_extendqisi2
+ 297              		.loc 1 282 62 view .LVU104
+ 298 0038 427B     		ldrb	r2, [r0, #13]	@ zero_extendqisi2
+ 299              		.loc 1 282 8 view .LVU105
+ 300 003a 9342     		cmp	r3, r2
+ 301 003c 04D0     		beq	.L21
+ 283:modules/referee/referee_task.c ****     {
+ 284:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.friction_flag = 1;
+ 302              		.loc 1 284 9 is_stmt 1 view .LVU106
+ 303              		.loc 1 284 67 is_stmt 0 view .LVU107
+ 304 003e 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 305 0040 42F01002 		orr	r2, r2, #16
+ 306 0044 0270     		strb	r2, [r0]
+ 285:modules/referee/referee_task.c ****         _Interactive_data->friction_last_mode = _Interactive_data->friction_mode;
+ 307              		.loc 1 285 9 is_stmt 1 view .LVU108
+ 308              		.loc 1 285 47 is_stmt 0 view .LVU109
+ 309 0046 4373     		strb	r3, [r0, #13]
+ 310              	.L21:
+ 286:modules/referee/referee_task.c ****     }
+ 287:modules/referee/referee_task.c **** 
+ 288:modules/referee/referee_task.c ****     if (_Interactive_data->lid_mode != _Interactive_data->lid_last_mode)
+ 311              		.loc 1 288 5 is_stmt 1 view .LVU110
+ 312              		.loc 1 288 26 is_stmt 0 view .LVU111
+ 313 0048 4379     		ldrb	r3, [r0, #5]	@ zero_extendqisi2
+ 314              		.loc 1 288 57 view .LVU112
+ 315 004a 827B     		ldrb	r2, [r0, #14]	@ zero_extendqisi2
+ 316              		.loc 1 288 8 view .LVU113
+ 317 004c 9342     		cmp	r3, r2
+ 318 004e 04D0     		beq	.L22
+ 289:modules/referee/referee_task.c ****     {
+ 290:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.lid_flag = 1;
+ 319              		.loc 1 290 9 is_stmt 1 view .LVU114
+ 320              		.loc 1 290 62 is_stmt 0 view .LVU115
+ 321 0050 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 322 0052 42F00802 		orr	r2, r2, #8
+ 323 0056 0270     		strb	r2, [r0]
+ 291:modules/referee/referee_task.c ****         _Interactive_data->lid_last_mode = _Interactive_data->lid_mode;
+ 324              		.loc 1 291 9 is_stmt 1 view .LVU116
+ 325              		.loc 1 291 42 is_stmt 0 view .LVU117
+ 326 0058 8373     		strb	r3, [r0, #14]
+ 327              	.L22:
+ 292:modules/referee/referee_task.c ****     }
+ 293:modules/referee/referee_task.c **** 
+ 294:modules/referee/referee_task.c ****     if (_Interactive_data->Chassis_Power_Data.chassis_power_mx != _Interactive_data->Chassis_last_P
+ 328              		.loc 1 294 5 is_stmt 1 view .LVU118
+ 329              		.loc 1 294 46 is_stmt 0 view .LVU119
+ 330 005a D0F80630 		ldr	r3, [r0, #6]	@ unaligned
+ 331              		.loc 1 294 109 view .LVU120
+ 332 005e D0F80F20 		ldr	r2, [r0, #15]	@ unaligned
+ 333              		.loc 1 294 8 view .LVU121
+ 334 0062 07EE903A 		vmov	s15, r3
+ 335 0066 07EE102A 		vmov	s14, r2
+ 336 006a F4EE477A 		vcmp.f32	s15, s14
+ 337 006e F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 338 0072 05D0     		beq	.L17
+ARM GAS  /tmp/ccr5b1g0.s 			page 12
+
+
+ 295:modules/referee/referee_task.c ****     {
+ 296:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.Power_flag = 1;
+ 339              		.loc 1 296 9 is_stmt 1 view .LVU122
+ 340              		.loc 1 296 64 is_stmt 0 view .LVU123
+ 341 0074 0278     		ldrb	r2, [r0]	@ zero_extendqisi2
+ 342 0076 42F02002 		orr	r2, r2, #32
+ 343 007a 0270     		strb	r2, [r0]
+ 297:modules/referee/referee_task.c ****         _Interactive_data->Chassis_last_Power_Data.chassis_power_mx = _Interactive_data->Chassis_Po
+ 344              		.loc 1 297 9 is_stmt 1 view .LVU124
+ 345              		.loc 1 297 69 is_stmt 0 view .LVU125
+ 346 007c C0F80F30 		str	r3, [r0, #15]	@ unaligned
+ 347              	.L17:
+ 298:modules/referee/referee_task.c ****     }
+ 299:modules/referee/referee_task.c **** }
+ 348              		.loc 1 299 1 view .LVU126
+ 349 0080 7047     		bx	lr
+ 350              		.cfi_endproc
+ 351              	.LFE408:
+ 353              		.section	.rodata.MyUIRefresh.str1.4,"aMS",%progbits,1
+ 354              		.align	2
+ 355              	.LC0:
+ 356 0000 6F6E2000 		.ascii	"on \000"
+ 357              		.align	2
+ 358              	.LC1:
+ 359 0004 6F666600 		.ascii	"off\000"
+ 360              		.align	2
+ 361              	.LC2:
+ 362 0008 6F70656E 		.ascii	"open \000"
+ 362      2000
+ 363 000e 0000     		.align	2
+ 364              	.LC3:
+ 365 0010 636C6F73 		.ascii	"close\000"
+ 365      6500
+ 366 0016 0000     		.align	2
+ 367              	.LC4:
+ 368 0018 73643000 		.ascii	"sd0\000"
+ 369              		.align	2
+ 370              	.LC5:
+ 371 001c 7A65726F 		.ascii	"zeroforce\000"
+ 371      666F7263 
+ 371      6500
+ 372 0026 0000     		.align	2
+ 373              	.LC6:
+ 374 0028 726F7461 		.ascii	"rotate   \000"
+ 374      74652020 
+ 374      2000
+ 375 0032 0000     		.align	2
+ 376              	.LC7:
+ 377 0034 6E6F666F 		.ascii	"nofollow \000"
+ 377      6C6C6F77 
+ 377      2000
+ 378 003e 0000     		.align	2
+ 379              	.LC8:
+ 380 0040 666F6C6C 		.ascii	"follow   \000"
+ 380      6F772020 
+ 380      2000
+ 381 004a 0000     		.align	2
+ARM GAS  /tmp/ccr5b1g0.s 			page 13
+
+
+ 382              	.LC9:
+ 383 004c 73643100 		.ascii	"sd1\000"
+ 384              		.align	2
+ 385              	.LC10:
+ 386 0050 66726565 		.ascii	"free     \000"
+ 386      20202020 
+ 386      2000
+ 387 005a 0000     		.align	2
+ 388              	.LC11:
+ 389 005c 6779726F 		.ascii	"gyro     \000"
+ 389      20202020 
+ 389      2000
+ 390 0066 0000     		.align	2
+ 391              	.LC12:
+ 392 0068 73643200 		.ascii	"sd2\000"
+ 393              		.align	2
+ 394              	.LC13:
+ 395 006c 73643300 		.ascii	"sd3\000"
+ 396              		.align	2
+ 397              	.LC14:
+ 398 0070 73643400 		.ascii	"sd4\000"
+ 399              		.align	2
+ 400              	.LC15:
+ 401 0074 73643500 		.ascii	"sd5\000"
+ 402              		.align	2
+ 403              	.LC16:
+ 404 0078 73643600 		.ascii	"sd6\000"
+ 405              		.section	.text.MyUIRefresh,"ax",%progbits
+ 406              		.align	1
+ 407              		.syntax unified
+ 408              		.thumb
+ 409              		.thumb_func
+ 411              	MyUIRefresh:
+ 412              	.LVL2:
+ 413              	.LFB407:
+ 177:modules/referee/referee_task.c ****     UIChangeCheck(_Interactive_data);
+ 414              		.loc 1 177 1 is_stmt 1 view -0
+ 415              		.cfi_startproc
+ 416              		@ args = 0, pretend = 0, frame = 0
+ 417              		@ frame_needed = 0, uses_anonymous_args = 0
+ 177:modules/referee/referee_task.c ****     UIChangeCheck(_Interactive_data);
+ 418              		.loc 1 177 1 is_stmt 0 view .LVU128
+ 419 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
+ 420              	.LCFI0:
+ 421              		.cfi_def_cfa_offset 32
+ 422              		.cfi_offset 4, -32
+ 423              		.cfi_offset 5, -28
+ 424              		.cfi_offset 6, -24
+ 425              		.cfi_offset 7, -20
+ 426              		.cfi_offset 8, -16
+ 427              		.cfi_offset 9, -12
+ 428              		.cfi_offset 10, -8
+ 429              		.cfi_offset 14, -4
+ 430 0004 8AB0     		sub	sp, sp, #40
+ 431              	.LCFI1:
+ 432              		.cfi_def_cfa_offset 72
+ 433 0006 0546     		mov	r5, r0
+ARM GAS  /tmp/ccr5b1g0.s 			page 14
+
+
+ 434 0008 0C46     		mov	r4, r1
+ 178:modules/referee/referee_task.c ****     // chassis
+ 435              		.loc 1 178 5 is_stmt 1 view .LVU129
+ 436 000a 0846     		mov	r0, r1
+ 437              	.LVL3:
+ 178:modules/referee/referee_task.c ****     // chassis
+ 438              		.loc 1 178 5 is_stmt 0 view .LVU130
+ 439 000c FFF7FEFF 		bl	UIChangeCheck
+ 440              	.LVL4:
+ 180:modules/referee/referee_task.c ****     {
+ 441              		.loc 1 180 5 is_stmt 1 view .LVU131
+ 180:modules/referee/referee_task.c ****     {
+ 442              		.loc 1 180 66 is_stmt 0 view .LVU132
+ 443 0010 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 180:modules/referee/referee_task.c ****     {
+ 444              		.loc 1 180 8 view .LVU133
+ 445 0012 13F0010F 		tst	r3, #1
+ 446 0016 34D0     		beq	.L25
+ 182:modules/referee/referee_task.c ****         {
+ 447              		.loc 1 182 9 is_stmt 1 view .LVU134
+ 182:modules/referee/referee_task.c ****         {
+ 448              		.loc 1 182 34 is_stmt 0 view .LVU135
+ 449 0018 6378     		ldrb	r3, [r4, #1]	@ zero_extendqisi2
+ 182:modules/referee/referee_task.c ****         {
+ 450              		.loc 1 182 9 view .LVU136
+ 451 001a 032B     		cmp	r3, #3
+ 452 001c 18D8     		bhi	.L26
+ 453 001e DFE813F0 		tbh	[pc, r3, lsl #1]
+ 454              	.L28:
+ 455 0022 0400     		.2byte	(.L31-.L28)/2
+ 456 0024 3E01     		.2byte	(.L30-.L28)/2
+ 457 0026 5201     		.2byte	(.L29-.L28)/2
+ 458 0028 6601     		.2byte	(.L27-.L28)/2
+ 459              		.p2align 1
+ 460              	.L31:
+ 185:modules/referee/referee_task.c ****             break;
+ 461              		.loc 1 185 13 is_stmt 1 view .LVU137
+ 462 002a BB4B     		ldr	r3, .L54
+ 463 002c 0593     		str	r3, [sp, #20]
+ 464 002e 40F2EE23 		movw	r3, #750
+ 465 0032 0493     		str	r3, [sp, #16]
+ 466 0034 4FF48773 		mov	r3, #270
+ 467 0038 0393     		str	r3, [sp, #12]
+ 468 003a 0222     		movs	r2, #2
+ 469 003c 0292     		str	r2, [sp, #8]
+ 470 003e 0F23     		movs	r3, #15
+ 471 0040 0193     		str	r3, [sp, #4]
+ 472 0042 0023     		movs	r3, #0
+ 473 0044 0093     		str	r3, [sp]
+ 474 0046 0823     		movs	r3, #8
+ 475 0048 B449     		ldr	r1, .L54+4
+ 476 004a B548     		ldr	r0, .L54+8
+ 477 004c FFF7FEFF 		bl	UICharDraw
+ 478              	.LVL5:
+ 186:modules/referee/referee_task.c ****         case CHASSIS_ROTATE:
+ 479              		.loc 1 186 13 view .LVU138
+ 480              	.L26:
+ARM GAS  /tmp/ccr5b1g0.s 			page 15
+
+
+ 198:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.chassis_flag = 0;
+ 481              		.loc 1 198 9 view .LVU139
+ 482 0050 B34E     		ldr	r6, .L54+8
+ 483 0052 EC46     		mov	ip, sp
+ 484 0054 06F10C0E 		add	lr, r6, #12
+ 485 0058 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 486 005c ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 487 0060 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 488 0064 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 489 0068 DEF80030 		ldr	r3, [lr]
+ 490 006c 8CF80030 		strb	r3, [ip]
+ 491 0070 96E80E00 		ldm	r6, {r1, r2, r3}
+ 492 0074 2846     		mov	r0, r5
+ 493 0076 FFF7FEFF 		bl	UICharRefresh
+ 494              	.LVL6:
+ 199:modules/referee/referee_task.c ****     }
+ 495              		.loc 1 199 9 view .LVU140
+ 199:modules/referee/referee_task.c ****     }
+ 496              		.loc 1 199 66 is_stmt 0 view .LVU141
+ 497 007a 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 498 007c 23F00103 		bic	r3, r3, #1
+ 499 0080 2370     		strb	r3, [r4]
+ 500              	.L25:
+ 202:modules/referee/referee_task.c ****     {
+ 501              		.loc 1 202 5 is_stmt 1 view .LVU142
+ 202:modules/referee/referee_task.c ****     {
+ 502              		.loc 1 202 65 is_stmt 0 view .LVU143
+ 503 0082 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 202:modules/referee/referee_task.c ****     {
+ 504              		.loc 1 202 8 view .LVU144
+ 505 0084 13F0020F 		tst	r3, #2
+ 506 0088 43D0     		beq	.L32
+ 204:modules/referee/referee_task.c ****         {
+ 507              		.loc 1 204 9 is_stmt 1 view .LVU145
+ 204:modules/referee/referee_task.c ****         {
+ 508              		.loc 1 204 34 is_stmt 0 view .LVU146
+ 509 008a A378     		ldrb	r3, [r4, #2]	@ zero_extendqisi2
+ 204:modules/referee/referee_task.c ****         {
+ 510              		.loc 1 204 9 view .LVU147
+ 511 008c 012B     		cmp	r3, #1
+ 512 008e 00F06381 		beq	.L33
+ 513 0092 022B     		cmp	r3, #2
+ 514 0094 00F07481 		beq	.L34
+ 515 0098 93B9     		cbnz	r3, .L35
+ 208:modules/referee/referee_task.c ****             break;
+ 516              		.loc 1 208 13 is_stmt 1 view .LVU148
+ 517 009a 9F4B     		ldr	r3, .L54
+ 518 009c 0593     		str	r3, [sp, #20]
+ 519 009e 4FF42F73 		mov	r3, #700
+ 520 00a2 0493     		str	r3, [sp, #16]
+ 521 00a4 4FF48773 		mov	r3, #270
+ 522 00a8 0393     		str	r3, [sp, #12]
+ 523 00aa 0222     		movs	r2, #2
+ 524 00ac 0292     		str	r2, [sp, #8]
+ 525 00ae 0F23     		movs	r3, #15
+ 526 00b0 0193     		str	r3, [sp, #4]
+ 527 00b2 0123     		movs	r3, #1
+ARM GAS  /tmp/ccr5b1g0.s 			page 16
+
+
+ 528 00b4 0093     		str	r3, [sp]
+ 529 00b6 0823     		movs	r3, #8
+ 530 00b8 9A49     		ldr	r1, .L54+12
+ 531 00ba 9B48     		ldr	r0, .L54+16
+ 532 00bc FFF7FEFF 		bl	UICharDraw
+ 533              	.LVL7:
+ 209:modules/referee/referee_task.c ****         }
+ 534              		.loc 1 209 13 view .LVU149
+ 535              	.L35:
+ 222:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.gimbal_flag = 0;
+ 536              		.loc 1 222 9 view .LVU150
+ 537 00c0 974E     		ldr	r6, .L54+8
+ 538 00c2 D6F82DA0 		ldr	r10, [r6, #45]	@ unaligned
+ 539 00c6 D6F83190 		ldr	r9, [r6, #49]	@ unaligned
+ 540 00ca D6F83580 		ldr	r8, [r6, #53]	@ unaligned
+ 541 00ce 06F1390C 		add	ip, r6, #57
+ 542 00d2 6F46     		mov	r7, sp
+ 543 00d4 5936     		adds	r6, r6, #89
+ 544              	.L36:
+ 545 00d6 BE46     		mov	lr, r7
+ 546 00d8 DCF80000 		ldr	r0, [ip]	@ unaligned
+ 547 00dc DCF80410 		ldr	r1, [ip, #4]	@ unaligned
+ 548 00e0 DCF80820 		ldr	r2, [ip, #8]	@ unaligned
+ 549 00e4 DCF80C30 		ldr	r3, [ip, #12]	@ unaligned
+ 550 00e8 AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 551 00ec 0CF1100C 		add	ip, ip, #16
+ 552 00f0 7746     		mov	r7, lr
+ 553 00f2 B445     		cmp	ip, r6
+ 554 00f4 EFD1     		bne	.L36
+ 555 00f6 9CF80030 		ldrb	r3, [ip]	@ zero_extendqisi2
+ 556 00fa 8EF80030 		strb	r3, [lr]
+ 557 00fe 5146     		mov	r1, r10
+ 558 0100 4A46     		mov	r2, r9
+ 559 0102 4346     		mov	r3, r8
+ 560 0104 2846     		mov	r0, r5
+ 561 0106 FFF7FEFF 		bl	UICharRefresh
+ 562              	.LVL8:
+ 223:modules/referee/referee_task.c ****     }
+ 563              		.loc 1 223 9 view .LVU151
+ 223:modules/referee/referee_task.c ****     }
+ 564              		.loc 1 223 65 is_stmt 0 view .LVU152
+ 565 010a 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 566 010c 23F00203 		bic	r3, r3, #2
+ 567 0110 2370     		strb	r3, [r4]
+ 568              	.L32:
+ 226:modules/referee/referee_task.c ****     {
+ 569              		.loc 1 226 5 is_stmt 1 view .LVU153
+ 226:modules/referee/referee_task.c ****     {
+ 570              		.loc 1 226 64 is_stmt 0 view .LVU154
+ 571 0112 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 226:modules/referee/referee_task.c ****     {
+ 572              		.loc 1 226 8 view .LVU155
+ 573 0114 13F0040F 		tst	r3, #4
+ 574 0118 40D0     		beq	.L37
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 575              		.loc 1 228 9 is_stmt 1 view .LVU156
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ARM GAS  /tmp/ccr5b1g0.s 			page 17
+
+
+ 576              		.loc 1 228 114 is_stmt 0 view .LVU157
+ 577 011a E378     		ldrb	r3, [r4, #3]	@ zero_extendqisi2
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 578              		.loc 1 228 9 view .LVU158
+ 579 011c 012B     		cmp	r3, #1
+ 580 011e 00F04381 		beq	.L51
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 581              		.loc 1 228 9 discriminator 2 view .LVU159
+ 582 0122 824B     		ldr	r3, .L54+20
+ 583              	.L38:
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 584              		.loc 1 228 9 discriminator 4 view .LVU160
+ 585 0124 824F     		ldr	r7, .L54+24
+ 586 0126 0593     		str	r3, [sp, #20]
+ 587 0128 40F28A23 		movw	r3, #650
+ 588 012c 0493     		str	r3, [sp, #16]
+ 589 012e 4FF48773 		mov	r3, #270
+ 590 0132 0393     		str	r3, [sp, #12]
+ 591 0134 0222     		movs	r2, #2
+ 592 0136 0292     		str	r2, [sp, #8]
+ 593 0138 0F23     		movs	r3, #15
+ 594 013a 0193     		str	r3, [sp, #4]
+ 595 013c 0523     		movs	r3, #5
+ 596 013e 0093     		str	r3, [sp]
+ 597 0140 0823     		movs	r3, #8
+ 598 0142 7C49     		ldr	r1, .L54+28
+ 599 0144 3846     		mov	r0, r7
+ 600 0146 FFF7FEFF 		bl	UICharDraw
+ 601              	.LVL9:
+ 229:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.shoot_flag = 0;
+ 602              		.loc 1 229 9 is_stmt 1 view .LVU161
+ 603 014a 3B46     		mov	r3, r7
+ 604 014c 53F85A99 		ldr	r9, [r3], #-90	@ unaligned
+ 605 0150 D3F85E80 		ldr	r8, [r3, #94]	@ unaligned
+ 606 0154 D3F862A0 		ldr	r10, [r3, #98]	@ unaligned
+ 607 0158 07F10C0C 		add	ip, r7, #12
+ 608 015c 6E46     		mov	r6, sp
+ 609 015e 2C37     		adds	r7, r7, #44
+ 610              	.L39:
+ 611 0160 B646     		mov	lr, r6
+ 612 0162 DCF80000 		ldr	r0, [ip]	@ unaligned
+ 613 0166 DCF80410 		ldr	r1, [ip, #4]	@ unaligned
+ 614 016a DCF80820 		ldr	r2, [ip, #8]	@ unaligned
+ 615 016e DCF80C30 		ldr	r3, [ip, #12]	@ unaligned
+ 616 0172 AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 617 0176 0CF1100C 		add	ip, ip, #16
+ 618 017a 7646     		mov	r6, lr
+ 619 017c BC45     		cmp	ip, r7
+ 620 017e EFD1     		bne	.L39
+ 621 0180 9CF80030 		ldrb	r3, [ip]	@ zero_extendqisi2
+ 622 0184 8EF80030 		strb	r3, [lr]
+ 623 0188 4946     		mov	r1, r9
+ 624 018a 4246     		mov	r2, r8
+ 625 018c 5346     		mov	r3, r10
+ 626 018e 2846     		mov	r0, r5
+ 627 0190 FFF7FEFF 		bl	UICharRefresh
+ 628              	.LVL10:
+ARM GAS  /tmp/ccr5b1g0.s 			page 18
+
+
+ 230:modules/referee/referee_task.c ****     }
+ 629              		.loc 1 230 9 view .LVU162
+ 230:modules/referee/referee_task.c ****     }
+ 630              		.loc 1 230 64 is_stmt 0 view .LVU163
+ 631 0194 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 632 0196 23F00403 		bic	r3, r3, #4
+ 633 019a 2370     		strb	r3, [r4]
+ 634              	.L37:
+ 233:modules/referee/referee_task.c ****     {
+ 635              		.loc 1 233 5 is_stmt 1 view .LVU164
+ 233:modules/referee/referee_task.c ****     {
+ 636              		.loc 1 233 67 is_stmt 0 view .LVU165
+ 637 019c 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 233:modules/referee/referee_task.c ****     {
+ 638              		.loc 1 233 8 view .LVU166
+ 639 019e 13F0100F 		tst	r3, #16
+ 640 01a2 40D0     		beq	.L40
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 641              		.loc 1 235 9 is_stmt 1 view .LVU167
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 642              		.loc 1 235 114 is_stmt 0 view .LVU168
+ 643 01a4 2379     		ldrb	r3, [r4, #4]	@ zero_extendqisi2
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 644              		.loc 1 235 9 view .LVU169
+ 645 01a6 012B     		cmp	r3, #1
+ 646 01a8 00F00081 		beq	.L52
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 647              		.loc 1 235 9 discriminator 2 view .LVU170
+ 648 01ac 5F4B     		ldr	r3, .L54+20
+ 649              	.L41:
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 650              		.loc 1 235 9 discriminator 4 view .LVU171
+ 651 01ae 624F     		ldr	r7, .L54+32
+ 652 01b0 0593     		str	r3, [sp, #20]
+ 653 01b2 4FF41673 		mov	r3, #600
+ 654 01b6 0493     		str	r3, [sp, #16]
+ 655 01b8 4FF48773 		mov	r3, #270
+ 656 01bc 0393     		str	r3, [sp, #12]
+ 657 01be 0222     		movs	r2, #2
+ 658 01c0 0292     		str	r2, [sp, #8]
+ 659 01c2 0F23     		movs	r3, #15
+ 660 01c4 0193     		str	r3, [sp, #4]
+ 661 01c6 0523     		movs	r3, #5
+ 662 01c8 0093     		str	r3, [sp]
+ 663 01ca 0823     		movs	r3, #8
+ 664 01cc 5B49     		ldr	r1, .L54+36
+ 665 01ce 3846     		mov	r0, r7
+ 666 01d0 FFF7FEFF 		bl	UICharDraw
+ 667              	.LVL11:
+ 236:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.friction_flag = 0;
+ 668              		.loc 1 236 9 is_stmt 1 view .LVU172
+ 669 01d4 3B46     		mov	r3, r7
+ 670 01d6 53F88799 		ldr	r9, [r3], #-135	@ unaligned
+ 671 01da D3F88B80 		ldr	r8, [r3, #139]	@ unaligned
+ 672 01de D3F88FA0 		ldr	r10, [r3, #143]	@ unaligned
+ 673 01e2 07F10C0C 		add	ip, r7, #12
+ 674 01e6 6E46     		mov	r6, sp
+ARM GAS  /tmp/ccr5b1g0.s 			page 19
+
+
+ 675 01e8 2C37     		adds	r7, r7, #44
+ 676              	.L42:
+ 677 01ea B646     		mov	lr, r6
+ 678 01ec DCF80000 		ldr	r0, [ip]	@ unaligned
+ 679 01f0 DCF80410 		ldr	r1, [ip, #4]	@ unaligned
+ 680 01f4 DCF80820 		ldr	r2, [ip, #8]	@ unaligned
+ 681 01f8 DCF80C30 		ldr	r3, [ip, #12]	@ unaligned
+ 682 01fc AEE80F00 		stmia	lr!, {r0, r1, r2, r3}
+ 683 0200 0CF1100C 		add	ip, ip, #16
+ 684 0204 7646     		mov	r6, lr
+ 685 0206 BC45     		cmp	ip, r7
+ 686 0208 EFD1     		bne	.L42
+ 687 020a 9CF80030 		ldrb	r3, [ip]	@ zero_extendqisi2
+ 688 020e 8EF80030 		strb	r3, [lr]
+ 689 0212 4946     		mov	r1, r9
+ 690 0214 4246     		mov	r2, r8
+ 691 0216 5346     		mov	r3, r10
+ 692 0218 2846     		mov	r0, r5
+ 693 021a FFF7FEFF 		bl	UICharRefresh
+ 694              	.LVL12:
+ 237:modules/referee/referee_task.c ****     }
+ 695              		.loc 1 237 9 view .LVU173
+ 237:modules/referee/referee_task.c ****     }
+ 696              		.loc 1 237 67 is_stmt 0 view .LVU174
+ 697 021e 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 698 0220 23F01003 		bic	r3, r3, #16
+ 699 0224 2370     		strb	r3, [r4]
+ 700              	.L40:
+ 240:modules/referee/referee_task.c ****     {
+ 701              		.loc 1 240 5 is_stmt 1 view .LVU175
+ 240:modules/referee/referee_task.c ****     {
+ 702              		.loc 1 240 62 is_stmt 0 view .LVU176
+ 703 0226 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 240:modules/referee/referee_task.c ****     {
+ 704              		.loc 1 240 8 view .LVU177
+ 705 0228 13F0080F 		tst	r3, #8
+ 706 022c 2FD0     		beq	.L43
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 707              		.loc 1 242 9 is_stmt 1 view .LVU178
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 708              		.loc 1 242 114 is_stmt 0 view .LVU179
+ 709 022e 6379     		ldrb	r3, [r4, #5]	@ zero_extendqisi2
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 710              		.loc 1 242 9 view .LVU180
+ 711 0230 002B     		cmp	r3, #0
+ 712 0232 40F0BD80 		bne	.L48
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 713              		.loc 1 242 9 discriminator 1 view .LVU181
+ 714 0236 424B     		ldr	r3, .L54+40
+ 715              	.L44:
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 716              		.loc 1 242 9 discriminator 4 view .LVU182
+ 717 0238 424E     		ldr	r6, .L54+44
+ 718 023a 0593     		str	r3, [sp, #20]
+ 719 023c 40F22623 		movw	r3, #550
+ 720 0240 0493     		str	r3, [sp, #16]
+ 721 0242 4FF48773 		mov	r3, #270
+ARM GAS  /tmp/ccr5b1g0.s 			page 20
+
+
+ 722 0246 0393     		str	r3, [sp, #12]
+ 723 0248 0222     		movs	r2, #2
+ 724 024a 0292     		str	r2, [sp, #8]
+ 725 024c 0F23     		movs	r3, #15
+ 726 024e 0193     		str	r3, [sp, #4]
+ 727 0250 0523     		movs	r3, #5
+ 728 0252 0093     		str	r3, [sp]
+ 729 0254 0823     		movs	r3, #8
+ 730 0256 3C49     		ldr	r1, .L54+48
+ 731 0258 3046     		mov	r0, r6
+ 732 025a FFF7FEFF 		bl	UICharDraw
+ 733              	.LVL13:
+ 243:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.lid_flag = 0;
+ 734              		.loc 1 243 9 is_stmt 1 view .LVU183
+ 735 025e EC46     		mov	ip, sp
+ 736 0260 06F10C0E 		add	lr, r6, #12
+ 737 0264 BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 738 0268 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 739 026c BEE80F00 		ldmia	lr!, {r0, r1, r2, r3}
+ 740 0270 ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
+ 741 0274 DEF80030 		ldr	r3, [lr]
+ 742 0278 8CF80030 		strb	r3, [ip]
+ 743 027c 96E80E00 		ldm	r6, {r1, r2, r3}
+ 744 0280 2846     		mov	r0, r5
+ 745 0282 FFF7FEFF 		bl	UICharRefresh
+ 746              	.LVL14:
+ 244:modules/referee/referee_task.c ****     }
+ 747              		.loc 1 244 9 view .LVU184
+ 244:modules/referee/referee_task.c ****     }
+ 748              		.loc 1 244 62 is_stmt 0 view .LVU185
+ 749 0286 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 750 0288 23F00803 		bic	r3, r3, #8
+ 751 028c 2370     		strb	r3, [r4]
+ 752              	.L43:
+ 247:modules/referee/referee_task.c ****     {
+ 753              		.loc 1 247 5 is_stmt 1 view .LVU186
+ 247:modules/referee/referee_task.c ****     {
+ 754              		.loc 1 247 64 is_stmt 0 view .LVU187
+ 755 028e 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 247:modules/referee/referee_task.c ****     {
+ 756              		.loc 1 247 8 view .LVU188
+ 757 0290 13F0200F 		tst	r3, #32
+ 758 0294 40F08E80 		bne	.L53
+ 759              	.L24:
+ 254:modules/referee/referee_task.c **** 
+ 760              		.loc 1 254 1 view .LVU189
+ 761 0298 0AB0     		add	sp, sp, #40
+ 762              	.LCFI2:
+ 763              		.cfi_remember_state
+ 764              		.cfi_def_cfa_offset 32
+ 765              		@ sp needed
+ 766 029a BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 767              	.LVL15:
+ 768              	.L30:
+ 769              	.LCFI3:
+ 770              		.cfi_restore_state
+ 188:modules/referee/referee_task.c ****             // 此处注意字数对齐问题，字数相同才能覆盖掉
+ARM GAS  /tmp/ccr5b1g0.s 			page 21
+
+
+ 771              		.loc 1 188 13 is_stmt 1 view .LVU190
+ 772 029e 2B4B     		ldr	r3, .L54+52
+ 773 02a0 0593     		str	r3, [sp, #20]
+ 774 02a2 40F2EE23 		movw	r3, #750
+ 775 02a6 0493     		str	r3, [sp, #16]
+ 776 02a8 4FF48773 		mov	r3, #270
+ 777 02ac 0393     		str	r3, [sp, #12]
+ 778 02ae 0222     		movs	r2, #2
+ 779 02b0 0292     		str	r2, [sp, #8]
+ 780 02b2 0F23     		movs	r3, #15
+ 781 02b4 0193     		str	r3, [sp, #4]
+ 782 02b6 0023     		movs	r3, #0
+ 783 02b8 0093     		str	r3, [sp]
+ 784 02ba 0823     		movs	r3, #8
+ 785 02bc 1749     		ldr	r1, .L54+4
+ 786 02be 1848     		ldr	r0, .L54+8
+ 787 02c0 FFF7FEFF 		bl	UICharDraw
+ 788              	.LVL16:
+ 190:modules/referee/referee_task.c ****         case CHASSIS_NO_FOLLOW:
+ 789              		.loc 1 190 13 view .LVU191
+ 790 02c4 C4E6     		b	.L26
+ 791              	.L29:
+ 192:modules/referee/referee_task.c ****             break;
+ 792              		.loc 1 192 13 view .LVU192
+ 793 02c6 224B     		ldr	r3, .L54+56
+ 794 02c8 0593     		str	r3, [sp, #20]
+ 795 02ca 40F2EE23 		movw	r3, #750
+ 796 02ce 0493     		str	r3, [sp, #16]
+ 797 02d0 4FF48773 		mov	r3, #270
+ 798 02d4 0393     		str	r3, [sp, #12]
+ 799 02d6 0222     		movs	r2, #2
+ 800 02d8 0292     		str	r2, [sp, #8]
+ 801 02da 0F23     		movs	r3, #15
+ 802 02dc 0193     		str	r3, [sp, #4]
+ 803 02de 0023     		movs	r3, #0
+ 804 02e0 0093     		str	r3, [sp]
+ 805 02e2 0823     		movs	r3, #8
+ 806 02e4 0D49     		ldr	r1, .L54+4
+ 807 02e6 0E48     		ldr	r0, .L54+8
+ 808 02e8 FFF7FEFF 		bl	UICharDraw
+ 809              	.LVL17:
+ 193:modules/referee/referee_task.c ****         case CHASSIS_FOLLOW_GIMBAL_YAW:
+ 810              		.loc 1 193 13 view .LVU193
+ 811 02ec B0E6     		b	.L26
+ 812              	.L27:
+ 195:modules/referee/referee_task.c ****             break;
+ 813              		.loc 1 195 13 view .LVU194
+ 814 02ee 194B     		ldr	r3, .L54+60
+ 815 02f0 0593     		str	r3, [sp, #20]
+ 816 02f2 40F2EE23 		movw	r3, #750
+ 817 02f6 0493     		str	r3, [sp, #16]
+ 818 02f8 4FF48773 		mov	r3, #270
+ 819 02fc 0393     		str	r3, [sp, #12]
+ 820 02fe 0222     		movs	r2, #2
+ 821 0300 0292     		str	r2, [sp, #8]
+ 822 0302 0F23     		movs	r3, #15
+ 823 0304 0193     		str	r3, [sp, #4]
+ARM GAS  /tmp/ccr5b1g0.s 			page 22
+
+
+ 824 0306 0023     		movs	r3, #0
+ 825 0308 0093     		str	r3, [sp]
+ 826 030a 0823     		movs	r3, #8
+ 827 030c 0349     		ldr	r1, .L54+4
+ 828 030e 0448     		ldr	r0, .L54+8
+ 829 0310 FFF7FEFF 		bl	UICharDraw
+ 830              	.LVL18:
+ 196:modules/referee/referee_task.c ****         }
+ 831              		.loc 1 196 13 view .LVU195
+ 832 0314 9CE6     		b	.L26
+ 833              	.L55:
+ 834 0316 00BF     		.align	2
+ 835              	.L54:
+ 836 0318 1C000000 		.word	.LC5
+ 837 031c 18000000 		.word	.LC4
+ 838 0320 00000000 		.word	UI_State_dyn
+ 839 0324 4C000000 		.word	.LC9
+ 840 0328 2D000000 		.word	UI_State_dyn+45
+ 841 032c 04000000 		.word	.LC1
+ 842 0330 5A000000 		.word	UI_State_dyn+90
+ 843 0334 68000000 		.word	.LC12
+ 844 0338 87000000 		.word	UI_State_dyn+135
+ 845 033c 6C000000 		.word	.LC13
+ 846 0340 08000000 		.word	.LC2
+ 847 0344 B4000000 		.word	UI_State_dyn+180
+ 848 0348 70000000 		.word	.LC14
+ 849 034c 28000000 		.word	.LC6
+ 850 0350 34000000 		.word	.LC7
+ 851 0354 40000000 		.word	.LC8
+ 852              	.L33:
+ 213:modules/referee/referee_task.c ****             break;
+ 853              		.loc 1 213 13 view .LVU196
+ 854 0358 484B     		ldr	r3, .L56
+ 855 035a 0593     		str	r3, [sp, #20]
+ 856 035c 4FF42F73 		mov	r3, #700
+ 857 0360 0493     		str	r3, [sp, #16]
+ 858 0362 4FF48773 		mov	r3, #270
+ 859 0366 0393     		str	r3, [sp, #12]
+ 860 0368 0222     		movs	r2, #2
+ 861 036a 0292     		str	r2, [sp, #8]
+ 862 036c 0F23     		movs	r3, #15
+ 863 036e 0193     		str	r3, [sp, #4]
+ 864 0370 0123     		movs	r3, #1
+ 865 0372 0093     		str	r3, [sp]
+ 866 0374 0823     		movs	r3, #8
+ 867 0376 4249     		ldr	r1, .L56+4
+ 868 0378 4248     		ldr	r0, .L56+8
+ 869 037a FFF7FEFF 		bl	UICharDraw
+ 870              	.LVL19:
+ 214:modules/referee/referee_task.c ****         }
+ 871              		.loc 1 214 13 view .LVU197
+ 872 037e 9FE6     		b	.L35
+ 873              	.L34:
+ 218:modules/referee/referee_task.c ****             break;
+ 874              		.loc 1 218 13 view .LVU198
+ 875 0380 414B     		ldr	r3, .L56+12
+ 876 0382 0593     		str	r3, [sp, #20]
+ARM GAS  /tmp/ccr5b1g0.s 			page 23
+
+
+ 877 0384 4FF42F73 		mov	r3, #700
+ 878 0388 0493     		str	r3, [sp, #16]
+ 879 038a 4FF48773 		mov	r3, #270
+ 880 038e 0393     		str	r3, [sp, #12]
+ 881 0390 0222     		movs	r2, #2
+ 882 0392 0292     		str	r2, [sp, #8]
+ 883 0394 0F23     		movs	r3, #15
+ 884 0396 0193     		str	r3, [sp, #4]
+ 885 0398 0123     		movs	r3, #1
+ 886 039a 0093     		str	r3, [sp]
+ 887 039c 0823     		movs	r3, #8
+ 888 039e 3849     		ldr	r1, .L56+4
+ 889 03a0 3848     		ldr	r0, .L56+8
+ 890 03a2 FFF7FEFF 		bl	UICharDraw
+ 891              	.LVL20:
+ 219:modules/referee/referee_task.c ****         }
+ 892              		.loc 1 219 13 view .LVU199
+ 893 03a6 8BE6     		b	.L35
+ 894              	.L51:
+ 228:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 895              		.loc 1 228 9 is_stmt 0 discriminator 1 view .LVU200
+ 896 03a8 384B     		ldr	r3, .L56+16
+ 897 03aa BBE6     		b	.L38
+ 898              	.L52:
+ 235:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 899              		.loc 1 235 9 discriminator 1 view .LVU201
+ 900 03ac 374B     		ldr	r3, .L56+16
+ 901 03ae FEE6     		b	.L41
+ 902              	.L48:
+ 242:modules/referee/referee_task.c ****         UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 903              		.loc 1 242 9 discriminator 2 view .LVU202
+ 904 03b0 374B     		ldr	r3, .L56+20
+ 905 03b2 41E7     		b	.L44
+ 906              	.L53:
+ 249:modules/referee/referee_task.c ****         UILineDraw(&UI_Energy[2], "sd6", UI_Graph_Change, 8, UI_Color_Pink, 30, 720, 160, (uint32_t
+ 907              		.loc 1 249 9 is_stmt 1 view .LVU203
+ 249:modules/referee/referee_task.c ****         UILineDraw(&UI_Energy[2], "sd6", UI_Graph_Change, 8, UI_Color_Pink, 30, 720, 160, (uint32_t
+ 908              		.loc 1 249 136 is_stmt 0 view .LVU204
+ 909 03b4 D4F80630 		ldr	r3, [r4, #6]	@ unaligned
+ 910 03b8 07EE903A 		vmov	s15, r3	@ int
+ 249:modules/referee/referee_task.c ****         UILineDraw(&UI_Energy[2], "sd6", UI_Graph_Change, 8, UI_Color_Pink, 30, 720, 160, (uint32_t
+ 911              		.loc 1 249 154 view .LVU205
+ 912 03bc 9FED357A 		vldr.32	s14, .L56+24
+ 913 03c0 67EE877A 		vmul.f32	s15, s15, s14
+ 249:modules/referee/referee_task.c ****         UILineDraw(&UI_Energy[2], "sd6", UI_Graph_Change, 8, UI_Color_Pink, 30, 720, 160, (uint32_t
+ 914              		.loc 1 249 9 view .LVU206
+ 915 03c4 344E     		ldr	r6, .L56+28
+ 916 03c6 FDEEE77A 		vcvt.s32.f32	s15, s15
+ 917 03ca CDED067A 		vstr.32	s15, [sp, #24]	@ int
+ 918 03ce E623     		movs	r3, #230
+ 919 03d0 0593     		str	r3, [sp, #20]
+ 920 03d2 40F2EE23 		movw	r3, #750
+ 921 03d6 0493     		str	r3, [sp, #16]
+ 922 03d8 0227     		movs	r7, #2
+ 923 03da 0397     		str	r7, [sp, #12]
+ 924 03dc 0297     		str	r7, [sp, #8]
+ 925 03de 1223     		movs	r3, #18
+ARM GAS  /tmp/ccr5b1g0.s 			page 24
+
+
+ 926 03e0 0193     		str	r3, [sp, #4]
+ 927 03e2 0097     		str	r7, [sp]
+ 928 03e4 0823     		movs	r3, #8
+ 929 03e6 3A46     		mov	r2, r7
+ 930 03e8 2C49     		ldr	r1, .L56+32
+ 931 03ea 3046     		mov	r0, r6
+ 932 03ec FFF7FEFF 		bl	UIFloatDraw
+ 933              	.LVL21:
+ 250:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 934              		.loc 1 250 9 is_stmt 1 view .LVU207
+ 250:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 935              		.loc 1 250 144 is_stmt 0 view .LVU208
+ 936 03f0 D4F80630 		ldr	r3, [r4, #6]	@ unaligned
+ 937 03f4 07EE903A 		vmov	s15, r3	@ int
+ 250:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 938              		.loc 1 250 162 view .LVU209
+ 939 03f8 B3EE0E7A 		vmov.f32	s14, #3.0e+1
+ 940 03fc 67EE877A 		vmul.f32	s15, s15, s14
+ 250:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 941              		.loc 1 250 105 view .LVU210
+ 942 0400 9FED277A 		vldr.32	s14, .L56+36
+ 943 0404 77EE877A 		vadd.f32	s15, s15, s14
+ 250:modules/referee/referee_task.c ****         UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 944              		.loc 1 250 9 view .LVU211
+ 945 0408 06F10F08 		add	r8, r6, #15
+ 946 040c A023     		movs	r3, #160
+ 947 040e 0593     		str	r3, [sp, #20]
+ 948 0410 FCEEE77A 		vcvt.u32.f32	s15, s15
+ 949 0414 CDED047A 		vstr.32	s15, [sp, #16]	@ int
+ 950 0418 0393     		str	r3, [sp, #12]
+ 951 041a 4FF43473 		mov	r3, #720
+ 952 041e 0293     		str	r3, [sp, #8]
+ 953 0420 1E23     		movs	r3, #30
+ 954 0422 0193     		str	r3, [sp, #4]
+ 955 0424 0523     		movs	r3, #5
+ 956 0426 0093     		str	r3, [sp]
+ 957 0428 0823     		movs	r3, #8
+ 958 042a 3A46     		mov	r2, r7
+ 959 042c 1D49     		ldr	r1, .L56+40
+ 960 042e 4046     		mov	r0, r8
+ 961 0430 FFF7FEFF 		bl	UILineDraw
+ 962              	.LVL22:
+ 251:modules/referee/referee_task.c ****         _Interactive_data->Referee_Interactive_Flag.Power_flag = 0;
+ 963              		.loc 1 251 9 is_stmt 1 view .LVU212
+ 964 0434 B446     		mov	ip, r6
+ 965 0436 02AB     		add	r3, sp, #8
+ 966 0438 D6F80F00 		ldr	r0, [r6, #15]	@ unaligned
+ 967 043c D6F81310 		ldr	r1, [r6, #19]	@ unaligned
+ 968 0440 D6F81720 		ldr	r2, [r6, #23]	@ unaligned
+ 969 0444 07C3     		stmia	r3!, {r0, r1, r2}
+ 970 0446 B6F81B10 		ldrh	r1, [r6, #27]	@ unaligned
+ 971 044a 727F     		ldrb	r2, [r6, #29]	@ zero_extendqisi2
+ 972 044c 1980     		strh	r1, [r3]	@ unaligned
+ 973 044e 9A70     		strb	r2, [r3, #2]
+ 974 0450 5CF80F29 		ldr	r2, [ip], #-15	@ unaligned
+ 975 0454 B068     		ldr	r0, [r6, #8]	@ unaligned
+ 976 0456 0090     		str	r0, [sp]
+ARM GAS  /tmp/ccr5b1g0.s 			page 25
+
+
+ 977 0458 B189     		ldrh	r1, [r6, #12]	@ unaligned
+ 978 045a B37B     		ldrb	r3, [r6, #14]	@ zero_extendqisi2
+ 979 045c ADF80410 		strh	r1, [sp, #4]	@ unaligned
+ 980 0460 8DF80630 		strb	r3, [sp, #6]
+ 981 0464 DCF81330 		ldr	r3, [ip, #19]	@ unaligned
+ 982 0468 3946     		mov	r1, r7
+ 983 046a 2846     		mov	r0, r5
+ 984 046c FFF7FEFF 		bl	UIGraphRefresh
+ 985              	.LVL23:
+ 252:modules/referee/referee_task.c ****     }
+ 986              		.loc 1 252 9 view .LVU213
+ 252:modules/referee/referee_task.c ****     }
+ 987              		.loc 1 252 64 is_stmt 0 view .LVU214
+ 988 0470 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 989 0472 23F02003 		bic	r3, r3, #32
+ 990 0476 2370     		strb	r3, [r4]
+ 254:modules/referee/referee_task.c **** 
+ 991              		.loc 1 254 1 view .LVU215
+ 992 0478 0EE7     		b	.L24
+ 993              	.L57:
+ 994 047a 00BF     		.align	2
+ 995              	.L56:
+ 996 047c 50000000 		.word	.LC10
+ 997 0480 4C000000 		.word	.LC9
+ 998 0484 2D000000 		.word	UI_State_dyn+45
+ 999 0488 5C000000 		.word	.LC11
+ 1000 048c 00000000 		.word	.LC0
+ 1001 0490 10000000 		.word	.LC3
+ 1002 0494 00007A44 		.word	1148846080
+ 1003 0498 0F000000 		.word	UI_Energy+15
+ 1004 049c 74000000 		.word	.LC15
+ 1005 04a0 00803B44 		.word	1144750080
+ 1006 04a4 78000000 		.word	.LC16
+ 1007              		.cfi_endproc
+ 1008              	.LFE407:
+ 1010              		.section	.text.UITaskInit,"ax",%progbits
+ 1011              		.align	1
+ 1012              		.global	UITaskInit
+ 1013              		.syntax unified
+ 1014              		.thumb
+ 1015              		.thumb_func
+ 1017              	UITaskInit:
+ 1018              	.LVL24:
+ 1019              	.LFB403:
+  43:modules/referee/referee_task.c ****     referee_recv_info = RefereeInit(referee_usart_handle); // 初始化裁判系统的串口,并返
+ 1020              		.loc 1 43 1 is_stmt 1 view -0
+ 1021              		.cfi_startproc
+ 1022              		@ args = 0, pretend = 0, frame = 0
+ 1023              		@ frame_needed = 0, uses_anonymous_args = 0
+  43:modules/referee/referee_task.c ****     referee_recv_info = RefereeInit(referee_usart_handle); // 初始化裁判系统的串口,并返
+ 1024              		.loc 1 43 1 is_stmt 0 view .LVU217
+ 1025 0000 10B5     		push	{r4, lr}
+ 1026              	.LCFI4:
+ 1027              		.cfi_def_cfa_offset 8
+ 1028              		.cfi_offset 4, -8
+ 1029              		.cfi_offset 14, -4
+ 1030 0002 0C46     		mov	r4, r1
+ARM GAS  /tmp/ccr5b1g0.s 			page 26
+
+
+  44:modules/referee/referee_task.c ****     Interactive_data = UI_data;                            // 获取UI绘制需要的机器人状�
+ 1031              		.loc 1 44 5 is_stmt 1 view .LVU218
+  44:modules/referee/referee_task.c ****     Interactive_data = UI_data;                            // 获取UI绘制需要的机器人状�
+ 1032              		.loc 1 44 25 is_stmt 0 view .LVU219
+ 1033 0004 FFF7FEFF 		bl	RefereeInit
+ 1034              	.LVL25:
+  44:modules/referee/referee_task.c ****     Interactive_data = UI_data;                            // 获取UI绘制需要的机器人状�
+ 1035              		.loc 1 44 23 discriminator 1 view .LVU220
+ 1036 0008 034A     		ldr	r2, .L60
+ 1037 000a 1060     		str	r0, [r2]
+  45:modules/referee/referee_task.c ****     referee_recv_info->init_flag = 1;
+ 1038              		.loc 1 45 5 is_stmt 1 view .LVU221
+  45:modules/referee/referee_task.c ****     referee_recv_info->init_flag = 1;
+ 1039              		.loc 1 45 22 is_stmt 0 view .LVU222
+ 1040 000c 034A     		ldr	r2, .L60+4
+ 1041 000e 1460     		str	r4, [r2]
+  46:modules/referee/referee_task.c ****     return referee_recv_info;
+ 1042              		.loc 1 46 5 is_stmt 1 view .LVU223
+  46:modules/referee/referee_task.c ****     return referee_recv_info;
+ 1043              		.loc 1 46 34 is_stmt 0 view .LVU224
+ 1044 0010 0122     		movs	r2, #1
+ 1045 0012 80F88820 		strb	r2, [r0, #136]
+  47:modules/referee/referee_task.c **** }
+ 1046              		.loc 1 47 5 is_stmt 1 view .LVU225
+  48:modules/referee/referee_task.c **** 
+ 1047              		.loc 1 48 1 is_stmt 0 view .LVU226
+ 1048 0016 10BD     		pop	{r4, pc}
+ 1049              	.LVL26:
+ 1050              	.L61:
+  48:modules/referee/referee_task.c **** 
+ 1051              		.loc 1 48 1 view .LVU227
+ 1052              		.align	2
+ 1053              	.L60:
+ 1054 0018 00000000 		.word	referee_recv_info
+ 1055 001c 00000000 		.word	Interactive_data
+ 1056              		.cfi_endproc
+ 1057              	.LFE403:
+ 1059              		.section	.text.UITask,"ax",%progbits
+ 1060              		.align	1
+ 1061              		.global	UITask
+ 1062              		.syntax unified
+ 1063              		.thumb
+ 1064              		.thumb_func
+ 1066              	UITask:
+ 1067              	.LFB404:
+  51:modules/referee/referee_task.c ****     RobotModeTest(Interactive_data); // 测试用函数，实现模式自动变化,用于检查该�
+ 1068              		.loc 1 51 1 is_stmt 1 view -0
+ 1069              		.cfi_startproc
+ 1070              		@ args = 0, pretend = 0, frame = 0
+ 1071              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1072 0000 10B5     		push	{r4, lr}
+ 1073              	.LCFI5:
+ 1074              		.cfi_def_cfa_offset 8
+ 1075              		.cfi_offset 4, -8
+ 1076              		.cfi_offset 14, -4
+  52:modules/referee/referee_task.c ****     MyUIRefresh(referee_recv_info, Interactive_data);
+ 1077              		.loc 1 52 5 view .LVU229
+ARM GAS  /tmp/ccr5b1g0.s 			page 27
+
+
+ 1078 0002 054C     		ldr	r4, .L64
+ 1079 0004 2068     		ldr	r0, [r4]
+ 1080 0006 FFF7FEFF 		bl	RobotModeTest
+ 1081              	.LVL27:
+  53:modules/referee/referee_task.c **** }
+ 1082              		.loc 1 53 5 view .LVU230
+ 1083 000a 2168     		ldr	r1, [r4]
+ 1084 000c 034B     		ldr	r3, .L64+4
+ 1085 000e 1868     		ldr	r0, [r3]
+ 1086 0010 FFF7FEFF 		bl	MyUIRefresh
+ 1087              	.LVL28:
+  54:modules/referee/referee_task.c **** 
+ 1088              		.loc 1 54 1 is_stmt 0 view .LVU231
+ 1089 0014 10BD     		pop	{r4, pc}
+ 1090              	.L65:
+ 1091 0016 00BF     		.align	2
+ 1092              	.L64:
+ 1093 0018 00000000 		.word	Interactive_data
+ 1094 001c 00000000 		.word	referee_recv_info
+ 1095              		.cfi_endproc
+ 1096              	.LFE404:
+ 1098              		.section	.rodata.MyUIInit.str1.4,"aMS",%progbits,1
+ 1099              		.align	2
+ 1100              	.LC17:
+ 1101 0000 736C3000 		.ascii	"sl0\000"
+ 1102              		.align	2
+ 1103              	.LC18:
+ 1104 0004 736C3100 		.ascii	"sl1\000"
+ 1105              		.align	2
+ 1106              	.LC19:
+ 1107 0008 736C3200 		.ascii	"sl2\000"
+ 1108              		.align	2
+ 1109              	.LC20:
+ 1110 000c 736C3300 		.ascii	"sl3\000"
+ 1111              		.align	2
+ 1112              	.LC21:
+ 1113 0010 736C3400 		.ascii	"sl4\000"
+ 1114              		.align	2
+ 1115              	.LC22:
+ 1116 0014 73733000 		.ascii	"ss0\000"
+ 1117              		.align	2
+ 1118              	.LC23:
+ 1119 0018 63686173 		.ascii	"chassis:\000"
+ 1119      7369733A 
+ 1119      00
+ 1120 0021 000000   		.align	2
+ 1121              	.LC24:
+ 1122 0024 73733100 		.ascii	"ss1\000"
+ 1123              		.align	2
+ 1124              	.LC25:
+ 1125 0028 67696D62 		.ascii	"gimbal:\000"
+ 1125      616C3A00 
+ 1126              		.align	2
+ 1127              	.LC26:
+ 1128 0030 73733200 		.ascii	"ss2\000"
+ 1129              		.align	2
+ 1130              	.LC27:
+ARM GAS  /tmp/ccr5b1g0.s 			page 28
+
+
+ 1131 0034 73686F6F 		.ascii	"shoot:\000"
+ 1131      743A00
+ 1132 003b 00       		.align	2
+ 1133              	.LC28:
+ 1134 003c 73733300 		.ascii	"ss3\000"
+ 1135              		.align	2
+ 1136              	.LC29:
+ 1137 0040 66726963 		.ascii	"frict:\000"
+ 1137      743A00
+ 1138 0047 00       		.align	2
+ 1139              	.LC30:
+ 1140 0048 73733400 		.ascii	"ss4\000"
+ 1141              		.align	2
+ 1142              	.LC31:
+ 1143 004c 6C69643A 		.ascii	"lid:\000"
+ 1143      00
+ 1144 0051 000000   		.align	2
+ 1145              	.LC32:
+ 1146 0054 73733500 		.ascii	"ss5\000"
+ 1147              		.align	2
+ 1148              	.LC33:
+ 1149 0058 506F7765 		.ascii	"Power:\000"
+ 1149      723A00
+ 1150 005f 00       		.align	2
+ 1151              	.LC34:
+ 1152 0060 73733600 		.ascii	"ss6\000"
+ 1153              		.section	.text.MyUIInit,"ax",%progbits
+ 1154              		.align	1
+ 1155              		.global	MyUIInit
+ 1156              		.syntax unified
+ 1157              		.thumb
+ 1158              		.thumb_func
+ 1160              	MyUIInit:
+ 1161              	.LFB405:
+  63:modules/referee/referee_task.c ****     if (!referee_recv_info->init_flag)
+ 1162              		.loc 1 63 1 is_stmt 1 view -0
+ 1163              		.cfi_startproc
+ 1164              		@ args = 0, pretend = 0, frame = 0
+ 1165              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1166 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+ 1167              	.LCFI6:
+ 1168              		.cfi_def_cfa_offset 36
+ 1169              		.cfi_offset 4, -36
+ 1170              		.cfi_offset 5, -32
+ 1171              		.cfi_offset 6, -28
+ 1172              		.cfi_offset 7, -24
+ 1173              		.cfi_offset 8, -20
+ 1174              		.cfi_offset 9, -16
+ 1175              		.cfi_offset 10, -12
+ 1176              		.cfi_offset 11, -8
+ 1177              		.cfi_offset 14, -4
+ 1178 0004 93B0     		sub	sp, sp, #76
+ 1179              	.LCFI7:
+ 1180              		.cfi_def_cfa_offset 112
+  64:modules/referee/referee_task.c ****         vTaskDelete(NULL); // 如果没有初始化裁判系统则直接删除ui任务
+ 1181              		.loc 1 64 5 view .LVU233
+  64:modules/referee/referee_task.c ****         vTaskDelete(NULL); // 如果没有初始化裁判系统则直接删除ui任务
+ARM GAS  /tmp/ccr5b1g0.s 			page 29
+
+
+ 1182              		.loc 1 64 27 is_stmt 0 view .LVU234
+ 1183 0006 044B     		ldr	r3, .L78
+ 1184 0008 1B68     		ldr	r3, [r3]
+ 1185 000a 93F88830 		ldrb	r3, [r3, #136]	@ zero_extendqisi2
+  64:modules/referee/referee_task.c ****         vTaskDelete(NULL); // 如果没有初始化裁判系统则直接删除ui任务
+ 1186              		.loc 1 64 8 view .LVU235
+ 1187 000e 43B9     		cbnz	r3, .L68
+  65:modules/referee/referee_task.c ****     while (referee_recv_info->GameRobotState.robot_id == 0)
+ 1188              		.loc 1 65 9 is_stmt 1 view .LVU236
+ 1189 0010 0020     		movs	r0, #0
+ 1190 0012 FFF7FEFF 		bl	vTaskDelete
+ 1191              	.LVL29:
+ 1192 0016 04E0     		b	.L68
+ 1193              	.L79:
+ 1194              		.align	2
+ 1195              	.L78:
+ 1196 0018 00000000 		.word	referee_recv_info
+ 1197              	.L69:
+  67:modules/referee/referee_task.c **** 
+ 1198              		.loc 1 67 9 view .LVU237
+ 1199 001c 6420     		movs	r0, #100
+ 1200 001e FFF7FEFF 		bl	osDelay
+ 1201              	.LVL30:
+ 1202              	.L68:
+  66:modules/referee/referee_task.c ****         osDelay(100); // 若还未收到裁判系统数据,等待一段时间后再检查
+ 1203              		.loc 1 66 55 view .LVU238
+  66:modules/referee/referee_task.c ****         osDelay(100); // 若还未收到裁判系统数据,等待一段时间后再检查
+ 1204              		.loc 1 66 29 is_stmt 0 view .LVU239
+ 1205 0022 CC4B     		ldr	r3, .L80
+ 1206 0024 1B68     		ldr	r3, [r3]
+  66:modules/referee/referee_task.c ****         osDelay(100); // 若还未收到裁判系统数据,等待一段时间后再检查
+ 1207              		.loc 1 66 45 view .LVU240
+ 1208 0026 93F83A30 		ldrb	r3, [r3, #58]	@ zero_extendqisi2
+  66:modules/referee/referee_task.c ****         osDelay(100); // 若还未收到裁判系统数据,等待一段时间后再检查
+ 1209              		.loc 1 66 55 view .LVU241
+ 1210 002a 002B     		cmp	r3, #0
+ 1211 002c F6D0     		beq	.L69
+  69:modules/referee/referee_task.c ****     UIDelete(&referee_recv_info->referee_id, UI_Data_Del_ALL, 0); // 清空UI
+ 1212              		.loc 1 69 5 is_stmt 1 view .LVU242
+ 1213 002e FFF7FEFF 		bl	DeterminRobotID
+ 1214              	.LVL31:
+  70:modules/referee/referee_task.c **** 
+ 1215              		.loc 1 70 5 view .LVU243
+  70:modules/referee/referee_task.c **** 
+ 1216              		.loc 1 70 32 is_stmt 0 view .LVU244
+ 1217 0032 DFF820A3 		ldr	r10, .L80
+  70:modules/referee/referee_task.c **** 
+ 1218              		.loc 1 70 5 view .LVU245
+ 1219 0036 0022     		movs	r2, #0
+ 1220 0038 0221     		movs	r1, #2
+ 1221 003a DAF80000 		ldr	r0, [r10]
+ 1222 003e FFF7FEFF 		bl	UIDelete
+ 1223              	.LVL32:
+  73:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[1], "sl1", UI_Graph_ADD, 7, UI_Color_White, 3, shoot_line_location[1]
+ 1224              		.loc 1 73 5 is_stmt 1 view .LVU246
+ 1225 0042 C54C     		ldr	r4, .L80+4
+ 1226 0044 4FF40773 		mov	r3, #540
+ARM GAS  /tmp/ccr5b1g0.s 			page 30
+
+
+ 1227 0048 0593     		str	r3, [sp, #20]
+ 1228 004a 40F2BA42 		movw	r2, #1210
+ 1229 004e 0492     		str	r2, [sp, #16]
+ 1230 0050 0393     		str	r3, [sp, #12]
+ 1231 0052 40F2C623 		movw	r3, #710
+ 1232 0056 0293     		str	r3, [sp, #8]
+ 1233 0058 0325     		movs	r5, #3
+ 1234 005a 0195     		str	r5, [sp, #4]
+ 1235 005c 4FF0080B 		mov	fp, #8
+ 1236 0060 CDF800B0 		str	fp, [sp]
+ 1237 0064 0723     		movs	r3, #7
+ 1238 0066 0122     		movs	r2, #1
+ 1239 0068 BC49     		ldr	r1, .L80+8
+ 1240 006a 2046     		mov	r0, r4
+ 1241 006c FFF7FEFF 		bl	UILineDraw
+ 1242              	.LVL33:
+  74:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[2], "sl2", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+ 1243              		.loc 1 74 5 view .LVU247
+ 1244 0070 04F10F07 		add	r7, r4, #15
+ 1245 0074 4FF43973 		mov	r3, #740
+ 1246 0078 0593     		str	r3, [sp, #20]
+ 1247 007a 4FF47073 		mov	r3, #960
+ 1248 007e 0493     		str	r3, [sp, #16]
+ 1249 0080 4FF4AA72 		mov	r2, #340
+ 1250 0084 0392     		str	r2, [sp, #12]
+ 1251 0086 0293     		str	r3, [sp, #8]
+ 1252 0088 0195     		str	r5, [sp, #4]
+ 1253 008a CDF800B0 		str	fp, [sp]
+ 1254 008e 0723     		movs	r3, #7
+ 1255 0090 0122     		movs	r2, #1
+ 1256 0092 B349     		ldr	r1, .L80+12
+ 1257 0094 3846     		mov	r0, r7
+ 1258 0096 FFF7FEFF 		bl	UILineDraw
+ 1259              	.LVL34:
+  75:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[3], "sl3", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+ 1260              		.loc 1 75 5 view .LVU248
+ 1261 009a 04F11E08 		add	r8, r4, #30
+ 1262 009e 4FF4F573 		mov	r3, #490
+ 1263 00a2 0593     		str	r3, [sp, #20]
+ 1264 00a4 40F25642 		movw	r2, #1110
+ 1265 00a8 0492     		str	r2, [sp, #16]
+ 1266 00aa 0393     		str	r3, [sp, #12]
+ 1267 00ac 40F22A33 		movw	r3, #810
+ 1268 00b0 0293     		str	r3, [sp, #8]
+ 1269 00b2 0226     		movs	r6, #2
+ 1270 00b4 0196     		str	r6, [sp, #4]
+ 1271 00b6 0125     		movs	r5, #1
+ 1272 00b8 0095     		str	r5, [sp]
+ 1273 00ba 0723     		movs	r3, #7
+ 1274 00bc 2A46     		mov	r2, r5
+ 1275 00be A949     		ldr	r1, .L80+16
+ 1276 00c0 4046     		mov	r0, r8
+ 1277 00c2 FFF7FEFF 		bl	UILineDraw
+ 1278              	.LVL35:
+  76:modules/referee/referee_task.c ****     UILineDraw(&UI_shoot_line[4], "sl4", UI_Graph_ADD, 7, UI_Color_Yellow, 2, 810, shoot_line_locat
+ 1279              		.loc 1 76 5 view .LVU249
+ 1280 00c6 04F12D09 		add	r9, r4, #45
+ARM GAS  /tmp/ccr5b1g0.s 			page 31
+
+
+ 1281 00ca 40F20323 		movw	r3, #515
+ 1282 00ce 0593     		str	r3, [sp, #20]
+ 1283 00d0 40F25642 		movw	r2, #1110
+ 1284 00d4 0492     		str	r2, [sp, #16]
+ 1285 00d6 0393     		str	r3, [sp, #12]
+ 1286 00d8 40F22A33 		movw	r3, #810
+ 1287 00dc 0293     		str	r3, [sp, #8]
+ 1288 00de 0196     		str	r6, [sp, #4]
+ 1289 00e0 0095     		str	r5, [sp]
+ 1290 00e2 0723     		movs	r3, #7
+ 1291 00e4 2A46     		mov	r2, r5
+ 1292 00e6 A049     		ldr	r1, .L80+20
+ 1293 00e8 4846     		mov	r0, r9
+ 1294 00ea FFF7FEFF 		bl	UILineDraw
+ 1295              	.LVL36:
+  77:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 5, UI_shoot_line[0], UI_shoot_line[1], UI_shoot_
+ 1296              		.loc 1 77 5 view .LVU250
+ 1297 00ee 40F23523 		movw	r3, #565
+ 1298 00f2 0593     		str	r3, [sp, #20]
+ 1299 00f4 40F25642 		movw	r2, #1110
+ 1300 00f8 0492     		str	r2, [sp, #16]
+ 1301 00fa 0393     		str	r3, [sp, #12]
+ 1302 00fc 40F22A33 		movw	r3, #810
+ 1303 0100 0293     		str	r3, [sp, #8]
+ 1304 0102 0196     		str	r6, [sp, #4]
+ 1305 0104 0095     		str	r5, [sp]
+ 1306 0106 0723     		movs	r3, #7
+ 1307 0108 2A46     		mov	r2, r5
+ 1308 010a 9849     		ldr	r1, .L80+24
+ 1309 010c 04F13C00 		add	r0, r4, #60
+ 1310 0110 FFF7FEFF 		bl	UILineDraw
+ 1311              	.LVL37:
+  78:modules/referee/referee_task.c **** 
+ 1312              		.loc 1 78 5 view .LVU251
+ 1313 0114 0DF1380C 		add	ip, sp, #56
+ 1314 0118 04F13C03 		add	r3, r4, #60
+ 1315 011c 0FCB     		ldm	r3, {r0, r1, r2, r3}
+ 1316 011e ACE80700 		stmia	ip!, {r0, r1, r2}
+ 1317 0122 2CF8023B 		strh	r3, [ip], #2	@ movhi
+ 1318 0126 1B0C     		lsrs	r3, r3, #16
+ 1319 0128 8CF80030 		strb	r3, [ip]
+ 1320 012c 0AAB     		add	r3, sp, #40
+ 1321 012e D4F82D00 		ldr	r0, [r4, #45]	@ unaligned
+ 1322 0132 D4F83110 		ldr	r1, [r4, #49]	@ unaligned
+ 1323 0136 D4F83520 		ldr	r2, [r4, #53]	@ unaligned
+ 1324 013a 07C3     		stmia	r3!, {r0, r1, r2}
+ 1325 013c B4F83910 		ldrh	r1, [r4, #57]	@ unaligned
+ 1326 0140 94F83B20 		ldrb	r2, [r4, #59]	@ zero_extendqisi2
+ 1327 0144 1980     		strh	r1, [r3]	@ unaligned
+ 1328 0146 9A70     		strb	r2, [r3, #2]
+ 1329 0148 06AB     		add	r3, sp, #24
+ 1330 014a D4F81E00 		ldr	r0, [r4, #30]	@ unaligned
+ 1331 014e D4F82210 		ldr	r1, [r4, #34]	@ unaligned
+ 1332 0152 D4F82620 		ldr	r2, [r4, #38]	@ unaligned
+ 1333 0156 07C3     		stmia	r3!, {r0, r1, r2}
+ 1334 0158 618D     		ldrh	r1, [r4, #42]	@ unaligned
+ 1335 015a 94F82C20 		ldrb	r2, [r4, #44]	@ zero_extendqisi2
+ARM GAS  /tmp/ccr5b1g0.s 			page 32
+
+
+ 1336 015e 1980     		strh	r1, [r3]	@ unaligned
+ 1337 0160 9A70     		strb	r2, [r3, #2]
+ 1338 0162 0DEB0B03 		add	r3, sp, fp
+ 1339 0166 D4F80F00 		ldr	r0, [r4, #15]	@ unaligned
+ 1340 016a D4F81310 		ldr	r1, [r4, #19]	@ unaligned
+ 1341 016e D4F81720 		ldr	r2, [r4, #23]	@ unaligned
+ 1342 0172 07C3     		stmia	r3!, {r0, r1, r2}
+ 1343 0174 B4F81B10 		ldrh	r1, [r4, #27]	@ unaligned
+ 1344 0178 627F     		ldrb	r2, [r4, #29]	@ zero_extendqisi2
+ 1345 017a 1980     		strh	r1, [r3]	@ unaligned
+ 1346 017c 9A70     		strb	r2, [r3, #2]
+ 1347 017e 04EB0B03 		add	r3, r4, fp
+ 1348 0182 93E80300 		ldm	r3, {r0, r1}
+ 1349 0186 0090     		str	r0, [sp]
+ 1350 0188 ADF80410 		strh	r1, [sp, #4]	@ movhi
+ 1351 018c 090C     		lsrs	r1, r1, #16
+ 1352 018e 8DF80610 		strb	r1, [sp, #6]
+ 1353 0192 94E80C00 		ldm	r4, {r2, r3}
+ 1354 0196 0521     		movs	r1, #5
+ 1355 0198 DAF80000 		ldr	r0, [r10]
+ 1356 019c FFF7FEFF 		bl	UIGraphRefresh
+ 1357              	.LVL38:
+  81:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[0]);
+ 1358              		.loc 1 81 5 view .LVU252
+ 1359 01a0 734F     		ldr	r7, .L80+28
+ 1360 01a2 744B     		ldr	r3, .L80+32
+ 1361 01a4 0593     		str	r3, [sp, #20]
+ 1362 01a6 40F2EE23 		movw	r3, #750
+ 1363 01aa 0493     		str	r3, [sp, #16]
+ 1364 01ac 4FF09609 		mov	r9, #150
+ 1365 01b0 CDF80C90 		str	r9, [sp, #12]
+ 1366 01b4 0296     		str	r6, [sp, #8]
+ 1367 01b6 4FF00F08 		mov	r8, #15
+ 1368 01ba CDF80480 		str	r8, [sp, #4]
+ 1369 01be 0023     		movs	r3, #0
+ 1370 01c0 0093     		str	r3, [sp]
+ 1371 01c2 5B46     		mov	r3, fp
+ 1372 01c4 2A46     		mov	r2, r5
+ 1373 01c6 6C49     		ldr	r1, .L80+36
+ 1374 01c8 3846     		mov	r0, r7
+ 1375 01ca FFF7FEFF 		bl	UICharDraw
+ 1376              	.LVL39:
+  82:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[1], "ss1", UI_Graph_ADD, 8, UI_Color_Yellow, 15, 2, 150, 700, "gimbal:
+ 1377              		.loc 1 82 5 view .LVU253
+ 1378 01ce 6C46     		mov	r4, sp
+ 1379 01d0 07F10C0C 		add	ip, r7, #12
+ 1380 01d4 BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 1381 01d8 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1382 01da BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 1383 01de 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1384 01e0 DCF80030 		ldr	r3, [ip]
+ 1385 01e4 2370     		strb	r3, [r4]
+ 1386 01e6 97E80E00 		ldm	r7, {r1, r2, r3}
+ 1387 01ea DAF80000 		ldr	r0, [r10]
+ 1388 01ee FFF7FEFF 		bl	UICharRefresh
+ 1389              	.LVL40:
+  83:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[1]);
+ARM GAS  /tmp/ccr5b1g0.s 			page 33
+
+
+ 1390              		.loc 1 83 5 view .LVU254
+ 1391 01f2 624B     		ldr	r3, .L80+40
+ 1392 01f4 0593     		str	r3, [sp, #20]
+ 1393 01f6 4FF42F73 		mov	r3, #700
+ 1394 01fa 0493     		str	r3, [sp, #16]
+ 1395 01fc CDF80C90 		str	r9, [sp, #12]
+ 1396 0200 0296     		str	r6, [sp, #8]
+ 1397 0202 CDF80480 		str	r8, [sp, #4]
+ 1398 0206 0095     		str	r5, [sp]
+ 1399 0208 5B46     		mov	r3, fp
+ 1400 020a 2A46     		mov	r2, r5
+ 1401 020c 5C49     		ldr	r1, .L80+44
+ 1402 020e 07F12D00 		add	r0, r7, #45
+ 1403 0212 FFF7FEFF 		bl	UICharDraw
+ 1404              	.LVL41:
+  84:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[2], "ss2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 150, 650, "shoot:"
+ 1405              		.loc 1 84 5 view .LVU255
+  84:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[2], "ss2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 150, 650, "shoot:"
+ 1406              		.loc 1 84 37 is_stmt 0 view .LVU256
+ 1407 0216 DAF800C0 		ldr	ip, [r10]
+  84:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[2], "ss2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 150, 650, "shoot:"
+ 1408              		.loc 1 84 5 view .LVU257
+ 1409 021a D7F82D90 		ldr	r9, [r7, #45]	@ unaligned
+ 1410 021e D7F83180 		ldr	r8, [r7, #49]	@ unaligned
+ 1411 0222 D7F835E0 		ldr	lr, [r7, #53]	@ unaligned
+ 1412 0226 07F13904 		add	r4, r7, #57
+ 1413 022a 6E46     		mov	r6, sp
+ 1414 022c 5937     		adds	r7, r7, #89
+ 1415              	.L70:
+ 1416 022e 3546     		mov	r5, r6
+ 1417 0230 2068     		ldr	r0, [r4]	@ unaligned
+ 1418 0232 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1419 0234 A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1420 0236 E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1421 0238 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1422 023a 1034     		adds	r4, r4, #16
+ 1423 023c 2E46     		mov	r6, r5
+ 1424 023e BC42     		cmp	r4, r7
+ 1425 0240 F5D1     		bne	.L70
+ 1426 0242 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1427 0244 2C70     		strb	r4, [r5]
+ 1428 0246 4946     		mov	r1, r9
+ 1429 0248 4246     		mov	r2, r8
+ 1430 024a 7346     		mov	r3, lr
+ 1431 024c 6046     		mov	r0, ip
+ 1432 024e FFF7FEFF 		bl	UICharRefresh
+ 1433              	.LVL42:
+  85:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[2]);
+ 1434              		.loc 1 85 5 is_stmt 1 view .LVU258
+ 1435 0252 4C4F     		ldr	r7, .L80+48
+ 1436 0254 4C4B     		ldr	r3, .L80+52
+ 1437 0256 0593     		str	r3, [sp, #20]
+ 1438 0258 40F28A23 		movw	r3, #650
+ 1439 025c 0493     		str	r3, [sp, #16]
+ 1440 025e 9623     		movs	r3, #150
+ 1441 0260 0393     		str	r3, [sp, #12]
+ 1442 0262 0223     		movs	r3, #2
+ARM GAS  /tmp/ccr5b1g0.s 			page 34
+
+
+ 1443 0264 0293     		str	r3, [sp, #8]
+ 1444 0266 0F23     		movs	r3, #15
+ 1445 0268 0193     		str	r3, [sp, #4]
+ 1446 026a 0323     		movs	r3, #3
+ 1447 026c 0093     		str	r3, [sp]
+ 1448 026e 0823     		movs	r3, #8
+ 1449 0270 0122     		movs	r2, #1
+ 1450 0272 4649     		ldr	r1, .L80+56
+ 1451 0274 3846     		mov	r0, r7
+ 1452 0276 FFF7FEFF 		bl	UICharDraw
+ 1453              	.LVL43:
+  86:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[3], "ss3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 600, "frict:");
+ 1454              		.loc 1 86 5 view .LVU259
+  86:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[3], "ss3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 600, "frict:");
+ 1455              		.loc 1 86 37 is_stmt 0 view .LVU260
+ 1456 027a 364B     		ldr	r3, .L80
+ 1457 027c D3F800C0 		ldr	ip, [r3]
+  86:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[3], "ss3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 600, "frict:");
+ 1458              		.loc 1 86 5 view .LVU261
+ 1459 0280 3B46     		mov	r3, r7
+ 1460 0282 53F85A99 		ldr	r9, [r3], #-90	@ unaligned
+ 1461 0286 D3F85E80 		ldr	r8, [r3, #94]	@ unaligned
+ 1462 028a D3F862E0 		ldr	lr, [r3, #98]	@ unaligned
+ 1463 028e 07F10C04 		add	r4, r7, #12
+ 1464 0292 6E46     		mov	r6, sp
+ 1465 0294 2C37     		adds	r7, r7, #44
+ 1466              	.L71:
+ 1467 0296 3546     		mov	r5, r6
+ 1468 0298 2068     		ldr	r0, [r4]	@ unaligned
+ 1469 029a 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1470 029c A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1471 029e E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1472 02a0 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1473 02a2 1034     		adds	r4, r4, #16
+ 1474 02a4 2E46     		mov	r6, r5
+ 1475 02a6 BC42     		cmp	r4, r7
+ 1476 02a8 F5D1     		bne	.L71
+ 1477 02aa 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1478 02ac 2C70     		strb	r4, [r5]
+ 1479 02ae 4946     		mov	r1, r9
+ 1480 02b0 4246     		mov	r2, r8
+ 1481 02b2 7346     		mov	r3, lr
+ 1482 02b4 6046     		mov	r0, ip
+ 1483 02b6 FFF7FEFF 		bl	UICharRefresh
+ 1484              	.LVL44:
+  87:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[3]);
+ 1485              		.loc 1 87 5 is_stmt 1 view .LVU262
+ 1486 02ba 354F     		ldr	r7, .L80+60
+ 1487 02bc 354B     		ldr	r3, .L80+64
+ 1488 02be 0593     		str	r3, [sp, #20]
+ 1489 02c0 4FF41673 		mov	r3, #600
+ 1490 02c4 0493     		str	r3, [sp, #16]
+ 1491 02c6 9623     		movs	r3, #150
+ 1492 02c8 0393     		str	r3, [sp, #12]
+ 1493 02ca 0223     		movs	r3, #2
+ 1494 02cc 0293     		str	r3, [sp, #8]
+ 1495 02ce 0F23     		movs	r3, #15
+ARM GAS  /tmp/ccr5b1g0.s 			page 35
+
+
+ 1496 02d0 0193     		str	r3, [sp, #4]
+ 1497 02d2 0523     		movs	r3, #5
+ 1498 02d4 0093     		str	r3, [sp]
+ 1499 02d6 0823     		movs	r3, #8
+ 1500 02d8 0122     		movs	r2, #1
+ 1501 02da 2F49     		ldr	r1, .L80+68
+ 1502 02dc 3846     		mov	r0, r7
+ 1503 02de FFF7FEFF 		bl	UICharDraw
+ 1504              	.LVL45:
+  88:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[4], "ss4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 550, "lid:");
+ 1505              		.loc 1 88 5 view .LVU263
+  88:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[4], "ss4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 550, "lid:");
+ 1506              		.loc 1 88 37 is_stmt 0 view .LVU264
+ 1507 02e2 1C4B     		ldr	r3, .L80
+ 1508 02e4 D3F800C0 		ldr	ip, [r3]
+  88:modules/referee/referee_task.c ****     UICharDraw(&UI_State_sta[4], "ss4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 150, 550, "lid:");
+ 1509              		.loc 1 88 5 view .LVU265
+ 1510 02e8 3B46     		mov	r3, r7
+ 1511 02ea 53F88799 		ldr	r9, [r3], #-135	@ unaligned
+ 1512 02ee D3F88B80 		ldr	r8, [r3, #139]	@ unaligned
+ 1513 02f2 D3F88FE0 		ldr	lr, [r3, #143]	@ unaligned
+ 1514 02f6 07F10C04 		add	r4, r7, #12
+ 1515 02fa 6E46     		mov	r6, sp
+ 1516 02fc 2C37     		adds	r7, r7, #44
+ 1517              	.L72:
+ 1518 02fe 3546     		mov	r5, r6
+ 1519 0300 2068     		ldr	r0, [r4]	@ unaligned
+ 1520 0302 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1521 0304 A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1522 0306 E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1523 0308 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1524 030a 1034     		adds	r4, r4, #16
+ 1525 030c 2E46     		mov	r6, r5
+ 1526 030e BC42     		cmp	r4, r7
+ 1527 0310 F5D1     		bne	.L72
+ 1528 0312 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1529 0314 2C70     		strb	r4, [r5]
+ 1530 0316 4946     		mov	r1, r9
+ 1531 0318 4246     		mov	r2, r8
+ 1532 031a 7346     		mov	r3, lr
+ 1533 031c 6046     		mov	r0, ip
+ 1534 031e FFF7FEFF 		bl	UICharRefresh
+ 1535              	.LVL46:
+  89:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[4]);
+ 1536              		.loc 1 89 5 is_stmt 1 view .LVU266
+ 1537 0322 1E4E     		ldr	r6, .L80+72
+ 1538 0324 1E4B     		ldr	r3, .L80+76
+ 1539 0326 0593     		str	r3, [sp, #20]
+ 1540 0328 40F22623 		movw	r3, #550
+ 1541 032c 0493     		str	r3, [sp, #16]
+ 1542 032e 9623     		movs	r3, #150
+ 1543 0330 0393     		str	r3, [sp, #12]
+ 1544 0332 4FF00209 		mov	r9, #2
+ 1545 0336 CDF80890 		str	r9, [sp, #8]
+ 1546 033a 4FF00F08 		mov	r8, #15
+ 1547 033e CDF80480 		str	r8, [sp, #4]
+ 1548 0342 0523     		movs	r3, #5
+ARM GAS  /tmp/ccr5b1g0.s 			page 36
+
+
+ 1549 0344 0093     		str	r3, [sp]
+ 1550 0346 0823     		movs	r3, #8
+ 1551 0348 0122     		movs	r2, #1
+ 1552 034a 1649     		ldr	r1, .L80+80
+ 1553 034c 3046     		mov	r0, r6
+ 1554 034e FFF7FEFF 		bl	UICharDraw
+ 1555              	.LVL47:
+ 1556 0352 29E0     		b	.L81
+ 1557              	.L82:
+ 1558              		.align	2
+ 1559              	.L80:
+ 1560 0354 00000000 		.word	referee_recv_info
+ 1561 0358 00000000 		.word	UI_shoot_line
+ 1562 035c 00000000 		.word	.LC17
+ 1563 0360 04000000 		.word	.LC18
+ 1564 0364 08000000 		.word	.LC19
+ 1565 0368 0C000000 		.word	.LC20
+ 1566 036c 10000000 		.word	.LC21
+ 1567 0370 00000000 		.word	UI_State_sta
+ 1568 0374 18000000 		.word	.LC23
+ 1569 0378 14000000 		.word	.LC22
+ 1570 037c 28000000 		.word	.LC25
+ 1571 0380 24000000 		.word	.LC24
+ 1572 0384 5A000000 		.word	UI_State_sta+90
+ 1573 0388 34000000 		.word	.LC27
+ 1574 038c 30000000 		.word	.LC26
+ 1575 0390 87000000 		.word	UI_State_sta+135
+ 1576 0394 40000000 		.word	.LC29
+ 1577 0398 3C000000 		.word	.LC28
+ 1578 039c B4000000 		.word	UI_State_sta+180
+ 1579 03a0 4C000000 		.word	.LC31
+ 1580 03a4 48000000 		.word	.LC30
+ 1581              	.L81:
+  90:modules/referee/referee_task.c **** 
+ 1582              		.loc 1 90 5 view .LVU267
+  90:modules/referee/referee_task.c **** 
+ 1583              		.loc 1 90 37 is_stmt 0 view .LVU268
+ 1584 03a8 C84F     		ldr	r7, .L83
+  90:modules/referee/referee_task.c **** 
+ 1585              		.loc 1 90 5 view .LVU269
+ 1586 03aa 6C46     		mov	r4, sp
+ 1587 03ac 06F10C05 		add	r5, r6, #12
+ 1588 03b0 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 1589 03b2 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1590 03b4 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 1591 03b6 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1592 03b8 2B68     		ldr	r3, [r5]
+ 1593 03ba 2370     		strb	r3, [r4]
+ 1594 03bc 96E80E00 		ldm	r6, {r1, r2, r3}
+ 1595 03c0 3868     		ldr	r0, [r7]
+ 1596 03c2 FFF7FEFF 		bl	UICharRefresh
+ 1597              	.LVL48:
+  94:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[0]);
+ 1598              		.loc 1 94 5 is_stmt 1 view .LVU270
+ 1599 03c6 C24D     		ldr	r5, .L83+4
+ 1600 03c8 DFF84CB3 		ldr	fp, .L83+76
+ 1601 03cc CDF814B0 		str	fp, [sp, #20]
+ARM GAS  /tmp/ccr5b1g0.s 			page 37
+
+
+ 1602 03d0 40F2EE23 		movw	r3, #750
+ 1603 03d4 0493     		str	r3, [sp, #16]
+ 1604 03d6 4FF4877A 		mov	r10, #270
+ 1605 03da CDF80CA0 		str	r10, [sp, #12]
+ 1606 03de CDF80890 		str	r9, [sp, #8]
+ 1607 03e2 CDF80480 		str	r8, [sp, #4]
+ 1608 03e6 0023     		movs	r3, #0
+ 1609 03e8 0093     		str	r3, [sp]
+ 1610 03ea 0823     		movs	r3, #8
+ 1611 03ec 0122     		movs	r2, #1
+ 1612 03ee B949     		ldr	r1, .L83+8
+ 1613 03f0 2846     		mov	r0, r5
+ 1614 03f2 FFF7FEFF 		bl	UICharDraw
+ 1615              	.LVL49:
+  95:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[1], "sd1", UI_Graph_ADD, 8, UI_Color_Yellow, 15, 2, 270, 700, "zerofor
+ 1616              		.loc 1 95 5 view .LVU271
+ 1617 03f6 6C46     		mov	r4, sp
+ 1618 03f8 05F10C06 		add	r6, r5, #12
+ 1619 03fc 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
+ 1620 03fe 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1621 0400 0FCE     		ldmia	r6!, {r0, r1, r2, r3}
+ 1622 0402 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1623 0404 3368     		ldr	r3, [r6]
+ 1624 0406 2370     		strb	r3, [r4]
+ 1625 0408 95E80E00 		ldm	r5, {r1, r2, r3}
+ 1626 040c 3868     		ldr	r0, [r7]
+ 1627 040e FFF7FEFF 		bl	UICharRefresh
+ 1628              	.LVL50:
+  96:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[1]);
+ 1629              		.loc 1 96 5 view .LVU272
+ 1630 0412 CDF814B0 		str	fp, [sp, #20]
+ 1631 0416 4FF42F73 		mov	r3, #700
+ 1632 041a 0493     		str	r3, [sp, #16]
+ 1633 041c CDF80CA0 		str	r10, [sp, #12]
+ 1634 0420 CDF80890 		str	r9, [sp, #8]
+ 1635 0424 CDF80480 		str	r8, [sp, #4]
+ 1636 0428 0122     		movs	r2, #1
+ 1637 042a 0092     		str	r2, [sp]
+ 1638 042c 0823     		movs	r3, #8
+ 1639 042e AA49     		ldr	r1, .L83+12
+ 1640 0430 05F12D00 		add	r0, r5, #45
+ 1641 0434 FFF7FEFF 		bl	UICharDraw
+ 1642              	.LVL51:
+  97:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[2], "sd2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 270, 650, "off");
+ 1643              		.loc 1 97 5 view .LVU273
+  97:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[2], "sd2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 270, 650, "off");
+ 1644              		.loc 1 97 37 is_stmt 0 view .LVU274
+ 1645 0438 D7F800C0 		ldr	ip, [r7]
+  97:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[2], "sd2", UI_Graph_ADD, 8, UI_Color_Orange, 15, 2, 270, 650, "off");
+ 1646              		.loc 1 97 5 view .LVU275
+ 1647 043c D5F82D90 		ldr	r9, [r5, #45]	@ unaligned
+ 1648 0440 D5F83180 		ldr	r8, [r5, #49]	@ unaligned
+ 1649 0444 D5F835E0 		ldr	lr, [r5, #53]	@ unaligned
+ 1650 0448 05F13904 		add	r4, r5, #57
+ 1651 044c 6F46     		mov	r7, sp
+ 1652 044e 05F15906 		add	r6, r5, #89
+ 1653              	.L73:
+ARM GAS  /tmp/ccr5b1g0.s 			page 38
+
+
+ 1654 0452 3D46     		mov	r5, r7
+ 1655 0454 2068     		ldr	r0, [r4]	@ unaligned
+ 1656 0456 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1657 0458 A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1658 045a E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1659 045c 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1660 045e 1034     		adds	r4, r4, #16
+ 1661 0460 2F46     		mov	r7, r5
+ 1662 0462 B442     		cmp	r4, r6
+ 1663 0464 F5D1     		bne	.L73
+ 1664 0466 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1665 0468 2C70     		strb	r4, [r5]
+ 1666 046a 4946     		mov	r1, r9
+ 1667 046c 4246     		mov	r2, r8
+ 1668 046e 7346     		mov	r3, lr
+ 1669 0470 6046     		mov	r0, ip
+ 1670 0472 FFF7FEFF 		bl	UICharRefresh
+ 1671              	.LVL52:
+  98:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[2]);
+ 1672              		.loc 1 98 5 is_stmt 1 view .LVU276
+ 1673 0476 994F     		ldr	r7, .L83+16
+ 1674 0478 994B     		ldr	r3, .L83+20
+ 1675 047a 0593     		str	r3, [sp, #20]
+ 1676 047c 40F28A23 		movw	r3, #650
+ 1677 0480 0493     		str	r3, [sp, #16]
+ 1678 0482 4FF48773 		mov	r3, #270
+ 1679 0486 0393     		str	r3, [sp, #12]
+ 1680 0488 0223     		movs	r3, #2
+ 1681 048a 0293     		str	r3, [sp, #8]
+ 1682 048c 0F23     		movs	r3, #15
+ 1683 048e 0193     		str	r3, [sp, #4]
+ 1684 0490 0323     		movs	r3, #3
+ 1685 0492 0093     		str	r3, [sp]
+ 1686 0494 0823     		movs	r3, #8
+ 1687 0496 0122     		movs	r2, #1
+ 1688 0498 9249     		ldr	r1, .L83+24
+ 1689 049a 3846     		mov	r0, r7
+ 1690 049c FFF7FEFF 		bl	UICharDraw
+ 1691              	.LVL53:
+  99:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[3], "sd3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 600, "off");
+ 1692              		.loc 1 99 5 view .LVU277
+  99:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[3], "sd3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 600, "off");
+ 1693              		.loc 1 99 37 is_stmt 0 view .LVU278
+ 1694 04a0 8A4B     		ldr	r3, .L83
+ 1695 04a2 D3F800C0 		ldr	ip, [r3]
+  99:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[3], "sd3", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 600, "off");
+ 1696              		.loc 1 99 5 view .LVU279
+ 1697 04a6 3B46     		mov	r3, r7
+ 1698 04a8 53F85A99 		ldr	r9, [r3], #-90	@ unaligned
+ 1699 04ac D3F85E80 		ldr	r8, [r3, #94]	@ unaligned
+ 1700 04b0 D3F862E0 		ldr	lr, [r3, #98]	@ unaligned
+ 1701 04b4 07F10C04 		add	r4, r7, #12
+ 1702 04b8 6E46     		mov	r6, sp
+ 1703 04ba 2C37     		adds	r7, r7, #44
+ 1704              	.L74:
+ 1705 04bc 3546     		mov	r5, r6
+ 1706 04be 2068     		ldr	r0, [r4]	@ unaligned
+ARM GAS  /tmp/ccr5b1g0.s 			page 39
+
+
+ 1707 04c0 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1708 04c2 A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1709 04c4 E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1710 04c6 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1711 04c8 1034     		adds	r4, r4, #16
+ 1712 04ca 2E46     		mov	r6, r5
+ 1713 04cc BC42     		cmp	r4, r7
+ 1714 04ce F5D1     		bne	.L74
+ 1715 04d0 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1716 04d2 2C70     		strb	r4, [r5]
+ 1717 04d4 4946     		mov	r1, r9
+ 1718 04d6 4246     		mov	r2, r8
+ 1719 04d8 7346     		mov	r3, lr
+ 1720 04da 6046     		mov	r0, ip
+ 1721 04dc FFF7FEFF 		bl	UICharRefresh
+ 1722              	.LVL54:
+ 100:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[3]);
+ 1723              		.loc 1 100 5 is_stmt 1 view .LVU280
+ 1724 04e0 814F     		ldr	r7, .L83+28
+ 1725 04e2 7F4B     		ldr	r3, .L83+20
+ 1726 04e4 0593     		str	r3, [sp, #20]
+ 1727 04e6 4FF41673 		mov	r3, #600
+ 1728 04ea 0493     		str	r3, [sp, #16]
+ 1729 04ec 4FF48773 		mov	r3, #270
+ 1730 04f0 0393     		str	r3, [sp, #12]
+ 1731 04f2 0223     		movs	r3, #2
+ 1732 04f4 0293     		str	r3, [sp, #8]
+ 1733 04f6 0F23     		movs	r3, #15
+ 1734 04f8 0193     		str	r3, [sp, #4]
+ 1735 04fa 0523     		movs	r3, #5
+ 1736 04fc 0093     		str	r3, [sp]
+ 1737 04fe 0823     		movs	r3, #8
+ 1738 0500 0122     		movs	r2, #1
+ 1739 0502 7A49     		ldr	r1, .L83+32
+ 1740 0504 3846     		mov	r0, r7
+ 1741 0506 FFF7FEFF 		bl	UICharDraw
+ 1742              	.LVL55:
+ 101:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[4], "sd4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 550, "open ");
+ 1743              		.loc 1 101 5 view .LVU281
+ 101:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[4], "sd4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 550, "open ");
+ 1744              		.loc 1 101 37 is_stmt 0 view .LVU282
+ 1745 050a 704B     		ldr	r3, .L83
+ 1746 050c D3F800C0 		ldr	ip, [r3]
+ 101:modules/referee/referee_task.c ****     UICharDraw(&UI_State_dyn[4], "sd4", UI_Graph_ADD, 8, UI_Color_Pink, 15, 2, 270, 550, "open ");
+ 1747              		.loc 1 101 5 view .LVU283
+ 1748 0510 3B46     		mov	r3, r7
+ 1749 0512 53F88799 		ldr	r9, [r3], #-135	@ unaligned
+ 1750 0516 D3F88B80 		ldr	r8, [r3, #139]	@ unaligned
+ 1751 051a D3F88FE0 		ldr	lr, [r3, #143]	@ unaligned
+ 1752 051e 07F10C04 		add	r4, r7, #12
+ 1753 0522 6E46     		mov	r6, sp
+ 1754 0524 2C37     		adds	r7, r7, #44
+ 1755              	.L75:
+ 1756 0526 3546     		mov	r5, r6
+ 1757 0528 2068     		ldr	r0, [r4]	@ unaligned
+ 1758 052a 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1759 052c A268     		ldr	r2, [r4, #8]	@ unaligned
+ARM GAS  /tmp/ccr5b1g0.s 			page 40
+
+
+ 1760 052e E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1761 0530 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1762 0532 1034     		adds	r4, r4, #16
+ 1763 0534 2E46     		mov	r6, r5
+ 1764 0536 BC42     		cmp	r4, r7
+ 1765 0538 F5D1     		bne	.L75
+ 1766 053a 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1767 053c 2C70     		strb	r4, [r5]
+ 1768 053e 4946     		mov	r1, r9
+ 1769 0540 4246     		mov	r2, r8
+ 1770 0542 7346     		mov	r3, lr
+ 1771 0544 6046     		mov	r0, ip
+ 1772 0546 FFF7FEFF 		bl	UICharRefresh
+ 1773              	.LVL56:
+ 102:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_dyn[4]);
+ 1774              		.loc 1 102 5 is_stmt 1 view .LVU284
+ 1775 054a 694E     		ldr	r6, .L83+36
+ 1776 054c 694B     		ldr	r3, .L83+40
+ 1777 054e 0593     		str	r3, [sp, #20]
+ 1778 0550 40F22623 		movw	r3, #550
+ 1779 0554 0493     		str	r3, [sp, #16]
+ 1780 0556 4FF48773 		mov	r3, #270
+ 1781 055a 0393     		str	r3, [sp, #12]
+ 1782 055c 0227     		movs	r7, #2
+ 1783 055e 0297     		str	r7, [sp, #8]
+ 1784 0560 0F23     		movs	r3, #15
+ 1785 0562 0193     		str	r3, [sp, #4]
+ 1786 0564 0523     		movs	r3, #5
+ 1787 0566 0093     		str	r3, [sp]
+ 1788 0568 0823     		movs	r3, #8
+ 1789 056a 0122     		movs	r2, #1
+ 1790 056c 6249     		ldr	r1, .L83+44
+ 1791 056e 3046     		mov	r0, r6
+ 1792 0570 FFF7FEFF 		bl	UICharDraw
+ 1793              	.LVL57:
+ 103:modules/referee/referee_task.c **** 
+ 1794              		.loc 1 103 5 view .LVU285
+ 103:modules/referee/referee_task.c **** 
+ 1795              		.loc 1 103 37 is_stmt 0 view .LVU286
+ 1796 0574 DFF85481 		ldr	r8, .L83
+ 103:modules/referee/referee_task.c **** 
+ 1797              		.loc 1 103 5 view .LVU287
+ 1798 0578 6C46     		mov	r4, sp
+ 1799 057a 06F10C05 		add	r5, r6, #12
+ 1800 057e 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 1801 0580 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1802 0582 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 1803 0584 0FC4     		stmia	r4!, {r0, r1, r2, r3}
+ 1804 0586 2B68     		ldr	r3, [r5]
+ 1805 0588 2370     		strb	r3, [r4]
+ 1806 058a 96E80E00 		ldm	r6, {r1, r2, r3}
+ 1807 058e D8F80000 		ldr	r0, [r8]
+ 1808 0592 FFF7FEFF 		bl	UICharRefresh
+ 1809              	.LVL58:
+ 106:modules/referee/referee_task.c ****     UICharRefresh(&referee_recv_info->referee_id, UI_State_sta[5]);
+ 1810              		.loc 1 106 5 is_stmt 1 view .LVU288
+ 1811 0596 594D     		ldr	r5, .L83+48
+ARM GAS  /tmp/ccr5b1g0.s 			page 41
+
+
+ 1812 0598 594B     		ldr	r3, .L83+52
+ 1813 059a 0593     		str	r3, [sp, #20]
+ 1814 059c E623     		movs	r3, #230
+ 1815 059e 0493     		str	r3, [sp, #16]
+ 1816 05a0 4FF41B73 		mov	r3, #620
+ 1817 05a4 0393     		str	r3, [sp, #12]
+ 1818 05a6 0297     		str	r7, [sp, #8]
+ 1819 05a8 1223     		movs	r3, #18
+ 1820 05aa 0193     		str	r3, [sp, #4]
+ 1821 05ac 0097     		str	r7, [sp]
+ 1822 05ae 0723     		movs	r3, #7
+ 1823 05b0 0122     		movs	r2, #1
+ 1824 05b2 5449     		ldr	r1, .L83+56
+ 1825 05b4 2846     		mov	r0, r5
+ 1826 05b6 FFF7FEFF 		bl	UICharDraw
+ 1827              	.LVL59:
+ 107:modules/referee/referee_task.c ****     // 能量条框
+ 1828              		.loc 1 107 5 view .LVU289
+ 107:modules/referee/referee_task.c ****     // 能量条框
+ 1829              		.loc 1 107 37 is_stmt 0 view .LVU290
+ 1830 05ba D8F800C0 		ldr	ip, [r8]
+ 107:modules/referee/referee_task.c ****     // 能量条框
+ 1831              		.loc 1 107 5 view .LVU291
+ 1832 05be 2B46     		mov	r3, r5
+ 1833 05c0 53F8E199 		ldr	r9, [r3], #-225	@ unaligned
+ 1834 05c4 D3F8E580 		ldr	r8, [r3, #229]	@ unaligned
+ 1835 05c8 D3F8E9E0 		ldr	lr, [r3, #233]	@ unaligned
+ 1836 05cc 05F10C04 		add	r4, r5, #12
+ 1837 05d0 6E46     		mov	r6, sp
+ 1838 05d2 05F12C07 		add	r7, r5, #44
+ 1839              	.L76:
+ 1840 05d6 3546     		mov	r5, r6
+ 1841 05d8 2068     		ldr	r0, [r4]	@ unaligned
+ 1842 05da 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 1843 05dc A268     		ldr	r2, [r4, #8]	@ unaligned
+ 1844 05de E368     		ldr	r3, [r4, #12]	@ unaligned
+ 1845 05e0 0FC5     		stmia	r5!, {r0, r1, r2, r3}
+ 1846 05e2 1034     		adds	r4, r4, #16
+ 1847 05e4 2E46     		mov	r6, r5
+ 1848 05e6 BC42     		cmp	r4, r7
+ 1849 05e8 F5D1     		bne	.L76
+ 1850 05ea 2478     		ldrb	r4, [r4]	@ zero_extendqisi2
+ 1851 05ec 2C70     		strb	r4, [r5]
+ 1852 05ee 4946     		mov	r1, r9
+ 1853 05f0 4246     		mov	r2, r8
+ 1854 05f2 7346     		mov	r3, lr
+ 1855 05f4 6046     		mov	r0, ip
+ 1856 05f6 FFF7FEFF 		bl	UICharRefresh
+ 1857              	.LVL60:
+ 109:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 1, UI_Energy[0]);
+ 1858              		.loc 1 109 5 is_stmt 1 view .LVU292
+ 1859 05fa 434C     		ldr	r4, .L83+60
+ 1860 05fc B423     		movs	r3, #180
+ 1861 05fe 0593     		str	r3, [sp, #20]
+ 1862 0600 40F2C443 		movw	r3, #1220
+ 1863 0604 0493     		str	r3, [sp, #16]
+ 1864 0606 8C23     		movs	r3, #140
+ARM GAS  /tmp/ccr5b1g0.s 			page 42
+
+
+ 1865 0608 0393     		str	r3, [sp, #12]
+ 1866 060a 4FF43478 		mov	r8, #720
+ 1867 060e CDF80880 		str	r8, [sp, #8]
+ 1868 0612 0225     		movs	r5, #2
+ 1869 0614 0195     		str	r5, [sp, #4]
+ 1870 0616 0095     		str	r5, [sp]
+ 1871 0618 0723     		movs	r3, #7
+ 1872 061a 0122     		movs	r2, #1
+ 1873 061c 3B49     		ldr	r1, .L83+64
+ 1874 061e 2046     		mov	r0, r4
+ 1875 0620 FFF7FEFF 		bl	UIRectangleDraw
+ 1876              	.LVL61:
+ 110:modules/referee/referee_task.c **** 
+ 1877              		.loc 1 110 5 view .LVU293
+ 110:modules/referee/referee_task.c **** 
+ 1878              		.loc 1 110 38 is_stmt 0 view .LVU294
+ 1879 0624 294F     		ldr	r7, .L83
+ 110:modules/referee/referee_task.c **** 
+ 1880              		.loc 1 110 5 view .LVU295
+ 1881 0626 04F10803 		add	r3, r4, #8
+ 1882 062a 93E80300 		ldm	r3, {r0, r1}
+ 1883 062e 0090     		str	r0, [sp]
+ 1884 0630 ADF80410 		strh	r1, [sp, #4]	@ movhi
+ 1885 0634 090C     		lsrs	r1, r1, #16
+ 1886 0636 8DF80610 		strb	r1, [sp, #6]
+ 1887 063a 94E80C00 		ldm	r4, {r2, r3}
+ 1888 063e 0121     		movs	r1, #1
+ 1889 0640 3868     		ldr	r0, [r7]
+ 1890 0642 FFF7FEFF 		bl	UIGraphRefresh
+ 1891              	.LVL62:
+ 113:modules/referee/referee_task.c ****     // 能量条初始状态
+ 1892              		.loc 1 113 5 is_stmt 1 view .LVU296
+ 1893 0646 45F6C053 		movw	r3, #24000
+ 1894 064a 0693     		str	r3, [sp, #24]
+ 1895 064c E623     		movs	r3, #230
+ 1896 064e 0593     		str	r3, [sp, #20]
+ 1897 0650 40F2EE23 		movw	r3, #750
+ 1898 0654 0493     		str	r3, [sp, #16]
+ 1899 0656 0395     		str	r5, [sp, #12]
+ 1900 0658 0295     		str	r5, [sp, #8]
+ 1901 065a 1223     		movs	r3, #18
+ 1902 065c 0193     		str	r3, [sp, #4]
+ 1903 065e 0095     		str	r5, [sp]
+ 1904 0660 0823     		movs	r3, #8
+ 1905 0662 0122     		movs	r2, #1
+ 1906 0664 2A49     		ldr	r1, .L83+68
+ 1907 0666 04F10F00 		add	r0, r4, #15
+ 1908 066a FFF7FEFF 		bl	UIFloatDraw
+ 1909              	.LVL63:
+ 115:modules/referee/referee_task.c ****     UIGraphRefresh(&referee_recv_info->referee_id, 2, UI_Energy[1], UI_Energy[2]);
+ 1910              		.loc 1 115 5 view .LVU297
+ 1911 066e 04F11E06 		add	r6, r4, #30
+ 1912 0672 A023     		movs	r3, #160
+ 1913 0674 0593     		str	r3, [sp, #20]
+ 1914 0676 4FF47F72 		mov	r2, #1020
+ 1915 067a 0492     		str	r2, [sp, #16]
+ 1916 067c 0393     		str	r3, [sp, #12]
+ARM GAS  /tmp/ccr5b1g0.s 			page 43
+
+
+ 1917 067e CDF80880 		str	r8, [sp, #8]
+ 1918 0682 1E23     		movs	r3, #30
+ 1919 0684 0193     		str	r3, [sp, #4]
+ 1920 0686 0523     		movs	r3, #5
+ 1921 0688 0093     		str	r3, [sp]
+ 1922 068a 0823     		movs	r3, #8
+ 1923 068c 0122     		movs	r2, #1
+ 1924 068e 2149     		ldr	r1, .L83+72
+ 1925 0690 3046     		mov	r0, r6
+ 1926 0692 FFF7FEFF 		bl	UILineDraw
+ 1927              	.LVL64:
+ 116:modules/referee/referee_task.c **** }
+ 1928              		.loc 1 116 5 view .LVU298
+ 1929 0696 02AB     		add	r3, sp, #8
+ 1930 0698 D4F81E00 		ldr	r0, [r4, #30]	@ unaligned
+ 1931 069c D4F82210 		ldr	r1, [r4, #34]	@ unaligned
+ 1932 06a0 D4F82620 		ldr	r2, [r4, #38]	@ unaligned
+ 1933 06a4 07C3     		stmia	r3!, {r0, r1, r2}
+ 1934 06a6 618D     		ldrh	r1, [r4, #42]	@ unaligned
+ 1935 06a8 94F82C20 		ldrb	r2, [r4, #44]	@ zero_extendqisi2
+ 1936 06ac 1980     		strh	r1, [r3]	@ unaligned
+ 1937 06ae 9A70     		strb	r2, [r3, #2]
+ 1938 06b0 D4F81700 		ldr	r0, [r4, #23]	@ unaligned
+ 1939 06b4 0090     		str	r0, [sp]
+ 1940 06b6 B4F81B20 		ldrh	r2, [r4, #27]	@ unaligned
+ 1941 06ba 637F     		ldrb	r3, [r4, #29]	@ zero_extendqisi2
+ 1942 06bc ADF80420 		strh	r2, [sp, #4]	@ unaligned
+ 1943 06c0 8DF80630 		strb	r3, [sp, #6]
+ 1944 06c4 D4F80F20 		ldr	r2, [r4, #15]	@ unaligned
+ 1945 06c8 28E0     		b	.L84
+ 1946              	.L85:
+ 1947 06ca 00BF     		.align	2
+ 1948              	.L83:
+ 1949 06cc 00000000 		.word	referee_recv_info
+ 1950 06d0 00000000 		.word	UI_State_dyn
+ 1951 06d4 18000000 		.word	.LC4
+ 1952 06d8 4C000000 		.word	.LC9
+ 1953 06dc 5A000000 		.word	UI_State_dyn+90
+ 1954 06e0 04000000 		.word	.LC1
+ 1955 06e4 68000000 		.word	.LC12
+ 1956 06e8 87000000 		.word	UI_State_dyn+135
+ 1957 06ec 6C000000 		.word	.LC13
+ 1958 06f0 B4000000 		.word	UI_State_dyn+180
+ 1959 06f4 08000000 		.word	.LC2
+ 1960 06f8 70000000 		.word	.LC14
+ 1961 06fc E1000000 		.word	UI_State_sta+225
+ 1962 0700 58000000 		.word	.LC33
+ 1963 0704 54000000 		.word	.LC32
+ 1964 0708 00000000 		.word	UI_Energy
+ 1965 070c 60000000 		.word	.LC34
+ 1966 0710 74000000 		.word	.LC15
+ 1967 0714 78000000 		.word	.LC16
+ 1968 0718 1C000000 		.word	.LC5
+ 1969              	.L84:
+ 1970 071c D4F81330 		ldr	r3, [r4, #19]	@ unaligned
+ 1971 0720 2946     		mov	r1, r5
+ 1972 0722 3868     		ldr	r0, [r7]
+ARM GAS  /tmp/ccr5b1g0.s 			page 44
+
+
+ 1973 0724 FFF7FEFF 		bl	UIGraphRefresh
+ 1974              	.LVL65:
+ 117:modules/referee/referee_task.c **** 
+ 1975              		.loc 1 117 1 is_stmt 0 view .LVU299
+ 1976 0728 13B0     		add	sp, sp, #76
+ 1977              	.LCFI8:
+ 1978              		.cfi_def_cfa_offset 36
+ 1979              		@ sp needed
+ 1980 072a BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 1981              		.cfi_endproc
+ 1982              	.LFE405:
+ 1984 072e 00BF     		.section	.bss.count1,"aw",%nobits
+ 1985              		.align	1
+ 1988              	count1:
+ 1989 0000 0000     		.space	2
+ 1990              		.section	.bss.count,"aw",%nobits
+ 1993              	count:
+ 1994 0000 00       		.space	1
+ 1995              		.section	.bss.UI_State_dyn,"aw",%nobits
+ 1996              		.align	2
+ 1999              	UI_State_dyn:
+ 2000 0000 00000000 		.space	270
+ 2000      00000000 
+ 2000      00000000 
+ 2000      00000000 
+ 2000      00000000 
+ 2001              		.section	.bss.UI_State_sta,"aw",%nobits
+ 2002              		.align	2
+ 2005              	UI_State_sta:
+ 2006 0000 00000000 		.space	270
+ 2006      00000000 
+ 2006      00000000 
+ 2006      00000000 
+ 2006      00000000 
+ 2007              		.section	.bss.UI_Energy,"aw",%nobits
+ 2008              		.align	2
+ 2011              	UI_Energy:
+ 2012 0000 00000000 		.space	45
+ 2012      00000000 
+ 2012      00000000 
+ 2012      00000000 
+ 2012      00000000 
+ 2013              		.section	.bss.UI_shoot_line,"aw",%nobits
+ 2014              		.align	2
+ 2017              	UI_shoot_line:
+ 2018 0000 00000000 		.space	150
+ 2018      00000000 
+ 2018      00000000 
+ 2018      00000000 
+ 2018      00000000 
+ 2019              		.global	UI_Seq
+ 2020              		.section	.bss.UI_Seq,"aw",%nobits
+ 2023              	UI_Seq:
+ 2024 0000 00       		.space	1
+ 2025              		.section	.bss.referee_recv_info,"aw",%nobits
+ 2026              		.align	2
+ 2029              	referee_recv_info:
+ARM GAS  /tmp/ccr5b1g0.s 			page 45
+
+
+ 2030 0000 00000000 		.space	4
+ 2031              		.section	.bss.Interactive_data,"aw",%nobits
+ 2032              		.align	2
+ 2035              	Interactive_data:
+ 2036 0000 00000000 		.space	4
+ 2037              		.text
+ 2038              	.Letext0:
+ 2039              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
+ 2040              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
+ 2041              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
+ 2042              		.file 5 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 2043              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 2044              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 2045              		.file 8 "modules/referee/referee_protocol.h"
+ 2046              		.file 9 "application/robot_def.h"
+ 2047              		.file 10 "modules/referee/rm_referee.h"
+ 2048              		.file 11 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 2049              		.file 12 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
+ 2050              		.file 13 "modules/referee/referee_UI.h"
+ARM GAS  /tmp/ccr5b1g0.s 			page 46
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 referee_task.c
+     /tmp/ccr5b1g0.s:20     .text.DeterminRobotID:00000000 $t
+     /tmp/ccr5b1g0.s:25     .text.DeterminRobotID:00000000 DeterminRobotID
+     /tmp/ccr5b1g0.s:63     .text.DeterminRobotID:00000028 $d
+     /tmp/ccr5b1g0.s:2029   .bss.referee_recv_info:00000000 referee_recv_info
+     /tmp/ccr5b1g0.s:68     .text.RobotModeTest:00000000 $t
+     /tmp/ccr5b1g0.s:73     .text.RobotModeTest:00000000 RobotModeTest
+     /tmp/ccr5b1g0.s:114    .text.RobotModeTest:0000002c $d
+     /tmp/ccr5b1g0.s:118    .text.RobotModeTest:00000030 $t
+     /tmp/ccr5b1g0.s:224    .text.RobotModeTest:000000a0 $d
+     /tmp/ccr5b1g0.s:1993   .bss.count:00000000 count
+     /tmp/ccr5b1g0.s:1988   .bss.count1:00000000 count1
+     /tmp/ccr5b1g0.s:230    .text.UIChangeCheck:00000000 $t
+     /tmp/ccr5b1g0.s:235    .text.UIChangeCheck:00000000 UIChangeCheck
+     /tmp/ccr5b1g0.s:354    .rodata.MyUIRefresh.str1.4:00000000 $d
+     /tmp/ccr5b1g0.s:406    .text.MyUIRefresh:00000000 $t
+     /tmp/ccr5b1g0.s:411    .text.MyUIRefresh:00000000 MyUIRefresh
+     /tmp/ccr5b1g0.s:455    .text.MyUIRefresh:00000022 $d
+     /tmp/ccr5b1g0.s:459    .text.MyUIRefresh:0000002a $t
+     /tmp/ccr5b1g0.s:836    .text.MyUIRefresh:00000318 $d
+     /tmp/ccr5b1g0.s:1999   .bss.UI_State_dyn:00000000 UI_State_dyn
+     /tmp/ccr5b1g0.s:854    .text.MyUIRefresh:00000358 $t
+     /tmp/ccr5b1g0.s:996    .text.MyUIRefresh:0000047c $d
+     /tmp/ccr5b1g0.s:2011   .bss.UI_Energy:00000000 UI_Energy
+     /tmp/ccr5b1g0.s:1011   .text.UITaskInit:00000000 $t
+     /tmp/ccr5b1g0.s:1017   .text.UITaskInit:00000000 UITaskInit
+     /tmp/ccr5b1g0.s:1054   .text.UITaskInit:00000018 $d
+     /tmp/ccr5b1g0.s:2035   .bss.Interactive_data:00000000 Interactive_data
+     /tmp/ccr5b1g0.s:1060   .text.UITask:00000000 $t
+     /tmp/ccr5b1g0.s:1066   .text.UITask:00000000 UITask
+     /tmp/ccr5b1g0.s:1093   .text.UITask:00000018 $d
+     /tmp/ccr5b1g0.s:1099   .rodata.MyUIInit.str1.4:00000000 $d
+     /tmp/ccr5b1g0.s:1154   .text.MyUIInit:00000000 $t
+     /tmp/ccr5b1g0.s:1160   .text.MyUIInit:00000000 MyUIInit
+     /tmp/ccr5b1g0.s:1196   .text.MyUIInit:00000018 $d
+     /tmp/ccr5b1g0.s:1199   .text.MyUIInit:0000001c $t
+     /tmp/ccr5b1g0.s:1560   .text.MyUIInit:00000354 $d
+     /tmp/ccr5b1g0.s:2017   .bss.UI_shoot_line:00000000 UI_shoot_line
+     /tmp/ccr5b1g0.s:2005   .bss.UI_State_sta:00000000 UI_State_sta
+     /tmp/ccr5b1g0.s:1584   .text.MyUIInit:000003a8 $t
+     /tmp/ccr5b1g0.s:1949   .text.MyUIInit:000006cc $d
+     /tmp/ccr5b1g0.s:1970   .text.MyUIInit:0000071c $t
+     /tmp/ccr5b1g0.s:1985   .bss.count1:00000000 $d
+     /tmp/ccr5b1g0.s:1994   .bss.count:00000000 $d
+     /tmp/ccr5b1g0.s:1996   .bss.UI_State_dyn:00000000 $d
+     /tmp/ccr5b1g0.s:2002   .bss.UI_State_sta:00000000 $d
+     /tmp/ccr5b1g0.s:2008   .bss.UI_Energy:00000000 $d
+     /tmp/ccr5b1g0.s:2014   .bss.UI_shoot_line:00000000 $d
+     /tmp/ccr5b1g0.s:2023   .bss.UI_Seq:00000000 UI_Seq
+     /tmp/ccr5b1g0.s:2024   .bss.UI_Seq:00000000 $d
+     /tmp/ccr5b1g0.s:2026   .bss.referee_recv_info:00000000 $d
+     /tmp/ccr5b1g0.s:2032   .bss.Interactive_data:00000000 $d
+
+UNDEFINED SYMBOLS
+UICharDraw
+UICharRefresh
+ARM GAS  /tmp/ccr5b1g0.s 			page 47
+
+
+UIFloatDraw
+UILineDraw
+UIGraphRefresh
+RefereeInit
+vTaskDelete
+osDelay
+UIDelete
+UIRectangleDraw
