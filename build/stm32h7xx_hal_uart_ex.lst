@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccBSgylh.s 			page 1
+ARM GAS  /tmp/ccIZ8UgR.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
   30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     (#) For the UART RS485 Driver Enable mode, initialize the UART registers
   31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****         by calling the HAL_RS485Ex_Init() API.
-ARM GAS  /tmp/ccBSgylh.s 			page 2
+ARM GAS  /tmp/ccIZ8UgR.s 			page 2
 
 
   32:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   86:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @{
   87:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   */
   88:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 3
+ARM GAS  /tmp/ccIZ8UgR.s 			page 3
 
 
   89:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** /** @defgroup UARTEx_Exported_Functions_Group1 Initialization and de-initialization functions
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @{
  145:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   */
-ARM GAS  /tmp/ccBSgylh.s 			page 4
+ARM GAS  /tmp/ccIZ8UgR.s 			page 4
 
 
  146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  200:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     /* Init the low level hardware */
  202:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     huart->MspInitCallback(huart);
-ARM GAS  /tmp/ccBSgylh.s 			page 5
+ARM GAS  /tmp/ccIZ8UgR.s 			page 5
 
 
  203:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** #else
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****         (+) HAL_UARTEx_WakeupCallback()
  258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     (#) TX/RX Fifos Callbacks:
-ARM GAS  /tmp/ccBSgylh.s 			page 6
+ARM GAS  /tmp/ccIZ8UgR.s 			page 6
 
 
  260:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****         (+) HAL_UARTEx_RxFifoFullCallback()
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  314:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   */
  315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** /** @defgroup UARTEx_Exported_Functions_Group3 Peripheral Control functions
-ARM GAS  /tmp/ccBSgylh.s 			page 7
+ARM GAS  /tmp/ccIZ8UgR.s 			page 7
 
 
  317:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @brief    Extended Peripheral Control functions
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  371:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @{
  372:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   */
  373:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 8
+ARM GAS  /tmp/ccIZ8UgR.s 			page 8
 
 
  374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** /**
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  428:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint32_t tickstart;
  429:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  430:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* check the wake-up from stop mode UART instance */
-ARM GAS  /tmp/ccBSgylh.s 			page 9
+ARM GAS  /tmp/ccIZ8UgR.s 			page 9
 
 
  431:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   assert_param(IS_UART_WAKEUP_FROMSTOP_INSTANCE(huart->Instance));
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  485:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* Set UESM bit */
  486:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   ATOMIC_SET_BIT(huart->Instance->CR1, USART_CR1_UESM);
  487:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 10
+ARM GAS  /tmp/ccIZ8UgR.s 			page 10
 
 
  488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* Process Unlocked */
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  543:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* Determine the number of data to process during RX/TX ISR execution */
  544:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   UARTEx_SetNbDataToProcess(huart);
-ARM GAS  /tmp/ccBSgylh.s 			page 11
+ARM GAS  /tmp/ccIZ8UgR.s 			page 11
 
 
  545:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  599:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *            @arg @ref UART_TXFIFO_THRESHOLD_1_2
  600:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *            @arg @ref UART_TXFIFO_THRESHOLD_3_4
  601:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *            @arg @ref UART_TXFIFO_THRESHOLD_7_8
-ARM GAS  /tmp/ccBSgylh.s 			page 12
+ARM GAS  /tmp/ccIZ8UgR.s 			page 12
 
 
  602:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *            @arg @ref UART_TXFIFO_THRESHOLD_8_8
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint32_t tmpcr1;
  657:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  658:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* Check the parameters */
-ARM GAS  /tmp/ccBSgylh.s 			page 13
+ARM GAS  /tmp/ccIZ8UgR.s 			page 13
 
 
  659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   assert_param(IS_UART_FIFO_INSTANCE(huart->Instance));
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  713:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** {
  714:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint8_t  *pdata8bits;
  715:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint16_t *pdata16bits;
-ARM GAS  /tmp/ccBSgylh.s 			page 14
+ARM GAS  /tmp/ccIZ8UgR.s 			page 14
 
 
  716:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint16_t uhMask;
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  770:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****           huart->RxEventType = HAL_UART_RXEVENT_IDLE;
  771:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****           huart->RxState = HAL_UART_STATE_READY;
  772:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 15
+ARM GAS  /tmp/ccIZ8UgR.s 			page 15
 
 
  773:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****           return HAL_OK;
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  827:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        the received data is handled as a set of uint16_t. In this case, Size must indicate the 
  828:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        of uint16_t available through pData.
  829:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @param huart UART handle.
-ARM GAS  /tmp/ccBSgylh.s 			page 16
+ARM GAS  /tmp/ccIZ8UgR.s 			page 16
 
 
  830:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @param pData Pointer to data buffer (uint8_t or uint16_t data elements).
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  884:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        reception phase as ended. In all cases, callback execution will indicate number of recei
  885:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @note  When the UART parity is enabled (PCE = 1), the received data contain
  886:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        the parity bit (MSB position).
-ARM GAS  /tmp/ccBSgylh.s 			page 17
+ARM GAS  /tmp/ccIZ8UgR.s 			page 17
 
 
  887:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @note  When UART parity is not enabled (PCE = 0), and Word Length is configured to 9 bits (M1-M
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  941:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   * @note  When HAL_UARTEx_ReceiveToIdle_IT() or HAL_UARTEx_ReceiveToIdle_DMA() API are called, pro
  942:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        of reception process is provided to application through calls of Rx Event callback (eith
  943:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        HAL_UARTEx_RxEventCallback() or user registered one). As several types of events could o
-ARM GAS  /tmp/ccBSgylh.s 			page 18
+ARM GAS  /tmp/ccIZ8UgR.s 			page 18
 
 
  944:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   *        Half Transfer, or Transfer Complete), this function allows to retrieve the Rx Event type
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   37 0002 02AB     		add	r3, sp, #8
   38 0004 03E90600 		stmdb	r3, {r1, r2}
  989:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   assert_param(IS_UART_ADDRESSLENGTH_DETECT(WakeUpSelection.AddressLength));
-ARM GAS  /tmp/ccBSgylh.s 			page 19
+ARM GAS  /tmp/ccIZ8UgR.s 			page 19
 
 
   39              		.loc 1 989 3 is_stmt 1 view .LVU2
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   77              		.loc 1 1007 3 view .LVU7
 1008:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint8_t tx_fifo_depth;
   78              		.loc 1 1008 3 view .LVU8
-ARM GAS  /tmp/ccBSgylh.s 			page 20
+ARM GAS  /tmp/ccIZ8UgR.s 			page 20
 
 
 1009:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint8_t rx_fifo_threshold;
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  116              		.loc 1 1024 23 view .LVU28
  117 001c 490F     		lsrs	r1, r1, #29
  118              	.LVL4:
-ARM GAS  /tmp/ccBSgylh.s 			page 21
+ARM GAS  /tmp/ccIZ8UgR.s 			page 21
 
 
 1025:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     huart->NbTxDataToProcess = ((uint16_t)tx_fifo_depth * numerator[tx_fifo_threshold]) /
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  164              		.thumb
  165              		.thumb_func
  167              	HAL_RS485Ex_Init:
-ARM GAS  /tmp/ccBSgylh.s 			page 22
+ARM GAS  /tmp/ccIZ8UgR.s 			page 22
 
 
  168              	.LVL7:
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  208 0016 C4F88830 		str	r3, [r4, #136]
  212:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  209              		.loc 1 212 3 is_stmt 1 view .LVU56
-ARM GAS  /tmp/ccBSgylh.s 			page 23
+ARM GAS  /tmp/ccIZ8UgR.s 			page 23
 
 
  210 001a 2268     		ldr	r2, [r4]
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  251 0052 6FF31943 		bfc	r3, #16, #10
  252 0056 1343     		orrs	r3, r3, r2
  253 0058 0B60     		str	r3, [r1]
-ARM GAS  /tmp/ccBSgylh.s 			page 24
+ARM GAS  /tmp/ccIZ8UgR.s 			page 24
 
 
  237:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  297              	.LVL20:
  241:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  298              		.loc 1 241 1 view .LVU81
-ARM GAS  /tmp/ccBSgylh.s 			page 25
+ARM GAS  /tmp/ccIZ8UgR.s 			page 25
 
 
  299 0080 7047     		bx	lr
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  353              	.LVL23:
  354              	.LFB353:
  303:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   /* Prevent unused argument(s) compilation warning */
-ARM GAS  /tmp/ccBSgylh.s 			page 26
+ARM GAS  /tmp/ccIZ8UgR.s 			page 26
 
 
  355              		.loc 1 303 1 is_stmt 1 view -0
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  400 0010 22F00102 		bic	r2, r2, #1
  401 0014 0260     		str	r2, [r0]
  404:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 27
+ARM GAS  /tmp/ccIZ8UgR.s 			page 27
 
 
  402              		.loc 1 404 3 is_stmt 1 view .LVU100
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  426:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
  450              		.loc 1 426 1 is_stmt 0 view .LVU109
  451 0000 10B5     		push	{r4, lr}
-ARM GAS  /tmp/ccBSgylh.s 			page 28
+ARM GAS  /tmp/ccIZ8UgR.s 			page 28
 
 
  452              	.LCFI8:
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  446:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   {
  493              		.loc 1 446 6 is_stmt 0 view .LVU123
  494 0038 AAB1     		cbz	r2, .L39
-ARM GAS  /tmp/ccBSgylh.s 			page 29
+ARM GAS  /tmp/ccIZ8UgR.s 			page 29
 
 
  495              	.LVL32:
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  537              		.loc 1 460 12 view .LVU135
  538 0072 0320     		movs	r0, #3
  539              	.L35:
-ARM GAS  /tmp/ccBSgylh.s 			page 30
+ARM GAS  /tmp/ccIZ8UgR.s 			page 30
 
 
  540              	.LVL40:
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  586 0004 012B     		cmp	r3, #1
  587 0006 10D0     		beq	.L43
  483:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 31
+ARM GAS  /tmp/ccIZ8UgR.s 			page 31
 
 
  588              		.loc 1 483 3 discriminator 2 view .LVU146
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   35:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __has_builtin
   36:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __has_builtin(x) (0)
   37:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccBSgylh.s 			page 32
+ARM GAS  /tmp/ccIZ8UgR.s 			page 32
 
 
   38:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
   92:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_READ(addr)          (((const struct T_UINT16_READ *)(const void *)(add
   93:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   94:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_WRITE
-ARM GAS  /tmp/ccBSgylh.s 			page 33
+ARM GAS  /tmp/ccIZ8UgR.s 			page 33
 
 
   95:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  149:Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_end__;
  150:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  151:Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__copy_table_t const* pTable = &__copy_table_start__; pTable < &__copy_table_end__; ++pTable
-ARM GAS  /tmp/ccBSgylh.s 			page 34
+ARM GAS  /tmp/ccIZ8UgR.s 			page 34
 
 
  152:Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  206:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  207:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
  208:Drivers/CMSIS/Include/cmsis_gcc.h **** {
-ARM GAS  /tmp/ccBSgylh.s 			page 35
+ARM GAS  /tmp/ccIZ8UgR.s 			page 35
 
 
  209:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  263:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  264:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  265:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 36
+ARM GAS  /tmp/ccIZ8UgR.s 			page 36
 
 
  266:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  320:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  321:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  322:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 37
+ARM GAS  /tmp/ccIZ8UgR.s 			page 37
 
 
  323:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  377:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))
  378:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
  379:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Get Main Stack Pointer (non-secure)
-ARM GAS  /tmp/ccBSgylh.s 			page 38
+ARM GAS  /tmp/ccIZ8UgR.s 			page 38
 
 
  380:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Returns the current value of the non-secure Main Stack Pointer (MSP) when in secure stat
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  434:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Assigns the given value to the non-secure Stack Pointer (SP) when in secure state.
  435:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    topOfStack  Stack Pointer value to set
  436:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
-ARM GAS  /tmp/ccBSgylh.s 			page 39
+ARM GAS  /tmp/ccIZ8UgR.s 			page 39
 
 
  437:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __TZ_set_SP_NS(uint32_t topOfStack)
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  491:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __TZ_set_PRIMASK_NS(uint32_t priMask)
  492:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  493:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("MSR primask_ns, %0" : : "r" (priMask) : "memory");
-ARM GAS  /tmp/ccBSgylh.s 			page 40
+ARM GAS  /tmp/ccIZ8UgR.s 			page 40
 
 
  494:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  548:Drivers/CMSIS/Include/cmsis_gcc.h ****   return(result);
  549:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  550:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccBSgylh.s 			page 41
+ARM GAS  /tmp/ccIZ8UgR.s 			page 41
 
 
  551:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  605:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Get Fault Mask (non-secure)
  606:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Returns the current value of the non-secure Fault Mask register when in secure state.
  607:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Fault Mask register value
-ARM GAS  /tmp/ccBSgylh.s 			page 42
+ARM GAS  /tmp/ccIZ8UgR.s 			page 42
 
 
  608:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  662:Drivers/CMSIS/Include/cmsis_gcc.h ****     (!defined (__ARM_FEATURE_CMSE) || (__ARM_FEATURE_CMSE < 3)))
  663:Drivers/CMSIS/Include/cmsis_gcc.h ****     // without main extensions, the non-secure PSPLIM is RAZ/WI
  664:Drivers/CMSIS/Include/cmsis_gcc.h ****   return 0U;
-ARM GAS  /tmp/ccBSgylh.s 			page 43
+ARM GAS  /tmp/ccIZ8UgR.s 			page 43
 
 
  665:Drivers/CMSIS/Include/cmsis_gcc.h **** #else
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  719:Drivers/CMSIS/Include/cmsis_gcc.h ****   Devices without ARMv8-M Main Extensions (i.e. Cortex-M23) lack the non-secure
  720:Drivers/CMSIS/Include/cmsis_gcc.h ****   Stack Pointer Limit register hence the write is silently ignored.
  721:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 44
+ARM GAS  /tmp/ccIZ8UgR.s 			page 44
 
 
  722:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Assigns the given value to the non-secure Process Stack Pointer Limit (PSPLIM) when in s
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  776:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("MRS %0, msplim_ns" : "=r" (result) );
  777:Drivers/CMSIS/Include/cmsis_gcc.h ****   return result;
  778:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccBSgylh.s 			page 45
+ARM GAS  /tmp/ccIZ8UgR.s 			page 45
 
 
  779:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  833:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __get_FPSCR(void)
  834:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  835:Drivers/CMSIS/Include/cmsis_gcc.h **** #if ((defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)) && \
-ARM GAS  /tmp/ccBSgylh.s 			page 46
+ARM GAS  /tmp/ccIZ8UgR.s 			page 46
 
 
  836:Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__FPU_USED   ) && (__FPU_USED    == 1U))     )
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  890:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=l" (r)
  891:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_RW_REG(r) "+l" (r)
  892:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_USE_REG(r) "l" (r)
-ARM GAS  /tmp/ccBSgylh.s 			page 47
+ARM GAS  /tmp/ccIZ8UgR.s 			page 47
 
 
  893:Drivers/CMSIS/Include/cmsis_gcc.h **** #else
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  947:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  948:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  949:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 48
+ARM GAS  /tmp/ccIZ8UgR.s 			page 48
 
 
  950:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
 1004:Drivers/CMSIS/Include/cmsis_gcc.h ****   return (int16_t)__builtin_bswap16(value);
 1005:Drivers/CMSIS/Include/cmsis_gcc.h **** #else
 1006:Drivers/CMSIS/Include/cmsis_gcc.h ****   int16_t result;
-ARM GAS  /tmp/ccBSgylh.s 			page 49
+ARM GAS  /tmp/ccIZ8UgR.s 			page 49
 
 
 1007:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
 1061:Drivers/CMSIS/Include/cmsis_gcc.h ****   {
 1062:Drivers/CMSIS/Include/cmsis_gcc.h ****     result <<= 1U;
 1063:Drivers/CMSIS/Include/cmsis_gcc.h ****     result |= value & 1U;
-ARM GAS  /tmp/ccBSgylh.s 			page 50
+ARM GAS  /tmp/ccIZ8UgR.s 			page 50
 
 
 1064:Drivers/CMSIS/Include/cmsis_gcc.h ****     s--;
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
 1118:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
 1119:Drivers/CMSIS/Include/cmsis_gcc.h ****    return ((uint8_t) result);    /* Add explicit type cast here */
 1120:Drivers/CMSIS/Include/cmsis_gcc.h **** }
-ARM GAS  /tmp/ccBSgylh.s 			page 51
+ARM GAS  /tmp/ccIZ8UgR.s 			page 51
 
 
 1121:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  620              	.LVL47:
  486:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  621              		.loc 1 486 3 is_stmt 1 discriminator 1 view .LVU158
-ARM GAS  /tmp/ccBSgylh.s 			page 52
+ARM GAS  /tmp/ccIZ8UgR.s 			page 52
 
 
  622              	.LBB25:
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
 1206:Drivers/CMSIS/Include/cmsis_gcc.h ****    __ASM volatile ("strex %0, %2, %1" : "=&r" (result), "=Q" (*addr) : "r" (value) );
  627              		.loc 2 1206 4 view .LVU161
  628              		.syntax unified
-ARM GAS  /tmp/ccBSgylh.s 			page 53
+ARM GAS  /tmp/ccIZ8UgR.s 			page 53
 
 
  629              	@ 1206 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  672              		.thumb_func
  674              	HAL_UARTEx_DisableStopMode:
  675              	.LVL53:
-ARM GAS  /tmp/ccBSgylh.s 			page 54
+ARM GAS  /tmp/ccIZ8UgR.s 			page 54
 
 
  676              	.LFB357:
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  505:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  716              		.loc 1 505 3 discriminator 1 view .LVU189
  717 0014 23F00203 		bic	r3, r3, #2
-ARM GAS  /tmp/ccBSgylh.s 			page 55
+ARM GAS  /tmp/ccIZ8UgR.s 			page 55
 
 
  718              	.LVL56:
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  758 002a 0220     		movs	r0, #2
  759              	.LVL61:
  511:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
-ARM GAS  /tmp/ccBSgylh.s 			page 56
+ARM GAS  /tmp/ccIZ8UgR.s 			page 56
 
 
  760              		.loc 1 511 1 view .LVU206
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  531:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
  804              		.loc 1 531 10 view .LVU219
  805 001a 1368     		ldr	r3, [r2]
-ARM GAS  /tmp/ccBSgylh.s 			page 57
+ARM GAS  /tmp/ccIZ8UgR.s 			page 57
 
 
  806              	.LVL63:
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  845              		.loc 1 552 1 view .LVU234
  846 0046 7047     		bx	lr
  847              		.cfi_endproc
-ARM GAS  /tmp/ccBSgylh.s 			page 58
+ARM GAS  /tmp/ccIZ8UgR.s 			page 58
 
 
  848              	.LFE358:
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  890              		.loc 1 578 3 view .LVU248
  891 0020 22F00052 		bic	r2, r2, #536870912
  892              	.LVL70:
-ARM GAS  /tmp/ccBSgylh.s 			page 59
+ARM GAS  /tmp/ccIZ8UgR.s 			page 59
 
 
  579:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  935              	.LVL76:
  936              	.LFB360:
  606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint32_t tmpcr1;
-ARM GAS  /tmp/ccBSgylh.s 			page 60
+ARM GAS  /tmp/ccIZ8UgR.s 			page 60
 
 
  937              		.loc 1 606 1 is_stmt 1 view -0
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  976              		.loc 1 625 3 view .LVU278
  977 0024 0268     		ldr	r2, [r0]
  978 0026 9368     		ldr	r3, [r2, #8]
-ARM GAS  /tmp/ccBSgylh.s 			page 61
+ARM GAS  /tmp/ccIZ8UgR.s 			page 61
 
 
  979 0028 23F06043 		bic	r3, r3, #-536870912
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1023              	.LFB361:
  655:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint32_t tmpcr1;
  1024              		.loc 1 655 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccBSgylh.s 			page 62
+ARM GAS  /tmp/ccIZ8UgR.s 			page 62
 
 
  1025              		.cfi_startproc
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1064 0024 0268     		ldr	r2, [r0]
  1065 0026 9368     		ldr	r3, [r2, #8]
  1066 0028 23F06063 		bic	r3, r3, #234881024
-ARM GAS  /tmp/ccBSgylh.s 			page 63
+ARM GAS  /tmp/ccIZ8UgR.s 			page 63
 
 
  1067 002c 1943     		orrs	r1, r1, r3
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  713:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   uint8_t  *pdata8bits;
  1111              		.loc 1 713 1 is_stmt 1 view -0
  1112              		.cfi_startproc
-ARM GAS  /tmp/ccBSgylh.s 			page 64
+ARM GAS  /tmp/ccIZ8UgR.s 			page 64
 
 
  1113              		@ args = 4, pretend = 0, frame = 0
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1155              	.L89:
  727:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     huart->RxState = HAL_UART_STATE_BUSY_RX;
  1156              		.loc 1 727 5 is_stmt 1 view .LVU332
-ARM GAS  /tmp/ccBSgylh.s 			page 65
+ARM GAS  /tmp/ccIZ8UgR.s 			page 65
 
 
  727:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     huart->RxState = HAL_UART_STATE_BUSY_RX;
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  739:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     uhMask = huart->Mask;
  1193              		.loc 1 739 5 discriminator 5 view .LVU351
  1194 004e 2269     		ldr	r2, [r4, #16]
-ARM GAS  /tmp/ccBSgylh.s 			page 66
+ARM GAS  /tmp/ccIZ8UgR.s 			page 66
 
 
  1195 0050 72B9     		cbnz	r2, .L72
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1236 008e 4FF0000A 		mov	r10, #0
  1237              	.LVL98:
  1238              	.L75:
-ARM GAS  /tmp/ccBSgylh.s 			page 67
+ARM GAS  /tmp/ccIZ8UgR.s 			page 67
 
 
  755:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c **** 
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1279              		.loc 1 770 11 is_stmt 1 view .LVU378
  770:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****           huart->RxState = HAL_UART_STATE_READY;
  1280              		.loc 1 770 30 is_stmt 0 view .LVU379
-ARM GAS  /tmp/ccBSgylh.s 			page 68
+ARM GAS  /tmp/ccIZ8UgR.s 			page 68
 
 
  1281 00bc 0223     		movs	r3, #2
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1319 00ec 1BD1     		bne	.L93
  1320              	.L76:
  758:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     {
-ARM GAS  /tmp/ccBSgylh.s 			page 69
+ARM GAS  /tmp/ccIZ8UgR.s 			page 69
 
 
  1321              		.loc 1 758 31 is_stmt 1 view .LVU396
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1358              		.loc 1 787 58 view .LVU413
  1359 011a 5FFA89F3 		uxtb	r3, r9
  787:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****           pdata8bits++;
-ARM GAS  /tmp/ccBSgylh.s 			page 70
+ARM GAS  /tmp/ccIZ8UgR.s 			page 70
 
 
  1360              		.loc 1 787 25 view .LVU414
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1398 014a 9B1A     		subs	r3, r3, r2
  808:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****     /* At end of Rx process, restore huart->RxState to Ready */
  1399              		.loc 1 808 12 view .LVU431
-ARM GAS  /tmp/ccBSgylh.s 			page 71
+ARM GAS  /tmp/ccIZ8UgR.s 			page 71
 
 
  1400 014c 2B80     		strh	r3, [r5]	@ movhi
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1443 0008 10B5     		push	{r4, lr}
  1444              	.LCFI17:
  1445              		.cfi_def_cfa_offset 8
-ARM GAS  /tmp/ccBSgylh.s 			page 72
+ARM GAS  /tmp/ccIZ8UgR.s 			page 72
 
 
  1446              		.cfi_offset 4, -8
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  866:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****       }
  1485              		.loc 1 866 16 view .LVU460
  1486 002e 0120     		movs	r0, #1
-ARM GAS  /tmp/ccBSgylh.s 			page 73
+ARM GAS  /tmp/ccIZ8UgR.s 			page 73
 
 
  1487              	.LVL112:
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1527              	.LBI35:
 1202:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  1528              		.loc 2 1202 31 view .LVU475
-ARM GAS  /tmp/ccBSgylh.s 			page 74
+ARM GAS  /tmp/ccIZ8UgR.s 			page 74
 
 
  1529              	.LBB36:
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1577              		.loc 1 897 3 view .LVU485
  900:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   {
  1578              		.loc 1 900 3 view .LVU486
-ARM GAS  /tmp/ccBSgylh.s 			page 75
+ARM GAS  /tmp/ccIZ8UgR.s 			page 75
 
 
  900:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****   {
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1618              		.loc 1 914 8 is_stmt 0 view .LVU501
  1619 0024 0028     		cmp	r0, #0
  1620 0026 F6D1     		bne	.L111
-ARM GAS  /tmp/ccBSgylh.s 			page 76
+ARM GAS  /tmp/ccIZ8UgR.s 			page 76
 
 
  916:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart_ex.c ****       {
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1659              		.loc 2 1156 4 is_stmt 0 view .LVU517
  1660              		.thumb
  1661              		.syntax unified
-ARM GAS  /tmp/ccBSgylh.s 			page 77
+ARM GAS  /tmp/ccIZ8UgR.s 			page 77
 
 
  1662              	.LBE39:
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1708              		.syntax unified
  1709              		.thumb
  1710              		.thumb_func
-ARM GAS  /tmp/ccBSgylh.s 			page 78
+ARM GAS  /tmp/ccIZ8UgR.s 			page 78
 
 
  1712              	HAL_UARTEx_GetRxEventType:
@@ -4662,52 +4662,52 @@ ARM GAS  /tmp/ccBSgylh.s 			page 1
  1749              		.file 9 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
  1750              		.file 10 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h"
  1751              		.file 11 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccBSgylh.s 			page 79
+ARM GAS  /tmp/ccIZ8UgR.s 			page 79
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_hal_uart_ex.c
-     /tmp/ccBSgylh.s:20     .text.UARTEx_Wakeup_AddressConfig:00000000 $t
-     /tmp/ccBSgylh.s:25     .text.UARTEx_Wakeup_AddressConfig:00000000 UARTEx_Wakeup_AddressConfig
-     /tmp/ccBSgylh.s:64     .text.UARTEx_SetNbDataToProcess:00000000 $t
-     /tmp/ccBSgylh.s:69     .text.UARTEx_SetNbDataToProcess:00000000 UARTEx_SetNbDataToProcess
-     /tmp/ccBSgylh.s:155    .text.UARTEx_SetNbDataToProcess:00000044 $d
-     /tmp/ccBSgylh.s:1739   .rodata.numerator.1:00000000 numerator.1
-     /tmp/ccBSgylh.s:1733   .rodata.denominator.0:00000000 denominator.0
-     /tmp/ccBSgylh.s:161    .text.HAL_RS485Ex_Init:00000000 $t
-     /tmp/ccBSgylh.s:167    .text.HAL_RS485Ex_Init:00000000 HAL_RS485Ex_Init
-     /tmp/ccBSgylh.s:304    .text.HAL_UARTEx_WakeupCallback:00000000 $t
-     /tmp/ccBSgylh.s:310    .text.HAL_UARTEx_WakeupCallback:00000000 HAL_UARTEx_WakeupCallback
-     /tmp/ccBSgylh.s:325    .text.HAL_UARTEx_RxFifoFullCallback:00000000 $t
-     /tmp/ccBSgylh.s:331    .text.HAL_UARTEx_RxFifoFullCallback:00000000 HAL_UARTEx_RxFifoFullCallback
-     /tmp/ccBSgylh.s:346    .text.HAL_UARTEx_TxFifoEmptyCallback:00000000 $t
-     /tmp/ccBSgylh.s:352    .text.HAL_UARTEx_TxFifoEmptyCallback:00000000 HAL_UARTEx_TxFifoEmptyCallback
-     /tmp/ccBSgylh.s:367    .text.HAL_MultiProcessorEx_AddressLength_Set:00000000 $t
-     /tmp/ccBSgylh.s:373    .text.HAL_MultiProcessorEx_AddressLength_Set:00000000 HAL_MultiProcessorEx_AddressLength_Set
-     /tmp/ccBSgylh.s:437    .text.HAL_UARTEx_StopModeWakeUpSourceConfig:00000000 $t
-     /tmp/ccBSgylh.s:443    .text.HAL_UARTEx_StopModeWakeUpSourceConfig:00000000 HAL_UARTEx_StopModeWakeUpSourceConfig
-     /tmp/ccBSgylh.s:569    .text.HAL_UARTEx_EnableStopMode:00000000 $t
-     /tmp/ccBSgylh.s:575    .text.HAL_UARTEx_EnableStopMode:00000000 HAL_UARTEx_EnableStopMode
-     /tmp/ccBSgylh.s:668    .text.HAL_UARTEx_DisableStopMode:00000000 $t
-     /tmp/ccBSgylh.s:674    .text.HAL_UARTEx_DisableStopMode:00000000 HAL_UARTEx_DisableStopMode
-     /tmp/ccBSgylh.s:766    .text.HAL_UARTEx_EnableFifoMode:00000000 $t
-     /tmp/ccBSgylh.s:772    .text.HAL_UARTEx_EnableFifoMode:00000000 HAL_UARTEx_EnableFifoMode
-     /tmp/ccBSgylh.s:851    .text.HAL_UARTEx_DisableFifoMode:00000000 $t
-     /tmp/ccBSgylh.s:857    .text.HAL_UARTEx_DisableFifoMode:00000000 HAL_UARTEx_DisableFifoMode
-     /tmp/ccBSgylh.s:928    .text.HAL_UARTEx_SetTxFifoThreshold:00000000 $t
-     /tmp/ccBSgylh.s:934    .text.HAL_UARTEx_SetTxFifoThreshold:00000000 HAL_UARTEx_SetTxFifoThreshold
-     /tmp/ccBSgylh.s:1015   .text.HAL_UARTEx_SetRxFifoThreshold:00000000 $t
-     /tmp/ccBSgylh.s:1021   .text.HAL_UARTEx_SetRxFifoThreshold:00000000 HAL_UARTEx_SetRxFifoThreshold
-     /tmp/ccBSgylh.s:1102   .text.HAL_UARTEx_ReceiveToIdle:00000000 $t
-     /tmp/ccBSgylh.s:1108   .text.HAL_UARTEx_ReceiveToIdle:00000000 HAL_UARTEx_ReceiveToIdle
-     /tmp/ccBSgylh.s:1422   .text.HAL_UARTEx_ReceiveToIdle_IT:00000000 $t
-     /tmp/ccBSgylh.s:1428   .text.HAL_UARTEx_ReceiveToIdle_IT:00000000 HAL_UARTEx_ReceiveToIdle_IT
-     /tmp/ccBSgylh.s:1564   .text.HAL_UARTEx_ReceiveToIdle_DMA:00000000 $t
-     /tmp/ccBSgylh.s:1570   .text.HAL_UARTEx_ReceiveToIdle_DMA:00000000 HAL_UARTEx_ReceiveToIdle_DMA
-     /tmp/ccBSgylh.s:1706   .text.HAL_UARTEx_GetRxEventType:00000000 $t
-     /tmp/ccBSgylh.s:1712   .text.HAL_UARTEx_GetRxEventType:00000000 HAL_UARTEx_GetRxEventType
-     /tmp/ccBSgylh.s:1730   .rodata.denominator.0:00000000 $d
-     /tmp/ccBSgylh.s:1736   .rodata.numerator.1:00000000 $d
+     /tmp/ccIZ8UgR.s:20     .text.UARTEx_Wakeup_AddressConfig:00000000 $t
+     /tmp/ccIZ8UgR.s:25     .text.UARTEx_Wakeup_AddressConfig:00000000 UARTEx_Wakeup_AddressConfig
+     /tmp/ccIZ8UgR.s:64     .text.UARTEx_SetNbDataToProcess:00000000 $t
+     /tmp/ccIZ8UgR.s:69     .text.UARTEx_SetNbDataToProcess:00000000 UARTEx_SetNbDataToProcess
+     /tmp/ccIZ8UgR.s:155    .text.UARTEx_SetNbDataToProcess:00000044 $d
+     /tmp/ccIZ8UgR.s:1739   .rodata.numerator.1:00000000 numerator.1
+     /tmp/ccIZ8UgR.s:1733   .rodata.denominator.0:00000000 denominator.0
+     /tmp/ccIZ8UgR.s:161    .text.HAL_RS485Ex_Init:00000000 $t
+     /tmp/ccIZ8UgR.s:167    .text.HAL_RS485Ex_Init:00000000 HAL_RS485Ex_Init
+     /tmp/ccIZ8UgR.s:304    .text.HAL_UARTEx_WakeupCallback:00000000 $t
+     /tmp/ccIZ8UgR.s:310    .text.HAL_UARTEx_WakeupCallback:00000000 HAL_UARTEx_WakeupCallback
+     /tmp/ccIZ8UgR.s:325    .text.HAL_UARTEx_RxFifoFullCallback:00000000 $t
+     /tmp/ccIZ8UgR.s:331    .text.HAL_UARTEx_RxFifoFullCallback:00000000 HAL_UARTEx_RxFifoFullCallback
+     /tmp/ccIZ8UgR.s:346    .text.HAL_UARTEx_TxFifoEmptyCallback:00000000 $t
+     /tmp/ccIZ8UgR.s:352    .text.HAL_UARTEx_TxFifoEmptyCallback:00000000 HAL_UARTEx_TxFifoEmptyCallback
+     /tmp/ccIZ8UgR.s:367    .text.HAL_MultiProcessorEx_AddressLength_Set:00000000 $t
+     /tmp/ccIZ8UgR.s:373    .text.HAL_MultiProcessorEx_AddressLength_Set:00000000 HAL_MultiProcessorEx_AddressLength_Set
+     /tmp/ccIZ8UgR.s:437    .text.HAL_UARTEx_StopModeWakeUpSourceConfig:00000000 $t
+     /tmp/ccIZ8UgR.s:443    .text.HAL_UARTEx_StopModeWakeUpSourceConfig:00000000 HAL_UARTEx_StopModeWakeUpSourceConfig
+     /tmp/ccIZ8UgR.s:569    .text.HAL_UARTEx_EnableStopMode:00000000 $t
+     /tmp/ccIZ8UgR.s:575    .text.HAL_UARTEx_EnableStopMode:00000000 HAL_UARTEx_EnableStopMode
+     /tmp/ccIZ8UgR.s:668    .text.HAL_UARTEx_DisableStopMode:00000000 $t
+     /tmp/ccIZ8UgR.s:674    .text.HAL_UARTEx_DisableStopMode:00000000 HAL_UARTEx_DisableStopMode
+     /tmp/ccIZ8UgR.s:766    .text.HAL_UARTEx_EnableFifoMode:00000000 $t
+     /tmp/ccIZ8UgR.s:772    .text.HAL_UARTEx_EnableFifoMode:00000000 HAL_UARTEx_EnableFifoMode
+     /tmp/ccIZ8UgR.s:851    .text.HAL_UARTEx_DisableFifoMode:00000000 $t
+     /tmp/ccIZ8UgR.s:857    .text.HAL_UARTEx_DisableFifoMode:00000000 HAL_UARTEx_DisableFifoMode
+     /tmp/ccIZ8UgR.s:928    .text.HAL_UARTEx_SetTxFifoThreshold:00000000 $t
+     /tmp/ccIZ8UgR.s:934    .text.HAL_UARTEx_SetTxFifoThreshold:00000000 HAL_UARTEx_SetTxFifoThreshold
+     /tmp/ccIZ8UgR.s:1015   .text.HAL_UARTEx_SetRxFifoThreshold:00000000 $t
+     /tmp/ccIZ8UgR.s:1021   .text.HAL_UARTEx_SetRxFifoThreshold:00000000 HAL_UARTEx_SetRxFifoThreshold
+     /tmp/ccIZ8UgR.s:1102   .text.HAL_UARTEx_ReceiveToIdle:00000000 $t
+     /tmp/ccIZ8UgR.s:1108   .text.HAL_UARTEx_ReceiveToIdle:00000000 HAL_UARTEx_ReceiveToIdle
+     /tmp/ccIZ8UgR.s:1422   .text.HAL_UARTEx_ReceiveToIdle_IT:00000000 $t
+     /tmp/ccIZ8UgR.s:1428   .text.HAL_UARTEx_ReceiveToIdle_IT:00000000 HAL_UARTEx_ReceiveToIdle_IT
+     /tmp/ccIZ8UgR.s:1564   .text.HAL_UARTEx_ReceiveToIdle_DMA:00000000 $t
+     /tmp/ccIZ8UgR.s:1570   .text.HAL_UARTEx_ReceiveToIdle_DMA:00000000 HAL_UARTEx_ReceiveToIdle_DMA
+     /tmp/ccIZ8UgR.s:1706   .text.HAL_UARTEx_GetRxEventType:00000000 $t
+     /tmp/ccIZ8UgR.s:1712   .text.HAL_UARTEx_GetRxEventType:00000000 HAL_UARTEx_GetRxEventType
+     /tmp/ccIZ8UgR.s:1730   .rodata.denominator.0:00000000 $d
+     /tmp/ccIZ8UgR.s:1736   .rodata.numerator.1:00000000 $d
 
 UNDEFINED SYMBOLS
 UART_SetConfig

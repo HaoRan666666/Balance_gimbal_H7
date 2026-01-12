@@ -80,6 +80,8 @@ Archive member included to satisfy reference by file (symbol)
                               build/QuaternionEKF.o (asinf)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
                               build/QuaternionEKF.o (atan2f)
+/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+                              build/mt_motor.o (fmodf)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
                               /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o) (fabsf)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
@@ -92,6 +94,8 @@ Archive member included to satisfy reference by file (symbol)
                               /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o) (__inv_pio4)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
                               /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o) (__math_invalidf)
+/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+                              /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o) (__ieee754_fmodf)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
                               /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o) (nanf)
 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
@@ -2939,14 +2943,14 @@ Discarded input sections
                 0x00000000       0x10 build/HT04.o
  .bss.idx       0x00000000        0x1 build/HT04.o
  .rodata        0x00000000       0x1c build/HT04.o
- .debug_info    0x00000000     0x230d build/HT04.o
+ .debug_info    0x00000000     0x2313 build/HT04.o
  .debug_abbrev  0x00000000      0x374 build/HT04.o
  .debug_loc     0x00000000      0x779 build/HT04.o
  .debug_aranges
                 0x00000000       0x80 build/HT04.o
  .debug_ranges  0x00000000       0x70 build/HT04.o
  .debug_line    0x00000000      0x8fe build/HT04.o
- .debug_str     0x00000000     0x1439 build/HT04.o
+ .debug_str     0x00000000     0x1441 build/HT04.o
  .comment       0x00000000       0x45 build/HT04.o
  .debug_frame   0x00000000      0x154 build/HT04.o
  .ARM.attributes
@@ -2975,14 +2979,14 @@ Discarded input sections
  .bss.lkmotor_instance
                 0x00000000       0x10 build/LK9025.o
  .bss.idx       0x00000000        0x1 build/LK9025.o
- .debug_info    0x00000000     0x193e build/LK9025.o
+ .debug_info    0x00000000     0x1944 build/LK9025.o
  .debug_abbrev  0x00000000      0x2d6 build/LK9025.o
  .debug_loc     0x00000000      0x327 build/LK9025.o
  .debug_aranges
                 0x00000000       0x58 build/LK9025.o
  .debug_ranges  0x00000000       0x48 build/LK9025.o
  .debug_line    0x00000000      0x6e2 build/LK9025.o
- .debug_str     0x00000000     0x1055 build/LK9025.o
+ .debug_str     0x00000000     0x105d build/LK9025.o
  .comment       0x00000000       0x45 build/LK9025.o
  .debug_frame   0x00000000       0xc0 build/LK9025.o
  .ARM.attributes
@@ -3024,18 +3028,42 @@ Discarded input sections
                 0x00000000       0x10 build/dmmotor.o
  .bss.idx       0x00000000        0x1 build/dmmotor.o
  .rodata        0x00000000       0x1c build/dmmotor.o
- .debug_info    0x00000000     0x210b build/dmmotor.o
+ .debug_info    0x00000000     0x2111 build/dmmotor.o
  .debug_abbrev  0x00000000      0x36f build/dmmotor.o
  .debug_loc     0x00000000      0x51a build/dmmotor.o
  .debug_aranges
                 0x00000000       0x80 build/dmmotor.o
  .debug_ranges  0x00000000       0x70 build/dmmotor.o
  .debug_line    0x00000000      0x7d5 build/dmmotor.o
- .debug_str     0x00000000     0x146e build/dmmotor.o
+ .debug_str     0x00000000     0x1476 build/dmmotor.o
  .comment       0x00000000       0x45 build/dmmotor.o
  .debug_frame   0x00000000      0x144 build/dmmotor.o
  .ARM.attributes
                 0x00000000       0x32 build/dmmotor.o
+ .text          0x00000000        0x0 build/mt_motor.o
+ .data          0x00000000        0x0 build/mt_motor.o
+ .bss           0x00000000        0x0 build/mt_motor.o
+ .text.float_to_uint
+                0x00000000       0x2a build/mt_motor.o
+ .text.Get_Motor
+                0x00000000        0x2 build/mt_motor.o
+ .text.MTMotorSend
+                0x00000000       0xfa build/mt_motor.o
+ .text.MTMotorControlInit
+                0x00000000       0x78 build/mt_motor.o
+ .text.MTMotorOuterLoop
+                0x00000000        0x6 build/mt_motor.o
+ .text.MTMotorPosControl
+                0x00000000        0xe build/mt_motor.o
+ .text.MTMotorMITControl
+                0x00000000      0x144 build/mt_motor.o
+ .text.MTMotorTask
+                0x00000000       0x30 build/mt_motor.o
+ .rodata.str1.4
+                0x00000000        0xd build/mt_motor.o
+ .bss.mt_task_handle
+                0x00000000       0x10 build/mt_motor.o
+ .rodata        0x00000000       0x1c build/mt_motor.o
  .text          0x00000000        0x0 build/step_motor.o
  .data          0x00000000        0x0 build/step_motor.o
  .bss           0x00000000        0x0 build/step_motor.o
@@ -3342,13 +3370,13 @@ Discarded input sections
  .data          0x00000000        0x0 build/chassis.o
  .bss           0x00000000        0x0 build/chassis.o
  .text.MecanumCalculate
-                0x00000000       0x78 build/chassis.o
+                0x00000000       0x50 build/chassis.o
  .text.LimitChassisOutput
                 0x00000000       0x5c build/chassis.o
  .text.ChassisInit
                 0x00000000       0xf8 build/chassis.o
  .text.ChassisTask
-                0x00000000      0x12c build/chassis.o
+                0x00000000       0xf4 build/chassis.o
  .bss.sin_theta.0
                 0x00000000        0x4 build/chassis.o
  .bss.cos_theta.1
@@ -3357,10 +3385,6 @@ Discarded input sections
  .bss.vt_lb     0x00000000        0x4 build/chassis.o
  .bss.vt_rf     0x00000000        0x4 build/chassis.o
  .bss.vt_lf     0x00000000        0x4 build/chassis.o
- .bss.chassis_vy
-                0x00000000        0x4 build/chassis.o
- .bss.chassis_vx
-                0x00000000        0x4 build/chassis.o
  .bss.motor_rb  0x00000000        0x4 build/chassis.o
  .bss.motor_lb  0x00000000        0x4 build/chassis.o
  .bss.motor_rf  0x00000000        0x4 build/chassis.o
@@ -3370,24 +3394,24 @@ Discarded input sections
  .bss.referee_data
                 0x00000000        0x4 build/chassis.o
  .bss.chassis_cmd_recv
-                0x00000000       0x15 build/chassis.o
- .debug_info    0x00000000     0x2a7d build/chassis.o
+                0x00000000       0x11 build/chassis.o
+ .debug_info    0x00000000     0x2a69 build/chassis.o
  .debug_abbrev  0x00000000      0x291 build/chassis.o
  .debug_loc     0x00000000       0x9d build/chassis.o
  .debug_aranges
                 0x00000000       0x38 build/chassis.o
  .debug_ranges  0x00000000       0x28 build/chassis.o
- .debug_line    0x00000000      0x582 build/chassis.o
- .debug_str     0x00000000     0x203c build/chassis.o
+ .debug_line    0x00000000      0x546 build/chassis.o
+ .debug_str     0x00000000     0x2044 build/chassis.o
  .comment       0x00000000       0x45 build/chassis.o
- .debug_frame   0x00000000       0x8c build/chassis.o
+ .debug_frame   0x00000000       0x88 build/chassis.o
  .ARM.attributes
                 0x00000000       0x32 build/chassis.o
  .text          0x00000000        0x0 build/shoot.o
  .data          0x00000000        0x0 build/shoot.o
  .bss           0x00000000        0x0 build/shoot.o
- .text.Loader_block_switch
-                0x00000000        0x2 build/shoot.o
+ .bss.test_loader_speed
+                0x00000000        0x4 build/shoot.o
  .text          0x00000000        0x0 build/robot_cmd.o
  .data          0x00000000        0x0 build/robot_cmd.o
  .bss           0x00000000        0x0 build/robot_cmd.o
@@ -3724,6 +3748,9 @@ Discarded input sections
  .text          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
  .data          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
  .bss           0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
+ .text          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+ .data          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+ .bss           0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
  .text          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
  .data          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
  .bss           0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
@@ -3751,6 +3778,9 @@ Discarded input sections
                 0x00000000        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
  .text.__math_divzerof
                 0x00000000       0x24 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+ .text          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+ .data          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+ .bss           0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
  .text          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
  .data          0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
  .bss           0x00000000        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
@@ -4097,6 +4127,7 @@ LOAD build/dji_motor.o
 LOAD build/HT04.o
 LOAD build/LK9025.o
 LOAD build/dmmotor.o
+LOAD build/mt_motor.o
 LOAD build/step_motor.o
 LOAD build/servo_motor.o
 LOAD build/motor_task.o
@@ -4144,7 +4175,7 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
                 0x08000000                g_pfnVectors
                 0x080002cc                        . = ALIGN (0x4)
 
-.text           0x080002d0    0x16734
+.text           0x080002d0    0x1694c
                 0x080002d0                        . = ALIGN (0x4)
  *(.text)
  .text          0x080002d0       0x14 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
@@ -5729,491 +5760,519 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .text.DJIMotorControl
                 0x08013b78      0x138 build/dji_motor.o
                 0x08013b78                DJIMotorControl
+ .text.uint_to_float
+                0x08013cb0       0x28 build/mt_motor.o
+ .text.MTMotorLostCallback
+                0x08013cd8        0x2 build/mt_motor.o
+ *fill*         0x08013cda        0x2 
+ .text.multi_to_single_angle_pi
+                0x08013cdc       0x48 build/mt_motor.o
+                0x08013cdc                multi_to_single_angle_pi
+ .text.MTMotorDecode
+                0x08013d24       0x94 build/mt_motor.o
+ .text.MTMotorSetRef
+                0x08013db8        0x6 build/mt_motor.o
+                0x08013db8                MTMotorSetRef
+ .text.MTMotorEnable
+                0x08013dbe        0x8 build/mt_motor.o
+                0x08013dbe                MTMotorEnable
+ *fill*         0x08013dc6        0x2 
+ .text.MTMotorInit
+                0x08013dc8       0xfc build/mt_motor.o
+                0x08013dc8                MTMotorInit
+ .text.MTMotorStop
+                0x08013ec4        0x8 build/mt_motor.o
+                0x08013ec4                MTMotorStop
  .text.MotorControlTask
-                0x08013cb0        0x8 build/motor_task.o
-                0x08013cb0                MotorControlTask
+                0x08013ecc        0x8 build/motor_task.o
+                0x08013ecc                MotorControlTask
  .text.RectifyRCjoystick
-                0x08013cb8       0x30 build/remote_control.o
+                0x08013ed4       0x30 build/remote_control.o
  .text.sbus_to_rc
-                0x08013ce8      0x160 build/remote_control.o
+                0x08013f04      0x160 build/remote_control.o
  .text.RCLostCallback
-                0x08013e48       0x20 build/remote_control.o
+                0x08014064       0x20 build/remote_control.o
  .text.RemoteControlRxCallback
-                0x08013e68       0x1c build/remote_control.o
+                0x08014084       0x1c build/remote_control.o
  .text.RemoteControlInit
-                0x08013e84       0x5c build/remote_control.o
-                0x08013e84                RemoteControlInit
+                0x080140a0       0x5c build/remote_control.o
+                0x080140a0                RemoteControlInit
  .text.CANCommResetRx
-                0x08013ee0       0x1c build/can_comm.o
+                0x080140fc       0x1c build/can_comm.o
  .text.CANCommLostCallback
-                0x08013efc        0x8 build/can_comm.o
+                0x08014118        0x8 build/can_comm.o
  .text.CANCommRxCallback
-                0x08013f04       0xc0 build/can_comm.o
+                0x08014120       0xc0 build/can_comm.o
  .text.CANCommInit
-                0x08013fc4       0x74 build/can_comm.o
-                0x08013fc4                CANCommInit
+                0x080141e0       0x74 build/can_comm.o
+                0x080141e0                CANCommInit
  .text.CANCommSend
-                0x08014038       0x68 build/can_comm.o
-                0x08014038                CANCommSend
+                0x08014254       0x68 build/can_comm.o
+                0x08014254                CANCommSend
  .text.CANCommGet
-                0x080140a0        0xa build/can_comm.o
-                0x080140a0                CANCommGet
+                0x080142bc        0xa build/can_comm.o
+                0x080142bc                CANCommGet
  .text.CheckLen
-                0x080140aa        0x8 build/message_center.o
+                0x080142c6        0x8 build/message_center.o
  .text.CheckName
-                0x080140b2       0x10 build/message_center.o
- *fill*         0x080140c2        0x2 
+                0x080142ce       0x10 build/message_center.o
+ *fill*         0x080142de        0x2 
  .text.PubRegister
-                0x080140c4       0x60 build/message_center.o
-                0x080140c4                PubRegister
+                0x080142e0       0x60 build/message_center.o
+                0x080142e0                PubRegister
  .text.SubRegister
-                0x08014124       0x42 build/message_center.o
-                0x08014124                SubRegister
+                0x08014340       0x42 build/message_center.o
+                0x08014340                SubRegister
  .text.SubGetMessage
-                0x08014166       0x2e build/message_center.o
-                0x08014166                SubGetMessage
+                0x08014382       0x2e build/message_center.o
+                0x08014382                SubGetMessage
  .text.PubPushMessage
-                0x08014194       0x4c build/message_center.o
-                0x08014194                PubPushMessage
+                0x080143b0       0x4c build/message_center.o
+                0x080143b0                PubPushMessage
  .text.DaemonRegister
-                0x080141e0       0x48 build/daemon.o
-                0x080141e0                DaemonRegister
+                0x080143fc       0x48 build/daemon.o
+                0x080143fc                DaemonRegister
  .text.DaemonReload
-                0x08014228        0x6 build/daemon.o
-                0x08014228                DaemonReload
- *fill*         0x0801422e        0x2 
+                0x08014444        0x6 build/daemon.o
+                0x08014444                DaemonReload
+ *fill*         0x0801444a        0x2 
  .text.DaemonTask
-                0x08014230       0x34 build/daemon.o
-                0x08014230                DaemonTask
+                0x0801444c       0x34 build/daemon.o
+                0x0801444c                DaemonTask
  .text.BuzzerInit
-                0x08014264       0x3c build/buzzer.o
-                0x08014264                BuzzerInit
+                0x08014480       0x3c build/buzzer.o
+                0x08014480                BuzzerInit
  .text.BuzzerTask
-                0x080142a0       0xd4 build/buzzer.o
-                0x080142a0                BuzzerTask
+                0x080144bc       0xd4 build/buzzer.o
+                0x080144bc                BuzzerTask
  .text.GimbalInit
-                0x08014374      0x160 build/gimbal.o
-                0x08014374                GimbalInit
+                0x08014590      0x138 build/gimbal.o
+                0x08014590                GimbalInit
  .text.GimbalTask
-                0x080144d4      0x120 build/gimbal.o
-                0x080144d4                GimbalTask
+                0x080146c8       0xf8 build/gimbal.o
+                0x080146c8                GimbalTask
  .text.ShootInit
-                0x080145f4       0xe8 build/shoot.o
-                0x080145f4                ShootInit
+                0x080147c0       0xf8 build/shoot.o
+                0x080147c0                ShootInit
  .text.Current_detect
-                0x080146dc       0x64 build/shoot.o
-                0x080146dc                Current_detect
+                0x080148b8       0x64 build/shoot.o
+                0x080148b8                Current_detect
+ *fill*         0x0801491c        0x4 
  .text.ShootTask
-                0x08014740      0x268 build/shoot.o
-                0x08014740                ShootTask
+                0x08014920      0x294 build/shoot.o
+                0x08014920                ShootTask
  .text.CalcOffsetAngle
-                0x080149a8       0x68 build/robot_cmd.o
+                0x08014bb4       0x68 build/robot_cmd.o
  .text.RemoteControlSet
-                0x08014a10       0xfc build/robot_cmd.o
- .text.MouseKeySet
-                0x08014b0c      0x188 build/robot_cmd.o
+                0x08014c1c      0x124 build/robot_cmd.o
  .text.EmergencyHandler
-                0x08014c94       0x50 build/robot_cmd.o
+                0x08014d40       0x50 build/robot_cmd.o
  .text.RobotCMDInit
-                0x08014ce4       0xd0 build/robot_cmd.o
-                0x08014ce4                RobotCMDInit
+                0x08014d90       0xd0 build/robot_cmd.o
+                0x08014d90                RobotCMDInit
  .text.RobotCMDTask
-                0x08014db4       0x9c build/robot_cmd.o
-                0x08014db4                RobotCMDTask
+                0x08014e60       0x80 build/robot_cmd.o
+                0x08014e60                RobotCMDTask
  .text.StartINSTASK
-                0x08014e50       0x3c build/robot.o
-                0x08014e50                StartINSTASK
+                0x08014ee0       0x3c build/robot.o
+                0x08014ee0                StartINSTASK
  .text.StartMOTORTASK
-                0x08014e8c       0x34 build/robot.o
-                0x08014e8c                StartMOTORTASK
+                0x08014f1c       0x34 build/robot.o
+                0x08014f1c                StartMOTORTASK
  .text.StartDAEMONTASK
-                0x08014ec0       0x3c build/robot.o
-                0x08014ec0                StartDAEMONTASK
- .text.BSPInit  0x08014efc       0x10 build/robot.o
-                0x08014efc                BSPInit
+                0x08014f50       0x3c build/robot.o
+                0x08014f50                StartDAEMONTASK
+ .text.BSPInit  0x08014f8c       0x10 build/robot.o
+                0x08014f8c                BSPInit
  .text.OSTaskInit
-                0x08014f0c       0xac build/robot.o
-                0x08014f0c                OSTaskInit
+                0x08014f9c       0xac build/robot.o
+                0x08014f9c                OSTaskInit
  .text.RobotInit
-                0x08014fb8       0x1c build/robot.o
-                0x08014fb8                RobotInit
+                0x08015048       0x1c build/robot.o
+                0x08015048                RobotInit
  .text.RobotTask
-                0x08014fd4       0x10 build/robot.o
-                0x08014fd4                RobotTask
+                0x08015064       0x10 build/robot.o
+                0x08015064                RobotTask
  .text.StartROBOTTASK
-                0x08014fe4       0x34 build/robot.o
-                0x08014fe4                StartROBOTTASK
+                0x08015074       0x34 build/robot.o
+                0x08015074                StartROBOTTASK
  .text.MX_I2C2_Init
-                0x08015018       0x60 build/i2c.o
-                0x08015018                MX_I2C2_Init
+                0x080150a8       0x60 build/i2c.o
+                0x080150a8                MX_I2C2_Init
  .text.HAL_I2C_MspInit
-                0x08015078      0x120 build/i2c.o
-                0x08015078                HAL_I2C_MspInit
+                0x08015108      0x120 build/i2c.o
+                0x08015108                HAL_I2C_MspInit
  .text.Reset_Handler
-                0x08015198       0x50 build/startup_stm32h723xx.o
-                0x08015198                Reset_Handler
+                0x08015228       0x50 build/startup_stm32h723xx.o
+                0x08015228                Reset_Handler
  .text.Default_Handler
-                0x080151e8        0x2 build/startup_stm32h723xx.o
-                0x080151e8                RTC_Alarm_IRQHandler
-                0x080151e8                EXTI2_IRQHandler
-                0x080151e8                TIM8_CC_IRQHandler
-                0x080151e8                UART8_IRQHandler
-                0x080151e8                SPI4_IRQHandler
-                0x080151e8                TIM1_CC_IRQHandler
-                0x080151e8                BDMA_Channel6_IRQHandler
-                0x080151e8                CORDIC_IRQHandler
-                0x080151e8                BDMA_Channel1_IRQHandler
-                0x080151e8                TAMP_STAMP_IRQHandler
-                0x080151e8                EXTI3_IRQHandler
-                0x080151e8                LPTIM4_IRQHandler
-                0x080151e8                TIM8_TRG_COM_TIM14_IRQHandler
-                0x080151e8                LPTIM2_IRQHandler
-                0x080151e8                DFSDM1_FLT1_IRQHandler
-                0x080151e8                DMAMUX2_OVR_IRQHandler
-                0x080151e8                TIM8_UP_TIM13_IRQHandler
-                0x080151e8                I2C3_ER_IRQHandler
-                0x080151e8                DFSDM1_FLT2_IRQHandler
-                0x080151e8                I2C5_EV_IRQHandler
-                0x080151e8                MDMA_IRQHandler
-                0x080151e8                LPTIM3_IRQHandler
-                0x080151e8                HSEM1_IRQHandler
-                0x080151e8                EXTI0_IRQHandler
-                0x080151e8                FPU_IRQHandler
-                0x080151e8                OTG_HS_WKUP_IRQHandler
-                0x080151e8                LTDC_ER_IRQHandler
-                0x080151e8                SPI1_IRQHandler
-                0x080151e8                OCTOSPI1_IRQHandler
-                0x080151e8                TIM6_DAC_IRQHandler
-                0x080151e8                OCTOSPI2_IRQHandler
-                0x080151e8                DFSDM1_FLT3_IRQHandler
-                0x080151e8                USART6_IRQHandler
-                0x080151e8                TIM17_IRQHandler
-                0x080151e8                BDMA_Channel7_IRQHandler
-                0x080151e8                LPTIM5_IRQHandler
-                0x080151e8                ADC3_IRQHandler
-                0x080151e8                TIM4_IRQHandler
-                0x080151e8                BDMA_Channel2_IRQHandler
-                0x080151e8                I2C1_EV_IRQHandler
-                0x080151e8                DMAMUX1_OVR_IRQHandler
-                0x080151e8                TIM16_IRQHandler
-                0x080151e8                UART4_IRQHandler
-                0x080151e8                BDMA_Channel5_IRQHandler
-                0x080151e8                TIM3_IRQHandler
-                0x080151e8                RCC_IRQHandler
-                0x080151e8                UART9_IRQHandler
-                0x080151e8                TIM8_BRK_TIM12_IRQHandler
-                0x080151e8                TIM1_TRG_COM_IRQHandler
-                0x080151e8                Default_Handler
-                0x080151e8                ECC_IRQHandler
-                0x080151e8                FMAC_IRQHandler
-                0x080151e8                CEC_IRQHandler
-                0x080151e8                EXTI15_10_IRQHandler
-                0x080151e8                BDMA_Channel0_IRQHandler
-                0x080151e8                ADC_IRQHandler
-                0x080151e8                I2C5_ER_IRQHandler
-                0x080151e8                SPI5_IRQHandler
-                0x080151e8                TIM7_IRQHandler
-                0x080151e8                SDMMC1_IRQHandler
-                0x080151e8                TIM5_IRQHandler
-                0x080151e8                TIM15_IRQHandler
-                0x080151e8                PVD_AVD_IRQHandler
-                0x080151e8                I2C3_EV_IRQHandler
-                0x080151e8                EXTI9_5_IRQHandler
-                0x080151e8                RTC_WKUP_IRQHandler
-                0x080151e8                LTDC_IRQHandler
-                0x080151e8                ETH_WKUP_IRQHandler
-                0x080151e8                SPDIF_RX_IRQHandler
-                0x080151e8                SPI2_IRQHandler
-                0x080151e8                OTG_HS_EP1_IN_IRQHandler
-                0x080151e8                TIM24_IRQHandler
-                0x080151e8                CRS_IRQHandler
-                0x080151e8                EXTI4_IRQHandler
-                0x080151e8                RNG_IRQHandler
-                0x080151e8                ETH_IRQHandler
-                0x080151e8                TIM1_UP_IRQHandler
-                0x080151e8                BDMA_Channel4_IRQHandler
-                0x080151e8                OTG_HS_EP1_OUT_IRQHandler
-                0x080151e8                WWDG_IRQHandler
-                0x080151e8                SPI6_IRQHandler
-                0x080151e8                MDIOS_IRQHandler
-                0x080151e8                I2C4_EV_IRQHandler
-                0x080151e8                LPUART1_IRQHandler
-                0x080151e8                TIM2_IRQHandler
-                0x080151e8                DMA2D_IRQHandler
-                0x080151e8                TIM1_BRK_IRQHandler
-                0x080151e8                EXTI1_IRQHandler
-                0x080151e8                SDMMC2_IRQHandler
-                0x080151e8                BDMA_Channel3_IRQHandler
-                0x080151e8                DTS_IRQHandler
-                0x080151e8                MDIOS_WKUP_IRQHandler
-                0x080151e8                DFSDM1_FLT0_IRQHandler
-                0x080151e8                SAI4_IRQHandler
-                0x080151e8                I2C2_ER_IRQHandler
-                0x080151e8                FLASH_IRQHandler
-                0x080151e8                SPI3_IRQHandler
-                0x080151e8                WAKEUP_PIN_IRQHandler
-                0x080151e8                I2C1_ER_IRQHandler
-                0x080151e8                FMC_IRQHandler
-                0x080151e8                FDCAN_CAL_IRQHandler
-                0x080151e8                SWPMI1_IRQHandler
-                0x080151e8                COMP1_IRQHandler
-                0x080151e8                LPTIM1_IRQHandler
-                0x080151e8                DCMI_PSSI_IRQHandler
-                0x080151e8                I2C4_ER_IRQHandler
-                0x080151e8                SAI1_IRQHandler
- *fill*         0x080151ea        0x2 
+                0x08015278        0x2 build/startup_stm32h723xx.o
+                0x08015278                RTC_Alarm_IRQHandler
+                0x08015278                EXTI2_IRQHandler
+                0x08015278                TIM8_CC_IRQHandler
+                0x08015278                UART8_IRQHandler
+                0x08015278                SPI4_IRQHandler
+                0x08015278                TIM1_CC_IRQHandler
+                0x08015278                BDMA_Channel6_IRQHandler
+                0x08015278                CORDIC_IRQHandler
+                0x08015278                BDMA_Channel1_IRQHandler
+                0x08015278                TAMP_STAMP_IRQHandler
+                0x08015278                EXTI3_IRQHandler
+                0x08015278                LPTIM4_IRQHandler
+                0x08015278                TIM8_TRG_COM_TIM14_IRQHandler
+                0x08015278                LPTIM2_IRQHandler
+                0x08015278                DFSDM1_FLT1_IRQHandler
+                0x08015278                DMAMUX2_OVR_IRQHandler
+                0x08015278                TIM8_UP_TIM13_IRQHandler
+                0x08015278                I2C3_ER_IRQHandler
+                0x08015278                DFSDM1_FLT2_IRQHandler
+                0x08015278                I2C5_EV_IRQHandler
+                0x08015278                MDMA_IRQHandler
+                0x08015278                LPTIM3_IRQHandler
+                0x08015278                HSEM1_IRQHandler
+                0x08015278                EXTI0_IRQHandler
+                0x08015278                FPU_IRQHandler
+                0x08015278                OTG_HS_WKUP_IRQHandler
+                0x08015278                LTDC_ER_IRQHandler
+                0x08015278                SPI1_IRQHandler
+                0x08015278                OCTOSPI1_IRQHandler
+                0x08015278                TIM6_DAC_IRQHandler
+                0x08015278                OCTOSPI2_IRQHandler
+                0x08015278                DFSDM1_FLT3_IRQHandler
+                0x08015278                USART6_IRQHandler
+                0x08015278                TIM17_IRQHandler
+                0x08015278                BDMA_Channel7_IRQHandler
+                0x08015278                LPTIM5_IRQHandler
+                0x08015278                ADC3_IRQHandler
+                0x08015278                TIM4_IRQHandler
+                0x08015278                BDMA_Channel2_IRQHandler
+                0x08015278                I2C1_EV_IRQHandler
+                0x08015278                DMAMUX1_OVR_IRQHandler
+                0x08015278                TIM16_IRQHandler
+                0x08015278                UART4_IRQHandler
+                0x08015278                BDMA_Channel5_IRQHandler
+                0x08015278                TIM3_IRQHandler
+                0x08015278                RCC_IRQHandler
+                0x08015278                UART9_IRQHandler
+                0x08015278                TIM8_BRK_TIM12_IRQHandler
+                0x08015278                TIM1_TRG_COM_IRQHandler
+                0x08015278                Default_Handler
+                0x08015278                ECC_IRQHandler
+                0x08015278                FMAC_IRQHandler
+                0x08015278                CEC_IRQHandler
+                0x08015278                EXTI15_10_IRQHandler
+                0x08015278                BDMA_Channel0_IRQHandler
+                0x08015278                ADC_IRQHandler
+                0x08015278                I2C5_ER_IRQHandler
+                0x08015278                SPI5_IRQHandler
+                0x08015278                TIM7_IRQHandler
+                0x08015278                SDMMC1_IRQHandler
+                0x08015278                TIM5_IRQHandler
+                0x08015278                TIM15_IRQHandler
+                0x08015278                PVD_AVD_IRQHandler
+                0x08015278                I2C3_EV_IRQHandler
+                0x08015278                EXTI9_5_IRQHandler
+                0x08015278                RTC_WKUP_IRQHandler
+                0x08015278                LTDC_IRQHandler
+                0x08015278                ETH_WKUP_IRQHandler
+                0x08015278                SPDIF_RX_IRQHandler
+                0x08015278                SPI2_IRQHandler
+                0x08015278                OTG_HS_EP1_IN_IRQHandler
+                0x08015278                TIM24_IRQHandler
+                0x08015278                CRS_IRQHandler
+                0x08015278                EXTI4_IRQHandler
+                0x08015278                RNG_IRQHandler
+                0x08015278                ETH_IRQHandler
+                0x08015278                TIM1_UP_IRQHandler
+                0x08015278                BDMA_Channel4_IRQHandler
+                0x08015278                OTG_HS_EP1_OUT_IRQHandler
+                0x08015278                WWDG_IRQHandler
+                0x08015278                SPI6_IRQHandler
+                0x08015278                MDIOS_IRQHandler
+                0x08015278                I2C4_EV_IRQHandler
+                0x08015278                LPUART1_IRQHandler
+                0x08015278                TIM2_IRQHandler
+                0x08015278                DMA2D_IRQHandler
+                0x08015278                TIM1_BRK_IRQHandler
+                0x08015278                EXTI1_IRQHandler
+                0x08015278                SDMMC2_IRQHandler
+                0x08015278                BDMA_Channel3_IRQHandler
+                0x08015278                DTS_IRQHandler
+                0x08015278                MDIOS_WKUP_IRQHandler
+                0x08015278                DFSDM1_FLT0_IRQHandler
+                0x08015278                SAI4_IRQHandler
+                0x08015278                I2C2_ER_IRQHandler
+                0x08015278                FLASH_IRQHandler
+                0x08015278                SPI3_IRQHandler
+                0x08015278                WAKEUP_PIN_IRQHandler
+                0x08015278                I2C1_ER_IRQHandler
+                0x08015278                FMC_IRQHandler
+                0x08015278                FDCAN_CAL_IRQHandler
+                0x08015278                SWPMI1_IRQHandler
+                0x08015278                COMP1_IRQHandler
+                0x08015278                LPTIM1_IRQHandler
+                0x08015278                DCMI_PSSI_IRQHandler
+                0x08015278                I2C4_ER_IRQHandler
+                0x08015278                SAI1_IRQHandler
+ *fill*         0x0801527a        0x2 
  .text.__libc_init_array
-                0x080151ec       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
-                0x080151ec                __libc_init_array
- .text.strcpy   0x08015234       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
-                0x08015234                strcpy
- .text.memcpy   0x08015244       0x1c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
-                0x08015244                memcpy
- .text.malloc   0x08015260       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
-                0x08015260                malloc
+                0x0801527c       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
+                0x0801527c                __libc_init_array
+ .text.strcpy   0x080152c4       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
+                0x080152c4                strcpy
+ .text.memcpy   0x080152d4       0x1c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x080152d4                memcpy
+ .text.malloc   0x080152f0       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
+                0x080152f0                malloc
  .text.sbrk_aligned
-                0x08015270       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x08015300       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
  .text._malloc_r
-                0x080152b4      0x100 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x080152b4                _malloc_r
- .text.strnlen  0x080153b4       0x18 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
-                0x080153b4                strnlen
+                0x08015344      0x100 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x08015344                _malloc_r
+ .text.strnlen  0x08015444       0x18 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
+                0x08015444                strnlen
  .text.__malloc_lock
-                0x080153cc        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
-                0x080153cc                __malloc_lock
+                0x0801545c        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x0801545c                __malloc_lock
  .text.__malloc_unlock
-                0x080153d8        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
-                0x080153d8                __malloc_unlock
- .text._sbrk_r  0x080153e4       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
-                0x080153e4                _sbrk_r
- .text.__errno  0x08015404        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
-                0x08015404                __errno
- .text.memset   0x08015410       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
-                0x08015410                memset
+                0x08015468        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x08015468                __malloc_unlock
+ .text._sbrk_r  0x08015474       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+                0x08015474                _sbrk_r
+ .text.__errno  0x08015494        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
+                0x08015494                __errno
+ .text.memset   0x080154a0       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x080154a0                memset
  .text.__retarget_lock_acquire_recursive
-                0x08015420        0x2 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x08015420                __retarget_lock_acquire_recursive
+                0x080154b0        0x2 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x080154b0                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x08015422        0x2 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x08015422                __retarget_lock_release_recursive
- .text.sqrtf    0x08015424       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
-                0x08015424                sqrtf
- .text.acosf    0x08015468       0x58 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
-                0x08015468                acosf
- .text.asinf    0x080154c0       0x58 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
-                0x080154c0                asinf
- .text.atan2f   0x08015518        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
-                0x08015518                atan2f
- .text.fabsf    0x0801551c       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
-                0x0801551c                fabsf
+                0x080154b2        0x2 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x080154b2                __retarget_lock_release_recursive
+ .text.sqrtf    0x080154b4       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
+                0x080154b4                sqrtf
+ .text.acosf    0x080154f8       0x58 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
+                0x080154f8                acosf
+ .text.asinf    0x08015550       0x58 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
+                0x08015550                asinf
+ .text.atan2f   0x080155a8        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
+                0x080155a8                atan2f
+ .text.fmodf    0x080155ac       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+                0x080155ac                fmodf
+ .text.fabsf    0x080155f4       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
+                0x080155f4                fabsf
  .text.__ieee754_sqrtf
-                0x0801552c        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
-                0x0801552c                __ieee754_sqrtf
- *fill*         0x08015534        0x4 
- .text.sinf     0x08015538      0x1dc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
-                0x08015538                sinf
- *fill*         0x08015714        0x4 
- .text.cosf     0x08015718      0x1d4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
-                0x08015718                cosf
+                0x08015604        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x08015604                __ieee754_sqrtf
+ *fill*         0x0801560c        0x4 
+ .text.sinf     0x08015610      0x1dc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
+                0x08015610                sinf
+ *fill*         0x080157ec        0x4 
+ .text.cosf     0x080157f0      0x1d4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
+                0x080157f0                cosf
  .text.with_errnof
-                0x080158ec       0x1c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+                0x080159c4       0x1c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
  .text.__math_invalidf
-                0x08015908       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
-                0x08015908                __math_invalidf
- .text.nanf     0x08015928        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
-                0x08015928                nanf
+                0x080159e0       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+                0x080159e0                __math_invalidf
+ .text.__ieee754_fmodf
+                0x08015a00      0x140 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+                0x08015a00                __ieee754_fmodf
+ .text.nanf     0x08015b40        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
+                0x08015b40                nanf
  .text.__ieee754_acosf
-                0x08015934      0x244 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
-                0x08015934                __ieee754_acosf
+                0x08015b4c      0x244 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
+                0x08015b4c                __ieee754_acosf
  .text.__ieee754_asinf
-                0x08015b78      0x1f8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
-                0x08015b78                __ieee754_asinf
+                0x08015d90      0x1f8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
+                0x08015d90                __ieee754_asinf
  .text.__ieee754_atan2f
-                0x08015d70      0x14c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
-                0x08015d70                __ieee754_atan2f
- .text.atanf    0x08015ebc      0x1a4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
-                0x08015ebc                atanf
+                0x08015f88      0x14c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08015f88                __ieee754_atan2f
+ .text.atanf    0x080160d4      0x1a4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
+                0x080160d4                atanf
  .text.arm_mat_trans_f32
-                0x08016060       0xbc Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
-                0x08016060                arm_mat_trans_f32
+                0x08016278       0xbc Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+                0x08016278                arm_mat_trans_f32
  .text.arm_mat_sub_f32
-                0x0801611c       0xd4 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
-                0x0801611c                arm_mat_sub_f32
+                0x08016334       0xd4 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+                0x08016334                arm_mat_sub_f32
  .text.arm_mat_mult_f32
-                0x080161f0      0x148 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
-                0x080161f0                arm_mat_mult_f32
+                0x08016408      0x148 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+                0x08016408                arm_mat_mult_f32
  .text.arm_mat_inverse_f32
-                0x08016338      0x1fc Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
-                0x08016338                arm_mat_inverse_f32
+                0x08016550      0x1fc Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+                0x08016550                arm_mat_inverse_f32
  .text.arm_mat_init_f32
-                0x08016534        0x8 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
-                0x08016534                arm_mat_init_f32
+                0x0801674c        0x8 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+                0x0801674c                arm_mat_init_f32
  .text.arm_mat_add_f32
-                0x0801653c       0xd4 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
-                0x0801653c                arm_mat_add_f32
+                0x08016754       0xd4 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+                0x08016754                arm_mat_add_f32
  .text.arm_sin_f32
-                0x08016610       0x8c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
-                0x08016610                arm_sin_f32
+                0x08016828       0x8c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+                0x08016828                arm_sin_f32
  .text.arm_cos_f32
-                0x0801669c       0x94 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
-                0x0801669c                arm_cos_f32
+                0x080168b4       0x94 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+                0x080168b4                arm_cos_f32
  .text.__udivmoddi4
-                0x08016730      0x2bc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
-                0x08016730                __udivmoddi4
+                0x08016948      0x2bc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                0x08016948                __udivmoddi4
  *(.glue_7)
- .glue_7        0x080169ec        0x0 linker stubs
+ .glue_7        0x08016c04        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x080169ec        0x0 linker stubs
+ .glue_7t       0x08016c04        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x080169ec        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .eh_frame      0x08016c04        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
  *(.init)
- .init          0x080169ec        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crti.o
-                0x080169ec                _init
- .init          0x080169f0        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
+ .init          0x08016c04        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crti.o
+                0x08016c04                _init
+ .init          0x08016c08        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
  *(.fini)
- .fini          0x080169f8        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crti.o
-                0x080169f8                _fini
- .fini          0x080169fc        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
-                0x08016a04                        . = ALIGN (0x4)
-                0x08016a04                        _etext = .
+ .fini          0x08016c10        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crti.o
+                0x08016c10                _fini
+ .fini          0x08016c14        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
+                0x08016c1c                        . = ALIGN (0x4)
+                0x08016c1c                        _etext = .
 
-.vfp11_veneer   0x08016a04        0x0
- .vfp11_veneer  0x08016a04        0x0 linker stubs
+.vfp11_veneer   0x08016c1c        0x0
+ .vfp11_veneer  0x08016c1c        0x0 linker stubs
 
-.v4_bx          0x08016a04        0x0
- .v4_bx         0x08016a04        0x0 linker stubs
+.v4_bx          0x08016c1c        0x0
+ .v4_bx         0x08016c1c        0x0 linker stubs
 
-.iplt           0x08016a04        0x0
- .iplt          0x08016a04        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+.iplt           0x08016c1c        0x0
+ .iplt          0x08016c1c        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.rodata         0x08016a08      0xd6c
-                0x08016a08                        . = ALIGN (0x4)
+.rodata         0x08016c20      0xd74
+                0x08016c20                        . = ALIGN (0x4)
  *(.rodata)
- .rodata        0x08016a08       0x1c build/freertos.o
- .rodata        0x08016a24       0x4c build/stm32h7xx_hal_fdcan.o
- .rodata        0x08016a70       0x70 build/robot.o
+ .rodata        0x08016c20       0x1c build/freertos.o
+ .rodata        0x08016c3c       0x4c build/stm32h7xx_hal_fdcan.o
+ .rodata        0x08016c88       0x70 build/robot.o
  *(.rodata*)
  .rodata.str1.4
-                0x08016ae0       0xd4 build/freertos.o
+                0x08016cf8       0xd4 build/freertos.o
                                   0xc (size before relaxing)
  .rodata.USBD_HS_ProductStrDescriptor.str1.4
-                0x08016bb4       0x16 build/usbd_desc.o
+                0x08016dcc       0x16 build/usbd_desc.o
  .rodata.USBD_HS_ManufacturerStrDescriptor.str1.4
-                0x08016bb4       0x13 build/usbd_desc.o
+                0x08016dcc       0x13 build/usbd_desc.o
  .rodata.USBD_HS_ConfigStrDescriptor.str1.4
-                0x08016bb4        0xb build/usbd_desc.o
+                0x08016dcc        0xb build/usbd_desc.o
  .rodata.USBD_HS_InterfaceStrDescriptor.str1.4
-                0x08016bb4        0xe build/usbd_desc.o
+                0x08016dcc        0xe build/usbd_desc.o
  .rodata.flagBitshiftOffset.0
-                0x08016bb4        0x8 build/stm32h7xx_hal_dma.o
+                0x08016dcc        0x8 build/stm32h7xx_hal_dma.o
  .rodata.DLCtoBytes
-                0x08016bbc       0x10 build/stm32h7xx_hal_fdcan.o
+                0x08016dd4       0x10 build/stm32h7xx_hal_fdcan.o
  .rodata.UARTPrescTable
-                0x08016bcc       0x18 build/stm32h7xx_hal_uart.o
-                0x08016bcc                UARTPrescTable
+                0x08016de4       0x18 build/stm32h7xx_hal_uart.o
+                0x08016de4                UARTPrescTable
  .rodata.denominator.0
-                0x08016be4        0x8 build/stm32h7xx_hal_uart_ex.o
+                0x08016dfc        0x8 build/stm32h7xx_hal_uart_ex.o
  .rodata.numerator.1
-                0x08016bec        0x8 build/stm32h7xx_hal_uart_ex.o
+                0x08016e04        0x8 build/stm32h7xx_hal_uart_ex.o
  .rodata.D1CorePrescTable
-                0x08016bf4       0x10 build/system_stm32h7xx.o
-                0x08016bf4                D1CorePrescTable
+                0x08016e0c       0x10 build/system_stm32h7xx.o
+                0x08016e0c                D1CorePrescTable
  .rodata.vTaskStartScheduler.str1.4
-                0x08016c04        0x5 build/tasks.o
+                0x08016e1c        0x5 build/tasks.o
  .rodata.prvCheckForValidListAndQueue.str1.4
-                0x08016c04        0x5 build/timers.o
+                0x08016e1c        0x5 build/timers.o
  .rodata.xTimerCreateTimerTask.str1.4
-                0x08016c04        0x8 build/timers.o
+                0x08016e1c        0x8 build/timers.o
  .rodata._DoInit.str1.4
-                0x08016c04        0x9 build/SEGGER_RTT.o
+                0x08016e1c        0x9 build/SEGGER_RTT.o
  .rodata._aInitStr.0
-                0x08016c04       0x11 build/SEGGER_RTT.o
- *fill*         0x08016c15        0x3 
+                0x08016e1c       0x11 build/SEGGER_RTT.o
+ *fill*         0x08016e2d        0x3 
  .rodata.IMU_QuaternionEKF_F
-                0x08016c18       0x90 build/QuaternionEKF.o
-                0x08016c18                IMU_QuaternionEKF_F
+                0x08016e30       0x90 build/QuaternionEKF.o
+                0x08016e30                IMU_QuaternionEKF_F
  .rodata.sht75_crc_table
-                0x08016ca8      0x100 build/crc8.o
+                0x08016ec0      0x100 build/crc8.o
  .rodata.BMI088_Gyro_Init_Table
-                0x08016da8       0x12 build/BMI088driver.o
- *fill*         0x08016dba        0x2 
+                0x08016fc0       0x12 build/BMI088driver.o
+ *fill*         0x08016fd2        0x2 
  .rodata.BMI088_Accel_Init_Table
-                0x08016dbc       0x12 build/BMI088driver.o
- *fill*         0x08016dce        0x2 
- .rodata.zb     0x08016dd0        0xc build/ins_task.o
-                0x08016dd0                zb
- .rodata.yb     0x08016ddc        0xc build/ins_task.o
-                0x08016ddc                yb
- .rodata.xb     0x08016de8        0xc build/ins_task.o
-                0x08016de8                xb
+                0x08016fd4       0x12 build/BMI088driver.o
+ *fill*         0x08016fe6        0x2 
+ .rodata.zb     0x08016fe8        0xc build/ins_task.o
+                0x08016fe8                zb
+ .rodata.yb     0x08016ff4        0xc build/ins_task.o
+                0x08016ff4                yb
+ .rodata.xb     0x08017000        0xc build/ins_task.o
+                0x08017000                xb
  .rodata.GimbalInit.str1.4
-                0x08016df4       0x17 build/gimbal.o
+                0x0801700c       0x17 build/gimbal.o
  .rodata.ShootInit.str1.4
-                0x08016df4       0x16 build/shoot.o
+                0x0801700c       0x16 build/shoot.o
  .rodata.RobotCMDInit.str1.4
-                0x08016df4       0x2f build/robot_cmd.o
+                0x0801700c       0x2f build/robot_cmd.o
  .rodata.str1.4
-                0x08016df4       0x2c build/robot.o
+                0x0801700c       0x2c build/robot.o
  .rodata.acosf.str1.4
-                0x08016df4        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
+                0x0801700c        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
  .rodata.asinf.str1.4
-                0x08016df4        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
+                0x0801700c        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
  .rodata.__inv_pio4
-                0x08016df4       0x60 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
-                0x08016df4                __inv_pio4
- *fill*         0x08016e54        0x4 
+                0x0801700c       0x60 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
+                0x0801700c                __inv_pio4
+ *fill*         0x0801706c        0x4 
  .rodata.__sincosf_table
-                0x08016e58       0xe0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
-                0x08016e58                __sincosf_table
+                0x08017070       0xe0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
+                0x08017070                __sincosf_table
+ .rodata.Zero   0x08017150        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
  .rodata.CSWTCH.9
-                0x08016f38        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08017158        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
  .rodata.CSWTCH.8
-                0x08016f44        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08017164        0xc /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
  .rodata.atanlo
-                0x08016f50       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
+                0x08017170       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
  .rodata.atanhi
-                0x08016f60       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
+                0x08017180       0x10 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
  .rodata.sinTable_f32
-                0x08016f70      0x804 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
-                0x08016f70                sinTable_f32
-                0x08017774                        . = ALIGN (0x4)
+                0x08017190      0x804 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+                0x08017190                sinTable_f32
+                0x08017994                        . = ALIGN (0x4)
 
 .ARM.extab
  *(.ARM.extab* .gnu.linkonce.armextab.*)
 
-.ARM            0x08017774        0x8
-                0x08017774                        __exidx_start = .
+.ARM            0x08017994        0x8
+                0x08017994                        __exidx_start = .
  *(.ARM.exidx*)
- .ARM.exidx     0x08017774        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+ .ARM.exidx     0x08017994        0x8 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
  .ARM.exidx.text.__udivmoddi4
-                0x0801777c        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                0x0801799c        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
                                   0x8 (size before relaxing)
-                0x0801777c                        __exidx_end = .
+                0x0801799c                        __exidx_end = .
 
-.rel.dyn        0x0801777c        0x0
- .rel.iplt      0x0801777c        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+.rel.dyn        0x0801799c        0x0
+ .rel.iplt      0x0801799c        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
 
-.preinit_array  0x0801777c        0x0
-                0x0801777c                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x0801799c        0x0
+                0x0801799c                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x0801777c                        PROVIDE (__preinit_array_end = .)
+                0x0801799c                        PROVIDE (__preinit_array_end = .)
 
-.init_array     0x0801777c        0x4
-                0x0801777c                        PROVIDE (__init_array_start = .)
+.init_array     0x0801799c        0x4
+                0x0801799c                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x0801777c        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
-                0x08017780                        PROVIDE (__init_array_end = .)
+ .init_array    0x0801799c        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+                0x080179a0                        PROVIDE (__init_array_end = .)
 
-.fini_array     0x08017780        0x4
+.fini_array     0x080179a0        0x4
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x08017780        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
+ .fini_array    0x080179a0        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08017784                        _sidata = LOADADDR (.data)
+                0x080179a4                        _sidata = LOADADDR (.data)
 
-.data           0x24000000      0x4d8 load address 0x08017784
+.data           0x24000000      0x4d8 load address 0x080179a4
                 0x24000000                        . = ALIGN (0x4)
                 0x24000000                        _sdata = .
  *(.data)
@@ -6286,17 +6345,17 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
                 0x240004d8                        _edata = .
 
 .tm_clone_table
-                0x240004d8        0x0 load address 0x08017c5c
+                0x240004d8        0x0 load address 0x08017e7c
  .tm_clone_table
                 0x240004d8        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
  .tm_clone_table
                 0x240004d8        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtend.o
 
-.igot.plt       0x240004d8        0x0 load address 0x08017c5c
+.igot.plt       0x240004d8        0x0 load address 0x08017e7c
  .igot.plt      0x240004d8        0x0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtbegin.o
                 0x240004d8                        . = ALIGN (0x4)
 
-.bss            0x240004d8     0xac8c load address 0x08017c5c
+.bss            0x240004d8     0xac9c load address 0x08017e7c
                 0x240004d8                        _sbss = .
                 0x240004d8                        __bss_start__ = _sbss
  *(.bss)
@@ -6697,168 +6756,173 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
                 0x2400aba8       0x30 build/dji_motor.o
  .bss.idx       0x2400abd8        0x1 build/dji_motor.o
  *fill*         0x2400abd9        0x3 
+ .bss.mt_motor_instance
+                0x2400abdc       0x10 build/mt_motor.o
+                0x2400abdc                mt_motor_instance
+ .bss.idx       0x2400abec        0x1 build/mt_motor.o
+ *fill*         0x2400abed        0x3 
  .bss.rc_daemon_instance
-                0x2400abdc        0x4 build/remote_control.o
+                0x2400abf0        0x4 build/remote_control.o
  .bss.rc_usart_instance
-                0x2400abe0        0x4 build/remote_control.o
+                0x2400abf4        0x4 build/remote_control.o
  .bss.rc_init_flag
-                0x2400abe4        0x1 build/remote_control.o
- *fill*         0x2400abe5        0x3 
- .bss.rc_ctrl   0x2400abe8       0x90 build/remote_control.o
+                0x2400abf8        0x1 build/remote_control.o
+ *fill*         0x2400abf9        0x3 
+ .bss.rc_ctrl   0x2400abfc       0x90 build/remote_control.o
  .bss.send_len.0
-                0x2400ac78        0x1 build/can_comm.o
- .bss.crc8.1    0x2400ac79        0x1 build/can_comm.o
- *fill*         0x2400ac7a        0x2 
- .bss.iter.0    0x2400ac7c        0x4 build/message_center.o
- .bss.idx       0x2400ac80        0x1 build/daemon.o
- *fill*         0x2400ac81        0x3 
+                0x2400ac8c        0x1 build/can_comm.o
+ .bss.crc8.1    0x2400ac8d        0x1 build/can_comm.o
+ *fill*         0x2400ac8e        0x2 
+ .bss.iter.0    0x2400ac90        0x4 build/message_center.o
+ .bss.idx       0x2400ac94        0x1 build/daemon.o
+ *fill*         0x2400ac95        0x3 
  .bss.daemon_instances
-                0x2400ac84      0x100 build/daemon.o
+                0x2400ac98      0x100 build/daemon.o
  .bss.buzzer_list
-                0x2400ad84       0x14 build/buzzer.o
- .bss.buzzer    0x2400ad98        0x4 build/buzzer.o
+                0x2400ad98       0x14 build/buzzer.o
+ .bss.buzzer    0x2400adac        0x4 build/buzzer.o
  .bss.gimbal_cmd_recv
-                0x2400ad9c        0xd build/gimbal.o
- *fill*         0x2400ada9        0x3 
+                0x2400adb0        0xd build/gimbal.o
+ *fill*         0x2400adbd        0x3 
  .bss.gimbal_feedback_data
-                0x2400adac       0x2a build/gimbal.o
- *fill*         0x2400add6        0x2 
+                0x2400adc0       0x2a build/gimbal.o
+ *fill*         0x2400adea        0x2 
  .bss.gimbal_sub
-                0x2400add8        0x4 build/gimbal.o
+                0x2400adec        0x4 build/gimbal.o
  .bss.gimbal_pub
-                0x2400addc        0x4 build/gimbal.o
+                0x2400adf0        0x4 build/gimbal.o
  .bss.pitch_motor
-                0x2400ade0        0x4 build/gimbal.o
+                0x2400adf4        0x4 build/gimbal.o
  .bss.yaw_motor
-                0x2400ade4        0x4 build/gimbal.o
+                0x2400adf8        0x4 build/gimbal.o
  .bss.gimba_IMU_data
-                0x2400ade8        0x4 build/gimbal.o
+                0x2400adfc        0x4 build/gimbal.o
  .bss.loader_block_start_time
-                0x2400adec        0x4 build/shoot.o
-                0x2400adec                loader_block_start_time
+                0x2400ae00        0x4 build/shoot.o
+                0x2400ae00                loader_block_start_time
  .bss.loader_block_flag
-                0x2400adf0        0x1 build/shoot.o
-                0x2400adf0                loader_block_flag
- *fill*         0x2400adf1        0x1 
+                0x2400ae04        0x1 build/shoot.o
+                0x2400ae04                loader_block_flag
+ *fill*         0x2400ae05        0x1 
  .bss.loader_block_cnt
-                0x2400adf2        0x2 build/shoot.o
-                0x2400adf2                loader_block_cnt
+                0x2400ae06        0x2 build/shoot.o
+                0x2400ae06                loader_block_cnt
  .bss.dead_time
-                0x2400adf4        0x4 build/shoot.o
+                0x2400ae08        0x4 build/shoot.o
  .bss.hibernate_time
-                0x2400adf8        0x4 build/shoot.o
- .bss.shoot_feedback_data
-                0x2400adfc        0x0 build/shoot.o
- .bss.shoot_sub
-                0x2400adfc        0x4 build/shoot.o
- .bss.shoot_cmd_recv
-                0x2400ae00        0xa build/shoot.o
- *fill*         0x2400ae0a        0x2 
- .bss.shoot_pub
                 0x2400ae0c        0x4 build/shoot.o
- .bss.loader    0x2400ae10        0x4 build/shoot.o
+ .bss.shoot_feedback_data
+                0x2400ae10        0x0 build/shoot.o
+ .bss.shoot_sub
+                0x2400ae10        0x4 build/shoot.o
+ .bss.shoot_cmd_recv
+                0x2400ae14        0xa build/shoot.o
+ *fill*         0x2400ae1e        0x2 
+ .bss.shoot_pub
+                0x2400ae20        0x4 build/shoot.o
+ .bss.loader    0x2400ae24        0x4 build/shoot.o
  .bss.friction_r
-                0x2400ae14        0x4 build/shoot.o
+                0x2400ae28        0x4 build/shoot.o
  .bss.friction_l
-                0x2400ae18        0x4 build/shoot.o
- .bss.angle.0   0x2400ae1c        0x4 build/robot_cmd.o
+                0x2400ae2c        0x4 build/shoot.o
+ .bss.angle.0   0x2400ae30        0x4 build/robot_cmd.o
  .bss.robot_state
-                0x2400ae20        0x1 build/robot_cmd.o
- *fill*         0x2400ae21        0x3 
+                0x2400ae34        0x1 build/robot_cmd.o
+ *fill*         0x2400ae35        0x3 
  .bss.shoot_fetch_data
-                0x2400ae24        0x0 build/robot_cmd.o
+                0x2400ae38        0x0 build/robot_cmd.o
  .bss.shoot_cmd_send
-                0x2400ae24        0xa build/robot_cmd.o
- *fill*         0x2400ae2e        0x2 
+                0x2400ae38        0xa build/robot_cmd.o
+ *fill*         0x2400ae42        0x2 
  .bss.shoot_feed_sub
-                0x2400ae30        0x4 build/robot_cmd.o
+                0x2400ae44        0x4 build/robot_cmd.o
  .bss.shoot_cmd_pub
-                0x2400ae34        0x4 build/robot_cmd.o
+                0x2400ae48        0x4 build/robot_cmd.o
  .bss.gimbal_fetch_data
-                0x2400ae38       0x2a build/robot_cmd.o
- *fill*         0x2400ae62        0x2 
+                0x2400ae4c       0x2a build/robot_cmd.o
+ *fill*         0x2400ae76        0x2 
  .bss.gimbal_cmd_send
-                0x2400ae64        0xd build/robot_cmd.o
- *fill*         0x2400ae71        0x3 
+                0x2400ae78        0xd build/robot_cmd.o
+ *fill*         0x2400ae85        0x3 
  .bss.gimbal_feed_sub
-                0x2400ae74        0x4 build/robot_cmd.o
+                0x2400ae88        0x4 build/robot_cmd.o
  .bss.gimbal_cmd_pub
-                0x2400ae78        0x4 build/robot_cmd.o
+                0x2400ae8c        0x4 build/robot_cmd.o
  .bss.vision_recv_data
-                0x2400ae7c        0x4 build/robot_cmd.o
- .bss.rc_data   0x2400ae80        0x4 build/robot_cmd.o
+                0x2400ae90        0x4 build/robot_cmd.o
+ .bss.rc_data   0x2400ae94        0x4 build/robot_cmd.o
  .bss.chassis_fetch_data
-                0x2400ae84        0x8 build/robot_cmd.o
+                0x2400ae98        0x8 build/robot_cmd.o
  .bss.chassis_cmd_send
-                0x2400ae8c       0x15 build/robot_cmd.o
- *fill*         0x2400aea1        0x3 
+                0x2400aea0       0x11 build/robot_cmd.o
+ *fill*         0x2400aeb1        0x3 
  .bss.cmd_can_comm
-                0x2400aea4        0x4 build/robot_cmd.o
+                0x2400aeb4        0x4 build/robot_cmd.o
  .bss.robot_dt.0
-                0x2400aea8        0x4 build/robot.o
- .bss.robot_start.1
-                0x2400aeac        0x4 build/robot.o
- .bss.daemon_dt.2
-                0x2400aeb0        0x4 build/robot.o
- .bss.daemon_start.3
-                0x2400aeb4        0x4 build/robot.o
- .bss.motor_dt.4
                 0x2400aeb8        0x4 build/robot.o
- .bss.motor_start.5
+ .bss.robot_start.1
                 0x2400aebc        0x4 build/robot.o
- .bss.ins_dt.6  0x2400aec0        0x4 build/robot.o
- .bss.ins_start.7
+ .bss.daemon_dt.2
+                0x2400aec0        0x4 build/robot.o
+ .bss.daemon_start.3
                 0x2400aec4        0x4 build/robot.o
- .bss.daemonTaskHandle
+ .bss.motor_dt.4
                 0x2400aec8        0x4 build/robot.o
-                0x2400aec8                daemonTaskHandle
- .bss.motorTaskHandle
+ .bss.motor_start.5
                 0x2400aecc        0x4 build/robot.o
-                0x2400aecc                motorTaskHandle
- .bss.robotTaskHandle
-                0x2400aed0        0x4 build/robot.o
-                0x2400aed0                robotTaskHandle
- .bss.insTaskHandle
+ .bss.ins_dt.6  0x2400aed0        0x4 build/robot.o
+ .bss.ins_start.7
                 0x2400aed4        0x4 build/robot.o
-                0x2400aed4                insTaskHandle
+ .bss.daemonTaskHandle
+                0x2400aed8        0x4 build/robot.o
+                0x2400aed8                daemonTaskHandle
+ .bss.motorTaskHandle
+                0x2400aedc        0x4 build/robot.o
+                0x2400aedc                motorTaskHandle
+ .bss.robotTaskHandle
+                0x2400aee0        0x4 build/robot.o
+                0x2400aee0                robotTaskHandle
+ .bss.insTaskHandle
+                0x2400aee4        0x4 build/robot.o
+                0x2400aee4                insTaskHandle
  .bss.hdma_i2c2_tx
-                0x2400aed8       0x78 build/i2c.o
-                0x2400aed8                hdma_i2c2_tx
+                0x2400aee8       0x78 build/i2c.o
+                0x2400aee8                hdma_i2c2_tx
  .bss.hdma_i2c2_rx
-                0x2400af50       0x78 build/i2c.o
-                0x2400af50                hdma_i2c2_rx
- .bss.hi2c2     0x2400afc8       0x54 build/i2c.o
-                0x2400afc8                hi2c2
+                0x2400af60       0x78 build/i2c.o
+                0x2400af60                hdma_i2c2_rx
+ .bss.hi2c2     0x2400afd8       0x54 build/i2c.o
+                0x2400afd8                hi2c2
  .bss.__malloc_sbrk_start
-                0x2400b01c        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x2400b01c                __malloc_sbrk_start
+                0x2400b02c        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x2400b02c                __malloc_sbrk_start
  .bss.__malloc_free_list
-                0x2400b020        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
-                0x2400b020                __malloc_free_list
- .bss.__sf      0x2400b024      0x138 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
-                0x2400b024                __sf
+                0x2400b030        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x2400b030                __malloc_free_list
+ .bss.__sf      0x2400b034      0x138 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
+                0x2400b034                __sf
  .bss.__lock___malloc_recursive_mutex
-                0x2400b15c        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
-                0x2400b15c                __lock___malloc_recursive_mutex
- *fill*         0x2400b15d        0x3 
- .bss.errno     0x2400b160        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
-                0x2400b160                errno
+                0x2400b16c        0x1 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x2400b16c                __lock___malloc_recursive_mutex
+ *fill*         0x2400b16d        0x3 
+ .bss.errno     0x2400b170        0x4 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+                0x2400b170                errno
  *(COMMON)
-                0x2400b164                        . = ALIGN (0x4)
-                0x2400b164                        _ebss = .
-                0x2400b164                        __bss_end__ = _ebss
+                0x2400b174                        . = ALIGN (0x4)
+                0x2400b174                        _ebss = .
+                0x2400b174                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x2400b164     0xa004 load address 0x08017c5c
-                0x2400b168                        . = ALIGN (0x8)
- *fill*         0x2400b164        0x4 
+                0x2400b174     0xa004 load address 0x08017e7c
+                0x2400b178                        . = ALIGN (0x8)
+ *fill*         0x2400b174        0x4 
                 [!provide]                        PROVIDE (end = .)
-                0x2400b168                        PROVIDE (_end = .)
-                0x24010168                        . = (. + _Min_Heap_Size)
- *fill*         0x2400b168     0x5000 
-                0x24015168                        . = (. + _Min_Stack_Size)
- *fill*         0x24010168     0x5000 
-                0x24015168                        . = ALIGN (0x8)
+                0x2400b178                        PROVIDE (_end = .)
+                0x24010178                        . = (. + _Min_Heap_Size)
+ *fill*         0x2400b178     0x5000 
+                0x24015178                        . = (. + _Min_Stack_Size)
+ *fill*         0x24010178     0x5000 
+                0x24015178                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a(*)
@@ -7011,126 +7075,132 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .ARM.attributes
                 0x00000d9a       0x32 build/dji_motor.o
  .ARM.attributes
-                0x00000dcc       0x32 build/motor_task.o
+                0x00000dcc       0x32 build/mt_motor.o
  .ARM.attributes
-                0x00000dfe       0x32 build/remote_control.o
+                0x00000dfe       0x32 build/motor_task.o
  .ARM.attributes
-                0x00000e30       0x32 build/can_comm.o
+                0x00000e30       0x32 build/remote_control.o
  .ARM.attributes
-                0x00000e62       0x32 build/message_center.o
+                0x00000e62       0x32 build/can_comm.o
  .ARM.attributes
-                0x00000e94       0x32 build/daemon.o
+                0x00000e94       0x32 build/message_center.o
  .ARM.attributes
-                0x00000ec6       0x32 build/buzzer.o
+                0x00000ec6       0x32 build/daemon.o
  .ARM.attributes
-                0x00000ef8       0x32 build/gimbal.o
+                0x00000ef8       0x32 build/buzzer.o
  .ARM.attributes
-                0x00000f2a       0x32 build/shoot.o
+                0x00000f2a       0x32 build/gimbal.o
  .ARM.attributes
-                0x00000f5c       0x32 build/robot_cmd.o
+                0x00000f5c       0x32 build/shoot.o
  .ARM.attributes
-                0x00000f8e       0x32 build/robot.o
+                0x00000f8e       0x32 build/robot_cmd.o
  .ARM.attributes
-                0x00000fc0       0x32 build/i2c.o
+                0x00000fc0       0x32 build/robot.o
  .ARM.attributes
-                0x00000ff2       0x21 build/startup_stm32h723xx.o
+                0x00000ff2       0x32 build/i2c.o
  .ARM.attributes
-                0x00001013       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
+                0x00001024       0x21 build/startup_stm32h723xx.o
  .ARM.attributes
-                0x00001045       0x1e /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+                0x00001045       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
  .ARM.attributes
-                0x00001063       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
+                0x00001077       0x1e /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
  .ARM.attributes
-                0x00001095       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
+                0x00001095       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
  .ARM.attributes
-                0x000010c7       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x000010c7       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-impure.o)
  .ARM.attributes
-                0x000010f9       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
+                0x000010f9       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
  .ARM.attributes
-                0x0000112b       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+                0x0000112b       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
  .ARM.attributes
-                0x0000115d       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
+                0x0000115d       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
  .ARM.attributes
-                0x0000118f       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
+                0x0000118f       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
  .ARM.attributes
-                0x000011c1       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+                0x000011c1       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
  .ARM.attributes
-                0x000011f3       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+                0x000011f3       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
  .ARM.attributes
-                0x00001225       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
+                0x00001225       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
  .ARM.attributes
-                0x00001257       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+                0x00001257       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
  .ARM.attributes
-                0x00001289       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+                0x00001289       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
  .ARM.attributes
-                0x000012bb       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+                0x000012bb       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
  .ARM.attributes
-                0x000012ed       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
+                0x000012ed       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
  .ARM.attributes
-                0x0000131f       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
+                0x0000131f       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
  .ARM.attributes
-                0x00001351       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
+                0x00001351       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
  .ARM.attributes
-                0x00001383       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
+                0x00001383       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
  .ARM.attributes
-                0x000013b5       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
+                0x000013b5       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
  .ARM.attributes
-                0x000013e7       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x000013e7       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
  .ARM.attributes
-                0x00001419       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
+                0x00001419       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
  .ARM.attributes
-                0x0000144b       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
+                0x0000144b       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
  .ARM.attributes
-                0x0000147d       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
+                0x0000147d       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
  .ARM.attributes
-                0x000014af       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+                0x000014af       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
  .ARM.attributes
-                0x000014e1       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
+                0x000014e1       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sincosf_data.o)
  .ARM.attributes
-                0x00001513       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
+                0x00001513       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
  .ARM.attributes
-                0x00001545       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
+                0x00001545       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
  .ARM.attributes
-                0x00001577       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
+                0x00001577       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
  .ARM.attributes
-                0x000015a9       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
+                0x000015a9       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
  .ARM.attributes
-                0x000015db       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+                0x000015db       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
  .ARM.attributes
-                0x0000160d       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+                0x0000160d       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
  .ARM.attributes
-                0x0000163f       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+                0x0000163f       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
  .ARM.attributes
-                0x00001671       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+                0x00001671       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
  .ARM.attributes
-                0x000016a3       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+                0x000016a3       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
  .ARM.attributes
-                0x000016d5       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+                0x000016d5       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
  .ARM.attributes
-                0x00001707       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+                0x00001707       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
  .ARM.attributes
-                0x00001739       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+                0x00001739       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
  .ARM.attributes
-                0x0000176b       0x37 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+                0x0000176b       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
  .ARM.attributes
-                0x000017a2       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_arm_addsubdf3.o)
+                0x0000179d       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
  .ARM.attributes
-                0x000017c2       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+                0x000017cf       0x32 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
  .ARM.attributes
-                0x000017e2       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                0x00001801       0x37 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
  .ARM.attributes
-                0x00001814       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+                0x00001838       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_arm_addsubdf3.o)
  .ARM.attributes
-                0x00001834       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtend.o
+                0x00001858       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
  .ARM.attributes
-                0x00001866       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
+                0x00001878       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x000018aa       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x000018ca       0x32 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtend.o
+ .ARM.attributes
+                0x000018fc       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/crtn.o
 OUTPUT(build/Balance_gimbal_H7.elf elf32-littlearm)
 LOAD linker stubs
 LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc.a
 LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a
 LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a
 
-.debug_info     0x00000000    0x7e876
+.debug_info     0x00000000    0x7fcd2
  .debug_info    0x00000000     0x1055 build/main.o
  .debug_info    0x00001055      0x8f3 build/gpio.o
  .debug_info    0x00001948      0x61d build/freertos.o
@@ -7199,30 +7269,31 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_info    0x00062be9     0x271f build/ins_task.o
  .debug_info    0x00065308      0xf94 build/master_process.o
  .debug_info    0x0006629c      0x5d0 build/seasky_protocol.o
- .debug_info    0x0006686c     0x1b6e build/dji_motor.o
- .debug_info    0x000683da       0xbc build/motor_task.o
- .debug_info    0x00068496      0xfe1 build/remote_control.o
- .debug_info    0x00069477     0x1266 build/can_comm.o
- .debug_info    0x0006a6dd      0x5b8 build/message_center.o
- .debug_info    0x0006ac95      0x30a build/daemon.o
- .debug_info    0x0006af9f      0xd54 build/buzzer.o
- .debug_info    0x0006bcf3     0x2af6 build/gimbal.o
- .debug_info    0x0006e7e9     0x1bfd build/shoot.o
- .debug_info    0x000703e6     0x322f build/robot_cmd.o
- .debug_info    0x00073615      0x9cb build/robot.o
- .debug_info    0x00073fe0     0x186c build/i2c.o
- .debug_info    0x0007584c       0x30 build/startup_stm32h723xx.o
- .debug_info    0x0007587c      0xc1e Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_info    0x0007649a      0xbf9 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_info    0x00077093      0xcb5 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_info    0x00077d48      0xd81 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_info    0x00078ac9      0xb0c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_info    0x000795d5      0xbf9 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_info    0x0007a1ce     0x1612 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_info    0x0007b7e0     0x1612 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
- .debug_info    0x0007cdf2     0x1a84 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+ .debug_info    0x0006686c     0x1b74 build/dji_motor.o
+ .debug_info    0x000683e0     0x2344 build/mt_motor.o
+ .debug_info    0x0006a724       0xbc build/motor_task.o
+ .debug_info    0x0006a7e0      0xfe1 build/remote_control.o
+ .debug_info    0x0006b7c1     0x1266 build/can_comm.o
+ .debug_info    0x0006ca27      0x5b8 build/message_center.o
+ .debug_info    0x0006cfdf      0x30a build/daemon.o
+ .debug_info    0x0006d2e9      0xd54 build/buzzer.o
+ .debug_info    0x0006e03d     0x1c30 build/gimbal.o
+ .debug_info    0x0006fc6d     0x1c05 build/shoot.o
+ .debug_info    0x00071872     0x31ff build/robot_cmd.o
+ .debug_info    0x00074a71      0x9cb build/robot.o
+ .debug_info    0x0007543c     0x186c build/i2c.o
+ .debug_info    0x00076ca8       0x30 build/startup_stm32h723xx.o
+ .debug_info    0x00076cd8      0xc1e Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_info    0x000778f6      0xbf9 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_info    0x000784ef      0xcb5 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_info    0x000791a4      0xd81 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_info    0x00079f25      0xb0c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_info    0x0007aa31      0xbf9 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_info    0x0007b62a     0x1612 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_info    0x0007cc3c     0x1612 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_info    0x0007e24e     0x1a84 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
-.debug_abbrev   0x00000000     0xdc41
+.debug_abbrev   0x00000000     0xdf67
  .debug_abbrev  0x00000000      0x2ac build/main.o
  .debug_abbrev  0x000002ac      0x184 build/gpio.o
  .debug_abbrev  0x00000430      0x1e4 build/freertos.o
@@ -7292,29 +7363,30 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_abbrev  0x0000a983      0x28a build/master_process.o
  .debug_abbrev  0x0000ac0d      0x1af build/seasky_protocol.o
  .debug_abbrev  0x0000adbc      0x36b build/dji_motor.o
- .debug_abbrev  0x0000b127       0x67 build/motor_task.o
- .debug_abbrev  0x0000b18e      0x2eb build/remote_control.o
- .debug_abbrev  0x0000b479      0x289 build/can_comm.o
- .debug_abbrev  0x0000b702      0x1ac build/message_center.o
- .debug_abbrev  0x0000b8ae      0x1b6 build/daemon.o
- .debug_abbrev  0x0000ba64      0x264 build/buzzer.o
- .debug_abbrev  0x0000bcc8      0x26d build/gimbal.o
- .debug_abbrev  0x0000bf35      0x293 build/shoot.o
- .debug_abbrev  0x0000c1c8      0x2ee build/robot_cmd.o
- .debug_abbrev  0x0000c4b6      0x245 build/robot.o
- .debug_abbrev  0x0000c6fb      0x262 build/i2c.o
- .debug_abbrev  0x0000c95d       0x1d build/startup_stm32h723xx.o
- .debug_abbrev  0x0000c97a      0x216 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_abbrev  0x0000cb90      0x202 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_abbrev  0x0000cd92      0x225 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_abbrev  0x0000cfb7      0x26c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_abbrev  0x0000d223      0x1e7 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_abbrev  0x0000d40a      0x202 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_abbrev  0x0000d60c      0x22c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_abbrev  0x0000d838      0x22c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
- .debug_abbrev  0x0000da64      0x1dd Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+ .debug_abbrev  0x0000b127      0x3c0 build/mt_motor.o
+ .debug_abbrev  0x0000b4e7       0x67 build/motor_task.o
+ .debug_abbrev  0x0000b54e      0x2eb build/remote_control.o
+ .debug_abbrev  0x0000b839      0x289 build/can_comm.o
+ .debug_abbrev  0x0000bac2      0x1ac build/message_center.o
+ .debug_abbrev  0x0000bc6e      0x1b6 build/daemon.o
+ .debug_abbrev  0x0000be24      0x264 build/buzzer.o
+ .debug_abbrev  0x0000c088      0x216 build/gimbal.o
+ .debug_abbrev  0x0000c29e      0x266 build/shoot.o
+ .debug_abbrev  0x0000c504      0x2d8 build/robot_cmd.o
+ .debug_abbrev  0x0000c7dc      0x245 build/robot.o
+ .debug_abbrev  0x0000ca21      0x262 build/i2c.o
+ .debug_abbrev  0x0000cc83       0x1d build/startup_stm32h723xx.o
+ .debug_abbrev  0x0000cca0      0x216 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_abbrev  0x0000ceb6      0x202 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_abbrev  0x0000d0b8      0x225 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_abbrev  0x0000d2dd      0x26c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_abbrev  0x0000d549      0x1e7 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_abbrev  0x0000d730      0x202 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_abbrev  0x0000d932      0x22c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_abbrev  0x0000db5e      0x22c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_abbrev  0x0000dd8a      0x1dd Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
-.debug_loc      0x00000000    0x47052
+.debug_loc      0x00000000    0x476cc
  .debug_loc     0x00000000       0xd4 build/main.o
  .debug_loc     0x000000d4       0x39 build/gpio.o
  .debug_loc     0x0000010d       0x83 build/freertos.o
@@ -7384,26 +7456,27 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_loc     0x00043b42      0x12c build/master_process.o
  .debug_loc     0x00043c6e      0x54d build/seasky_protocol.o
  .debug_loc     0x000441bb      0x5e2 build/dji_motor.o
- .debug_loc     0x0004479d       0x20 build/motor_task.o
- .debug_loc     0x000447bd      0x2ff build/remote_control.o
- .debug_loc     0x00044abc      0x33a build/can_comm.o
- .debug_loc     0x00044df6      0x354 build/message_center.o
- .debug_loc     0x0004514a       0xfd build/daemon.o
- .debug_loc     0x00045247      0x117 build/buzzer.o
- .debug_loc     0x0004535e       0x71 build/gimbal.o
- .debug_loc     0x000453cf       0xdf build/shoot.o
- .debug_loc     0x000454ae       0x90 build/robot_cmd.o
- .debug_loc     0x0004553e      0x1c5 build/robot.o
- .debug_loc     0x00045703       0xed build/i2c.o
- .debug_loc     0x000457f0      0x2d6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_loc     0x00045ac6      0x2e6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_loc     0x00045dac      0x5ae Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_loc     0x0004635a      0x81e Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_loc     0x00046b78      0x2e6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_loc     0x00046e5e       0xfa Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_loc     0x00046f58       0xfa Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_loc     0x0004479d      0x6b2 build/mt_motor.o
+ .debug_loc     0x00044e4f       0x20 build/motor_task.o
+ .debug_loc     0x00044e6f      0x2ff build/remote_control.o
+ .debug_loc     0x0004516e      0x33a build/can_comm.o
+ .debug_loc     0x000454a8      0x354 build/message_center.o
+ .debug_loc     0x000457fc       0xfd build/daemon.o
+ .debug_loc     0x000458f9      0x117 build/buzzer.o
+ .debug_loc     0x00045a10       0x71 build/gimbal.o
+ .debug_loc     0x00045a81       0xdf build/shoot.o
+ .debug_loc     0x00045b60       0x58 build/robot_cmd.o
+ .debug_loc     0x00045bb8      0x1c5 build/robot.o
+ .debug_loc     0x00045d7d       0xed build/i2c.o
+ .debug_loc     0x00045e6a      0x2d6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_loc     0x00046140      0x2e6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_loc     0x00046426      0x5ae Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_loc     0x000469d4      0x81e Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_loc     0x000471f2      0x2e6 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_loc     0x000474d8       0xfa Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_loc     0x000475d2       0xfa Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
 
-.debug_aranges  0x00000000     0x37e0
+.debug_aranges  0x00000000     0x3868
  .debug_aranges
                 0x00000000       0x38 build/main.o
  .debug_aranges
@@ -7543,49 +7616,51 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_aranges
                 0x00003398       0x68 build/dji_motor.o
  .debug_aranges
-                0x00003400       0x20 build/motor_task.o
+                0x00003400       0x98 build/mt_motor.o
  .debug_aranges
-                0x00003420       0x48 build/remote_control.o
+                0x00003498       0x20 build/motor_task.o
  .debug_aranges
-                0x00003468       0x50 build/can_comm.o
+                0x000034b8       0x48 build/remote_control.o
  .debug_aranges
-                0x000034b8       0x48 build/message_center.o
+                0x00003500       0x50 build/can_comm.o
  .debug_aranges
-                0x00003500       0x38 build/daemon.o
+                0x00003550       0x48 build/message_center.o
  .debug_aranges
-                0x00003538       0x38 build/buzzer.o
+                0x00003598       0x38 build/daemon.o
  .debug_aranges
-                0x00003570       0x28 build/gimbal.o
+                0x000035d0       0x38 build/buzzer.o
  .debug_aranges
-                0x00003598       0x38 build/shoot.o
+                0x00003608       0x28 build/gimbal.o
  .debug_aranges
-                0x000035d0       0x48 build/robot_cmd.o
+                0x00003630       0x30 build/shoot.o
  .debug_aranges
-                0x00003618       0x58 build/robot.o
+                0x00003660       0x40 build/robot_cmd.o
  .debug_aranges
-                0x00003670       0x30 build/i2c.o
+                0x000036a0       0x58 build/robot.o
  .debug_aranges
-                0x000036a0       0x28 build/startup_stm32h723xx.o
+                0x000036f8       0x30 build/i2c.o
  .debug_aranges
-                0x000036c8       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+                0x00003728       0x28 build/startup_stm32h723xx.o
  .debug_aranges
-                0x000036e8       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+                0x00003750       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
  .debug_aranges
-                0x00003708       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+                0x00003770       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
  .debug_aranges
-                0x00003728       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+                0x00003790       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
  .debug_aranges
-                0x00003748       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+                0x000037b0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
  .debug_aranges
-                0x00003768       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+                0x000037d0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
  .debug_aranges
-                0x00003788       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+                0x000037f0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
  .debug_aranges
-                0x000037a8       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+                0x00003810       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
  .debug_aranges
-                0x000037c8       0x18 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+                0x00003830       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_aranges
+                0x00003850       0x18 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
-.debug_ranges   0x00000000     0x3cc0
+.debug_ranges   0x00000000     0x3d38
  .debug_ranges  0x00000000       0x28 build/main.o
  .debug_ranges  0x00000028       0x10 build/gpio.o
  .debug_ranges  0x00000038       0x38 build/freertos.o
@@ -7655,28 +7730,29 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_ranges  0x000038e8       0x38 build/master_process.o
  .debug_ranges  0x00003920       0x40 build/seasky_protocol.o
  .debug_ranges  0x00003960       0x88 build/dji_motor.o
- .debug_ranges  0x000039e8       0x10 build/motor_task.o
- .debug_ranges  0x000039f8       0x50 build/remote_control.o
- .debug_ranges  0x00003a48       0x40 build/can_comm.o
- .debug_ranges  0x00003a88       0x50 build/message_center.o
- .debug_ranges  0x00003ad8       0x28 build/daemon.o
- .debug_ranges  0x00003b00       0x40 build/buzzer.o
- .debug_ranges  0x00003b40       0x18 build/gimbal.o
- .debug_ranges  0x00003b58       0x28 build/shoot.o
- .debug_ranges  0x00003b80       0x38 build/robot_cmd.o
- .debug_ranges  0x00003bb8       0x48 build/robot.o
- .debug_ranges  0x00003c00       0x20 build/i2c.o
- .debug_ranges  0x00003c20       0x20 build/startup_stm32h723xx.o
- .debug_ranges  0x00003c40       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_ranges  0x00003c50       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_ranges  0x00003c60       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_ranges  0x00003c70       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_ranges  0x00003c80       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_ranges  0x00003c90       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_ranges  0x00003ca0       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_ranges  0x00003cb0       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_ranges  0x000039e8       0x88 build/mt_motor.o
+ .debug_ranges  0x00003a70       0x10 build/motor_task.o
+ .debug_ranges  0x00003a80       0x50 build/remote_control.o
+ .debug_ranges  0x00003ad0       0x40 build/can_comm.o
+ .debug_ranges  0x00003b10       0x50 build/message_center.o
+ .debug_ranges  0x00003b60       0x28 build/daemon.o
+ .debug_ranges  0x00003b88       0x40 build/buzzer.o
+ .debug_ranges  0x00003bc8       0x18 build/gimbal.o
+ .debug_ranges  0x00003be0       0x20 build/shoot.o
+ .debug_ranges  0x00003c00       0x30 build/robot_cmd.o
+ .debug_ranges  0x00003c30       0x48 build/robot.o
+ .debug_ranges  0x00003c78       0x20 build/i2c.o
+ .debug_ranges  0x00003c98       0x20 build/startup_stm32h723xx.o
+ .debug_ranges  0x00003cb8       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_ranges  0x00003cc8       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_ranges  0x00003cd8       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_ranges  0x00003ce8       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_ranges  0x00003cf8       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_ranges  0x00003d08       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_ranges  0x00003d18       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_ranges  0x00003d28       0x10 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
 
-.debug_line     0x00000000    0x4528b
+.debug_line     0x00000000    0x45b19
  .debug_line    0x00000000      0x49d build/main.o
  .debug_line    0x0000049d      0x2c8 build/gpio.o
  .debug_line    0x00000765      0x2b0 build/freertos.o
@@ -7746,120 +7822,122 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_line    0x0003f2ca      0x336 build/master_process.o
  .debug_line    0x0003f600      0x4dd build/seasky_protocol.o
  .debug_line    0x0003fadd      0x8be build/dji_motor.o
- .debug_line    0x0004039b       0x79 build/motor_task.o
- .debug_line    0x00040414      0x5d4 build/remote_control.o
- .debug_line    0x000409e8      0x58f build/can_comm.o
- .debug_line    0x00040f77      0x457 build/message_center.o
- .debug_line    0x000413ce      0x316 build/daemon.o
- .debug_line    0x000416e4      0x3ee build/buzzer.o
- .debug_line    0x00041ad2      0x470 build/gimbal.o
- .debug_line    0x00041f42      0x509 build/shoot.o
- .debug_line    0x0004244b      0x7b6 build/robot_cmd.o
- .debug_line    0x00042c01      0x558 build/robot.o
- .debug_line    0x00043159      0x46b build/i2c.o
- .debug_line    0x000435c4       0x73 build/startup_stm32h723xx.o
- .debug_line    0x00043637      0x32a Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_line    0x00043961      0x326 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_line    0x00043c87      0x3ac Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_line    0x00044033      0x4eb Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_line    0x0004451e      0x259 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_line    0x00044777      0x326 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_line    0x00044a9d      0x2d1 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_line    0x00044d6e      0x2da Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
- .debug_line    0x00045048      0x243 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+ .debug_line    0x0004039b      0xa4b build/mt_motor.o
+ .debug_line    0x00040de6       0x79 build/motor_task.o
+ .debug_line    0x00040e5f      0x5d4 build/remote_control.o
+ .debug_line    0x00041433      0x58f build/can_comm.o
+ .debug_line    0x000419c2      0x457 build/message_center.o
+ .debug_line    0x00041e19      0x316 build/daemon.o
+ .debug_line    0x0004212f      0x3ee build/buzzer.o
+ .debug_line    0x0004251d      0x3d7 build/gimbal.o
+ .debug_line    0x000428f4      0x506 build/shoot.o
+ .debug_line    0x00042dfa      0x695 build/robot_cmd.o
+ .debug_line    0x0004348f      0x558 build/robot.o
+ .debug_line    0x000439e7      0x46b build/i2c.o
+ .debug_line    0x00043e52       0x73 build/startup_stm32h723xx.o
+ .debug_line    0x00043ec5      0x32a Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_line    0x000441ef      0x326 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_line    0x00044515      0x3ac Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_line    0x000448c1      0x4eb Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_line    0x00044dac      0x259 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_line    0x00045005      0x326 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_line    0x0004532b      0x2d1 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_line    0x000455fc      0x2da Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_line    0x000458d6      0x243 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
-.debug_str      0x00000000    0x1418a
- .debug_str     0x00000000    0x1418a build/main.o
+.debug_str      0x00000000    0x14414
+ .debug_str     0x00000000    0x14414 build/main.o
                                 0xd45 (size before relaxing)
- .debug_str     0x0001418a      0x49e build/gpio.o
- .debug_str     0x0001418a      0x666 build/freertos.o
- .debug_str     0x0001418a      0xfbb build/adc.o
- .debug_str     0x0001418a      0xbcf build/dma.o
- .debug_str     0x0001418a     0x1583 build/fdcan.o
- .debug_str     0x0001418a      0xe1c build/octospi.o
- .debug_str     0x0001418a      0xe39 build/spi.o
- .debug_str     0x0001418a      0xd96 build/tim.o
- .debug_str     0x0001418a     0x1b30 build/usart.o
- .debug_str     0x0001418a     0x1a5d build/stm32h7xx_it.o
- .debug_str     0x0001418a      0xbca build/stm32h7xx_hal_msp.o
- .debug_str     0x0001418a     0x1397 build/stm32h7xx_hal_timebase_tim.o
- .debug_str     0x0001418a      0x6df build/usb_device.o
- .debug_str     0x0001418a      0x47f build/usbd_desc.o
- .debug_str     0x0001418a      0x78a build/usbd_cdc_if.o
- .debug_str     0x0001418a     0x1df1 build/usbd_conf.o
- .debug_str     0x0001418a      0xe27 build/stm32h7xx_hal_pcd.o
- .debug_str     0x0001418a      0x813 build/stm32h7xx_hal_pcd_ex.o
- .debug_str     0x0001418a      0xd1e build/stm32h7xx_ll_usb.o
- .debug_str     0x0001418a      0x996 build/stm32h7xx_hal_rcc.o
- .debug_str     0x0001418a      0xed8 build/stm32h7xx_hal_rcc_ex.o
- .debug_str     0x0001418a      0x6b1 build/stm32h7xx_hal_gpio.o
- .debug_str     0x0001418a      0x934 build/stm32h7xx_hal_dma.o
- .debug_str     0x0001418a      0x98f build/stm32h7xx_hal_pwr_ex.o
- .debug_str     0x0001418a      0xfe4 build/stm32h7xx_hal_cortex.o
- .debug_str     0x0001418a     0x1577 build/stm32h7xx_hal.o
- .debug_str     0x0001418a     0x1164 build/stm32h7xx_hal_i2c.o
- .debug_str     0x0001418a      0xb32 build/stm32h7xx_hal_i2c_ex.o
- .debug_str     0x0001418a     0x14fb build/stm32h7xx_hal_adc.o
- .debug_str     0x0001418a     0x157e build/stm32h7xx_hal_adc_ex.o
- .debug_str     0x0001418a     0x1d87 build/stm32h7xx_hal_fdcan.o
- .debug_str     0x0001418a      0xe9e build/stm32h7xx_hal_ospi.o
- .debug_str     0x0001418a      0xd81 build/stm32h7xx_hal_spi.o
- .debug_str     0x0001418a     0x1834 build/stm32h7xx_hal_tim.o
- .debug_str     0x0001418a     0x11d0 build/stm32h7xx_hal_tim_ex.o
- .debug_str     0x0001418a     0x148e build/stm32h7xx_hal_uart.o
- .debug_str     0x0001418a      0xb82 build/stm32h7xx_hal_uart_ex.o
- .debug_str     0x0001418a      0x678 build/system_stm32h7xx.o
- .debug_str     0x0001418a      0x2db build/list.o
- .debug_str     0x0001418a      0xc96 build/queue.o
- .debug_str     0x0001418a     0x1323 build/tasks.o
- .debug_str     0x0001418a      0xb71 build/timers.o
- .debug_str     0x0001418a     0x112c build/cmsis_os.o
- .debug_str     0x0001418a      0x4f4 build/heap_4.o
- .debug_str     0x0001418a      0x457 build/port.o
- .debug_str     0x0001418a      0x9ce build/usbd_core.o
- .debug_str     0x0001418a      0x7f9 build/usbd_ctlreq.o
- .debug_str     0x0001418a      0x6ce build/usbd_ioreq.o
- .debug_str     0x0001418a      0xdd9 build/usbd_cdc.o
- .debug_str     0x0001418a      0x6b7 build/SEGGER_RTT.o
- .debug_str     0x0001418a      0x1fe build/sysmem.o
- .debug_str     0x0001418a      0x418 build/bsp_dwt.o
- .debug_str     0x0001418a      0xbc5 build/bsp_pwm.o
- .debug_str     0x0001418a      0xb5d build/bsp_can.o
- .debug_str     0x0001418a      0x9c2 build/bsp_usart.o
- .debug_str     0x0001418a      0x1f5 build/bsp_log.o
- .debug_str     0x0001418a      0x4e4 build/controller.o
- .debug_str     0x0001418a      0x678 build/kalman_filter.o
- .debug_str     0x0001418a      0x8b4 build/QuaternionEKF.o
- .debug_str     0x0001418a      0x1dc build/crc8.o
- .debug_str     0x0001418a      0x202 build/crc16.o
- .debug_str     0x0001418a      0x320 build/user_lib.o
- .debug_str     0x0001418a      0xbde build/BMI088driver.o
- .debug_str     0x0001418a      0x8da build/BMI088Middleware.o
- .debug_str     0x0001418a     0x167f build/ins_task.o
- .debug_str     0x0001418a      0xbc9 build/master_process.o
- .debug_str     0x0001418a      0x344 build/seasky_protocol.o
- .debug_str     0x0001418a     0x1151 build/dji_motor.o
- .debug_str     0x0001418a      0x1a2 build/motor_task.o
- .debug_str     0x0001418a      0xa5b build/remote_control.o
- .debug_str     0x0001418a      0xa3c build/can_comm.o
- .debug_str     0x0001418a      0x2ef build/message_center.o
- .debug_str     0x0001418a      0x28a build/daemon.o
- .debug_str     0x0001418a      0xa0a build/buzzer.o
- .debug_str     0x0001418a     0x1dcc build/gimbal.o
- .debug_str     0x0001418a     0x12d1 build/shoot.o
- .debug_str     0x0001418a     0x2129 build/robot_cmd.o
- .debug_str     0x0001418a      0x713 build/robot.o
- .debug_str     0x0001418a     0x16cb build/i2c.o
- .debug_str     0x0001418a       0x5b build/startup_stm32h723xx.o
- .debug_str     0x0001418a      0x755 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_str     0x0001418a      0x768 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_str     0x0001418a      0x784 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_str     0x0001418a      0x7c8 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_str     0x0001418a      0x693 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_str     0x0001418a      0x768 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_str     0x0001418a      0xd42 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_str     0x0001418a      0xd42 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
- .debug_str     0x0001418a      0xd1d Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
+ .debug_str     0x00014414      0x49e build/gpio.o
+ .debug_str     0x00014414      0x666 build/freertos.o
+ .debug_str     0x00014414      0xfbb build/adc.o
+ .debug_str     0x00014414      0xbcf build/dma.o
+ .debug_str     0x00014414     0x1583 build/fdcan.o
+ .debug_str     0x00014414      0xe1c build/octospi.o
+ .debug_str     0x00014414      0xe39 build/spi.o
+ .debug_str     0x00014414      0xd96 build/tim.o
+ .debug_str     0x00014414     0x1b30 build/usart.o
+ .debug_str     0x00014414     0x1a5d build/stm32h7xx_it.o
+ .debug_str     0x00014414      0xbca build/stm32h7xx_hal_msp.o
+ .debug_str     0x00014414     0x1397 build/stm32h7xx_hal_timebase_tim.o
+ .debug_str     0x00014414      0x6df build/usb_device.o
+ .debug_str     0x00014414      0x47f build/usbd_desc.o
+ .debug_str     0x00014414      0x78a build/usbd_cdc_if.o
+ .debug_str     0x00014414     0x1df1 build/usbd_conf.o
+ .debug_str     0x00014414      0xe27 build/stm32h7xx_hal_pcd.o
+ .debug_str     0x00014414      0x813 build/stm32h7xx_hal_pcd_ex.o
+ .debug_str     0x00014414      0xd1e build/stm32h7xx_ll_usb.o
+ .debug_str     0x00014414      0x996 build/stm32h7xx_hal_rcc.o
+ .debug_str     0x00014414      0xed8 build/stm32h7xx_hal_rcc_ex.o
+ .debug_str     0x00014414      0x6b1 build/stm32h7xx_hal_gpio.o
+ .debug_str     0x00014414      0x934 build/stm32h7xx_hal_dma.o
+ .debug_str     0x00014414      0x98f build/stm32h7xx_hal_pwr_ex.o
+ .debug_str     0x00014414      0xfe4 build/stm32h7xx_hal_cortex.o
+ .debug_str     0x00014414     0x1577 build/stm32h7xx_hal.o
+ .debug_str     0x00014414     0x1164 build/stm32h7xx_hal_i2c.o
+ .debug_str     0x00014414      0xb32 build/stm32h7xx_hal_i2c_ex.o
+ .debug_str     0x00014414     0x14fb build/stm32h7xx_hal_adc.o
+ .debug_str     0x00014414     0x157e build/stm32h7xx_hal_adc_ex.o
+ .debug_str     0x00014414     0x1d87 build/stm32h7xx_hal_fdcan.o
+ .debug_str     0x00014414      0xe9e build/stm32h7xx_hal_ospi.o
+ .debug_str     0x00014414      0xd81 build/stm32h7xx_hal_spi.o
+ .debug_str     0x00014414     0x1834 build/stm32h7xx_hal_tim.o
+ .debug_str     0x00014414     0x11d0 build/stm32h7xx_hal_tim_ex.o
+ .debug_str     0x00014414     0x148e build/stm32h7xx_hal_uart.o
+ .debug_str     0x00014414      0xb82 build/stm32h7xx_hal_uart_ex.o
+ .debug_str     0x00014414      0x678 build/system_stm32h7xx.o
+ .debug_str     0x00014414      0x2db build/list.o
+ .debug_str     0x00014414      0xc96 build/queue.o
+ .debug_str     0x00014414     0x1323 build/tasks.o
+ .debug_str     0x00014414      0xb71 build/timers.o
+ .debug_str     0x00014414     0x112c build/cmsis_os.o
+ .debug_str     0x00014414      0x4f4 build/heap_4.o
+ .debug_str     0x00014414      0x457 build/port.o
+ .debug_str     0x00014414      0x9ce build/usbd_core.o
+ .debug_str     0x00014414      0x7f9 build/usbd_ctlreq.o
+ .debug_str     0x00014414      0x6ce build/usbd_ioreq.o
+ .debug_str     0x00014414      0xdd9 build/usbd_cdc.o
+ .debug_str     0x00014414      0x6b7 build/SEGGER_RTT.o
+ .debug_str     0x00014414      0x1fe build/sysmem.o
+ .debug_str     0x00014414      0x418 build/bsp_dwt.o
+ .debug_str     0x00014414      0xbc5 build/bsp_pwm.o
+ .debug_str     0x00014414      0xb5d build/bsp_can.o
+ .debug_str     0x00014414      0x9c2 build/bsp_usart.o
+ .debug_str     0x00014414      0x1f5 build/bsp_log.o
+ .debug_str     0x00014414      0x4e4 build/controller.o
+ .debug_str     0x00014414      0x678 build/kalman_filter.o
+ .debug_str     0x00014414      0x8b4 build/QuaternionEKF.o
+ .debug_str     0x00014414      0x1dc build/crc8.o
+ .debug_str     0x00014414      0x202 build/crc16.o
+ .debug_str     0x00014414      0x320 build/user_lib.o
+ .debug_str     0x00014414      0xbde build/BMI088driver.o
+ .debug_str     0x00014414      0x8da build/BMI088Middleware.o
+ .debug_str     0x00014414     0x167f build/ins_task.o
+ .debug_str     0x00014414      0xbc9 build/master_process.o
+ .debug_str     0x00014414      0x344 build/seasky_protocol.o
+ .debug_str     0x00014414     0x1159 build/dji_motor.o
+ .debug_str     0x00014414     0x14ff build/mt_motor.o
+ .debug_str     0x00014414      0x1a2 build/motor_task.o
+ .debug_str     0x00014414      0xa5b build/remote_control.o
+ .debug_str     0x00014414      0xa3c build/can_comm.o
+ .debug_str     0x00014414      0x2ef build/message_center.o
+ .debug_str     0x00014414      0x28a build/daemon.o
+ .debug_str     0x00014414      0xa0a build/buzzer.o
+ .debug_str     0x00014414     0x12fb build/gimbal.o
+ .debug_str     0x00014414     0x12d7 build/shoot.o
+ .debug_str     0x00014414     0x211d build/robot_cmd.o
+ .debug_str     0x00014414      0x713 build/robot.o
+ .debug_str     0x00014414     0x16cb build/i2c.o
+ .debug_str     0x00014414       0x5b build/startup_stm32h723xx.o
+ .debug_str     0x00014414      0x755 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_str     0x00014414      0x768 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_str     0x00014414      0x784 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_str     0x00014414      0x7c8 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_str     0x00014414      0x693 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_str     0x00014414      0x768 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_str     0x00014414      0xd42 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_str     0x00014414      0xd42 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_str     0x00014414      0xd1d Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
 .comment        0x00000000       0xb9
  .comment       0x00000000       0xb9 build/main.o
@@ -7932,6 +8010,7 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .comment       0x000000b9       0x45 build/master_process.o
  .comment       0x000000b9       0x45 build/seasky_protocol.o
  .comment       0x000000b9       0x45 build/dji_motor.o
+ .comment       0x000000b9       0x45 build/mt_motor.o
  .comment       0x000000b9       0x45 build/motor_task.o
  .comment       0x000000b9       0x45 build/remote_control.o
  .comment       0x000000b9       0x45 build/can_comm.o
@@ -7953,7 +8032,7 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .comment       0x000000b9       0x76 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
  .comment       0x000000b9       0x76 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 
-.debug_frame    0x00000000     0x9f3c
+.debug_frame    0x00000000     0xa10c
  .debug_frame   0x00000000       0x70 build/main.o
  .debug_frame   0x00000070       0x3c build/gpio.o
  .debug_frame   0x000000ac       0x88 build/freertos.o
@@ -8023,56 +8102,59 @@ LOAD /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../li
  .debug_frame   0x00008ca4       0xa0 build/master_process.o
  .debug_frame   0x00008d44       0xd0 build/seasky_protocol.o
  .debug_frame   0x00008e14       0xe4 build/dji_motor.o
- .debug_frame   0x00008ef8       0x28 build/motor_task.o
- .debug_frame   0x00008f20       0xa4 build/remote_control.o
- .debug_frame   0x00008fc4       0xc0 build/can_comm.o
- .debug_frame   0x00009084       0xac build/message_center.o
- .debug_frame   0x00009130       0x60 build/daemon.o
- .debug_frame   0x00009190       0x70 build/buzzer.o
- .debug_frame   0x00009200       0x74 build/gimbal.o
- .debug_frame   0x00009274       0x8c build/shoot.o
- .debug_frame   0x00009300       0x94 build/robot_cmd.o
- .debug_frame   0x00009394       0xd8 build/robot.o
- .debug_frame   0x0000946c       0x6c build/i2c.o
- .debug_frame   0x000094d8       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
- .debug_frame   0x00009504       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
- .debug_frame   0x00009524       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
- .debug_frame   0x00009544       0x28 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
- .debug_frame   0x0000956c       0x30 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
- .debug_frame   0x0000959c       0x50 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
- .debug_frame   0x000095ec       0x28 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
- .debug_frame   0x00009614      0x144 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
- .debug_frame   0x00009758       0x30 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
- .debug_frame   0x00009788       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
- .debug_frame   0x000097b4       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
- .debug_frame   0x000097d4       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
- .debug_frame   0x000097f4       0xb0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
- .debug_frame   0x000098a4       0x38 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
- .debug_frame   0x000098dc       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
- .debug_frame   0x00009920       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
- .debug_frame   0x00009968       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
- .debug_frame   0x000099b0       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
- .debug_frame   0x000099d0       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
- .debug_frame   0x000099f0       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
- .debug_frame   0x00009a10       0x4c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
- .debug_frame   0x00009a5c       0x38 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
- .debug_frame   0x00009a94       0x98 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
- .debug_frame   0x00009b2c       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
- .debug_frame   0x00009b4c       0x64 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
- .debug_frame   0x00009bb0       0x70 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
- .debug_frame   0x00009c20       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
- .debug_frame   0x00009c64       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
- .debug_frame   0x00009c90       0x40 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
- .debug_frame   0x00009cd0       0x38 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
- .debug_frame   0x00009d08       0x44 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
- .debug_frame   0x00009d4c       0x4c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
- .debug_frame   0x00009d98       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
- .debug_frame   0x00009db8       0x38 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
- .debug_frame   0x00009df0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
- .debug_frame   0x00009e10       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
- .debug_frame   0x00009e30       0xac /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_arm_addsubdf3.o)
- .debug_frame   0x00009edc       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
- .debug_frame   0x00009f08       0x34 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00008ef8      0x188 build/mt_motor.o
+ .debug_frame   0x00009080       0x28 build/motor_task.o
+ .debug_frame   0x000090a8       0xa4 build/remote_control.o
+ .debug_frame   0x0000914c       0xc0 build/can_comm.o
+ .debug_frame   0x0000920c       0xac build/message_center.o
+ .debug_frame   0x000092b8       0x60 build/daemon.o
+ .debug_frame   0x00009318       0x70 build/buzzer.o
+ .debug_frame   0x00009388       0x6c build/gimbal.o
+ .debug_frame   0x000093f4       0x7c build/shoot.o
+ .debug_frame   0x00009470       0x74 build/robot_cmd.o
+ .debug_frame   0x000094e4       0xd8 build/robot.o
+ .debug_frame   0x000095bc       0x6c build/i2c.o
+ .debug_frame   0x00009628       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-init.o)
+ .debug_frame   0x00009654       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
+ .debug_frame   0x00009674       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcpy.o)
+ .debug_frame   0x00009694       0x28 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+ .debug_frame   0x000096bc       0x30 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
+ .debug_frame   0x000096ec       0x50 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mallocr.o)
+ .debug_frame   0x0000973c       0x28 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
+ .debug_frame   0x00009764      0x144 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-findfp.o)
+ .debug_frame   0x000098a8       0x30 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-mlock.o)
+ .debug_frame   0x000098d8       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-sbrkr.o)
+ .debug_frame   0x00009904       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
+ .debug_frame   0x00009924       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x00009944       0xb0 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-lock.o)
+ .debug_frame   0x000099f4       0x38 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-reent.o)
+ .debug_frame   0x00009a2c       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
+ .debug_frame   0x00009a70       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
+ .debug_frame   0x00009ab8       0x48 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
+ .debug_frame   0x00009b00       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
+ .debug_frame   0x00009b20       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+ .debug_frame   0x00009b64       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_fabs.o)
+ .debug_frame   0x00009b84       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
+ .debug_frame   0x00009ba4       0x4c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sinf.o)
+ .debug_frame   0x00009bf0       0x38 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-cosf.o)
+ .debug_frame   0x00009c28       0x98 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+ .debug_frame   0x00009cc0       0x3c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+ .debug_frame   0x00009cfc       0x20 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
+ .debug_frame   0x00009d1c       0x64 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
+ .debug_frame   0x00009d80       0x70 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
+ .debug_frame   0x00009df0       0x44 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
+ .debug_frame   0x00009e34       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_atan.o)
+ .debug_frame   0x00009e60       0x40 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_trans_f32.o)
+ .debug_frame   0x00009ea0       0x38 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_sub_f32.o)
+ .debug_frame   0x00009ed8       0x44 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_mult_f32.o)
+ .debug_frame   0x00009f1c       0x4c Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_inverse_f32.o)
+ .debug_frame   0x00009f68       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_init_f32.o)
+ .debug_frame   0x00009f88       0x38 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_mat_add_f32.o)
+ .debug_frame   0x00009fc0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_sin_f32.o)
+ .debug_frame   0x00009fe0       0x20 Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_cos_f32.o)
+ .debug_frame   0x0000a000       0xac /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_arm_addsubdf3.o)
+ .debug_frame   0x0000a0ac       0x2c /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x0000a0d8       0x34 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
 
 .debug_line_str
                 0x00000000      0x1be
@@ -8161,6 +8243,7 @@ CANCommSend                                       build/can_comm.o
 CANRegister                                       build/bsp_can.o
                                                   build/can_comm.o
                                                   build/super_cap.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -8171,6 +8254,7 @@ CANSetDLC                                         build/bsp_can.o
 CANTransmit                                       build/bsp_can.o
                                                   build/can_comm.o
                                                   build/super_cap.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -8249,6 +8333,7 @@ DMMotorStop                                       build/dmmotor.o
 DMMotorTask                                       build/dmmotor.o
 DTS_IRQHandler                                    build/startup_stm32h723xx.o
 DWT_Delay                                         build/bsp_dwt.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/HT04.o
                                                   build/ins_task.o
@@ -8280,6 +8365,7 @@ DaemonRegister                                    build/daemon.o
                                                   build/can_comm.o
                                                   build/remote_control.o
                                                   build/rm_referee.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -8289,6 +8375,7 @@ DaemonReload                                      build/daemon.o
                                                   build/can_comm.o
                                                   build/remote_control.o
                                                   build/rm_referee.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -8354,6 +8441,7 @@ Get_CRC16_Check_Sum                               build/crc_ref.o
 Get_CRC8_Check                                    build/seasky_protocol.o
 Get_CRC8_Check_Sum                                build/crc_ref.o
                                                   build/referee_UI.o
+Get_Motor                                         build/mt_motor.o
 GimbalInit                                        build/gimbal.o
                                                   build/robot.o
 GimbalTask                                        build/gimbal.o
@@ -9425,10 +9513,23 @@ LPTIM5_IRQHandler                                 build/startup_stm32h723xx.o
 LPUART1_IRQHandler                                build/startup_stm32h723xx.o
 LTDC_ER_IRQHandler                                build/startup_stm32h723xx.o
 LTDC_IRQHandler                                   build/startup_stm32h723xx.o
-Loader_block_switch                               build/shoot.o
 MDIOS_IRQHandler                                  build/startup_stm32h723xx.o
 MDIOS_WKUP_IRQHandler                             build/startup_stm32h723xx.o
 MDMA_IRQHandler                                   build/startup_stm32h723xx.o
+MTMotorControlInit                                build/mt_motor.o
+MTMotorEnable                                     build/mt_motor.o
+                                                  build/gimbal.o
+MTMotorInit                                       build/mt_motor.o
+                                                  build/gimbal.o
+MTMotorMITControl                                 build/mt_motor.o
+MTMotorOuterLoop                                  build/mt_motor.o
+MTMotorPosControl                                 build/mt_motor.o
+MTMotorSend                                       build/mt_motor.o
+MTMotorSetRef                                     build/mt_motor.o
+                                                  build/gimbal.o
+MTMotorStop                                       build/mt_motor.o
+                                                  build/gimbal.o
+MTMotorTask                                       build/mt_motor.o
 MX_ADC1_Init                                      build/adc.o
                                                   build/main.o
 MX_DMA_Init                                       build/dma.o
@@ -9508,11 +9609,13 @@ OTG_HS_EP1_OUT_IRQHandler                         build/startup_stm32h723xx.o
 OTG_HS_IRQHandler                                 build/stm32h7xx_it.o
 OTG_HS_WKUP_IRQHandler                            build/startup_stm32h723xx.o
 PIDCalculate                                      build/controller.o
+                                                  build/mt_motor.o
                                                   build/LK9025.o
                                                   build/HT04.o
                                                   build/dji_motor.o
                                                   build/ins_task.o
 PIDInit                                           build/controller.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -10050,6 +10153,7 @@ __dso_handle                                      /home/xhr/armgcc/arm-gnu-toolc
 __env                                             build/syscalls.o
 __errno                                           /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-errno.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-math_errf.o)
+                                                  /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
@@ -10068,6 +10172,8 @@ __ieee754_asinf                                   /home/xhr/armgcc/arm-gnu-toolc
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
 __ieee754_atan2f                                  /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_atan2.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_atan2.o)
+__ieee754_fmodf                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_fmod.o)
+                                                  /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
 __ieee754_sqrtf                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_sqrt.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_asin.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-ef_acos.o)
@@ -10080,6 +10186,7 @@ __inv_pio4                                        /home/xhr/armgcc/arm-gnu-toolc
 __io_getchar                                      build/syscalls.o
 __io_putchar                                      build/syscalls.o
 __itoa                                            /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-itoa.o)
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/HT04.o
 __libc_fini_array                                 /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/crt0.o
@@ -10366,6 +10473,8 @@ float_constrain                                   build/user_lib.o
 float_deadband                                    build/user_lib.o
 float_rounding                                    build/user_lib.o
                                                   build/ins_task.o
+fmodf                                             /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_fmod.o)
+                                                  build/mt_motor.o
 fputc                                             build/usart.o
 free                                              /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-malloc.o)
 gNormDiff                                         build/BMI088driver.o
@@ -10423,11 +10532,11 @@ hfdcan2                                           build/fdcan.o
                                                   build/robot_cmd.o
                                                   build/shoot.o
                                                   build/chassis.o
+                                                  build/gimbal.o
                                                   build/dji_motor.o
                                                   build/bsp_can.o
                                                   build/stm32h7xx_it.o
 hfdcan3                                           build/fdcan.o
-                                                  build/gimbal.o
                                                   build/dji_motor.o
                                                   build/bsp_can.o
                                                   build/stm32h7xx_it.o
@@ -10484,6 +10593,7 @@ malloc                                            /home/xhr/armgcc/arm-gnu-toolc
                                                   build/can_comm.o
                                                   build/super_cap.o
                                                   build/servo_motor.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -10526,6 +10636,7 @@ memset                                            /home/xhr/armgcc/arm-gnu-toolc
                                                   build/message_center.o
                                                   build/can_comm.o
                                                   build/remote_control.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/LK9025.o
                                                   build/HT04.o
@@ -10552,6 +10663,8 @@ memset                                            /home/xhr/armgcc/arm-gnu-toolc
                                                   build/main.o
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/crt0.o
 motorTaskHandle                                   build/robot.o
+mt_motor_instance                                 build/mt_motor.o
+multi_to_single_angle_pi                          build/mt_motor.o
 nanf                                              /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-sf_nan.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_asin.o)
                                                   /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_acos.o)
@@ -10561,6 +10674,7 @@ osDelay                                           build/cmsis_os.o
                                                   build/robot.o
                                                   build/referee_task.o
                                                   build/rm_referee.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/HT04.o
                                                   build/freertos.o
@@ -10604,6 +10718,7 @@ osSignalWait                                      build/cmsis_os.o
 osSystickHandler                                  build/cmsis_os.o
 osThreadCreate                                    build/cmsis_os.o
                                                   build/robot.o
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/HT04.o
                                                   build/bsp_tools.o
@@ -10669,6 +10784,7 @@ sprintf                                           /home/xhr/armgcc/arm-gnu-toolc
 sqrtf                                             /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libm.a(libm_a-wf_sqrt.o)
                                                   build/BMI088driver.o
 strcat                                            /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcat.o)
+                                                  build/mt_motor.o
                                                   build/dmmotor.o
                                                   build/HT04.o
 strcmp                                            /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strcmp.o)
@@ -10680,6 +10796,7 @@ strlen                                            /home/xhr/armgcc/arm-gnu-toolc
                                                   build/SEGGER_RTT.o
 strnlen                                           /home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+dp/hard/libc_nano.a(libc_a-strnlen.o)
                                                   build/message_center.o
+test_loader_speed                                 build/shoot.o
 theta_format                                      build/user_lib.o
 twiddleCoef_1024                                  Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)
 twiddleCoef_1024_q15                              Drivers/CMSIS/DSP/Lib/GCC/libarm_cortexM7lfdp_math.a(arm_common_tables.o)

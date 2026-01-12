@@ -55,7 +55,8 @@ build/gimbal.o: application/gimbal/gimbal.c application/gimbal/gimbal.h \
  modules/message_center/message_center.h modules/general_def.h \
  modules/BMI088/bmi088.h bsp/spi/bsp_spi.h Core/Inc/spi.h Core/Inc/gpio.h \
  bsp/gpio/bsp_gpio.h bsp/pwm/bsp_pwm.h Core/Inc/tim.h \
- Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h
+ Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h \
+ modules/motor/MTmotor/mt_motor.h
 application/gimbal/gimbal.h:
 application/robot_def.h:
 modules/imu/ins_task.h:
@@ -132,3 +133,4 @@ bsp/gpio/bsp_gpio.h:
 bsp/pwm/bsp_pwm.h:
 Core/Inc/tim.h:
 Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h:
+modules/motor/MTmotor/mt_motor.h:

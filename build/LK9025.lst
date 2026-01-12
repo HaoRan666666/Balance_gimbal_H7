@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccWeRPGf.s 			page 1
+ARM GAS  /tmp/ccCsDZBn.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
   29:modules/motor/LKmotor/LK9025.c **** 
   30:modules/motor/LKmotor/LK9025.c ****     measure->angle_single_round = ECD_ANGLE_COEF_LK * measure->ecd;
   31:modules/motor/LKmotor/LK9025.c **** 
-ARM GAS  /tmp/ccWeRPGf.s 			page 2
+ARM GAS  /tmp/ccCsDZBn.s 			page 2
 
 
   32:modules/motor/LKmotor/LK9025.c ****     measure->speed_rads = (1 - SPEED_SMOOTH_COEF) * measure->speed_rads +
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
   20:modules/motor/LKmotor/LK9025.c ****     LKMotor_Measure_t *measure = &motor->measure;
   62              		.loc 1 20 5 is_stmt 1 view .LVU6
   20:modules/motor/LKmotor/LK9025.c ****     LKMotor_Measure_t *measure = &motor->measure;
-ARM GAS  /tmp/ccWeRPGf.s 			page 3
+ARM GAS  /tmp/ccCsDZBn.s 			page 3
 
 
   63              		.loc 1 20 22 is_stmt 0 view .LVU7
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  100 003a 66EEA76A 		vmul.f32	s13, s13, s15
   30:modules/motor/LKmotor/LK9025.c **** 
  101              		.loc 1 30 33 view .LVU25
-ARM GAS  /tmp/ccWeRPGf.s 			page 4
+ARM GAS  /tmp/ccCsDZBn.s 			page 4
 
 
  102 003e C4ED016A 		vstr.32	s13, [r4, #4]
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  140 0094 1BB2     		sxth	r3, r3
  141 0096 07EE103A 		vmov	s14, r3	@ int
   36:modules/motor/LKmotor/LK9025.c **** 
-ARM GAS  /tmp/ccWeRPGf.s 			page 5
+ARM GAS  /tmp/ccCsDZBn.s 			page 5
 
 
  142              		.loc 1 36 51 view .LVU42
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  180              		.loc 1 44 26 view .LVU58
  181 00de C4ED047A 		vstr.32	s15, [r4, #16]
   45:modules/motor/LKmotor/LK9025.c **** 
-ARM GAS  /tmp/ccWeRPGf.s 			page 6
+ARM GAS  /tmp/ccCsDZBn.s 			page 6
 
 
  182              		.loc 1 45 1 view .LVU59
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
   68:modules/motor/LKmotor/LK9025.c ****     config->can_init_config.rx_id = 0x140 + config->can_init_config.tx_id;
   69:modules/motor/LKmotor/LK9025.c ****     config->can_init_config.tx_id = config->can_init_config.tx_id + 0x280 - 1; // 这样在发送�
   70:modules/motor/LKmotor/LK9025.c ****     motor->motor_can_ins = CANRegister(&config->can_init_config);
-ARM GAS  /tmp/ccWeRPGf.s 			page 7
+ARM GAS  /tmp/ccCsDZBn.s 			page 7
 
 
   71:modules/motor/LKmotor/LK9025.c **** 
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  240 0004 3FE0     		b	.L9
  241              	.LVL8:
  242              	.L27:
-ARM GAS  /tmp/ccWeRPGf.s 			page 8
+ARM GAS  /tmp/ccCsDZBn.s 			page 8
 
 
  102:modules/motor/LKmotor/LK9025.c ****     {
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  282              	.L22:
  111:modules/motor/LKmotor/LK9025.c ****             else
  283              		.loc 1 111 17 is_stmt 1 view .LVU92
-ARM GAS  /tmp/ccWeRPGf.s 			page 9
+ARM GAS  /tmp/ccCsDZBn.s 			page 9
 
 
  111:modules/motor/LKmotor/LK9025.c ****             else
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  316 005e 1BB2     		sxth	r3, r3
  317              	.LVL19:
  136:modules/motor/LKmotor/LK9025.c ****         if (setting->motor_reverse_flag == MOTOR_DIRECTION_REVERSE)
-ARM GAS  /tmp/ccWeRPGf.s 			page 10
+ARM GAS  /tmp/ccCsDZBn.s 			page 10
 
 
  318              		.loc 1 136 9 is_stmt 1 view .LVU106
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  105:modules/motor/LKmotor/LK9025.c ****         pid_ref = motor->pid_ref;
  362              		.loc 1 105 9 view .LVU124
  106:modules/motor/LKmotor/LK9025.c **** 
-ARM GAS  /tmp/ccWeRPGf.s 			page 11
+ARM GAS  /tmp/ccCsDZBn.s 			page 11
 
 
  363              		.loc 1 106 9 view .LVU125
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  125:modules/motor/LKmotor/LK9025.c ****             if (setting->feedforward_flag & CURRENT_FEEDFORWARD)
  401              		.loc 1 125 13 is_stmt 1 view .LVU142
  125:modules/motor/LKmotor/LK9025.c ****             if (setting->feedforward_flag & CURRENT_FEEDFORWARD)
-ARM GAS  /tmp/ccWeRPGf.s 			page 12
+ARM GAS  /tmp/ccCsDZBn.s 			page 12
 
 
  402              		.loc 1 125 23 is_stmt 0 view .LVU143
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  442              	.L24:
  137:modules/motor/LKmotor/LK9025.c ****         // 这里随便写的,为了兼容多电机命令.后续应该将tx_id以更好的方式表
  443              		.loc 1 137 13 is_stmt 1 view .LVU158
-ARM GAS  /tmp/ccWeRPGf.s 			page 13
+ARM GAS  /tmp/ccCsDZBn.s 			page 13
 
 
  137:modules/motor/LKmotor/LK9025.c ****         // 这里随便写的,为了兼容多电机命令.后续应该将tx_id以更好的方式表
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  486              		.align	2
  487              	.L30:
  488 0130 00000000 		.word	sender_instance
-ARM GAS  /tmp/ccWeRPGf.s 			page 14
+ARM GAS  /tmp/ccCsDZBn.s 			page 14
 
 
  489 0134 00000000 		.word	idx
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  159:modules/motor/LKmotor/LK9025.c **** }
  538              		.loc 1 159 1 view .LVU180
  539 0006 7047     		bx	lr
-ARM GAS  /tmp/ccWeRPGf.s 			page 15
+ARM GAS  /tmp/ccCsDZBn.s 			page 15
 
 
  540              		.cfi_endproc
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  587 0022 2062     		str	r0, [r4, #32]
  588 0024 A184     		strh	r1, [r4, #36]	@ movhi
  589 0026 090C     		lsrs	r1, r1, #16
-ARM GAS  /tmp/ccWeRPGf.s 			page 16
+ARM GAS  /tmp/ccCsDZBn.s 			page 16
 
 
  590 0028 84F82610 		strb	r1, [r4, #38]
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
   68:modules/motor/LKmotor/LK9025.c ****     config->can_init_config.tx_id = config->can_init_config.tx_id + 0x280 - 1; // 这样在发送�
  628              		.loc 1 68 35 view .LVU206
  629 006a C5F8A420 		str	r2, [r5, #164]
-ARM GAS  /tmp/ccWeRPGf.s 			page 17
+ARM GAS  /tmp/ccCsDZBn.s 			page 17
 
 
   69:modules/motor/LKmotor/LK9025.c ****     motor->motor_can_ins = CANRegister(&config->can_init_config);
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  669              	.LVL50:
   80:modules/motor/LKmotor/LK9025.c **** 
  670              		.loc 1 80 5 view .LVU222
-ARM GAS  /tmp/ccWeRPGf.s 			page 18
+ARM GAS  /tmp/ccCsDZBn.s 			page 18
 
 
   80:modules/motor/LKmotor/LK9025.c **** 
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  715              		.cfi_endproc
  716              	.LFE399:
  718              		.section	.text.LKMotorSetRef,"ax",%progbits
-ARM GAS  /tmp/ccWeRPGf.s 			page 19
+ARM GAS  /tmp/ccCsDZBn.s 			page 19
 
 
  719              		.align	1
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  767              	.LVL56:
  169:modules/motor/LKmotor/LK9025.c **** }
  768              		.loc 1 169 1 view .LVU242
-ARM GAS  /tmp/ccWeRPGf.s 			page 20
+ARM GAS  /tmp/ccCsDZBn.s 			page 20
 
 
  769 000a 08BD     		pop	{r3, pc}
@@ -1176,36 +1176,36 @@ ARM GAS  /tmp/ccWeRPGf.s 			page 1
  805              		.file 15 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
  806              		.file 16 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
  807              		.file 17 "<built-in>"
-ARM GAS  /tmp/ccWeRPGf.s 			page 21
+ARM GAS  /tmp/ccCsDZBn.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 LK9025.c
-     /tmp/ccWeRPGf.s:20     .text.LKMotorLostCallback:00000000 $t
-     /tmp/ccWeRPGf.s:25     .text.LKMotorLostCallback:00000000 LKMotorLostCallback
-     /tmp/ccWeRPGf.s:41     .text.LKMotorDecode:00000000 $t
-     /tmp/ccWeRPGf.s:46     .text.LKMotorDecode:00000000 LKMotorDecode
-     /tmp/ccWeRPGf.s:200    .text.LKMotorDecode:000000f4 $d
-     /tmp/ccWeRPGf.s:209    .text.LKMotorControl:00000000 $t
-     /tmp/ccWeRPGf.s:215    .text.LKMotorControl:00000000 LKMotorControl
-     /tmp/ccWeRPGf.s:488    .text.LKMotorControl:00000130 $d
-     /tmp/ccWeRPGf.s:777    .bss.sender_instance:00000000 sender_instance
-     /tmp/ccWeRPGf.s:788    .bss.idx:00000000 idx
-     /tmp/ccWeRPGf.s:783    .bss.lkmotor_instance:00000000 lkmotor_instance
-     /tmp/ccWeRPGf.s:496    .text.LKMotorStop:00000000 $t
-     /tmp/ccWeRPGf.s:502    .text.LKMotorStop:00000000 LKMotorStop
-     /tmp/ccWeRPGf.s:520    .text.LKMotorEnable:00000000 $t
-     /tmp/ccWeRPGf.s:526    .text.LKMotorEnable:00000000 LKMotorEnable
-     /tmp/ccWeRPGf.s:544    .text.LKMotorInit:00000000 $t
-     /tmp/ccWeRPGf.s:550    .text.LKMotorInit:00000000 LKMotorInit
-     /tmp/ccWeRPGf.s:710    .text.LKMotorInit:000000e4 $d
-     /tmp/ccWeRPGf.s:719    .text.LKMotorSetRef:00000000 $t
-     /tmp/ccWeRPGf.s:725    .text.LKMotorSetRef:00000000 LKMotorSetRef
-     /tmp/ccWeRPGf.s:742    .text.LKMotorIsOnline:00000000 $t
-     /tmp/ccWeRPGf.s:748    .text.LKMotorIsOnline:00000000 LKMotorIsOnline
-     /tmp/ccWeRPGf.s:774    .bss.sender_instance:00000000 $d
-     /tmp/ccWeRPGf.s:780    .bss.lkmotor_instance:00000000 $d
-     /tmp/ccWeRPGf.s:789    .bss.idx:00000000 $d
+     /tmp/ccCsDZBn.s:20     .text.LKMotorLostCallback:00000000 $t
+     /tmp/ccCsDZBn.s:25     .text.LKMotorLostCallback:00000000 LKMotorLostCallback
+     /tmp/ccCsDZBn.s:41     .text.LKMotorDecode:00000000 $t
+     /tmp/ccCsDZBn.s:46     .text.LKMotorDecode:00000000 LKMotorDecode
+     /tmp/ccCsDZBn.s:200    .text.LKMotorDecode:000000f4 $d
+     /tmp/ccCsDZBn.s:209    .text.LKMotorControl:00000000 $t
+     /tmp/ccCsDZBn.s:215    .text.LKMotorControl:00000000 LKMotorControl
+     /tmp/ccCsDZBn.s:488    .text.LKMotorControl:00000130 $d
+     /tmp/ccCsDZBn.s:777    .bss.sender_instance:00000000 sender_instance
+     /tmp/ccCsDZBn.s:788    .bss.idx:00000000 idx
+     /tmp/ccCsDZBn.s:783    .bss.lkmotor_instance:00000000 lkmotor_instance
+     /tmp/ccCsDZBn.s:496    .text.LKMotorStop:00000000 $t
+     /tmp/ccCsDZBn.s:502    .text.LKMotorStop:00000000 LKMotorStop
+     /tmp/ccCsDZBn.s:520    .text.LKMotorEnable:00000000 $t
+     /tmp/ccCsDZBn.s:526    .text.LKMotorEnable:00000000 LKMotorEnable
+     /tmp/ccCsDZBn.s:544    .text.LKMotorInit:00000000 $t
+     /tmp/ccCsDZBn.s:550    .text.LKMotorInit:00000000 LKMotorInit
+     /tmp/ccCsDZBn.s:710    .text.LKMotorInit:000000e4 $d
+     /tmp/ccCsDZBn.s:719    .text.LKMotorSetRef:00000000 $t
+     /tmp/ccCsDZBn.s:725    .text.LKMotorSetRef:00000000 LKMotorSetRef
+     /tmp/ccCsDZBn.s:742    .text.LKMotorIsOnline:00000000 $t
+     /tmp/ccCsDZBn.s:748    .text.LKMotorIsOnline:00000000 LKMotorIsOnline
+     /tmp/ccCsDZBn.s:774    .bss.sender_instance:00000000 $d
+     /tmp/ccCsDZBn.s:780    .bss.lkmotor_instance:00000000 $d
+     /tmp/ccCsDZBn.s:789    .bss.idx:00000000 $d
 
 UNDEFINED SYMBOLS
 DaemonReload

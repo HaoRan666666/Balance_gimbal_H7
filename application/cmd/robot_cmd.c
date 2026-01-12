@@ -50,8 +50,6 @@ static Robot_Status_e robot_state; // 机器人整体工作状态
 BMI088Instance *bmi088_test; // 云台IMU
 BMI088_Data_t bmi088_data;
 
-     
-
 void RobotCMDInit()
 {
     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus协议串口需选用添加了反相器的那个
@@ -116,54 +114,82 @@ static void CalcOffsetAngle()
  */
 static void RemoteControlSet()
 {
-    // 控制底盘和云台运行模式,云台待添加,云台是否始终使用IMU数据?
+
+    //右侧开关定义
     if (switch_is_down(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[下],底盘跟随云台
     {
-        chassis_cmd_send.chassis_mode = CHASSIS_ROTATE;
+        chassis_cmd_send.chassis_mode = CHASSIS_FOLLOW_GIMBAL_YAW;  
         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
     }
-    else if (switch_is_mid(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[中],底盘和云台分离,底盘保持不转动
+    else if (switch_is_mid(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[中],底盘和云台分离,底盘保持不转动，并关闭摩擦轮
     {
         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+        shoot_cmd_send.friction_mode = FRICTION_OFF;
+    }
+    else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台分离,底盘保持不转动，并开启摩擦轮
+    {
+        chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
+        gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+        shoot_cmd_send.friction_mode = FRICTION_ON;
     }
 
+    //左侧开关定义
     // 云台参数,确定云台控制数据
+    if(switch_is_up(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[上]
+    {
+    }
+    else
     if (switch_is_mid(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[中],视觉模式
     {
         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进行控制
         // ...
     }
-    // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
-    if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TARGET)
-    { // 按照摇杆的输出大小进行角度增量,增益系数需调整
-        gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_l_;
-        gimbal_cmd_send.pitch += 0.001f * (float)rc_data[TEMP].rc.rocker_l1;
+    else if (switch_is_down(rc_data[TEMP].rc.switch_left)) //左侧开关状态为[下],遥控器控制模式
+    {
+        
     }
-    // 云台软件限位
 
+
+    // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
+    // if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TARGET)
+    // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
+    //调时阶段只使用遥控器控制
+        gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
+        gimbal_cmd_send.pitch += 0.001f * (float)rc_data[TEMP].rc.rocker_r1;
+    // }
+
+
+
+    // 云台pitch软件限位
+    if(gimbal_cmd_send.pitch>PITCH_MAX_ANGLE) 
+    {
+        gimbal_cmd_send.pitch = PITCH_MAX_ANGLE;
+    }
+    else if(gimbal_cmd_send.pitch<PITCH_MIN_ANGLE)
+    {
+        gimbal_cmd_send.pitch = PITCH_MIN_ANGLE;
+    }
+
+    
     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
-    chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_r_; // _水平方向
-    chassis_cmd_send.vy = 10.0f * (float)rc_data[TEMP].rc.rocker_r1; // 1数值方向
-
+    chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_l1; //左竖直
+    //角速度在底盘板中处理
+    // chassis_cmd_send.wz = -0.1f * (float)rc_data[TEMP].rc.rocker_l_; //左水平
     // 发射参数
-    if (switch_is_up(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[上],弹舱打开
-        ;                                            // 弹舱舵机控制,待添加servo_motor模块,开启
-    else
-        ; // 弹舱舵机控制,待添加servo_motor模块,关闭
 
     // 摩擦轮控制,拨轮向上打为负,向下为正
-    if (rc_data[TEMP].rc.dial < -100) // 向上超过100,打开摩擦轮
-        shoot_cmd_send.friction_mode = FRICTION_ON;
-    else
-        shoot_cmd_send.friction_mode = FRICTION_OFF;
-    // 拨弹控制,遥控器固定为一种拨弹模式,可自行选择
-    if (rc_data[TEMP].rc.dial < -500)//向上超过500 ，进入连发模式
-        shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
+    if (rc_data[TEMP].rc.dial < -100 && shoot_cmd_send.friction_mode==FRICTION_ON) // 向上超过100,并且摩擦轮开启，进入单发模式
+        shoot_cmd_send.load_mode = LOAD_1_BULLET;
     else
         shoot_cmd_send.load_mode = LOAD_STOP;
+    // 拨弹控制,遥控器固定为一种拨弹模式,可自行选择
+    if (rc_data[TEMP].rc.dial < -500 && shoot_cmd_send.friction_mode==FRICTION_ON)//向上超过500，并且摩擦轮开启，进入连发模式
+        shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
+
     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
-    shoot_cmd_send.shoot_rate = 2;
+    shoot_cmd_send.shoot_rate = 5;
+
 }
 
 /**
@@ -173,7 +199,7 @@ static void RemoteControlSet()
 static void MouseKeySet()
 {
     chassis_cmd_send.vx = rc_data[TEMP].key[KEY_PRESS].w * 300 - rc_data[TEMP].key[KEY_PRESS].s * 300; // 系数待测
-    chassis_cmd_send.vy = rc_data[TEMP].key[KEY_PRESS].s * 300 - rc_data[TEMP].key[KEY_PRESS].d * 300;
+    // chassis_cmd_send.vy = rc_data[TEMP].key[KEY_PRESS].s * 300 - rc_data[TEMP].key[KEY_PRESS].d * 300;
 
     gimbal_cmd_send.yaw += (float)rc_data[TEMP].mouse.x / 660 * 10; // 系数待测
     gimbal_cmd_send.pitch += (float)rc_data[TEMP].mouse.y / 660 * 10;
@@ -296,10 +322,10 @@ void RobotCMDTask()
     // 根据gimbal的反馈值计算云台和底盘正方向的夹角,不需要传参,通过static私有变量完成
     CalcOffsetAngle();
     // 根据遥控器左侧开关,确定当前使用的控制模式为遥控器调试还是键鼠
-    if (switch_is_down(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[下],遥控器控制
-        RemoteControlSet();
-    else if (switch_is_up(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[上],键盘控制
-        MouseKeySet();
+    // if (switch_is_down(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[下],遥控器控制
+    RemoteControlSet();
+    // else if (switch_is_up(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[上],键盘控制
+    //     MouseKeySet();   //先不用键鼠控制
 
     EmergencyHandler(); // 处理模块离线和遥控器急停等紧急情况
 

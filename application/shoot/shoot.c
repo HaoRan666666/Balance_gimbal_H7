@@ -7,7 +7,7 @@
 #include "general_def.h"
 
 /* 对于双发射机构的机器人,将下面的数据封装成结构体即可,生成两份shoot应用实例 */
-static DJIMotorInstance *friction_l, *friction_r, *loader; // 拨盘电机
+static DJIMotorInstance *friction_l, *friction_r, *loader; 
 // static servo_instance *lid; 需要增加弹舱盖
 
 static Publisher_t *shoot_pub;
@@ -23,6 +23,9 @@ static float hibernate_time = 0, dead_time = 0;
 uint16_t loader_block_cnt=0; //用于判断卡弹的计数值   1=5ms
 uint8_t  loader_block_flag=0; //卡弹标志位
 uint32_t loader_block_start_time=0;
+
+float test_loader_speed = 0;
+
 void ShootInit()
 {
     // 左摩擦轮
@@ -79,8 +82,8 @@ void ShootInit()
                 .MaxOut = 200,
             },
             .speed_PID = {
-                .Kp = 0, // 10
-                .Ki = 0, // 1
+                .Kp = 2, // 10
+                .Ki = 5, // 1
                 .Kd = 0,
                 .Improve = PID_Integral_Limit,
                 .IntegralLimit = 5000,
@@ -130,37 +133,9 @@ void ShootTask()
         DJIMotorEnable(loader);
     }
 
-    // 如果上一次触发单发或3发指令的时间加上不应期仍然大于当前时间(尚未休眠完毕),直接返回即可
-    // 单发模式主要提供给能量机关激活使用(以及英雄的射击大部分处于单发)
-    // if (hibernate_time + dead_time > DWT_GetTimeline_ms())
-    //     return;
-    
     //在进入switch之前判断卡弹
 
-
-    // if(loader->measure.real_current>=9500)//中科大参考阈值9.5A ,还不确定反馈的是转矩还是电流
-    // {
-    //   loader_block_cnt++;
-    // }
-    // else
-    // {
-    //   loader_block_cnt=0;
-    // }
-
-    // if(loader_block_cnt>60)//中科大参考阈值0.3s
-    // {
-    //    loader_block_flag=1;
-    //    loader_block_cnt=0;
-    //    loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
-    // }
-
-    // if(loader_block_flag==1)
-    // {
-    //    shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
-    // }
-
     Current_detect(loader);
-
     // 若不在休眠状态,根据robotCMD传来的控制模式进行拨盘电机参考值设定和模式切换
     switch (shoot_cmd_recv.load_mode)
     {
@@ -171,10 +146,13 @@ void ShootTask()
         break;
     // 单发模式,根据鼠标按下的时间,触发一次之后需要进入不响应输入的状态(否则按下的时间内可能多次进入,导致多次发射)
     case LOAD_1_BULLET:                                                                     // 激活能量机关/干扰对方用,英雄用.
-        DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 切换到角度环
-        DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制量增加一发弹丸的角度
-        hibernate_time = DWT_GetTimeline_ms();                                              // 记录触发指令的时间
-        dead_time = 150;                                                                    // 完成1发弹丸发射的时间
+        if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
+        {
+            DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 切换到角度环
+            DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制量增加一发弹丸的角度
+            hibernate_time = DWT_GetTimeline_ms();                                              // 记录触发指令的时间
+            dead_time = 1000;                                                                   // 两次发射间隔的时间 1s
+        }
         break;
     // 三连发,如果不需要后续可能删除
     case LOAD_3_BULLET:
@@ -185,16 +163,16 @@ void ShootTask()
         break;
     // 连发模式,对速度闭环,射频后续修改为可变,目前固定为1Hz
     case LOAD_BURSTFIRE:
-        DJIMotorOuterLoop(loader, SPEED_LOOP);
+        DJIMotorOuterLoop(loader,SPEED_LOOP);
         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_CIRCLE);//单位是度/s
+        // DJIMotorSetRef(loader,test_loader_speed);
         // x颗/秒换算成速度: 已知一圈的载弹量,由此计算出1s需要转的角度,注意换算角速度(DJIMotor的速度单位是angle per second)
         break;
-    // 拨盘反转,对速度闭环,后续增加卡弹检测(通过裁判系统剩余热量反馈和电机电流)
-    // 也有可能需要从switch-case中独立出来
+    // 拨盘反转,对速度闭环,增加卡弹检测
     case LOAD_REVERSE:
-        DJIMotorOuterLoop(loader, ANGLE_LOOP);
-        DJIMotorSetRef(loader,loader->measure.total_angle-Loader_reverse_angle);//位置环使拨盘反转15度
-        if(DWT_GetTimeline_ms()-loader_block_start_time>=40||loader_block_flag==1)//中科大参考阈值0.2s
+        DJIMotorOuterLoop(loader, SPEED_LOOP);
+        DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
+        if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考阈值0.2s
         {
              loader_block_flag=0;
         }
@@ -236,30 +214,14 @@ void ShootTask()
         DJIMotorSetRef(friction_r, 0);
     }
 
-    // 开关弹舱盖
-    if (shoot_cmd_recv.lid_mode == LID_CLOSE)
-    {
-        //...
-    }
-    else if (shoot_cmd_recv.lid_mode == LID_OPEN)
-    {
-        //...
-    }
-
     // 反馈数据,目前暂时没有要设定的反馈数据,后续可能增加应用离线监测以及卡弹反馈
     PubPushMessage(shoot_pub, (void *)&shoot_feedback_data);
-}
-
-//卡弹检测状态机
-void Loader_block_switch(loader_mode_e load_mode)
-{
-  
 }
 
 //电流检测函数
 void Current_detect(DJIMotorInstance* loader)
 {
-  if(loader->measure.real_current>=9500)//中科大参考阈值9.5A ,还不确定反馈的是转矩还是电流
+  if(loader->measure.real_current>=4500)//中科大参考阈值9.5A 
     {
       loader_block_cnt++;
     }
@@ -268,7 +230,7 @@ void Current_detect(DJIMotorInstance* loader)
       loader_block_cnt=0;
     }
 
-    if(loader_block_cnt>60)//中科大参考阈值0.3s
+    if(loader_block_cnt>=60)//中科大参考阈值0.3s
     {
        loader_block_flag=1;
        loader_block_cnt=0;
