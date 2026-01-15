@@ -29,8 +29,8 @@
 #define YAW_CHASSIS_ALIGN_ECD 2711  // 云台和底盘对齐指向相同方向时的电机编码器值,若对云台有机械改动需要修改
 #define YAW_ECD_GREATER_THAN_4096 0 // ALIGN_ECD值是否大于4096,是为1,否为0;用于计算云台偏转角度
 #define PITCH_HORIZON_ECD 3412      // 云台处于水平位置时编码器值,若对云台有机械改动需要修改
-#define PITCH_MAX_ANGLE 30           // 云台竖直方向最大角度 (注意反馈如果是陀螺仪，则填写陀螺仪的角度)  //
-#define PITCH_MIN_ANGLE -30           // 云台竖直方向最小角度 (注意反馈如果是陀螺仪，则填写陀螺仪的角度)
+#define PITCH_MAX_ANGLE 27          // 云台竖直方向最大角度 (注意反馈如果是陀螺仪，则填写陀螺仪的角度)  //
+#define PITCH_MIN_ANGLE -27           // 云台竖直方向最小角度 (注意反馈如果是陀螺仪，则填写陀螺仪的角度)
 // 发射参数
 #define ONE_BULLET_DELTA_ANGLE 30    // 发射一发弹丸拨盘转动的距离,由机械设计图纸给出
 #define REDUCTION_RATIO_LOADER 77.4 // 2006拨盘电机的减速比  //电机本身减速比（36）x拨盘与电机轴连接部分的减速比（2.15）
@@ -44,7 +44,7 @@
 #define REDUCTION_RATIO_WHEEL 19.0f // 电机减速比,因为编码器量测的是转子的速度而不是输出轴的速度故需进行转换
 
 #define GYRO2GIMBAL_DIR_YAW 1   // 陀螺仪数据相较于云台的yaw的方向,1为相同,-1为相反
-#define GYRO2GIMBAL_DIR_PITCH 1 // 陀螺仪数据相较于云台的pitch的方向,1为相同,-1为相反
+#define GYRO2GIMBAL_DIR_PITCH -1 // 陀螺仪数据相较于云台的pitch的方向,1为相同,-1为相反
 #define GYRO2GIMBAL_DIR_ROLL 1  // 陀螺仪数据相较于云台的roll的方向,1为相同,-1为相反
 
 // 检查是否出现主控板定义冲突,只允许一个开发板定义存在,否则编译会自动报错
@@ -135,6 +135,7 @@ typedef struct
  *
  */
 // cmd发布的底盘控制数据,由chassis订阅
+#pragma pack(1)
 typedef struct
 {
     // 控制部分
@@ -147,7 +148,7 @@ typedef struct
     //  ...
 
 } Chassis_Ctrl_Cmd_s;
-
+#pragma pack()
 // cmd发布的云台控制数据,由gimbal订阅
 typedef struct
 { // 云台角度控制
@@ -176,6 +177,7 @@ typedef struct
  *
  */
 
+#pragma pack(1)
 typedef struct
 {
 #if defined(CHASSIS_BOARD) || defined(GIMBAL_BOARD) // 非单板的时候底盘还将imu数据回传(若有必要)
@@ -186,14 +188,14 @@ typedef struct
     // float real_vy;
     // float real_wz;
 
-    uint16_t rest_heat;           // 剩余枪口热量
+    uint8_t rest_heat;           // 剩余枪口热量
     Bullet_Speed_e bullet_speed; // 弹速限制
     Enemy_Color_e enemy_color;   // 0 for blue, 1 for red
 
     uint16_t cooling_rate;        //冷却速率
     uint16_t cooling_limit;       //热量上限
 } Chassis_Upload_Data_s;
-
+#pragma pack()
 
 typedef struct
 {

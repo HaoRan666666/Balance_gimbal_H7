@@ -41,6 +41,12 @@ static void IMUPWMSet(uint16_t pwm)
     __HAL_TIM_SetCompare(&htim3, TIM_CHANNEL_4, pwm);
 }
 
+
+INS_t* Get_INS_Instance(void)
+{
+    return &INS;
+}
+
 /**
  * @brief 温度控制
  *

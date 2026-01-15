@@ -17,13 +17,15 @@ static Gimbal_Upload_Data_s gimbal_feedback_data; // 回传给cmd的云台状态
 static Gimbal_Ctrl_Cmd_s gimbal_cmd_recv;         // 来自cmd的控制信息
 
 // static BMI088Instance *bmi088; // 云台IMU
+
+float test_pitch_angle=0;
 void GimbalInit()
 {   
     gimba_IMU_data = INS_Init(); // IMU先初始化,获取姿态数据指针赋给yaw电机的其他数据来源
     // YAW
     Motor_Init_Config_s yaw_config = {
         .can_init_config = {
-            .can_handle = &hcan2,
+            .can_handle = &hcan3,
             .tx_id = 1,
         },
         .controller_param_init_config = {
@@ -31,7 +33,6 @@ void GimbalInit()
                 .Kp = 0, // 8
                 .Ki = 0,
                 .Kd = 0,
-                .DeadBand = 0.1,
                 .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
                 .IntegralLimit = 100,
 
@@ -60,25 +61,25 @@ void GimbalInit()
     // PITCH
     Motor_Init_Config_s pitch_config = {
         .can_init_config = {
-            .can_handle = &hcan2,
-            .tx_id = 2,
+            .can_handle = &hcan3,
+            .tx_id = 3,
         },
         .controller_param_init_config = {
             .angle_PID = {
-                .Kp = 0, // 10
-                .Ki = 0,
+                .Kp = 4, // 10
+                .Ki = 1,
                 .Kd = 0,
                 .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
                 .IntegralLimit = 100,
-                .MaxOut = 500,
+                .MaxOut = 180,
             },
             .speed_PID = {
-                .Kp = 0,  // 50
+                .Kp = 0.12,  // 50
                 .Ki = 0, // 350
                 .Kd = 0,   // 0
                 .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
-                .IntegralLimit = 2500,
-                .MaxOut = 20000,
+                .IntegralLimit = 8,
+                .MaxOut = 16,
             },
             .other_angle_feedback_ptr = &gimba_IMU_data->Pitch,
             // 还需要增加角速度额外反馈指针,注意方向,ins_task.md中有c板的bodyframe坐标系说明

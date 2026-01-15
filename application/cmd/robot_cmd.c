@@ -68,8 +68,8 @@ void RobotCMDInit()
     CANComm_Init_Config_s comm_conf = {
         .can_config = {
             .can_handle = &hcan2,
-            .tx_id = 0x312,
-            .rx_id = 0x311,
+            .tx_id = 0x51,
+            .rx_id = 0x52,
         },
         .recv_data_len = sizeof(Chassis_Upload_Data_s),
         .send_data_len = sizeof(Chassis_Ctrl_Cmd_s),
@@ -150,13 +150,12 @@ static void RemoteControlSet()
         
     }
 
-
     // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
     // if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TARGET)
     // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
     //调时阶段只使用遥控器控制
         gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
-        gimbal_cmd_send.pitch += 0.001f * (float)rc_data[TEMP].rc.rocker_r1;
+        gimbal_cmd_send.pitch += 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
     // }
 
 
@@ -188,7 +187,7 @@ static void RemoteControlSet()
         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
 
     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
-    shoot_cmd_send.shoot_rate = 5;
+    shoot_cmd_send.shoot_rate = 6;
 
 }
 

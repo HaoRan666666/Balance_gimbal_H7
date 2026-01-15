@@ -50,6 +50,7 @@ void OSTaskInit()
 
     // osThreadDef(uitask, StartUITASK, osPriorityNormal, 0, 512);
     // uiTaskHandle = osThreadCreate(osThread(uitask), NULL); //暂时注释
+    MTMotorControlInit();
 }
 
 __attribute__((noreturn)) void StartINSTASK(void const *argument)
@@ -119,7 +120,7 @@ __attribute__((noreturn)) void StartROBOTTASK(void const *argument)
         robot_dt = DWT_GetTimeline_ms() - robot_start;
         if (robot_dt > 5)
             LOGERROR("[freeRTOS] ROBOT core Task is being DELAY! dt = [%f]", &robot_dt);
-        osDelay(5); //200Hz  5ms
+        osDelay(1); //200Hz  5ms
     }
 }
 

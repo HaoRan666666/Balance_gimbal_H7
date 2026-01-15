@@ -130,7 +130,7 @@ MTMotorInstance *MTMotorInit(Motor_Init_Config_s *config,MTMotor_WorkMode_e work
         MTMotorMITControl(motor);
         break;
      
-        case MTMOTOR_MODE_POS_VEL://不好用 不用了
+        case MTMOTOR_MODE_POS_VEL:
         MTMotorPosControl(motor,motor->mt_send.POS_VEL.temp_position_des,3000);
         break;
 

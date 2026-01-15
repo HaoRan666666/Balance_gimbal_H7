@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccvbJKox.s 			page 1
+ARM GAS  /tmp/ccbOkSUm.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
   18:application/shoot/shoot.c **** // dwt定时,计算冷却用
   19:application/shoot/shoot.c **** static float hibernate_time = 0, dead_time = 0;
   20:application/shoot/shoot.c **** 
-ARM GAS  /tmp/ccvbJKox.s 			page 2
+ARM GAS  /tmp/ccbOkSUm.s 			page 2
 
 
   21:application/shoot/shoot.c **** #define Loader_reverse_angle 15   //拨盘反转角度
@@ -68,60 +68,67 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
   25:application/shoot/shoot.c **** uint32_t loader_block_start_time=0;
   26:application/shoot/shoot.c **** 
   27:application/shoot/shoot.c **** float test_loader_speed = 0;
-  28:application/shoot/shoot.c **** 
+  28:application/shoot/shoot.c **** float danfa_cnt=0;
   29:application/shoot/shoot.c **** void ShootInit()
   30:application/shoot/shoot.c **** {
   35              		.loc 1 30 1 view -0
   36              		.cfi_startproc
   37              		@ args = 0, pretend = 0, frame = 352
   38              		@ frame_needed = 0, uses_anonymous_args = 0
-  39 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  39 0000 2DE9F047 		push	{r4, r5, r6, r7, r8, r9, r10, lr}
   40              	.LCFI0:
-  41              		.cfi_def_cfa_offset 20
-  42              		.cfi_offset 4, -20
-  43              		.cfi_offset 5, -16
-  44              		.cfi_offset 6, -12
-  45              		.cfi_offset 7, -8
-  46              		.cfi_offset 14, -4
-  47 0002 D9B0     		sub	sp, sp, #356
-  48              	.LCFI1:
-  49              		.cfi_def_cfa_offset 376
+  41              		.cfi_def_cfa_offset 32
+  42              		.cfi_offset 4, -32
+  43              		.cfi_offset 5, -28
+  44              		.cfi_offset 6, -24
+  45              		.cfi_offset 7, -20
+  46              		.cfi_offset 8, -16
+  47              		.cfi_offset 9, -12
+  48              		.cfi_offset 10, -8
+  49              		.cfi_offset 14, -4
+  50 0004 D8B0     		sub	sp, sp, #352
+  51              	.LCFI1:
+  52              		.cfi_def_cfa_offset 384
   31:application/shoot/shoot.c ****     // 左摩擦轮
   32:application/shoot/shoot.c ****     Motor_Init_Config_s friction_config = {
-  50              		.loc 1 32 5 view .LVU1
-  51              		.loc 1 32 25 is_stmt 0 view .LVU2
-  52 0004 B027     		movs	r7, #176
-  53 0006 3A46     		mov	r2, r7
-  54 0008 0021     		movs	r1, #0
-  55 000a 0DEB0700 		add	r0, sp, r7
-  56 000e FFF7FEFF 		bl	memset
-  57              	.LVL0:
-  58 0012 2B4A     		ldr	r2, .L3
-  59 0014 3392     		str	r2, [sp, #204]	@ float
-  60 0016 0124     		movs	r4, #1
-  61 0018 8DF8D440 		strb	r4, [sp, #212]
-  62 001c 294B     		ldr	r3, .L3+4
-  63 001e 3693     		str	r3, [sp, #216]	@ float
-  64 0020 3E92     		str	r2, [sp, #248]	@ float
-  65 0022 8DF80041 		strb	r4, [sp, #256]
-  66 0026 4193     		str	r3, [sp, #260]	@ float
-  67 0028 0226     		movs	r6, #2
-  68 002a 8DF84461 		strb	r6, [sp, #324]
-  69 002e 0325     		movs	r5, #3
-  70 0030 8DF84551 		strb	r5, [sp, #325]
-  71 0034 8DF84B61 		strb	r6, [sp, #331]
-  72 0038 234B     		ldr	r3, .L3+8
-  73 003a 5393     		str	r3, [sp, #332]
+  53              		.loc 1 32 5 view .LVU1
+  54              		.loc 1 32 25 is_stmt 0 view .LVU2
+  55 0006 4FF0B00A 		mov	r10, #176
+  56 000a 5246     		mov	r2, r10
+  57 000c 0021     		movs	r1, #0
+  58 000e 0DEB0A00 		add	r0, sp, r10
+  59 0012 FFF7FEFF 		bl	memset
+  60              	.LVL0:
+  61 0016 314B     		ldr	r3, .L3
+  62 0018 3393     		str	r3, [sp, #204]	@ float
+  63 001a 0124     		movs	r4, #1
+  64 001c 8DF8D440 		strb	r4, [sp, #212]
+  65 0020 2F4E     		ldr	r6, .L3+4
+  66 0022 3696     		str	r6, [sp, #216]	@ float
+  67 0024 DFF8E890 		ldr	r9, .L3+52
+  68 0028 CDF8EC90 		str	r9, [sp, #236]	@ float
+  69 002c 4FF07E52 		mov	r2, #1065353216
+  70 0030 3C92     		str	r2, [sp, #240]	@ float
+  71 0032 3E93     		str	r3, [sp, #248]	@ float
+  72 0034 8DF80041 		strb	r4, [sp, #256]
+  73 0038 4196     		str	r6, [sp, #260]	@ float
+  74 003a 0225     		movs	r5, #2
+  75 003c 8DF84451 		strb	r5, [sp, #324]
+  76 0040 4FF00308 		mov	r8, #3
+  77 0044 8DF84581 		strb	r8, [sp, #325]
+  78 0048 8DF84B51 		strb	r5, [sp, #331]
+  79 004c 254F     		ldr	r7, .L3+8
+ARM GAS  /tmp/ccbOkSUm.s 			page 3
+
+
+  80 004e 5397     		str	r7, [sp, #332]
   33:application/shoot/shoot.c ****         .can_init_config = {
   34:application/shoot/shoot.c ****             .can_handle = &hcan1,
   35:application/shoot/shoot.c ****         },
   36:application/shoot/shoot.c ****         .controller_param_init_config = {
   37:application/shoot/shoot.c ****             .speed_PID = {
-  38:application/shoot/shoot.c ****                 .Kp = 0, // 20
-ARM GAS  /tmp/ccvbJKox.s 			page 3
-
-
-  39:application/shoot/shoot.c ****                 .Ki = 0, // 1
+  38:application/shoot/shoot.c ****                 .Kp = 5, // 20
+  39:application/shoot/shoot.c ****                 .Ki = 1, // 1
   40:application/shoot/shoot.c ****                 .Kd = 0,
   41:application/shoot/shoot.c ****                 .Improve = PID_Integral_Limit,
   42:application/shoot/shoot.c ****                 .IntegralLimit = 10000,
@@ -146,78 +153,80 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
   61:application/shoot/shoot.c ****         },
   62:application/shoot/shoot.c ****         .motor_type = M3508};
   63:application/shoot/shoot.c ****     friction_config.can_init_config.tx_id = 1,
-  74              		.loc 1 63 5 is_stmt 1 view .LVU3
-  75              		.loc 1 63 43 is_stmt 0 view .LVU4
-  76 003c 5494     		str	r4, [sp, #336]
+  81              		.loc 1 63 5 is_stmt 1 view .LVU3
+  82              		.loc 1 63 43 is_stmt 0 view .LVU4
+  83 0050 5494     		str	r4, [sp, #336]
   64:application/shoot/shoot.c ****     friction_l = DJIMotorInit(&friction_config);
-  77              		.loc 1 64 18 view .LVU5
-  78 003e 0DEB0700 		add	r0, sp, r7
-  79 0042 FFF7FEFF 		bl	DJIMotorInit
-  80              	.LVL1:
-  81              		.loc 1 64 16 discriminator 1 view .LVU6
-  82 0046 214B     		ldr	r3, .L3+12
-  83 0048 1860     		str	r0, [r3]
+  84              		.loc 1 64 18 view .LVU5
+  85 0052 0DEB0A00 		add	r0, sp, r10
+  86 0056 FFF7FEFF 		bl	DJIMotorInit
+  87              	.LVL1:
+  88              		.loc 1 64 16 discriminator 1 view .LVU6
+  89 005a 234B     		ldr	r3, .L3+12
+  90 005c 1860     		str	r0, [r3]
   65:application/shoot/shoot.c **** 
   66:application/shoot/shoot.c ****     friction_config.can_init_config.tx_id = 2; // 右摩擦轮,改txid和方向就行
-  84              		.loc 1 66 5 is_stmt 1 view .LVU7
-  85              		.loc 1 66 43 is_stmt 0 view .LVU8
-  86 004a 5496     		str	r6, [sp, #336]
+  91              		.loc 1 66 5 is_stmt 1 view .LVU7
+  92              		.loc 1 66 43 is_stmt 0 view .LVU8
+  93 005e 5495     		str	r5, [sp, #336]
   67:application/shoot/shoot.c ****     friction_config.controller_setting_init_config.motor_reverse_flag = MOTOR_DIRECTION_REVERSE;
-  87              		.loc 1 67 5 is_stmt 1 view .LVU9
-  88              		.loc 1 67 71 is_stmt 0 view .LVU10
-  89 004c 8DF84641 		strb	r4, [sp, #326]
+  94              		.loc 1 67 5 is_stmt 1 view .LVU9
+  95              		.loc 1 67 71 is_stmt 0 view .LVU10
+  96 0060 8DF84641 		strb	r4, [sp, #326]
   68:application/shoot/shoot.c ****     friction_r = DJIMotorInit(&friction_config);
-  90              		.loc 1 68 5 is_stmt 1 view .LVU11
-  91              		.loc 1 68 18 is_stmt 0 view .LVU12
-  92 0050 0DEB0700 		add	r0, sp, r7
-  93 0054 FFF7FEFF 		bl	DJIMotorInit
-  94              	.LVL2:
-  95              		.loc 1 68 16 discriminator 1 view .LVU13
-  96 0058 1D4B     		ldr	r3, .L3+16
-  97 005a 1860     		str	r0, [r3]
+  97              		.loc 1 68 5 is_stmt 1 view .LVU11
+  98              		.loc 1 68 18 is_stmt 0 view .LVU12
+  99 0064 0DEB0A00 		add	r0, sp, r10
+ 100 0068 FFF7FEFF 		bl	DJIMotorInit
+ARM GAS  /tmp/ccbOkSUm.s 			page 4
+
+
+ 101              	.LVL2:
+ 102              		.loc 1 68 16 discriminator 1 view .LVU13
+ 103 006c 1F4B     		ldr	r3, .L3+16
+ 104 006e 1860     		str	r0, [r3]
   69:application/shoot/shoot.c **** 
   70:application/shoot/shoot.c ****     // 拨盘电机
   71:application/shoot/shoot.c ****     Motor_Init_Config_s loader_config = {
-ARM GAS  /tmp/ccvbJKox.s 			page 4
-
-
-  98              		.loc 1 71 5 is_stmt 1 view .LVU14
-  99              		.loc 1 71 25 is_stmt 0 view .LVU15
- 100 005c 3A46     		mov	r2, r7
- 101 005e 0021     		movs	r1, #0
- 102 0060 6846     		mov	r0, sp
- 103 0062 FFF7FEFF 		bl	memset
- 104              	.LVL3:
- 105 0066 1B4B     		ldr	r3, .L3+20
- 106 0068 0793     		str	r3, [sp, #28]	@ float
- 107 006a 8DF82440 		strb	r4, [sp, #36]
- 108 006e 0A93     		str	r3, [sp, #40]	@ float
- 109 0070 4FF08042 		mov	r2, #1073741824
- 110 0074 0F92     		str	r2, [sp, #60]	@ float
- 111 0076 184A     		ldr	r2, .L3+24
- 112 0078 1092     		str	r2, [sp, #64]	@ float
- 113 007a 1293     		str	r3, [sp, #72]	@ float
- 114 007c 8DF85040 		strb	r4, [sp, #80]
- 115 0080 1593     		str	r3, [sp, #84]	@ float
- 116 0082 164B     		ldr	r3, .L3+28
- 117 0084 1D93     		str	r3, [sp, #116]	@ float
- 118 0086 8DF89460 		strb	r6, [sp, #148]
- 119 008a 8DF89550 		strb	r5, [sp, #149]
- 120 008e 8DF89B50 		strb	r5, [sp, #155]
- 121 0092 134B     		ldr	r3, .L3+32
- 122 0094 2793     		str	r3, [sp, #156]
- 123 0096 2895     		str	r5, [sp, #160]
+ 105              		.loc 1 71 5 is_stmt 1 view .LVU14
+ 106              		.loc 1 71 25 is_stmt 0 view .LVU15
+ 107 0070 5246     		mov	r2, r10
+ 108 0072 0021     		movs	r1, #0
+ 109 0074 6846     		mov	r0, sp
+ 110 0076 FFF7FEFF 		bl	memset
+ 111              	.LVL3:
+ 112 007a 1D4B     		ldr	r3, .L3+20
+ 113 007c 0793     		str	r3, [sp, #28]	@ float
+ 114 007e 8DF82440 		strb	r4, [sp, #36]
+ 115 0082 0A93     		str	r3, [sp, #40]	@ float
+ 116 0084 4FF08042 		mov	r2, #1073741824
+ 117 0088 0F92     		str	r2, [sp, #60]	@ float
+ 118 008a CDF84090 		str	r9, [sp, #64]	@ float
+ 119 008e 1296     		str	r6, [sp, #72]	@ float
+ 120 0090 8DF85040 		strb	r4, [sp, #80]
+ 121 0094 1593     		str	r3, [sp, #84]	@ float
+ 122 0096 174B     		ldr	r3, .L3+24
+ 123 0098 1A93     		str	r3, [sp, #104]	@ float
+ 124 009a 174B     		ldr	r3, .L3+28
+ 125 009c 1D93     		str	r3, [sp, #116]	@ float
+ 126 009e 8DF89450 		strb	r5, [sp, #148]
+ 127 00a2 0623     		movs	r3, #6
+ 128 00a4 8DF89530 		strb	r3, [sp, #149]
+ 129 00a8 8DF89B80 		strb	r8, [sp, #155]
+ 130 00ac 2797     		str	r7, [sp, #156]
+ 131 00ae 0423     		movs	r3, #4
+ 132 00b0 2893     		str	r3, [sp, #160]
   72:application/shoot/shoot.c ****         .can_init_config = {
-  73:application/shoot/shoot.c ****             .can_handle = &hcan2,
-  74:application/shoot/shoot.c ****             .tx_id = 3,
+  73:application/shoot/shoot.c ****             .can_handle = &hcan1,
+  74:application/shoot/shoot.c ****             .tx_id = 4,
   75:application/shoot/shoot.c ****         },
   76:application/shoot/shoot.c ****         .controller_param_init_config = {
   77:application/shoot/shoot.c ****             .angle_PID = {
   78:application/shoot/shoot.c ****                 // 如果启用位置环来控制发弹,需要较大的I值保证输出力矩的线
-  79:application/shoot/shoot.c ****                 .Kp = 0, // 10
+  79:application/shoot/shoot.c ****                 .Kp = 60, // 10
   80:application/shoot/shoot.c ****                 .Ki = 0,
   81:application/shoot/shoot.c ****                 .Kd = 0,
-  82:application/shoot/shoot.c ****                 .MaxOut = 200,
+  82:application/shoot/shoot.c ****                 .MaxOut = 20000,
   83:application/shoot/shoot.c ****             },
   84:application/shoot/shoot.c ****             .speed_PID = {
   85:application/shoot/shoot.c ****                 .Kp = 2, // 10
@@ -225,10 +234,13 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
   87:application/shoot/shoot.c ****                 .Kd = 0,
   88:application/shoot/shoot.c ****                 .Improve = PID_Integral_Limit,
   89:application/shoot/shoot.c ****                 .IntegralLimit = 5000,
-  90:application/shoot/shoot.c ****                 .MaxOut = 5000,
+  90:application/shoot/shoot.c ****                 .MaxOut = 10000,
   91:application/shoot/shoot.c ****             },
   92:application/shoot/shoot.c ****             .current_PID = {
   93:application/shoot/shoot.c ****                 .Kp = 0, // 0.7
+ARM GAS  /tmp/ccbOkSUm.s 			page 5
+
+
   94:application/shoot/shoot.c ****                 .Ki = 0, // 0.1
   95:application/shoot/shoot.c ****                 .Kd = 0,
   96:application/shoot/shoot.c ****                 .Improve = PID_Integral_Limit,
@@ -238,84 +250,81 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
  100:application/shoot/shoot.c ****         },
  101:application/shoot/shoot.c ****         .controller_setting_init_config = {
  102:application/shoot/shoot.c ****             .angle_feedback_source = MOTOR_FEED, 
-ARM GAS  /tmp/ccvbJKox.s 			page 5
-
-
  103:application/shoot/shoot.c ****             .speed_feedback_source = MOTOR_FEED,
  104:application/shoot/shoot.c ****             .outer_loop_type = SPEED_LOOP, // 初始化成SPEED_LOOP,让拨盘停在原地,防止�
- 105:application/shoot/shoot.c ****             .close_loop_type = CURRENT_LOOP | SPEED_LOOP,
+ 105:application/shoot/shoot.c ****             .close_loop_type = SPEED_LOOP | ANGLE_LOOP,
  106:application/shoot/shoot.c ****             .motor_reverse_flag = MOTOR_DIRECTION_NORMAL, // 注意方向设置为拨盘的拨出�
  107:application/shoot/shoot.c ****         },
  108:application/shoot/shoot.c ****         .motor_type = M2006 
  109:application/shoot/shoot.c ****     };
  110:application/shoot/shoot.c ****     loader = DJIMotorInit(&loader_config);
- 124              		.loc 1 110 5 is_stmt 1 view .LVU16
- 125              		.loc 1 110 14 is_stmt 0 view .LVU17
- 126 0098 6846     		mov	r0, sp
- 127 009a FFF7FEFF 		bl	DJIMotorInit
- 128              	.LVL4:
- 129              		.loc 1 110 12 discriminator 1 view .LVU18
- 130 009e 114B     		ldr	r3, .L3+36
- 131 00a0 1860     		str	r0, [r3]
+ 133              		.loc 1 110 5 is_stmt 1 view .LVU16
+ 134              		.loc 1 110 14 is_stmt 0 view .LVU17
+ 135 00b2 6846     		mov	r0, sp
+ 136 00b4 FFF7FEFF 		bl	DJIMotorInit
+ 137              	.LVL4:
+ 138              		.loc 1 110 12 discriminator 1 view .LVU18
+ 139 00b8 104B     		ldr	r3, .L3+32
+ 140 00ba 1860     		str	r0, [r3]
  111:application/shoot/shoot.c **** 
  112:application/shoot/shoot.c ****     shoot_pub = PubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
- 132              		.loc 1 112 5 is_stmt 1 view .LVU19
- 133              		.loc 1 112 17 is_stmt 0 view .LVU20
- 134 00a2 0021     		movs	r1, #0
- 135 00a4 1048     		ldr	r0, .L3+40
- 136 00a6 FFF7FEFF 		bl	PubRegister
- 137              	.LVL5:
- 138              		.loc 1 112 15 discriminator 1 view .LVU21
- 139 00aa 104B     		ldr	r3, .L3+44
- 140 00ac 1860     		str	r0, [r3]
+ 141              		.loc 1 112 5 is_stmt 1 view .LVU19
+ 142              		.loc 1 112 17 is_stmt 0 view .LVU20
+ 143 00bc 0021     		movs	r1, #0
+ 144 00be 1048     		ldr	r0, .L3+36
+ 145 00c0 FFF7FEFF 		bl	PubRegister
+ 146              	.LVL5:
+ 147              		.loc 1 112 15 discriminator 1 view .LVU21
+ 148 00c4 0F4B     		ldr	r3, .L3+40
+ 149 00c6 1860     		str	r0, [r3]
  113:application/shoot/shoot.c ****     shoot_sub = SubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
- 141              		.loc 1 113 5 is_stmt 1 view .LVU22
- 142              		.loc 1 113 17 is_stmt 0 view .LVU23
- 143 00ae 0A21     		movs	r1, #10
- 144 00b0 0F48     		ldr	r0, .L3+48
- 145 00b2 FFF7FEFF 		bl	SubRegister
- 146              	.LVL6:
- 147              		.loc 1 113 15 discriminator 1 view .LVU24
- 148 00b6 0F4B     		ldr	r3, .L3+52
- 149 00b8 1860     		str	r0, [r3]
+ 150              		.loc 1 113 5 is_stmt 1 view .LVU22
+ 151              		.loc 1 113 17 is_stmt 0 view .LVU23
+ 152 00c8 0C21     		movs	r1, #12
+ 153 00ca 0F48     		ldr	r0, .L3+44
+ 154 00cc FFF7FEFF 		bl	SubRegister
+ 155              	.LVL6:
+ 156              		.loc 1 113 15 discriminator 1 view .LVU24
+ 157 00d0 0E4B     		ldr	r3, .L3+48
+ 158 00d2 1860     		str	r0, [r3]
  114:application/shoot/shoot.c **** }
- 150              		.loc 1 114 1 view .LVU25
- 151 00ba 59B0     		add	sp, sp, #356
- 152              	.LCFI2:
- 153              		.cfi_def_cfa_offset 20
- 154              		@ sp needed
- 155 00bc F0BD     		pop	{r4, r5, r6, r7, pc}
- 156              	.L4:
- 157 00be 00BF     		.align	2
- 158              	.L3:
- 159 00c0 00606A46 		.word	1181376512
- 160 00c4 00401C46 		.word	1176256512
- 161 00c8 00000000 		.word	hfdcan1
- 162 00cc 00000000 		.word	friction_l
- 163 00d0 00000000 		.word	friction_r
- 164 00d4 00409C45 		.word	1167867904
- 165 00d8 0000A040 		.word	1084227584
- 166 00dc 00004843 		.word	1128792064
- 167 00e0 00000000 		.word	hfdcan2
- 168 00e4 00000000 		.word	loader
-ARM GAS  /tmp/ccvbJKox.s 			page 6
+ 159              		.loc 1 114 1 view .LVU25
+ 160 00d4 58B0     		add	sp, sp, #352
+ 161              	.LCFI2:
+ 162              		.cfi_def_cfa_offset 32
+ 163              		@ sp needed
+ 164 00d6 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
+ 165              	.L4:
+ 166 00da 00BF     		.align	2
+ 167              	.L3:
+ 168 00dc 00606A46 		.word	1181376512
+ARM GAS  /tmp/ccbOkSUm.s 			page 6
 
 
- 169 00e8 00000000 		.word	.LC0
- 170 00ec 00000000 		.word	shoot_pub
- 171 00f0 0C000000 		.word	.LC1
- 172 00f4 00000000 		.word	shoot_sub
- 173              		.cfi_endproc
- 174              	.LFE397:
- 176              		.section	.text.Current_detect,"ax",%progbits
- 177              		.align	1
- 178              		.global	Current_detect
- 179              		.syntax unified
- 180              		.thumb
- 181              		.thumb_func
- 183              	Current_detect:
- 184              	.LVL7:
- 185              	.LFB399:
+ 169 00e0 00401C46 		.word	1176256512
+ 170 00e4 00000000 		.word	hfdcan1
+ 171 00e8 00000000 		.word	friction_l
+ 172 00ec 00000000 		.word	friction_r
+ 173 00f0 00409C45 		.word	1167867904
+ 174 00f4 00007042 		.word	1114636288
+ 175 00f8 00409C46 		.word	1184645120
+ 176 00fc 00000000 		.word	loader
+ 177 0100 00000000 		.word	.LC0
+ 178 0104 00000000 		.word	shoot_pub
+ 179 0108 0C000000 		.word	.LC1
+ 180 010c 00000000 		.word	shoot_sub
+ 181 0110 0000A040 		.word	1084227584
+ 182              		.cfi_endproc
+ 183              	.LFE397:
+ 185              		.section	.text.Current_detect,"ax",%progbits
+ 186              		.align	1
+ 187              		.global	Current_detect
+ 188              		.syntax unified
+ 189              		.thumb
+ 190              		.thumb_func
+ 192              	Current_detect:
+ 193              	.LVL7:
+ 194              	.LFB399:
  115:application/shoot/shoot.c **** 
  116:application/shoot/shoot.c **** /* 机器人发射机构控制核心任务 */
  117:application/shoot/shoot.c **** void ShootTask()
@@ -347,827 +356,850 @@ ARM GAS  /tmp/ccvbJKox.s 			page 1
  143:application/shoot/shoot.c ****     case LOAD_STOP:
  144:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP); // 切换到速度环
  145:application/shoot/shoot.c ****         DJIMotorSetRef(loader, 0);             // 同时设定参考值为0,这样停止的速度�
- 146:application/shoot/shoot.c ****         break;
- 147:application/shoot/shoot.c ****     // 单发模式,根据鼠标按下的时间,触发一次之后需要进入不响应输入的状
- 148:application/shoot/shoot.c ****     case LOAD_1_BULLET:                                                                     // 激�
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 150:application/shoot/shoot.c ****         {
- 151:application/shoot/shoot.c ****             DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 
- 152:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制
- 153:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
- 154:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
- 155:application/shoot/shoot.c ****         }
- 156:application/shoot/shoot.c ****         break;
-ARM GAS  /tmp/ccvbJKox.s 			page 7
+ 146:application/shoot/shoot.c ****         // loader->motor_controller.speed_PID.Iout=0;
+ 147:application/shoot/shoot.c ****         break;
+ARM GAS  /tmp/ccbOkSUm.s 			page 7
 
 
- 157:application/shoot/shoot.c ****     // 三连发,如果不需要后续可能删除
- 158:application/shoot/shoot.c ****     case LOAD_3_BULLET:
- 159:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, ANGLE_LOOP);                                                  // 
- 160:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
- 161:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
- 162:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
- 163:application/shoot/shoot.c ****         break;
- 164:application/shoot/shoot.c ****     // 连发模式,对速度闭环,射频后续修改为可变,目前固定为1Hz
- 165:application/shoot/shoot.c ****     case LOAD_BURSTFIRE:
- 166:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader,SPEED_LOOP);
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 168:application/shoot/shoot.c ****         // DJIMotorSetRef(loader,test_loader_speed);
- 169:application/shoot/shoot.c ****         // x颗/秒换算成速度: 已知一圈的载弹量,由此计算出1s需要转的角度,�
- 170:application/shoot/shoot.c ****         break;
- 171:application/shoot/shoot.c ****     // 拨盘反转,对速度闭环,增加卡弹检测
- 172:application/shoot/shoot.c ****     case LOAD_REVERSE:
- 173:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP);
- 174:application/shoot/shoot.c ****         DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 176:application/shoot/shoot.c ****         {
- 177:application/shoot/shoot.c ****              loader_block_flag=0;
- 178:application/shoot/shoot.c ****         }
- 179:application/shoot/shoot.c ****         // ...
- 180:application/shoot/shoot.c ****         
- 181:application/shoot/shoot.c ****         break;
- 182:application/shoot/shoot.c ****     default:
- 183:application/shoot/shoot.c ****         while (1)
- 184:application/shoot/shoot.c ****             ; // 未知模式,停止运行,检查指针越界,内存溢出等问题
- 185:application/shoot/shoot.c ****     }
- 186:application/shoot/shoot.c **** 
- 187:application/shoot/shoot.c ****     // 确定是否开启摩擦轮,后续可能修改为键鼠模式下始终开启摩擦轮(上场
- 188:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
- 189:application/shoot/shoot.c ****     {
- 190:application/shoot/shoot.c ****         // 根据收到的弹速设置设定摩擦轮电机参考值,需实测后填入
- 191:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
- 192:application/shoot/shoot.c ****         {
- 193:application/shoot/shoot.c ****         case SMALL_AMU_15:
- 194:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 195:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 196:application/shoot/shoot.c ****             break;
- 197:application/shoot/shoot.c ****         case SMALL_AMU_18:
- 198:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 199:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 200:application/shoot/shoot.c ****             break;
- 201:application/shoot/shoot.c ****         case SMALL_AMU_30:
- 202:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 203:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 204:application/shoot/shoot.c ****             break;
- 205:application/shoot/shoot.c ****         default: // 当前为了调试设定的默认值4000,因为还没有加入裁判系统无�
- 206:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 30000);
- 207:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 30000);
- 208:application/shoot/shoot.c ****             break;
- 209:application/shoot/shoot.c ****         }
- 210:application/shoot/shoot.c ****     }
- 211:application/shoot/shoot.c ****     else // 关闭摩擦轮
- 212:application/shoot/shoot.c ****     {
- 213:application/shoot/shoot.c ****         DJIMotorSetRef(friction_l, 0);
-ARM GAS  /tmp/ccvbJKox.s 			page 8
+ 148:application/shoot/shoot.c ****     // 单发模式,根据鼠标按下的时间,触发一次之后需要进入不响应输入的状
+ 149:application/shoot/shoot.c ****     case LOAD_1_BULLET:  
+ 150:application/shoot/shoot.c ****     // DJIMotorOuterLoop(loader, ANGLE_LOOP); 
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 152:application/shoot/shoot.c ****     {                                                                 // 激活能量机关/干扰�
+ 153:application/shoot/shoot.c ****         danfa_cnt++;
+ 154:application/shoot/shoot.c ****             DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 
+ 155:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_R
+ 156:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
+ 157:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
+ 158:application/shoot/shoot.c ****     }
+ 159:application/shoot/shoot.c ****         break;
+ 160:application/shoot/shoot.c ****     // 三连发,如果不需要后续可能删除
+ 161:application/shoot/shoot.c ****     case LOAD_3_BULLET:
+ 162:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, ANGLE_LOOP);                                                  // 
+ 163:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
+ 164:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
+ 165:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
+ 166:application/shoot/shoot.c ****         break;
+ 167:application/shoot/shoot.c ****     // 连发模式,对速度闭环,射频后续修改为可变,目前固定为1Hz
+ 168:application/shoot/shoot.c ****     case LOAD_BURSTFIRE:
+ 169:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader,SPEED_LOOP);
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 171:application/shoot/shoot.c ****         // x颗/秒换算成速度: 已知一圈的载弹量,由此计算出1s需要转的角度,�
+ 172:application/shoot/shoot.c ****         break;
+ 173:application/shoot/shoot.c ****     // 拨盘反转,对速度闭环,增加卡弹检测
+ 174:application/shoot/shoot.c ****     case LOAD_REVERSE:
+ 175:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP);
+ 176:application/shoot/shoot.c ****         DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 178:application/shoot/shoot.c ****         {
+ 179:application/shoot/shoot.c ****              loader_block_flag=0;
+ 180:application/shoot/shoot.c ****         }
+ 181:application/shoot/shoot.c ****         // ...
+ 182:application/shoot/shoot.c ****         
+ 183:application/shoot/shoot.c ****         break;
+ 184:application/shoot/shoot.c ****     default:
+ 185:application/shoot/shoot.c ****         while (1)
+ 186:application/shoot/shoot.c ****             ; // 未知模式,停止运行,检查指针越界,内存溢出等问题
+ 187:application/shoot/shoot.c ****     }
+ 188:application/shoot/shoot.c **** 
+ 189:application/shoot/shoot.c ****     // 确定是否开启摩擦轮,后续可能修改为键鼠模式下始终开启摩擦轮(上场
+ 190:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
+ 191:application/shoot/shoot.c ****     {
+ 192:application/shoot/shoot.c ****         // 根据收到的弹速设置设定摩擦轮电机参考值,需实测后填入
+ 193:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
+ 194:application/shoot/shoot.c ****         {
+ 195:application/shoot/shoot.c ****         case SMALL_AMU_15:
+ 196:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ 197:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 198:application/shoot/shoot.c ****             break;
+ 199:application/shoot/shoot.c ****         case SMALL_AMU_18:
+ 200:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ 201:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 202:application/shoot/shoot.c ****             break;
+ 203:application/shoot/shoot.c ****         case SMALL_AMU_30:
+ 204:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ARM GAS  /tmp/ccbOkSUm.s 			page 8
 
 
- 214:application/shoot/shoot.c ****         DJIMotorSetRef(friction_r, 0);
- 215:application/shoot/shoot.c ****     }
- 216:application/shoot/shoot.c **** 
- 217:application/shoot/shoot.c ****     // 反馈数据,目前暂时没有要设定的反馈数据,后续可能增加应用离线监测
- 218:application/shoot/shoot.c ****     PubPushMessage(shoot_pub, (void *)&shoot_feedback_data);
- 219:application/shoot/shoot.c **** }
- 220:application/shoot/shoot.c **** 
- 221:application/shoot/shoot.c **** //电流检测函数
- 222:application/shoot/shoot.c **** void Current_detect(DJIMotorInstance* loader)
- 223:application/shoot/shoot.c **** {
- 186              		.loc 1 223 1 is_stmt 1 view -0
- 187              		.cfi_startproc
- 188              		@ args = 0, pretend = 0, frame = 0
- 189              		@ frame_needed = 0, uses_anonymous_args = 0
- 190              		.loc 1 223 1 is_stmt 0 view .LVU27
- 191 0000 08B5     		push	{r3, lr}
- 192              	.LCFI3:
- 193              		.cfi_def_cfa_offset 8
- 194              		.cfi_offset 3, -8
- 195              		.cfi_offset 14, -4
- 224:application/shoot/shoot.c ****   if(loader->measure.real_current>=4500)//中科大参考阈值9.5A 
- 196              		.loc 1 224 3 is_stmt 1 view .LVU28
- 197              		.loc 1 224 21 is_stmt 0 view .LVU29
- 198 0002 B0F90C20 		ldrsh	r2, [r0, #12]
- 199              		.loc 1 224 5 view .LVU30
- 200 0006 41F29313 		movw	r3, #4499
- 201 000a 9A42     		cmp	r2, r3
- 202 000c 0CDD     		ble	.L6
- 225:application/shoot/shoot.c ****     {
- 226:application/shoot/shoot.c ****       loader_block_cnt++;
- 203              		.loc 1 226 7 is_stmt 1 view .LVU31
- 204              		.loc 1 226 23 is_stmt 0 view .LVU32
- 205 000e 114A     		ldr	r2, .L13
- 206 0010 1388     		ldrh	r3, [r2]
- 207 0012 0133     		adds	r3, r3, #1
- 208 0014 1380     		strh	r3, [r2]	@ movhi
- 209              	.L7:
- 227:application/shoot/shoot.c ****     }
- 228:application/shoot/shoot.c ****     else
- 229:application/shoot/shoot.c ****     {
- 230:application/shoot/shoot.c ****       loader_block_cnt=0;
- 231:application/shoot/shoot.c ****     }
- 232:application/shoot/shoot.c **** 
- 233:application/shoot/shoot.c ****     if(loader_block_cnt>=60)//中科大参考阈值0.3s
- 210              		.loc 1 233 5 is_stmt 1 view .LVU33
- 211              		.loc 1 233 24 is_stmt 0 view .LVU34
- 212 0016 0F4B     		ldr	r3, .L13
- 213 0018 1B88     		ldrh	r3, [r3]
- 214              		.loc 1 233 7 view .LVU35
- 215 001a 3B2B     		cmp	r3, #59
- 216 001c 08D8     		bhi	.L11
- 217              	.LVL8:
- 218              	.L8:
- 234:application/shoot/shoot.c ****     {
- 235:application/shoot/shoot.c ****        loader_block_flag=1;
- 236:application/shoot/shoot.c ****        loader_block_cnt=0;
- 237:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
-ARM GAS  /tmp/ccvbJKox.s 			page 9
+ 205:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 206:application/shoot/shoot.c ****             break;
+ 207:application/shoot/shoot.c ****         default: // 当前为了调试设定的默认值4000,因为还没有加入裁判系统无�
+ 208:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 30000);
+ 209:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 30000);
+ 210:application/shoot/shoot.c ****             break;
+ 211:application/shoot/shoot.c ****         }
+ 212:application/shoot/shoot.c ****     }
+ 213:application/shoot/shoot.c ****     else // 关闭摩擦轮
+ 214:application/shoot/shoot.c ****     {
+ 215:application/shoot/shoot.c ****         DJIMotorSetRef(friction_l, 0);
+ 216:application/shoot/shoot.c ****         DJIMotorSetRef(friction_r, 0);
+ 217:application/shoot/shoot.c ****     }
+ 218:application/shoot/shoot.c **** 
+ 219:application/shoot/shoot.c ****     // 反馈数据,目前暂时没有要设定的反馈数据,后续可能增加应用离线监测
+ 220:application/shoot/shoot.c ****     PubPushMessage(shoot_pub, (void *)&shoot_feedback_data);
+ 221:application/shoot/shoot.c **** }
+ 222:application/shoot/shoot.c **** 
+ 223:application/shoot/shoot.c **** //电流检测函数
+ 224:application/shoot/shoot.c **** void Current_detect(DJIMotorInstance* loader)
+ 225:application/shoot/shoot.c **** {
+ 195              		.loc 1 225 1 is_stmt 1 view -0
+ 196              		.cfi_startproc
+ 197              		@ args = 0, pretend = 0, frame = 0
+ 198              		@ frame_needed = 0, uses_anonymous_args = 0
+ 199              		.loc 1 225 1 is_stmt 0 view .LVU27
+ 200 0000 08B5     		push	{r3, lr}
+ 201              	.LCFI3:
+ 202              		.cfi_def_cfa_offset 8
+ 203              		.cfi_offset 3, -8
+ 204              		.cfi_offset 14, -4
+ 226:application/shoot/shoot.c ****   if(loader->measure.real_current>=9000)//中科大参考阈值9.5A 
+ 205              		.loc 1 226 3 is_stmt 1 view .LVU28
+ 206              		.loc 1 226 21 is_stmt 0 view .LVU29
+ 207 0002 B0F90C20 		ldrsh	r2, [r0, #12]
+ 208              		.loc 1 226 5 view .LVU30
+ 209 0006 42F22733 		movw	r3, #8999
+ 210 000a 9A42     		cmp	r2, r3
+ 211 000c 0CDD     		ble	.L6
+ 227:application/shoot/shoot.c ****     {
+ 228:application/shoot/shoot.c ****       loader_block_cnt++;
+ 212              		.loc 1 228 7 is_stmt 1 view .LVU31
+ 213              		.loc 1 228 23 is_stmt 0 view .LVU32
+ 214 000e 114A     		ldr	r2, .L13
+ 215 0010 1388     		ldrh	r3, [r2]
+ 216 0012 0133     		adds	r3, r3, #1
+ 217 0014 1380     		strh	r3, [r2]	@ movhi
+ 218              	.L7:
+ 229:application/shoot/shoot.c ****     }
+ 230:application/shoot/shoot.c ****     else
+ 231:application/shoot/shoot.c ****     {
+ 232:application/shoot/shoot.c ****       loader_block_cnt=0;
+ 233:application/shoot/shoot.c ****     }
+ 234:application/shoot/shoot.c **** 
+ 235:application/shoot/shoot.c ****     if(loader_block_cnt>=60)//中科大参考阈值0.3s
+ 219              		.loc 1 235 5 is_stmt 1 view .LVU33
+ 220              		.loc 1 235 24 is_stmt 0 view .LVU34
+ARM GAS  /tmp/ccbOkSUm.s 			page 9
 
 
- 238:application/shoot/shoot.c ****     }
- 239:application/shoot/shoot.c **** 
- 240:application/shoot/shoot.c ****     if(loader_block_flag==1)
- 219              		.loc 1 240 5 is_stmt 1 view .LVU36
- 220              		.loc 1 240 25 is_stmt 0 view .LVU37
- 221 001e 0E4B     		ldr	r3, .L13+4
- 222 0020 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 223              		.loc 1 240 7 view .LVU38
- 224 0022 012B     		cmp	r3, #1
- 225 0024 12D0     		beq	.L12
- 226              	.L5:
- 241:application/shoot/shoot.c ****     {
- 242:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
- 243:application/shoot/shoot.c ****     }
- 244:application/shoot/shoot.c **** }...
- 227              		.loc 1 244 1 view .LVU39
- 228 0026 08BD     		pop	{r3, pc}
- 229              	.LVL9:
- 230              	.L6:
- 230:application/shoot/shoot.c ****       loader_block_cnt=0;
- 231              		.loc 1 230 7 is_stmt 1 view .LVU40
- 230:application/shoot/shoot.c ****       loader_block_cnt=0;
- 232              		.loc 1 230 23 is_stmt 0 view .LVU41
- 233 0028 0A4B     		ldr	r3, .L13
- 234 002a 0022     		movs	r2, #0
- 235 002c 1A80     		strh	r2, [r3]	@ movhi
- 236 002e F2E7     		b	.L7
- 237              	.L11:
- 235:application/shoot/shoot.c ****        loader_block_flag=1;
- 238              		.loc 1 235 8 is_stmt 1 view .LVU42
- 235:application/shoot/shoot.c ****        loader_block_flag=1;
- 239              		.loc 1 235 25 is_stmt 0 view .LVU43
- 240 0030 094B     		ldr	r3, .L13+4
- 241 0032 0122     		movs	r2, #1
- 242 0034 1A70     		strb	r2, [r3]
- 236:application/shoot/shoot.c ****        loader_block_cnt=0;
- 243              		.loc 1 236 8 is_stmt 1 view .LVU44
- 236:application/shoot/shoot.c ****        loader_block_cnt=0;
- 244              		.loc 1 236 24 is_stmt 0 view .LVU45
- 245 0036 074B     		ldr	r3, .L13
- 246 0038 0022     		movs	r2, #0
- 247 003a 1A80     		strh	r2, [r3]	@ movhi
- 237:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
- 248              		.loc 1 237 8 is_stmt 1 view .LVU46
- 237:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
- 249              		.loc 1 237 32 is_stmt 0 view .LVU47
- 250 003c FFF7FEFF 		bl	DWT_GetTimeline_ms
- 251              	.LVL10:
- 237:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
- 252              		.loc 1 237 31 discriminator 1 view .LVU48
- 253 0040 BCEEC00A 		vcvt.u32.f32	s0, s0
- 254 0044 054B     		ldr	r3, .L13+8
- 255 0046 83ED000A 		vstr.32	s0, [r3]	@ int
- 256 004a E8E7     		b	.L8
- 257              	.L12:
- 242:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
- 258              		.loc 1 242 8 is_stmt 1 view .LVU49
-ARM GAS  /tmp/ccvbJKox.s 			page 10
+ 221 0016 0F4B     		ldr	r3, .L13
+ 222 0018 1B88     		ldrh	r3, [r3]
+ 223              		.loc 1 235 7 view .LVU35
+ 224 001a 3B2B     		cmp	r3, #59
+ 225 001c 08D8     		bhi	.L11
+ 226              	.LVL8:
+ 227              	.L8:
+ 236:application/shoot/shoot.c ****     {
+ 237:application/shoot/shoot.c ****        loader_block_flag=1;
+ 238:application/shoot/shoot.c ****        loader_block_cnt=0;
+ 239:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
+ 240:application/shoot/shoot.c ****     }
+ 241:application/shoot/shoot.c **** 
+ 242:application/shoot/shoot.c ****     if(loader_block_flag==1)
+ 228              		.loc 1 242 5 is_stmt 1 view .LVU36
+ 229              		.loc 1 242 25 is_stmt 0 view .LVU37
+ 230 001e 0E4B     		ldr	r3, .L13+4
+ 231 0020 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 232              		.loc 1 242 7 view .LVU38
+ 233 0022 012B     		cmp	r3, #1
+ 234 0024 12D0     		beq	.L12
+ 235              	.L5:
+ 243:application/shoot/shoot.c ****     {
+ 244:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
+ 245:application/shoot/shoot.c ****     }
+ 246:application/shoot/shoot.c **** }...
+ 236              		.loc 1 246 1 view .LVU39
+ 237 0026 08BD     		pop	{r3, pc}
+ 238              	.LVL9:
+ 239              	.L6:
+ 232:application/shoot/shoot.c ****       loader_block_cnt=0;
+ 240              		.loc 1 232 7 is_stmt 1 view .LVU40
+ 232:application/shoot/shoot.c ****       loader_block_cnt=0;
+ 241              		.loc 1 232 23 is_stmt 0 view .LVU41
+ 242 0028 0A4B     		ldr	r3, .L13
+ 243 002a 0022     		movs	r2, #0
+ 244 002c 1A80     		strh	r2, [r3]	@ movhi
+ 245 002e F2E7     		b	.L7
+ 246              	.L11:
+ 237:application/shoot/shoot.c ****        loader_block_flag=1;
+ 247              		.loc 1 237 8 is_stmt 1 view .LVU42
+ 237:application/shoot/shoot.c ****        loader_block_flag=1;
+ 248              		.loc 1 237 25 is_stmt 0 view .LVU43
+ 249 0030 094B     		ldr	r3, .L13+4
+ 250 0032 0122     		movs	r2, #1
+ 251 0034 1A70     		strb	r2, [r3]
+ 238:application/shoot/shoot.c ****        loader_block_cnt=0;
+ 252              		.loc 1 238 8 is_stmt 1 view .LVU44
+ 238:application/shoot/shoot.c ****        loader_block_cnt=0;
+ 253              		.loc 1 238 24 is_stmt 0 view .LVU45
+ 254 0036 074B     		ldr	r3, .L13
+ 255 0038 0022     		movs	r2, #0
+ 256 003a 1A80     		strh	r2, [r3]	@ movhi
+ 239:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
+ 257              		.loc 1 239 8 is_stmt 1 view .LVU46
+ 239:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
+ 258              		.loc 1 239 32 is_stmt 0 view .LVU47
+ARM GAS  /tmp/ccbOkSUm.s 			page 10
 
 
- 242:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
- 259              		.loc 1 242 32 is_stmt 0 view .LVU50
- 260 004c 044B     		ldr	r3, .L13+12
- 261 004e 0122     		movs	r2, #1
- 262 0050 5A70     		strb	r2, [r3, #1]
- 263              		.loc 1 244 1 view .LVU51
- 264 0052 E8E7     		b	.L5
- 265              	.L14:
- 266              		.align	2
- 267              	.L13:
- 268 0054 00000000 		.word	loader_block_cnt
- 269 0058 00000000 		.word	loader_block_flag
- 270 005c 00000000 		.word	loader_block_start_time
- 271 0060 00000000 		.word	shoot_cmd_recv
- 272              		.cfi_endproc
- 273              	.LFE399:
- 275              		.section	.text.ShootTask,"ax",%progbits
- 276              		.align	1
- 277              		.global	ShootTask
- 278              		.syntax unified
- 279              		.thumb
- 280              		.thumb_func
- 282              	ShootTask:
- 283              	.LFB398:
+ 259 003c FFF7FEFF 		bl	DWT_GetTimeline_ms
+ 260              	.LVL10:
+ 239:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
+ 261              		.loc 1 239 31 discriminator 1 view .LVU48
+ 262 0040 BCEEC00A 		vcvt.u32.f32	s0, s0
+ 263 0044 054B     		ldr	r3, .L13+8
+ 264 0046 83ED000A 		vstr.32	s0, [r3]	@ int
+ 265 004a E8E7     		b	.L8
+ 266              	.L12:
+ 244:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
+ 267              		.loc 1 244 8 is_stmt 1 view .LVU49
+ 244:application/shoot/shoot.c ****        shoot_cmd_recv.load_mode=LOAD_REVERSE;//反转模式
+ 268              		.loc 1 244 32 is_stmt 0 view .LVU50
+ 269 004c 044B     		ldr	r3, .L13+12
+ 270 004e 0122     		movs	r2, #1
+ 271 0050 5A70     		strb	r2, [r3, #1]
+ 272              		.loc 1 246 1 view .LVU51
+ 273 0052 E8E7     		b	.L5
+ 274              	.L14:
+ 275              		.align	2
+ 276              	.L13:
+ 277 0054 00000000 		.word	loader_block_cnt
+ 278 0058 00000000 		.word	loader_block_flag
+ 279 005c 00000000 		.word	loader_block_start_time
+ 280 0060 00000000 		.word	shoot_cmd_recv
+ 281              		.cfi_endproc
+ 282              	.LFE399:
+ 284              		.section	.text.ShootTask,"ax",%progbits
+ 285              		.align	1
+ 286              		.global	ShootTask
+ 287              		.syntax unified
+ 288              		.thumb
+ 289              		.thumb_func
+ 291              	ShootTask:
+ 292              	.LFB398:
  118:application/shoot/shoot.c **** {
- 284              		.loc 1 118 1 is_stmt 1 view -0
- 285              		.cfi_startproc
- 286              		@ args = 0, pretend = 0, frame = 0
- 287              		@ frame_needed = 0, uses_anonymous_args = 0
- 288 0000 10B5     		push	{r4, lr}
- 289              	.LCFI4:
- 290              		.cfi_def_cfa_offset 8
- 291              		.cfi_offset 4, -8
- 292              		.cfi_offset 14, -4
- 293 0002 2DED028B 		vpush.64	{d8}
- 294              	.LCFI5:
- 295              		.cfi_def_cfa_offset 16
- 296              		.cfi_offset 80, -16
- 297              		.cfi_offset 81, -12
+ 293              		.loc 1 118 1 is_stmt 1 view -0
+ 294              		.cfi_startproc
+ 295              		@ args = 0, pretend = 0, frame = 0
+ 296              		@ frame_needed = 0, uses_anonymous_args = 0
+ 297 0000 10B5     		push	{r4, lr}
+ 298              	.LCFI4:
+ 299              		.cfi_def_cfa_offset 8
+ 300              		.cfi_offset 4, -8
+ 301              		.cfi_offset 14, -4
+ 302 0002 2DED028B 		vpush.64	{d8}
+ 303              	.LCFI5:
+ 304              		.cfi_def_cfa_offset 16
+ 305              		.cfi_offset 80, -16
+ 306              		.cfi_offset 81, -12
  120:application/shoot/shoot.c ****     SubGetMessage(shoot_sub, &shoot_cmd_recv);
- 298              		.loc 1 120 5 view .LVU53
- 299 0006 904C     		ldr	r4, .L37+8
- 300 0008 2146     		mov	r1, r4
- 301 000a 904B     		ldr	r3, .L37+12
- 302 000c 1868     		ldr	r0, [r3]
- 303 000e FFF7FEFF 		bl	SubGetMessage
- 304              	.LVL11:
+ 307              		.loc 1 120 5 view .LVU53
+ 308 0006 944C     		ldr	r4, .L37+8
+ 309 0008 2146     		mov	r1, r4
+ 310 000a 944B     		ldr	r3, .L37+12
+ 311 000c 1868     		ldr	r0, [r3]
+ 312 000e FFF7FEFF 		bl	SubGetMessage
+ARM GAS  /tmp/ccbOkSUm.s 			page 11
+
+
+ 313              	.LVL11:
  123:application/shoot/shoot.c ****     if (shoot_cmd_recv.shoot_mode == SHOOT_OFF)
- 305              		.loc 1 123 5 view .LVU54
+ 314              		.loc 1 123 5 view .LVU54
  123:application/shoot/shoot.c ****     if (shoot_cmd_recv.shoot_mode == SHOOT_OFF)
- 306              		.loc 1 123 23 is_stmt 0 view .LVU55
- 307 0012 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
+ 315              		.loc 1 123 23 is_stmt 0 view .LVU55
+ 316 0012 2378     		ldrb	r3, [r4]	@ zero_extendqisi2
  123:application/shoot/shoot.c ****     if (shoot_cmd_recv.shoot_mode == SHOOT_OFF)
- 308              		.loc 1 123 8 view .LVU56
- 309 0014 CBB9     		cbnz	r3, .L16
+ 317              		.loc 1 123 8 view .LVU56
+ 318 0014 CBB9     		cbnz	r3, .L16
  125:application/shoot/shoot.c ****         DJIMotorStop(friction_l);
- 310              		.loc 1 125 9 is_stmt 1 view .LVU57
-ARM GAS  /tmp/ccvbJKox.s 			page 11
-
-
- 311 0016 8E4B     		ldr	r3, .L37+16
- 312 0018 1868     		ldr	r0, [r3]
- 313 001a FFF7FEFF 		bl	DJIMotorStop
- 314              	.LVL12:
+ 319              		.loc 1 125 9 is_stmt 1 view .LVU57
+ 320 0016 924B     		ldr	r3, .L37+16
+ 321 0018 1868     		ldr	r0, [r3]
+ 322 001a FFF7FEFF 		bl	DJIMotorStop
+ 323              	.LVL12:
  126:application/shoot/shoot.c ****         DJIMotorStop(friction_r);
- 315              		.loc 1 126 9 view .LVU58
- 316 001e 8D4B     		ldr	r3, .L37+20
- 317 0020 1868     		ldr	r0, [r3]
- 318 0022 FFF7FEFF 		bl	DJIMotorStop
- 319              	.LVL13:
+ 324              		.loc 1 126 9 view .LVU58
+ 325 001e 914B     		ldr	r3, .L37+20
+ 326 0020 1868     		ldr	r0, [r3]
+ 327 0022 FFF7FEFF 		bl	DJIMotorStop
+ 328              	.LVL13:
  127:application/shoot/shoot.c ****         DJIMotorStop(loader);
- 320              		.loc 1 127 9 view .LVU59
- 321 0026 8C4B     		ldr	r3, .L37+24
- 322 0028 1868     		ldr	r0, [r3]
- 323 002a FFF7FEFF 		bl	DJIMotorStop
- 324              	.LVL14:
- 325              	.L17:
+ 329              		.loc 1 127 9 view .LVU59
+ 330 0026 904B     		ldr	r3, .L37+24
+ 331 0028 1868     		ldr	r0, [r3]
+ 332 002a FFF7FEFF 		bl	DJIMotorStop
+ 333              	.LVL14:
+ 334              	.L17:
  138:application/shoot/shoot.c ****     Current_detect(loader);
- 326              		.loc 1 138 5 view .LVU60
- 327 002e 8A4B     		ldr	r3, .L37+24
- 328 0030 1868     		ldr	r0, [r3]
- 329 0032 FFF7FEFF 		bl	Current_detect
- 330              	.LVL15:
+ 335              		.loc 1 138 5 view .LVU60
+ 336 002e 8E4B     		ldr	r3, .L37+24
+ 337 0030 1868     		ldr	r0, [r3]
+ 338 0032 FFF7FEFF 		bl	Current_detect
+ 339              	.LVL15:
  140:application/shoot/shoot.c ****     switch (shoot_cmd_recv.load_mode)
- 331              		.loc 1 140 5 view .LVU61
+ 340              		.loc 1 140 5 view .LVU61
  140:application/shoot/shoot.c ****     switch (shoot_cmd_recv.load_mode)
- 332              		.loc 1 140 27 is_stmt 0 view .LVU62
- 333 0036 844B     		ldr	r3, .L37+8
- 334 0038 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
+ 341              		.loc 1 140 27 is_stmt 0 view .LVU62
+ 342 0036 884B     		ldr	r3, .L37+8
+ 343 0038 5B78     		ldrb	r3, [r3, #1]	@ zero_extendqisi2
  140:application/shoot/shoot.c ****     switch (shoot_cmd_recv.load_mode)
- 335              		.loc 1 140 5 view .LVU63
- 336 003a 042B     		cmp	r3, #4
- 337 003c 00F2BA80 		bhi	.L35
- 338 0040 DFE803F0 		tbb	[pc, r3]
- 339              	.L20:
- 340 0044 10       		.byte	(.L24-.L20)/2
- 341 0045 94       		.byte	(.L23-.L20)/2
- 342 0046 39       		.byte	(.L22-.L20)/2
- 343 0047 5F       		.byte	(.L21-.L20)/2
- 344 0048 76       		.byte	(.L19-.L20)/2
- 345 0049 00       		.p2align 1
- 346              	.L16:
+ 344              		.loc 1 140 5 view .LVU63
+ 345 003a 042B     		cmp	r3, #4
+ 346 003c 00F2C180 		bhi	.L35
+ 347 0040 DFE803F0 		tbb	[pc, r3]
+ 348              	.L20:
+ 349 0044 10       		.byte	(.L24-.L20)/2
+ 350 0045 9B       		.byte	(.L23-.L20)/2
+ 351 0046 39       		.byte	(.L22-.L20)/2
+ 352 0047 68       		.byte	(.L21-.L20)/2
+ 353 0048 7F       		.byte	(.L19-.L20)/2
+ 354 0049 00       		.p2align 1
+ 355              	.L16:
  131:application/shoot/shoot.c ****         DJIMotorEnable(friction_l);
- 347              		.loc 1 131 9 is_stmt 1 view .LVU64
- 348 004a 814B     		ldr	r3, .L37+16
- 349 004c 1868     		ldr	r0, [r3]
- 350 004e FFF7FEFF 		bl	DJIMotorEnable
- 351              	.LVL16:
+ 356              		.loc 1 131 9 is_stmt 1 view .LVU64
+ 357 004a 854B     		ldr	r3, .L37+16
+ 358 004c 1868     		ldr	r0, [r3]
+ARM GAS  /tmp/ccbOkSUm.s 			page 12
+
+
+ 359 004e FFF7FEFF 		bl	DJIMotorEnable
+ 360              	.LVL16:
  132:application/shoot/shoot.c ****         DJIMotorEnable(friction_r);
- 352              		.loc 1 132 9 view .LVU65
- 353 0052 804B     		ldr	r3, .L37+20
- 354 0054 1868     		ldr	r0, [r3]
- 355 0056 FFF7FEFF 		bl	DJIMotorEnable
- 356              	.LVL17:
+ 361              		.loc 1 132 9 view .LVU65
+ 362 0052 844B     		ldr	r3, .L37+20
+ 363 0054 1868     		ldr	r0, [r3]
+ 364 0056 FFF7FEFF 		bl	DJIMotorEnable
+ 365              	.LVL17:
  133:application/shoot/shoot.c ****         DJIMotorEnable(loader);
- 357              		.loc 1 133 9 view .LVU66
- 358 005a 7F4B     		ldr	r3, .L37+24
-ARM GAS  /tmp/ccvbJKox.s 			page 12
-
-
- 359 005c 1868     		ldr	r0, [r3]
- 360 005e FFF7FEFF 		bl	DJIMotorEnable
- 361              	.LVL18:
- 362 0062 E4E7     		b	.L17
- 363              	.L24:
+ 366              		.loc 1 133 9 view .LVU66
+ 367 005a 834B     		ldr	r3, .L37+24
+ 368 005c 1868     		ldr	r0, [r3]
+ 369 005e FFF7FEFF 		bl	DJIMotorEnable
+ 370              	.LVL18:
+ 371 0062 E4E7     		b	.L17
+ 372              	.L24:
  144:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP); // 切换到速度环
- 364              		.loc 1 144 9 view .LVU67
- 365 0064 7C4C     		ldr	r4, .L37+24
- 366 0066 0221     		movs	r1, #2
- 367 0068 2068     		ldr	r0, [r4]
- 368 006a FFF7FEFF 		bl	DJIMotorOuterLoop
- 369              	.LVL19:
+ 373              		.loc 1 144 9 view .LVU67
+ 374 0064 804C     		ldr	r4, .L37+24
+ 375 0066 0221     		movs	r1, #2
+ 376 0068 2068     		ldr	r0, [r4]
+ 377 006a FFF7FEFF 		bl	DJIMotorOuterLoop
+ 378              	.LVL19:
  145:application/shoot/shoot.c ****         DJIMotorSetRef(loader, 0);             // 同时设定参考值为0,这样停止的速度�
- 370              		.loc 1 145 9 view .LVU68
- 371 006e 9FED7B0A 		vldr.32	s0, .L37+28
- 372 0072 2068     		ldr	r0, [r4]
- 373 0074 FFF7FEFF 		bl	DJIMotorSetRef
- 374              	.LVL20:
- 146:application/shoot/shoot.c ****         break;
- 375              		.loc 1 146 9 view .LVU69
- 376              	.L25:
- 188:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
- 377              		.loc 1 188 5 view .LVU70
- 188:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
- 378              		.loc 1 188 23 is_stmt 0 view .LVU71
- 379 0078 734B     		ldr	r3, .L37+8
- 380 007a DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
- 188:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
- 381              		.loc 1 188 8 view .LVU72
- 382 007c 012B     		cmp	r3, #1
- 383 007e 40F0C780 		bne	.L28
- 191:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
- 384              		.loc 1 191 9 is_stmt 1 view .LVU73
- 191:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
- 385              		.loc 1 191 31 is_stmt 0 view .LVU74
- 386 0082 714B     		ldr	r3, .L37+8
- 387 0084 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
- 191:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
- 388              		.loc 1 191 9 view .LVU75
- 389 0086 122B     		cmp	r3, #18
- 390 0088 00F09580 		beq	.L29
- 391 008c 1E2B     		cmp	r3, #30
- 392 008e 00F0A180 		beq	.L30
- 393 0092 0F2B     		cmp	r3, #15
- 394 0094 40F0AD80 		bne	.L31
- 194:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 395              		.loc 1 194 13 is_stmt 1 view .LVU76
- 396 0098 9FED708A 		vldr.32	s16, .L37+28
- 397 009c B0EE480A 		vmov.f32	s0, s16
- 398 00a0 6B4B     		ldr	r3, .L37+16
- 399 00a2 1868     		ldr	r0, [r3]
- 400 00a4 FFF7FEFF 		bl	DJIMotorSetRef
- 401              	.LVL21:
- 195:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 402              		.loc 1 195 13 view .LVU77
- 403 00a8 B0EE480A 		vmov.f32	s0, s16
- 404 00ac 694B     		ldr	r3, .L37+20
-ARM GAS  /tmp/ccvbJKox.s 			page 13
+ 379              		.loc 1 145 9 view .LVU68
+ 380 006e 9FED7F0A 		vldr.32	s0, .L37+28
+ 381 0072 2068     		ldr	r0, [r4]
+ 382 0074 FFF7FEFF 		bl	DJIMotorSetRef
+ 383              	.LVL20:
+ 147:application/shoot/shoot.c ****         break;
+ 384              		.loc 1 147 9 view .LVU69
+ 385              	.L25:
+ 190:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
+ 386              		.loc 1 190 5 view .LVU70
+ 190:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
+ 387              		.loc 1 190 23 is_stmt 0 view .LVU71
+ 388 0078 774B     		ldr	r3, .L37+8
+ 389 007a DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
+ 190:application/shoot/shoot.c ****     if (shoot_cmd_recv.friction_mode == FRICTION_ON)
+ 390              		.loc 1 190 8 view .LVU72
+ 391 007c 012B     		cmp	r3, #1
+ 392 007e 40F0CE80 		bne	.L28
+ 193:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
+ 393              		.loc 1 193 9 is_stmt 1 view .LVU73
+ 193:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
+ 394              		.loc 1 193 31 is_stmt 0 view .LVU74
+ 395 0082 754B     		ldr	r3, .L37+8
+ 396 0084 1B79     		ldrb	r3, [r3, #4]	@ zero_extendqisi2
+ 193:application/shoot/shoot.c ****         switch (shoot_cmd_recv.bullet_speed)
+ 397              		.loc 1 193 9 view .LVU75
+ 398 0086 122B     		cmp	r3, #18
+ 399 0088 00F09C80 		beq	.L29
+ 400 008c 1E2B     		cmp	r3, #30
+ 401 008e 00F0A880 		beq	.L30
+ 402 0092 0F2B     		cmp	r3, #15
+ 403 0094 40F0B480 		bne	.L31
+ 196:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ARM GAS  /tmp/ccbOkSUm.s 			page 13
 
 
- 405 00ae 1868     		ldr	r0, [r3]
- 406 00b0 FFF7FEFF 		bl	DJIMotorSetRef
- 407              	.LVL22:
- 196:application/shoot/shoot.c ****             break;
- 408              		.loc 1 196 13 view .LVU78
- 409 00b4 BAE0     		b	.L32
- 410              	.L22:
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 411              		.loc 1 149 9 view .LVU79
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 412              		.loc 1 149 12 is_stmt 0 view .LVU80
- 413 00b6 FFF7FEFF 		bl	DWT_GetTimeline_ms
- 414              	.LVL23:
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 415              		.loc 1 149 32 discriminator 1 view .LVU81
- 416 00ba 694B     		ldr	r3, .L37+32
- 417 00bc D3ED007A 		vldr.32	s15, [r3]
- 418 00c0 70EE677A 		vsub.f32	s15, s0, s15
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 419              		.loc 1 149 47 discriminator 1 view .LVU82
- 420 00c4 674B     		ldr	r3, .L37+36
- 421 00c6 93ED007A 		vldr.32	s14, [r3]
- 149:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-hibernate_time>=dead_time)
- 422              		.loc 1 149 11 discriminator 1 view .LVU83
- 423 00ca F4EEC77A 		vcmpe.f32	s15, s14
- 424 00ce F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 425 00d2 D1DB     		blt	.L25
- 151:application/shoot/shoot.c ****             DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 
- 426              		.loc 1 151 13 is_stmt 1 view .LVU84
- 427 00d4 604C     		ldr	r4, .L37+24
- 428 00d6 0421     		movs	r1, #4
- 429 00d8 2068     		ldr	r0, [r4]
- 430 00da FFF7FEFF 		bl	DJIMotorOuterLoop
- 431              	.LVL24:
- 152:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制
- 432              		.loc 1 152 13 view .LVU85
- 433 00de 2068     		ldr	r0, [r4]
- 152:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制
- 434              		.loc 1 152 51 is_stmt 0 view .LVU86
- 435 00e0 90ED040A 		vldr.32	s0, [r0, #16]
- 152:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE); // 控制
- 436              		.loc 1 152 13 view .LVU87
- 437 00e4 F3EE0E7A 		vmov.f32	s15, #3.0e+1
- 438 00e8 30EE270A 		vadd.f32	s0, s0, s15
- 439 00ec FFF7FEFF 		bl	DJIMotorSetRef
- 440              	.LVL25:
- 153:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
- 441              		.loc 1 153 13 is_stmt 1 view .LVU88
- 153:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
- 442              		.loc 1 153 30 is_stmt 0 view .LVU89
- 443 00f0 FFF7FEFF 		bl	DWT_GetTimeline_ms
- 444              	.LVL26:
- 153:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
- 445              		.loc 1 153 28 discriminator 1 view .LVU90
- 446 00f4 5A4B     		ldr	r3, .L37+32
- 447 00f6 83ED000A 		vstr.32	s0, [r3]
- 154:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
-ARM GAS  /tmp/ccvbJKox.s 			page 14
+ 404              		.loc 1 196 13 is_stmt 1 view .LVU76
+ 405 0098 9FED748A 		vldr.32	s16, .L37+28
+ 406 009c B0EE480A 		vmov.f32	s0, s16
+ 407 00a0 6F4B     		ldr	r3, .L37+16
+ 408 00a2 1868     		ldr	r0, [r3]
+ 409 00a4 FFF7FEFF 		bl	DJIMotorSetRef
+ 410              	.LVL21:
+ 197:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 411              		.loc 1 197 13 view .LVU77
+ 412 00a8 B0EE480A 		vmov.f32	s0, s16
+ 413 00ac 6D4B     		ldr	r3, .L37+20
+ 414 00ae 1868     		ldr	r0, [r3]
+ 415 00b0 FFF7FEFF 		bl	DJIMotorSetRef
+ 416              	.LVL22:
+ 198:application/shoot/shoot.c ****             break;
+ 417              		.loc 1 198 13 view .LVU78
+ 418 00b4 C1E0     		b	.L32
+ 419              	.L22:
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 420              		.loc 1 151 5 view .LVU79
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 421              		.loc 1 151 8 is_stmt 0 view .LVU80
+ 422 00b6 FFF7FEFF 		bl	DWT_GetTimeline_ms
+ 423              	.LVL23:
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 424              		.loc 1 151 28 discriminator 1 view .LVU81
+ 425 00ba 6D4B     		ldr	r3, .L37+32
+ 426 00bc D3ED007A 		vldr.32	s15, [r3]
+ 427 00c0 70EE677A 		vsub.f32	s15, s0, s15
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 428              		.loc 1 151 43 discriminator 1 view .LVU82
+ 429 00c4 6B4B     		ldr	r3, .L37+36
+ 430 00c6 93ED007A 		vldr.32	s14, [r3]
+ 151:application/shoot/shoot.c ****     if(DWT_GetTimeline_ms()-hibernate_time>=dead_time) 
+ 431              		.loc 1 151 7 discriminator 1 view .LVU83
+ 432 00ca F4EEC77A 		vcmpe.f32	s15, s14
+ 433 00ce F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 434 00d2 D1DB     		blt	.L25
+ 153:application/shoot/shoot.c ****         danfa_cnt++;
+ 435              		.loc 1 153 9 is_stmt 1 view .LVU84
+ 153:application/shoot/shoot.c ****         danfa_cnt++;
+ 436              		.loc 1 153 18 is_stmt 0 view .LVU85
+ 437 00d4 684B     		ldr	r3, .L37+40
+ 438 00d6 D3ED007A 		vldr.32	s15, [r3]
+ 439 00da B7EE007A 		vmov.f32	s14, #1.0e+0
+ 440 00de 77EE877A 		vadd.f32	s15, s15, s14
+ 441 00e2 C3ED007A 		vstr.32	s15, [r3]
+ 154:application/shoot/shoot.c ****             DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 
+ 442              		.loc 1 154 13 is_stmt 1 view .LVU86
+ 443 00e6 604C     		ldr	r4, .L37+24
+ 444 00e8 0421     		movs	r1, #4
+ 445 00ea 2068     		ldr	r0, [r4]
+ 446 00ec FFF7FEFF 		bl	DJIMotorOuterLoop
+ 447              	.LVL24:
+ 155:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_R
+ 448              		.loc 1 155 13 view .LVU87
+ 449 00f0 2068     		ldr	r0, [r4]
+ARM GAS  /tmp/ccbOkSUm.s 			page 14
 
 
- 448              		.loc 1 154 13 is_stmt 1 view .LVU91
- 154:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
- 449              		.loc 1 154 23 is_stmt 0 view .LVU92
- 450 00fa 5A4B     		ldr	r3, .L37+36
- 451 00fc 5A4A     		ldr	r2, .L37+40
- 452 00fe 1A60     		str	r2, [r3]	@ float
- 453 0100 BAE7     		b	.L25
- 454              	.L21:
- 159:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, ANGLE_LOOP);                                                  // 
- 455              		.loc 1 159 9 is_stmt 1 view .LVU93
- 456 0102 554C     		ldr	r4, .L37+24
- 457 0104 0421     		movs	r1, #4
- 458 0106 2068     		ldr	r0, [r4]
- 459 0108 FFF7FEFF 		bl	DJIMotorOuterLoop
- 460              	.LVL27:
- 160:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
- 461              		.loc 1 160 9 view .LVU94
- 462 010c 2068     		ldr	r0, [r4]
- 160:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
- 463              		.loc 1 160 47 is_stmt 0 view .LVU95
- 464 010e 90ED040A 		vldr.32	s0, [r0, #16]
- 160:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
- 465              		.loc 1 160 9 view .LVU96
- 466 0112 DFED567A 		vldr.32	s15, .L37+44
- 467 0116 30EE270A 		vadd.f32	s0, s0, s15
- 468 011a FFF7FEFF 		bl	DJIMotorSetRef
- 469              	.LVL28:
- 161:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
- 470              		.loc 1 161 9 is_stmt 1 view .LVU97
- 161:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
- 471              		.loc 1 161 26 is_stmt 0 view .LVU98
- 472 011e FFF7FEFF 		bl	DWT_GetTimeline_ms
- 473              	.LVL29:
- 161:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
- 474              		.loc 1 161 24 discriminator 1 view .LVU99
- 475 0122 4F4B     		ldr	r3, .L37+32
- 476 0124 83ED000A 		vstr.32	s0, [r3]
- 162:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
- 477              		.loc 1 162 9 is_stmt 1 view .LVU100
- 162:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
- 478              		.loc 1 162 19 is_stmt 0 view .LVU101
- 479 0128 4E4B     		ldr	r3, .L37+36
- 480 012a 514A     		ldr	r2, .L37+48
- 481 012c 1A60     		str	r2, [r3]	@ float
- 163:application/shoot/shoot.c ****         break;
- 482              		.loc 1 163 9 is_stmt 1 view .LVU102
- 483 012e A3E7     		b	.L25
- 484              	.L19:
- 166:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader,SPEED_LOOP);
- 485              		.loc 1 166 9 view .LVU103
- 486 0130 494C     		ldr	r4, .L37+24
- 487 0132 0221     		movs	r1, #2
- 488 0134 2068     		ldr	r0, [r4]
- 489 0136 FFF7FEFF 		bl	DJIMotorOuterLoop
- 490              	.LVL30:
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 491              		.loc 1 167 9 view .LVU104
-ARM GAS  /tmp/ccvbJKox.s 			page 15
+ 155:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_R
+ 450              		.loc 1 155 51 is_stmt 0 view .LVU88
+ 451 00f2 90ED040A 		vldr.32	s0, [r0, #16]
+ 155:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_R
+ 452              		.loc 1 155 13 view .LVU89
+ 453 00f6 DFED617A 		vldr.32	s15, .L37+44
+ 454 00fa 30EE270A 		vadd.f32	s0, s0, s15
+ 455 00fe FFF7FEFF 		bl	DJIMotorSetRef
+ 456              	.LVL25:
+ 156:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
+ 457              		.loc 1 156 13 is_stmt 1 view .LVU90
+ 156:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
+ 458              		.loc 1 156 30 is_stmt 0 view .LVU91
+ 459 0102 FFF7FEFF 		bl	DWT_GetTimeline_ms
+ 460              	.LVL26:
+ 156:application/shoot/shoot.c ****             hibernate_time = DWT_GetTimeline_ms();                                              // 
+ 461              		.loc 1 156 28 discriminator 1 view .LVU92
+ 462 0106 5A4B     		ldr	r3, .L37+32
+ 463 0108 83ED000A 		vstr.32	s0, [r3]
+ 157:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
+ 464              		.loc 1 157 13 is_stmt 1 view .LVU93
+ 157:application/shoot/shoot.c ****             dead_time = 1000;                                                                   // 
+ 465              		.loc 1 157 23 is_stmt 0 view .LVU94
+ 466 010c 594B     		ldr	r3, .L37+36
+ 467 010e 5C4A     		ldr	r2, .L37+48
+ 468 0110 1A60     		str	r2, [r3]	@ float
+ 469 0112 B1E7     		b	.L25
+ 470              	.L21:
+ 162:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, ANGLE_LOOP);                                                  // 
+ 471              		.loc 1 162 9 is_stmt 1 view .LVU95
+ 472 0114 544C     		ldr	r4, .L37+24
+ 473 0116 0421     		movs	r1, #4
+ 474 0118 2068     		ldr	r0, [r4]
+ 475 011a FFF7FEFF 		bl	DJIMotorOuterLoop
+ 476              	.LVL27:
+ 163:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
+ 477              		.loc 1 163 9 view .LVU96
+ 478 011e 2068     		ldr	r0, [r4]
+ 163:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
+ 479              		.loc 1 163 47 is_stmt 0 view .LVU97
+ 480 0120 90ED040A 		vldr.32	s0, [r0, #16]
+ 163:application/shoot/shoot.c ****         DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加
+ 481              		.loc 1 163 9 view .LVU98
+ 482 0124 DFED577A 		vldr.32	s15, .L37+52
+ 483 0128 30EE270A 		vadd.f32	s0, s0, s15
+ 484 012c FFF7FEFF 		bl	DJIMotorSetRef
+ 485              	.LVL28:
+ 164:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
+ 486              		.loc 1 164 9 is_stmt 1 view .LVU99
+ 164:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
+ 487              		.loc 1 164 26 is_stmt 0 view .LVU100
+ 488 0130 FFF7FEFF 		bl	DWT_GetTimeline_ms
+ 489              	.LVL29:
+ 164:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
+ 490              		.loc 1 164 24 discriminator 1 view .LVU101
+ 491 0134 4E4B     		ldr	r3, .L37+32
+ 492 0136 83ED000A 		vstr.32	s0, [r3]
+ARM GAS  /tmp/ccbOkSUm.s 			page 15
 
 
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 492              		.loc 1 167 46 is_stmt 0 view .LVU105
- 493 013a 434B     		ldr	r3, .L37+8
- 494 013c D3F80630 		ldr	r3, [r3, #6]	@ unaligned
- 495 0140 07EE103A 		vmov	s14, r3	@ int
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 496              		.loc 1 167 58 view .LVU106
- 497 0144 DFED4B7A 		vldr.32	s15, .L37+52
- 498 0148 27EE277A 		vmul.f32	s14, s14, s15
- 499 014c B7EEC77A 		vcvt.f64.f32	d7, s14
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 500              		.loc 1 167 64 view .LVU107
- 501 0150 9FED3B6B 		vldr.64	d6, .L37
- 502 0154 27EE067B 		vmul.f64	d7, d7, d6
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 503              		.loc 1 167 89 view .LVU108
- 504 0158 B2EE086B 		vmov.f64	d6, #1.2e+1
- 505 015c 87EE060B 		vdiv.f64	d0, d7, d6
- 167:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
- 506              		.loc 1 167 9 view .LVU109
- 507 0160 B7EEC00B 		vcvt.f32.f64	s0, d0
- 508 0164 2068     		ldr	r0, [r4]
- 509 0166 FFF7FEFF 		bl	DJIMotorSetRef
- 510              	.LVL31:
- 170:application/shoot/shoot.c ****         break;
- 511              		.loc 1 170 9 is_stmt 1 view .LVU110
- 512 016a 85E7     		b	.L25
- 513              	.L23:
- 173:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP);
- 514              		.loc 1 173 9 view .LVU111
- 515 016c 3A4C     		ldr	r4, .L37+24
- 516 016e 0221     		movs	r1, #2
- 517 0170 2068     		ldr	r0, [r4]
- 518 0172 FFF7FEFF 		bl	DJIMotorOuterLoop
- 519              	.LVL32:
- 174:application/shoot/shoot.c ****         DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
- 520              		.loc 1 174 9 view .LVU112
- 521 0176 9FED400A 		vldr.32	s0, .L37+56
- 522 017a 2068     		ldr	r0, [r4]
- 523 017c FFF7FEFF 		bl	DJIMotorSetRef
- 524              	.LVL33:
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 525              		.loc 1 175 9 view .LVU113
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 526              		.loc 1 175 12 is_stmt 0 view .LVU114
- 527 0180 FFF7FEFF 		bl	DWT_GetTimeline_ms
- 528              	.LVL34:
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 529              		.loc 1 175 32 discriminator 1 view .LVU115
- 530 0184 3D4B     		ldr	r3, .L37+60
- 531 0186 D3ED007A 		vldr.32	s15, [r3]	@ int
- 532 018a F8EE677A 		vcvt.f32.u32	s15, s15
- 533 018e 70EE677A 		vsub.f32	s15, s0, s15
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 534              		.loc 1 175 11 discriminator 1 view .LVU116
- 535 0192 9FED3B7A 		vldr.32	s14, .L37+64
- 536 0196 F4EEC77A 		vcmpe.f32	s15, s14
-ARM GAS  /tmp/ccvbJKox.s 			page 16
+ 165:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
+ 493              		.loc 1 165 9 is_stmt 1 view .LVU102
+ 165:application/shoot/shoot.c ****         dead_time = 300;                                                                        // 
+ 494              		.loc 1 165 19 is_stmt 0 view .LVU103
+ 495 013a 4E4B     		ldr	r3, .L37+36
+ 496 013c 524A     		ldr	r2, .L37+56
+ 497 013e 1A60     		str	r2, [r3]	@ float
+ 166:application/shoot/shoot.c ****         break;
+ 498              		.loc 1 166 9 is_stmt 1 view .LVU104
+ 499 0140 9AE7     		b	.L25
+ 500              	.L19:
+ 169:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader,SPEED_LOOP);
+ 501              		.loc 1 169 9 view .LVU105
+ 502 0142 494C     		ldr	r4, .L37+24
+ 503 0144 0221     		movs	r1, #2
+ 504 0146 2068     		ldr	r0, [r4]
+ 505 0148 FFF7FEFF 		bl	DJIMotorOuterLoop
+ 506              	.LVL30:
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 507              		.loc 1 170 9 view .LVU106
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 508              		.loc 1 170 46 is_stmt 0 view .LVU107
+ 509 014c 424B     		ldr	r3, .L37+8
+ 510 014e 93ED027A 		vldr.32	s14, [r3, #8]
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 511              		.loc 1 170 58 view .LVU108
+ 512 0152 DFED4E7A 		vldr.32	s15, .L37+60
+ 513 0156 27EE277A 		vmul.f32	s14, s14, s15
+ 514 015a B7EEC77A 		vcvt.f64.f32	d7, s14
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 515              		.loc 1 170 64 view .LVU109
+ 516 015e 9FED3C6B 		vldr.64	d6, .L37
+ 517 0162 27EE067B 		vmul.f64	d7, d7, d6
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 518              		.loc 1 170 89 view .LVU110
+ 519 0166 B2EE086B 		vmov.f64	d6, #1.2e+1
+ 520 016a 87EE060B 		vdiv.f64	d0, d7, d6
+ 170:application/shoot/shoot.c ****         DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_C
+ 521              		.loc 1 170 9 view .LVU111
+ 522 016e B7EEC00B 		vcvt.f32.f64	s0, d0
+ 523 0172 2068     		ldr	r0, [r4]
+ 524 0174 FFF7FEFF 		bl	DJIMotorSetRef
+ 525              	.LVL31:
+ 172:application/shoot/shoot.c ****         break;
+ 526              		.loc 1 172 9 is_stmt 1 view .LVU112
+ 527 0178 7EE7     		b	.L25
+ 528              	.L23:
+ 175:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP);
+ 529              		.loc 1 175 9 view .LVU113
+ 530 017a 3B4C     		ldr	r4, .L37+24
+ 531 017c 0221     		movs	r1, #2
+ 532 017e 2068     		ldr	r0, [r4]
+ 533 0180 FFF7FEFF 		bl	DJIMotorOuterLoop
+ 534              	.LVL32:
+ 176:application/shoot/shoot.c ****         DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
+ 535              		.loc 1 176 9 view .LVU114
+ 536 0184 9FED420A 		vldr.32	s0, .L37+64
+ARM GAS  /tmp/ccbOkSUm.s 			page 16
 
 
- 537 019a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 538 019e FFF66BAF 		blt	.L25
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 539              		.loc 1 175 79 discriminator 1 view .LVU117
- 540 01a2 384B     		ldr	r3, .L37+68
- 541 01a4 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 175:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
- 542              		.loc 1 175 60 discriminator 1 view .LVU118
- 543 01a6 012B     		cmp	r3, #1
- 544 01a8 7FF466AF 		bne	.L25
- 177:application/shoot/shoot.c ****              loader_block_flag=0;
- 545              		.loc 1 177 14 is_stmt 1 view .LVU119
- 177:application/shoot/shoot.c ****              loader_block_flag=0;
- 546              		.loc 1 177 31 is_stmt 0 view .LVU120
- 547 01ac 354B     		ldr	r3, .L37+68
- 548 01ae 0022     		movs	r2, #0
- 549 01b0 1A70     		strb	r2, [r3]
- 550 01b2 61E7     		b	.L25
- 551              	.L35:
- 552              	.L18:
- 183:application/shoot/shoot.c ****         while (1)
- 553              		.loc 1 183 9 is_stmt 1 view .LVU121
- 183:application/shoot/shoot.c ****         while (1)
- 554              		.loc 1 183 15 view .LVU122
- 555 01b4 FEE7     		b	.L18
- 556              	.L29:
- 198:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 557              		.loc 1 198 13 view .LVU123
- 558 01b6 9FED298A 		vldr.32	s16, .L37+28
- 559 01ba B0EE480A 		vmov.f32	s0, s16
- 560 01be 244B     		ldr	r3, .L37+16
- 561 01c0 1868     		ldr	r0, [r3]
- 562 01c2 FFF7FEFF 		bl	DJIMotorSetRef
- 563              	.LVL35:
- 199:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 564              		.loc 1 199 13 view .LVU124
- 565 01c6 B0EE480A 		vmov.f32	s0, s16
- 566 01ca 224B     		ldr	r3, .L37+20
- 567 01cc 1868     		ldr	r0, [r3]
- 568 01ce FFF7FEFF 		bl	DJIMotorSetRef
- 569              	.LVL36:
- 200:application/shoot/shoot.c ****             break;
- 570              		.loc 1 200 13 view .LVU125
- 571 01d2 2BE0     		b	.L32
- 572              	.L30:
- 202:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
- 573              		.loc 1 202 13 view .LVU126
- 574 01d4 9FED218A 		vldr.32	s16, .L37+28
- 575 01d8 B0EE480A 		vmov.f32	s0, s16
- 576 01dc 1C4B     		ldr	r3, .L37+16
- 577 01de 1868     		ldr	r0, [r3]
- 578 01e0 FFF7FEFF 		bl	DJIMotorSetRef
- 579              	.LVL37:
- 203:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
- 580              		.loc 1 203 13 view .LVU127
- 581 01e4 B0EE480A 		vmov.f32	s0, s16
- 582 01e8 1A4B     		ldr	r3, .L37+20
-ARM GAS  /tmp/ccvbJKox.s 			page 17
+ 537 0188 2068     		ldr	r0, [r4]
+ 538 018a FFF7FEFF 		bl	DJIMotorSetRef
+ 539              	.LVL33:
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 540              		.loc 1 177 9 view .LVU115
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 541              		.loc 1 177 12 is_stmt 0 view .LVU116
+ 542 018e FFF7FEFF 		bl	DWT_GetTimeline_ms
+ 543              	.LVL34:
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 544              		.loc 1 177 32 discriminator 1 view .LVU117
+ 545 0192 404B     		ldr	r3, .L37+68
+ 546 0194 D3ED007A 		vldr.32	s15, [r3]	@ int
+ 547 0198 F8EE677A 		vcvt.f32.u32	s15, s15
+ 548 019c 70EE677A 		vsub.f32	s15, s0, s15
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 549              		.loc 1 177 11 discriminator 1 view .LVU118
+ 550 01a0 9FED3D7A 		vldr.32	s14, .L37+72
+ 551 01a4 F4EEC77A 		vcmpe.f32	s15, s14
+ 552 01a8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 553 01ac FFF664AF 		blt	.L25
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 554              		.loc 1 177 79 discriminator 1 view .LVU119
+ 555 01b0 3A4B     		ldr	r3, .L37+76
+ 556 01b2 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 177:application/shoot/shoot.c ****         if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考
+ 557              		.loc 1 177 60 discriminator 1 view .LVU120
+ 558 01b4 012B     		cmp	r3, #1
+ 559 01b6 7FF45FAF 		bne	.L25
+ 179:application/shoot/shoot.c ****              loader_block_flag=0;
+ 560              		.loc 1 179 14 is_stmt 1 view .LVU121
+ 179:application/shoot/shoot.c ****              loader_block_flag=0;
+ 561              		.loc 1 179 31 is_stmt 0 view .LVU122
+ 562 01ba 384B     		ldr	r3, .L37+76
+ 563 01bc 0022     		movs	r2, #0
+ 564 01be 1A70     		strb	r2, [r3]
+ 565 01c0 5AE7     		b	.L25
+ 566              	.L35:
+ 567              	.L18:
+ 185:application/shoot/shoot.c ****         while (1)
+ 568              		.loc 1 185 9 is_stmt 1 view .LVU123
+ 185:application/shoot/shoot.c ****         while (1)
+ 569              		.loc 1 185 15 view .LVU124
+ 570 01c2 FEE7     		b	.L18
+ 571              	.L29:
+ 200:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ 572              		.loc 1 200 13 view .LVU125
+ 573 01c4 9FED298A 		vldr.32	s16, .L37+28
+ 574 01c8 B0EE480A 		vmov.f32	s0, s16
+ 575 01cc 244B     		ldr	r3, .L37+16
+ 576 01ce 1868     		ldr	r0, [r3]
+ 577 01d0 FFF7FEFF 		bl	DJIMotorSetRef
+ 578              	.LVL35:
+ 201:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 579              		.loc 1 201 13 view .LVU126
+ 580 01d4 B0EE480A 		vmov.f32	s0, s16
+ 581 01d8 224B     		ldr	r3, .L37+20
+ARM GAS  /tmp/ccbOkSUm.s 			page 17
 
 
- 583 01ea 1868     		ldr	r0, [r3]
- 584 01ec FFF7FEFF 		bl	DJIMotorSetRef
- 585              	.LVL38:
- 204:application/shoot/shoot.c ****             break;
- 586              		.loc 1 204 13 view .LVU128
- 587 01f0 1CE0     		b	.L32
- 588              	.L31:
- 206:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 30000);
- 589              		.loc 1 206 13 view .LVU129
- 590 01f2 9FED258A 		vldr.32	s16, .L37+72
- 591 01f6 B0EE480A 		vmov.f32	s0, s16
- 592 01fa 154B     		ldr	r3, .L37+16
- 593 01fc 1868     		ldr	r0, [r3]
- 594 01fe FFF7FEFF 		bl	DJIMotorSetRef
- 595              	.LVL39:
- 207:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 30000);
- 596              		.loc 1 207 13 view .LVU130
- 597 0202 B0EE480A 		vmov.f32	s0, s16
- 598 0206 134B     		ldr	r3, .L37+20
- 599 0208 1868     		ldr	r0, [r3]
- 600 020a FFF7FEFF 		bl	DJIMotorSetRef
- 601              	.LVL40:
- 208:application/shoot/shoot.c ****             break;
- 602              		.loc 1 208 13 view .LVU131
- 603 020e 0DE0     		b	.L32
- 604              	.L28:
- 213:application/shoot/shoot.c ****         DJIMotorSetRef(friction_l, 0);
- 605              		.loc 1 213 9 view .LVU132
- 606 0210 9FED128A 		vldr.32	s16, .L37+28
- 607 0214 B0EE480A 		vmov.f32	s0, s16
- 608 0218 0D4B     		ldr	r3, .L37+16
- 609 021a 1868     		ldr	r0, [r3]
- 610 021c FFF7FEFF 		bl	DJIMotorSetRef
- 611              	.LVL41:
- 214:application/shoot/shoot.c ****         DJIMotorSetRef(friction_r, 0);
- 612              		.loc 1 214 9 view .LVU133
- 613 0220 B0EE480A 		vmov.f32	s0, s16
- 614 0224 0B4B     		ldr	r3, .L37+20
- 615 0226 1868     		ldr	r0, [r3]
- 616 0228 FFF7FEFF 		bl	DJIMotorSetRef
- 617              	.LVL42:
- 618              	.L32:
- 218:application/shoot/shoot.c ****     PubPushMessage(shoot_pub, (void *)&shoot_feedback_data);
- 619              		.loc 1 218 5 view .LVU134
- 620 022c 1749     		ldr	r1, .L37+76
- 621 022e 184B     		ldr	r3, .L37+80
- 622 0230 1868     		ldr	r0, [r3]
- 623 0232 FFF7FEFF 		bl	PubPushMessage
- 624              	.LVL43:
- 219:application/shoot/shoot.c **** }
- 625              		.loc 1 219 1 is_stmt 0 view .LVU135
- 626 0236 BDEC028B 		vldm	sp!, {d8}
- 627              	.LCFI6:
- 628              		.cfi_restore 80
- 629              		.cfi_restore 81
- 630              		.cfi_def_cfa_offset 8
- 631 023a 10BD     		pop	{r4, pc}
-ARM GAS  /tmp/ccvbJKox.s 			page 18
+ 582 01da 1868     		ldr	r0, [r3]
+ 583 01dc FFF7FEFF 		bl	DJIMotorSetRef
+ 584              	.LVL36:
+ 202:application/shoot/shoot.c ****             break;
+ 585              		.loc 1 202 13 view .LVU127
+ 586 01e0 2BE0     		b	.L32
+ 587              	.L30:
+ 204:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
+ 588              		.loc 1 204 13 view .LVU128
+ 589 01e2 9FED228A 		vldr.32	s16, .L37+28
+ 590 01e6 B0EE480A 		vmov.f32	s0, s16
+ 591 01ea 1D4B     		ldr	r3, .L37+16
+ 592 01ec 1868     		ldr	r0, [r3]
+ 593 01ee FFF7FEFF 		bl	DJIMotorSetRef
+ 594              	.LVL37:
+ 205:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
+ 595              		.loc 1 205 13 view .LVU129
+ 596 01f2 B0EE480A 		vmov.f32	s0, s16
+ 597 01f6 1B4B     		ldr	r3, .L37+20
+ 598 01f8 1868     		ldr	r0, [r3]
+ 599 01fa FFF7FEFF 		bl	DJIMotorSetRef
+ 600              	.LVL38:
+ 206:application/shoot/shoot.c ****             break;
+ 601              		.loc 1 206 13 view .LVU130
+ 602 01fe 1CE0     		b	.L32
+ 603              	.L31:
+ 208:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 30000);
+ 604              		.loc 1 208 13 view .LVU131
+ 605 0200 9FED278A 		vldr.32	s16, .L37+80
+ 606 0204 B0EE480A 		vmov.f32	s0, s16
+ 607 0208 154B     		ldr	r3, .L37+16
+ 608 020a 1868     		ldr	r0, [r3]
+ 609 020c FFF7FEFF 		bl	DJIMotorSetRef
+ 610              	.LVL39:
+ 209:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 30000);
+ 611              		.loc 1 209 13 view .LVU132
+ 612 0210 B0EE480A 		vmov.f32	s0, s16
+ 613 0214 134B     		ldr	r3, .L37+20
+ 614 0216 1868     		ldr	r0, [r3]
+ 615 0218 FFF7FEFF 		bl	DJIMotorSetRef
+ 616              	.LVL40:
+ 210:application/shoot/shoot.c ****             break;
+ 617              		.loc 1 210 13 view .LVU133
+ 618 021c 0DE0     		b	.L32
+ 619              	.L28:
+ 215:application/shoot/shoot.c ****         DJIMotorSetRef(friction_l, 0);
+ 620              		.loc 1 215 9 view .LVU134
+ 621 021e 9FED138A 		vldr.32	s16, .L37+28
+ 622 0222 B0EE480A 		vmov.f32	s0, s16
+ 623 0226 0E4B     		ldr	r3, .L37+16
+ 624 0228 1868     		ldr	r0, [r3]
+ 625 022a FFF7FEFF 		bl	DJIMotorSetRef
+ 626              	.LVL41:
+ 216:application/shoot/shoot.c ****         DJIMotorSetRef(friction_r, 0);
+ 627              		.loc 1 216 9 view .LVU135
+ 628 022e B0EE480A 		vmov.f32	s0, s16
+ 629 0232 0C4B     		ldr	r3, .L37+20
+ARM GAS  /tmp/ccbOkSUm.s 			page 18
 
 
- 632              	.L38:
- 633 023c AFF30080 		.align	3
- 634              	.L37:
- 635 0240 9A999999 		.word	-1717986918
- 636 0244 99595340 		.word	1079204249
- 637 0248 00000000 		.word	shoot_cmd_recv
- 638 024c 00000000 		.word	shoot_sub
- 639 0250 00000000 		.word	friction_l
- 640 0254 00000000 		.word	friction_r
- 641 0258 00000000 		.word	loader
- 642 025c 00000000 		.word	0
- 643 0260 00000000 		.word	hibernate_time
- 644 0264 00000000 		.word	dead_time
- 645 0268 00007A44 		.word	1148846080
- 646 026c 0000B442 		.word	1119092736
- 647 0270 00009643 		.word	1133903872
- 648 0274 0000B443 		.word	1135869952
- 649 0278 00803BC5 		.word	-985956352
- 650 027c 00000000 		.word	loader_block_start_time
- 651 0280 00007042 		.word	1114636288
- 652 0284 00000000 		.word	loader_block_flag
- 653 0288 0060EA46 		.word	1189765120
- 654 028c 00000000 		.word	shoot_feedback_data
- 655 0290 00000000 		.word	shoot_pub
- 656              		.cfi_endproc
- 657              	.LFE398:
- 659              		.global	test_loader_speed
- 660              		.section	.bss.test_loader_speed,"aw",%nobits
- 661              		.align	2
- 664              	test_loader_speed:
- 665 0000 00000000 		.space	4
- 666              		.global	loader_block_start_time
- 667              		.section	.bss.loader_block_start_time,"aw",%nobits
- 668              		.align	2
- 671              	loader_block_start_time:
- 672 0000 00000000 		.space	4
- 673              		.global	loader_block_flag
- 674              		.section	.bss.loader_block_flag,"aw",%nobits
- 677              	loader_block_flag:
- 678 0000 00       		.space	1
- 679              		.global	loader_block_cnt
- 680              		.section	.bss.loader_block_cnt,"aw",%nobits
- 681              		.align	1
- 684              	loader_block_cnt:
- 685 0000 0000     		.space	2
- 686              		.section	.bss.dead_time,"aw",%nobits
- 687              		.align	2
- 690              	dead_time:
- 691 0000 00000000 		.space	4
- 692              		.section	.bss.hibernate_time,"aw",%nobits
- 693              		.align	2
- 696              	hibernate_time:
- 697 0000 00000000 		.space	4
- 698              		.section	.bss.shoot_feedback_data,"aw",%nobits
- 699              		.align	2
- 702              	shoot_feedback_data:
- 703              		.section	.bss.shoot_sub,"aw",%nobits
-ARM GAS  /tmp/ccvbJKox.s 			page 19
+ 630 0234 1868     		ldr	r0, [r3]
+ 631 0236 FFF7FEFF 		bl	DJIMotorSetRef
+ 632              	.LVL42:
+ 633              	.L32:
+ 220:application/shoot/shoot.c ****     PubPushMessage(shoot_pub, (void *)&shoot_feedback_data);
+ 634              		.loc 1 220 5 view .LVU136
+ 635 023a 1A49     		ldr	r1, .L37+84
+ 636 023c 1A4B     		ldr	r3, .L37+88
+ 637 023e 1868     		ldr	r0, [r3]
+ 638 0240 FFF7FEFF 		bl	PubPushMessage
+ 639              	.LVL43:
+ 221:application/shoot/shoot.c **** }
+ 640              		.loc 1 221 1 is_stmt 0 view .LVU137
+ 641 0244 BDEC028B 		vldm	sp!, {d8}
+ 642              	.LCFI6:
+ 643              		.cfi_restore 80
+ 644              		.cfi_restore 81
+ 645              		.cfi_def_cfa_offset 8
+ 646 0248 10BD     		pop	{r4, pc}
+ 647              	.L38:
+ 648 024a 00BFAFF3 		.align	3
+ 648      0080
+ 649              	.L37:
+ 650 0250 9A999999 		.word	-1717986918
+ 651 0254 99595340 		.word	1079204249
+ 652 0258 00000000 		.word	shoot_cmd_recv
+ 653 025c 00000000 		.word	shoot_sub
+ 654 0260 00000000 		.word	friction_l
+ 655 0264 00000000 		.word	friction_r
+ 656 0268 00000000 		.word	loader
+ 657 026c 00000000 		.word	0
+ 658 0270 00000000 		.word	hibernate_time
+ 659 0274 00000000 		.word	dead_time
+ 660 0278 00000000 		.word	danfa_cnt
+ 661 027c 00201145 		.word	1158750208
+ 662 0280 00007A44 		.word	1148846080
+ 663 0284 0000B442 		.word	1119092736
+ 664 0288 00009643 		.word	1133903872
+ 665 028c 0000B443 		.word	1135869952
+ 666 0290 00803BC5 		.word	-985956352
+ 667 0294 00000000 		.word	loader_block_start_time
+ 668 0298 00007042 		.word	1114636288
+ 669 029c 00000000 		.word	loader_block_flag
+ 670 02a0 0060EA46 		.word	1189765120
+ 671 02a4 00000000 		.word	shoot_feedback_data
+ 672 02a8 00000000 		.word	shoot_pub
+ 673              		.cfi_endproc
+ 674              	.LFE398:
+ 676              		.global	danfa_cnt
+ 677              		.section	.bss.danfa_cnt,"aw",%nobits
+ 678              		.align	2
+ 681              	danfa_cnt:
+ 682 0000 00000000 		.space	4
+ 683              		.global	test_loader_speed
+ 684              		.section	.bss.test_loader_speed,"aw",%nobits
+ 685              		.align	2
+ 688              	test_loader_speed:
+ARM GAS  /tmp/ccbOkSUm.s 			page 19
 
 
- 704              		.align	2
- 707              	shoot_sub:
- 708 0000 00000000 		.space	4
- 709              		.section	.bss.shoot_cmd_recv,"aw",%nobits
- 710              		.align	2
- 713              	shoot_cmd_recv:
- 714 0000 00000000 		.space	10
- 714      00000000 
- 714      0000
- 715              		.section	.bss.shoot_pub,"aw",%nobits
- 716              		.align	2
- 719              	shoot_pub:
- 720 0000 00000000 		.space	4
- 721              		.section	.bss.loader,"aw",%nobits
- 722              		.align	2
- 725              	loader:
- 726 0000 00000000 		.space	4
- 727              		.section	.bss.friction_r,"aw",%nobits
+ 689 0000 00000000 		.space	4
+ 690              		.global	loader_block_start_time
+ 691              		.section	.bss.loader_block_start_time,"aw",%nobits
+ 692              		.align	2
+ 695              	loader_block_start_time:
+ 696 0000 00000000 		.space	4
+ 697              		.global	loader_block_flag
+ 698              		.section	.bss.loader_block_flag,"aw",%nobits
+ 701              	loader_block_flag:
+ 702 0000 00       		.space	1
+ 703              		.global	loader_block_cnt
+ 704              		.section	.bss.loader_block_cnt,"aw",%nobits
+ 705              		.align	1
+ 708              	loader_block_cnt:
+ 709 0000 0000     		.space	2
+ 710              		.section	.bss.dead_time,"aw",%nobits
+ 711              		.align	2
+ 714              	dead_time:
+ 715 0000 00000000 		.space	4
+ 716              		.section	.bss.hibernate_time,"aw",%nobits
+ 717              		.align	2
+ 720              	hibernate_time:
+ 721 0000 00000000 		.space	4
+ 722              		.section	.bss.shoot_feedback_data,"aw",%nobits
+ 723              		.align	2
+ 726              	shoot_feedback_data:
+ 727              		.section	.bss.shoot_sub,"aw",%nobits
  728              		.align	2
- 731              	friction_r:
+ 731              	shoot_sub:
  732 0000 00000000 		.space	4
- 733              		.section	.bss.friction_l,"aw",%nobits
+ 733              		.section	.bss.shoot_cmd_recv,"aw",%nobits
  734              		.align	2
- 737              	friction_l:
- 738 0000 00000000 		.space	4
- 739              		.text
- 740              	.Letext0:
- 741              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
- 742              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
- 743              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
- 744              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
- 745              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 746              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
- 747              		.file 8 "Core/Inc/fdcan.h"
- 748              		.file 9 "bsp/can/bsp_can.h"
- 749              		.file 10 "modules/algorithm/controller.h"
- 750              		.file 11 "modules/motor/motor_def.h"
- 751              		.file 12 "modules/daemon/daemon.h"
- 752              		.file 13 "modules/motor/DJImotor/dji_motor.h"
- 753              		.file 14 "modules/master_machine/master_process.h"
- 754              		.file 15 "application/robot_def.h"
- 755              		.file 16 "modules/message_center/message_center.h"
- 756              		.file 17 "bsp/dwt/bsp_dwt.h"
- 757              		.file 18 "<built-in>"
-ARM GAS  /tmp/ccvbJKox.s 			page 20
+ 737              	shoot_cmd_recv:
+ 738 0000 00000000 		.space	12
+ 738      00000000 
+ 738      00000000 
+ 739              		.section	.bss.shoot_pub,"aw",%nobits
+ 740              		.align	2
+ 743              	shoot_pub:
+ 744 0000 00000000 		.space	4
+ 745              		.section	.bss.loader,"aw",%nobits
+ 746              		.align	2
+ 749              	loader:
+ 750 0000 00000000 		.space	4
+ 751              		.section	.bss.friction_r,"aw",%nobits
+ 752              		.align	2
+ 755              	friction_r:
+ 756 0000 00000000 		.space	4
+ 757              		.section	.bss.friction_l,"aw",%nobits
+ 758              		.align	2
+ 761              	friction_l:
+ 762 0000 00000000 		.space	4
+ 763              		.text
+ 764              	.Letext0:
+ 765              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
+ 766              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
+ 767              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
+ARM GAS  /tmp/ccbOkSUm.s 			page 20
+
+
+ 768              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 769              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 770              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
+ 771              		.file 8 "bsp/can/bsp_can.h"
+ 772              		.file 9 "modules/algorithm/controller.h"
+ 773              		.file 10 "modules/motor/motor_def.h"
+ 774              		.file 11 "modules/daemon/daemon.h"
+ 775              		.file 12 "modules/motor/DJImotor/dji_motor.h"
+ 776              		.file 13 "modules/master_machine/master_process.h"
+ 777              		.file 14 "application/robot_def.h"
+ 778              		.file 15 "modules/message_center/message_center.h"
+ 779              		.file 16 "Core/Inc/fdcan.h"
+ 780              		.file 17 "bsp/dwt/bsp_dwt.h"
+ 781              		.file 18 "<built-in>"
+ARM GAS  /tmp/ccbOkSUm.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 shoot.c
-     /tmp/ccvbJKox.s:20     .rodata.ShootInit.str1.4:00000000 $d
-     /tmp/ccvbJKox.s:27     .text.ShootInit:00000000 $t
-     /tmp/ccvbJKox.s:33     .text.ShootInit:00000000 ShootInit
-     /tmp/ccvbJKox.s:159    .text.ShootInit:000000c0 $d
-     /tmp/ccvbJKox.s:737    .bss.friction_l:00000000 friction_l
-     /tmp/ccvbJKox.s:731    .bss.friction_r:00000000 friction_r
-     /tmp/ccvbJKox.s:725    .bss.loader:00000000 loader
-     /tmp/ccvbJKox.s:719    .bss.shoot_pub:00000000 shoot_pub
-     /tmp/ccvbJKox.s:707    .bss.shoot_sub:00000000 shoot_sub
-     /tmp/ccvbJKox.s:177    .text.Current_detect:00000000 $t
-     /tmp/ccvbJKox.s:183    .text.Current_detect:00000000 Current_detect
-     /tmp/ccvbJKox.s:268    .text.Current_detect:00000054 $d
-     /tmp/ccvbJKox.s:684    .bss.loader_block_cnt:00000000 loader_block_cnt
-     /tmp/ccvbJKox.s:677    .bss.loader_block_flag:00000000 loader_block_flag
-     /tmp/ccvbJKox.s:671    .bss.loader_block_start_time:00000000 loader_block_start_time
-     /tmp/ccvbJKox.s:713    .bss.shoot_cmd_recv:00000000 shoot_cmd_recv
-     /tmp/ccvbJKox.s:276    .text.ShootTask:00000000 $t
-     /tmp/ccvbJKox.s:282    .text.ShootTask:00000000 ShootTask
-     /tmp/ccvbJKox.s:340    .text.ShootTask:00000044 $d
-     /tmp/ccvbJKox.s:635    .text.ShootTask:00000240 $d
-     /tmp/ccvbJKox.s:696    .bss.hibernate_time:00000000 hibernate_time
-     /tmp/ccvbJKox.s:690    .bss.dead_time:00000000 dead_time
-     /tmp/ccvbJKox.s:702    .bss.shoot_feedback_data:00000000 shoot_feedback_data
-     /tmp/ccvbJKox.s:664    .bss.test_loader_speed:00000000 test_loader_speed
-     /tmp/ccvbJKox.s:661    .bss.test_loader_speed:00000000 $d
-     /tmp/ccvbJKox.s:668    .bss.loader_block_start_time:00000000 $d
-     /tmp/ccvbJKox.s:678    .bss.loader_block_flag:00000000 $d
-     /tmp/ccvbJKox.s:681    .bss.loader_block_cnt:00000000 $d
-     /tmp/ccvbJKox.s:687    .bss.dead_time:00000000 $d
-     /tmp/ccvbJKox.s:693    .bss.hibernate_time:00000000 $d
-     /tmp/ccvbJKox.s:704    .bss.shoot_sub:00000000 $d
-     /tmp/ccvbJKox.s:710    .bss.shoot_cmd_recv:00000000 $d
-     /tmp/ccvbJKox.s:716    .bss.shoot_pub:00000000 $d
-     /tmp/ccvbJKox.s:722    .bss.loader:00000000 $d
-     /tmp/ccvbJKox.s:728    .bss.friction_r:00000000 $d
-     /tmp/ccvbJKox.s:734    .bss.friction_l:00000000 $d
-     /tmp/ccvbJKox.s:345    .text.ShootTask:00000049 $d
-     /tmp/ccvbJKox.s:345    .text.ShootTask:0000004a $t
+     /tmp/ccbOkSUm.s:20     .rodata.ShootInit.str1.4:00000000 $d
+     /tmp/ccbOkSUm.s:27     .text.ShootInit:00000000 $t
+     /tmp/ccbOkSUm.s:33     .text.ShootInit:00000000 ShootInit
+     /tmp/ccbOkSUm.s:168    .text.ShootInit:000000dc $d
+     /tmp/ccbOkSUm.s:761    .bss.friction_l:00000000 friction_l
+     /tmp/ccbOkSUm.s:755    .bss.friction_r:00000000 friction_r
+     /tmp/ccbOkSUm.s:749    .bss.loader:00000000 loader
+     /tmp/ccbOkSUm.s:743    .bss.shoot_pub:00000000 shoot_pub
+     /tmp/ccbOkSUm.s:731    .bss.shoot_sub:00000000 shoot_sub
+     /tmp/ccbOkSUm.s:186    .text.Current_detect:00000000 $t
+     /tmp/ccbOkSUm.s:192    .text.Current_detect:00000000 Current_detect
+     /tmp/ccbOkSUm.s:277    .text.Current_detect:00000054 $d
+     /tmp/ccbOkSUm.s:708    .bss.loader_block_cnt:00000000 loader_block_cnt
+     /tmp/ccbOkSUm.s:701    .bss.loader_block_flag:00000000 loader_block_flag
+     /tmp/ccbOkSUm.s:695    .bss.loader_block_start_time:00000000 loader_block_start_time
+     /tmp/ccbOkSUm.s:737    .bss.shoot_cmd_recv:00000000 shoot_cmd_recv
+     /tmp/ccbOkSUm.s:285    .text.ShootTask:00000000 $t
+     /tmp/ccbOkSUm.s:291    .text.ShootTask:00000000 ShootTask
+     /tmp/ccbOkSUm.s:349    .text.ShootTask:00000044 $d
+     /tmp/ccbOkSUm.s:650    .text.ShootTask:00000250 $d
+     /tmp/ccbOkSUm.s:720    .bss.hibernate_time:00000000 hibernate_time
+     /tmp/ccbOkSUm.s:714    .bss.dead_time:00000000 dead_time
+     /tmp/ccbOkSUm.s:681    .bss.danfa_cnt:00000000 danfa_cnt
+     /tmp/ccbOkSUm.s:726    .bss.shoot_feedback_data:00000000 shoot_feedback_data
+     /tmp/ccbOkSUm.s:678    .bss.danfa_cnt:00000000 $d
+     /tmp/ccbOkSUm.s:688    .bss.test_loader_speed:00000000 test_loader_speed
+     /tmp/ccbOkSUm.s:685    .bss.test_loader_speed:00000000 $d
+     /tmp/ccbOkSUm.s:692    .bss.loader_block_start_time:00000000 $d
+     /tmp/ccbOkSUm.s:702    .bss.loader_block_flag:00000000 $d
+     /tmp/ccbOkSUm.s:705    .bss.loader_block_cnt:00000000 $d
+     /tmp/ccbOkSUm.s:711    .bss.dead_time:00000000 $d
+     /tmp/ccbOkSUm.s:717    .bss.hibernate_time:00000000 $d
+     /tmp/ccbOkSUm.s:728    .bss.shoot_sub:00000000 $d
+     /tmp/ccbOkSUm.s:734    .bss.shoot_cmd_recv:00000000 $d
+     /tmp/ccbOkSUm.s:740    .bss.shoot_pub:00000000 $d
+     /tmp/ccbOkSUm.s:746    .bss.loader:00000000 $d
+     /tmp/ccbOkSUm.s:752    .bss.friction_r:00000000 $d
+     /tmp/ccbOkSUm.s:758    .bss.friction_l:00000000 $d
+     /tmp/ccbOkSUm.s:354    .text.ShootTask:00000049 $d
+     /tmp/ccbOkSUm.s:354    .text.ShootTask:0000004a $t
 
 UNDEFINED SYMBOLS
 memset
@@ -1175,7 +1207,6 @@ DJIMotorInit
 PubRegister
 SubRegister
 hfdcan1
-hfdcan2
 DWT_GetTimeline_ms
 SubGetMessage
 DJIMotorStop

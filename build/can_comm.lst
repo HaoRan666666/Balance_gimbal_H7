@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccYeT7fY.s 			page 1
+ARM GAS  /tmp/ccNRpnLG.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
   40 0004 90F8C520 		ldrb	r2, [r0, #197]	@ zero_extendqisi2
   41 0008 0021     		movs	r1, #0
   42 000a 4830     		adds	r0, r0, #72
-ARM GAS  /tmp/ccYeT7fY.s 			page 2
+ARM GAS  /tmp/ccNRpnLG.s 			page 2
 
 
   43              	.LVL1:
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
   47:modules/can_comm/can_comm.c ****             return; // 重置状态然后返回
   48:modules/can_comm/can_comm.c ****         }
   49:modules/can_comm/can_comm.c **** 
-ARM GAS  /tmp/ccYeT7fY.s 			page 3
+ARM GAS  /tmp/ccNRpnLG.s 			page 3
 
 
   50:modules/can_comm/can_comm.c ****         // 直接把当前接收到的数据接到buffer后面
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
   96              	CANCommRxCallback:
   97              	.LVL6:
   98              	.LFB354:
-ARM GAS  /tmp/ccYeT7fY.s 			page 4
+ARM GAS  /tmp/ccNRpnLG.s 			page 4
 
 
   27:modules/can_comm/can_comm.c ****     CANCommInstance *comm = (CANCommInstance *)_instance->id; // 注意写法,将can instance的id�
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
   44:modules/can_comm/can_comm.c ****         {
  138              		.loc 1 44 12 view .LVU31
  139 0024 8842     		cmp	r0, r1
-ARM GAS  /tmp/ccYeT7fY.s 			page 5
+ARM GAS  /tmp/ccNRpnLG.s 			page 5
 
 
  140 0026 21DC     		bgt	.L12
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  178              		.loc 1 33 42 view .LVU47
  179 005c 95F84630 		ldrb	r3, [r5, #70]	@ zero_extendqisi2
   33:modules/can_comm/can_comm.c ****         {
-ARM GAS  /tmp/ccYeT7fY.s 			page 6
+ARM GAS  /tmp/ccNRpnLG.s 			page 6
 
 
  180              		.loc 1 33 12 view .LVU48
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  221 008c 93F84860 		ldrb	r6, [r3, #72]	@ zero_extendqisi2
   60:modules/can_comm/can_comm.c ****                 { // 数据量大的话考虑使用DMA
  222              		.loc 1 60 66 view .LVU62
-ARM GAS  /tmp/ccYeT7fY.s 			page 7
+ARM GAS  /tmp/ccNRpnLG.s 			page 7
 
 
  223 0090 05F14A04 		add	r4, r5, #74
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  270              		.cfi_offset 5, -8
  271              		.cfi_offset 14, -4
  272 0002 85B0     		sub	sp, sp, #20
-ARM GAS  /tmp/ccYeT7fY.s 			page 8
+ARM GAS  /tmp/ccNRpnLG.s 			page 8
 
 
  273              	.LCFI4:
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  317              		.loc 1 91 5 is_stmt 1 view .LVU91
  318              		.loc 1 91 73 is_stmt 0 view .LVU92
  319 0030 0333     		adds	r3, r3, #3
-ARM GAS  /tmp/ccYeT7fY.s 			page 9
+ARM GAS  /tmp/ccNRpnLG.s 			page 9
 
 
  320              		.loc 1 91 78 view .LVU93
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  360 0064 2046     		mov	r0, r4
  361 0066 05B0     		add	sp, sp, #20
  362              	.LCFI5:
-ARM GAS  /tmp/ccYeT7fY.s 			page 10
+ARM GAS  /tmp/ccNRpnLG.s 			page 10
 
 
  363              		.cfi_def_cfa_offset 12
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  112:modules/can_comm/can_comm.c ****     crc8 = crc_8(data, instance->send_data_len);
  412              		.loc 1 112 5 is_stmt 1 view .LVU119
  413              		.loc 1 112 12 is_stmt 0 view .LVU120
-ARM GAS  /tmp/ccYeT7fY.s 			page 11
+ARM GAS  /tmp/ccNRpnLG.s 			page 11
 
 
  414 0010 3146     		mov	r1, r6
@@ -606,7 +606,7 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  416 0014 FFF7FEFF 		bl	crc_8
  417              	.LVL32:
  418              		.loc 1 112 10 discriminator 1 view .LVU121
- 419 0018 114B     		ldr	r3, .L23
+ 419 0018 0F4B     		ldr	r3, .L23
  420 001a 1870     		strb	r0, [r3]
  113:modules/can_comm/can_comm.c ****     instance->raw_sendbuf[2 + instance->send_data_len] = crc8;
  421              		.loc 1 113 5 is_stmt 1 view .LVU122
@@ -628,195 +628,190 @@ ARM GAS  /tmp/ccYeT7fY.s 			page 1
  434 0024 0024     		movs	r4, #0
  435              	.LVL34:
  436              		.loc 1 116 5 view .LVU129
- 437 0026 17E0     		b	.L20
+ 437 0026 13E0     		b	.L20
  438              	.LVL35:
  439              	.L21:
  117:modules/can_comm/can_comm.c ****     { // 如果是最后一包,send len将会小于8,要修改CAN的txconf中的DLC位,调用bsp_ca
  118:modules/can_comm/can_comm.c ****         send_len = instance->send_buf_len - i >= 8 ? 8 : instance->send_buf_len - i;
  440              		.loc 1 118 9 is_stmt 1 view .LVU130
  441              		.loc 1 118 43 is_stmt 0 view .LVU131
- 442 0028 091B     		subs	r1, r1, r4
+ 442 0028 121B     		subs	r2, r2, r4
  443              		.loc 1 118 56 view .LVU132
- 444 002a 0829     		cmp	r1, #8
+ 444 002a 082A     		cmp	r2, #8
  445 002c 28BF     		it	cs
- 446 002e 0821     		movcs	r1, #8
+ 446 002e 0822     		movcs	r2, #8
  447              		.loc 1 118 18 view .LVU133
- 448 0030 C9B2     		uxtb	r1, r1
- 449 0032 0C4E     		ldr	r6, .L23+4
- 450 0034 3170     		strb	r1, [r6]
- 119:modules/can_comm/can_comm.c ****         CANSetDLC(instance->can_ins, send_len);
- 451              		.loc 1 119 9 is_stmt 1 view .LVU134
- 452 0036 2868     		ldr	r0, [r5]	@ unaligned
- 453 0038 FFF7FEFF 		bl	CANSetDLC
- 454              	.LVL36:
+ 448 0030 0A4B     		ldr	r3, .L23+4
+ 449 0032 1A70     		strb	r2, [r3]
+ 119:modules/can_comm/can_comm.c ****         // CANSetDLC(instance->can_ins, send_len);
  120:modules/can_comm/can_comm.c ****         memcpy(instance->can_ins->tx_buff, instance->raw_sendbuf + i, send_len);
- 455              		.loc 1 120 9 view .LVU135
- 456              		.loc 1 120 24 is_stmt 0 view .LVU136
- 457 003c 2946     		mov	r1, r5
- 458 003e 51F8060B 		ldr	r0, [r1], #6	@ unaligned
- 459              		.loc 1 120 9 view .LVU137
- 460 0042 3278     		ldrb	r2, [r6]	@ zero_extendqisi2
- 461 0044 2144     		add	r1, r1, r4
- 462 0046 3030     		adds	r0, r0, #48
-ARM GAS  /tmp/ccYeT7fY.s 			page 12
-
-
- 463 0048 FFF7FEFF 		bl	memcpy
- 464              	.LVL37:
+ 450              		.loc 1 120 9 is_stmt 1 view .LVU134
+ 451              		.loc 1 120 24 is_stmt 0 view .LVU135
+ 452 0034 2946     		mov	r1, r5
+ 453 0036 51F8060B 		ldr	r0, [r1], #6	@ unaligned
+ 454              		.loc 1 120 9 view .LVU136
+ 455 003a D2B2     		uxtb	r2, r2
+ 456 003c 2144     		add	r1, r1, r4
+ 457 003e 3030     		adds	r0, r0, #48
+ 458 0040 FFF7FEFF 		bl	memcpy
+ 459              	.LVL36:
  121:modules/can_comm/can_comm.c ****         CANTransmit(instance->can_ins, 1);
- 465              		.loc 1 121 9 is_stmt 1 view .LVU138
- 466 004c B7EE000A 		vmov.f32	s0, #1.0e+0
- 467 0050 2868     		ldr	r0, [r5]	@ unaligned
- 468 0052 FFF7FEFF 		bl	CANTransmit
- 469              	.LVL38:
+ 460              		.loc 1 121 9 is_stmt 1 view .LVU137
+ 461 0044 B7EE000A 		vmov.f32	s0, #1.0e+0
+ARM GAS  /tmp/ccNRpnLG.s 			page 12
+
+
+ 462 0048 2868     		ldr	r0, [r5]	@ unaligned
+ 463 004a FFF7FEFF 		bl	CANTransmit
+ 464              	.LVL37:
  116:modules/can_comm/can_comm.c ****     { // 如果是最后一包,send len将会小于8,要修改CAN的txconf中的DLC位,调用bsp_ca
- 470              		.loc 1 116 54 discriminator 3 view .LVU139
- 471 0056 0834     		adds	r4, r4, #8
- 472              	.LVL39:
- 473              	.L20:
+ 465              		.loc 1 116 54 discriminator 3 view .LVU138
+ 466 004e 0834     		adds	r4, r4, #8
+ 467              	.LVL38:
+ 468              	.L20:
  116:modules/can_comm/can_comm.c ****     { // 如果是最后一包,send len将会小于8,要修改CAN的txconf中的DLC位,调用bsp_ca
- 474              		.loc 1 116 26 discriminator 1 view .LVU140
+ 469              		.loc 1 116 26 discriminator 1 view .LVU139
  116:modules/can_comm/can_comm.c ****     { // 如果是最后一包,send len将会小于8,要修改CAN的txconf中的DLC位,调用bsp_ca
- 475              		.loc 1 116 36 is_stmt 0 discriminator 1 view .LVU141
- 476 0058 6979     		ldrb	r1, [r5, #5]	@ zero_extendqisi2
+ 470              		.loc 1 116 36 is_stmt 0 discriminator 1 view .LVU140
+ 471 0050 6A79     		ldrb	r2, [r5, #5]	@ zero_extendqisi2
  116:modules/can_comm/can_comm.c ****     { // 如果是最后一包,send len将会小于8,要修改CAN的txconf中的DLC位,调用bsp_ca
- 477              		.loc 1 116 26 discriminator 1 view .LVU142
- 478 005a A142     		cmp	r1, r4
- 479 005c E4D8     		bhi	.L21
- 480              	.LBE2:
+ 472              		.loc 1 116 26 discriminator 1 view .LVU141
+ 473 0052 A242     		cmp	r2, r4
+ 474 0054 E8D8     		bhi	.L21
+ 475              	.LBE2:
  122:modules/can_comm/can_comm.c ****     }
  123:modules/can_comm/can_comm.c **** }
- 481              		.loc 1 123 1 view .LVU143
- 482 005e 70BD     		pop	{r4, r5, r6, pc}
- 483              	.LVL40:
- 484              	.L24:
- 485              		.loc 1 123 1 view .LVU144
- 486              		.align	2
- 487              	.L23:
- 488 0060 00000000 		.word	crc8.1
- 489 0064 00000000 		.word	send_len.0
- 490              		.cfi_endproc
- 491              	.LFE357:
- 493              		.section	.text.CANCommGet,"ax",%progbits
- 494              		.align	1
- 495              		.global	CANCommGet
- 496              		.syntax unified
- 497              		.thumb
- 498              		.thumb_func
- 500              	CANCommGet:
- 501              	.LVL41:
- 502              	.LFB358:
+ 476              		.loc 1 123 1 view .LVU142
+ 477 0056 70BD     		pop	{r4, r5, r6, pc}
+ 478              	.LVL39:
+ 479              	.L24:
+ 480              		.loc 1 123 1 view .LVU143
+ 481              		.align	2
+ 482              	.L23:
+ 483 0058 00000000 		.word	crc8.1
+ 484 005c 00000000 		.word	send_len.0
+ 485              		.cfi_endproc
+ 486              	.LFE357:
+ 488              		.section	.text.CANCommGet,"ax",%progbits
+ 489              		.align	1
+ 490              		.global	CANCommGet
+ 491              		.syntax unified
+ 492              		.thumb
+ 493              		.thumb_func
+ 495              	CANCommGet:
+ 496              	.LVL40:
+ 497              	.LFB358:
  124:modules/can_comm/can_comm.c **** 
  125:modules/can_comm/can_comm.c **** void *CANCommGet(CANCommInstance *instance)
  126:modules/can_comm/can_comm.c **** {
- 503              		.loc 1 126 1 is_stmt 1 view -0
- 504              		.cfi_startproc
- 505              		@ args = 0, pretend = 0, frame = 0
- 506              		@ frame_needed = 0, uses_anonymous_args = 0
- 507              		@ link register save eliminated.
+ 498              		.loc 1 126 1 is_stmt 1 view -0
+ 499              		.cfi_startproc
+ 500              		@ args = 0, pretend = 0, frame = 0
+ 501              		@ frame_needed = 0, uses_anonymous_args = 0
+ 502              		@ link register save eliminated.
  127:modules/can_comm/can_comm.c ****     instance->update_flag = 0; // 读取后将更新flag置为0
- 508              		.loc 1 127 5 view .LVU146
- 509              		.loc 1 127 27 is_stmt 0 view .LVU147
- 510 0000 0023     		movs	r3, #0
-ARM GAS  /tmp/ccYeT7fY.s 			page 13
-
-
- 511 0002 80F8C630 		strb	r3, [r0, #198]
+ 503              		.loc 1 127 5 view .LVU145
+ 504              		.loc 1 127 27 is_stmt 0 view .LVU146
+ 505 0000 0023     		movs	r3, #0
+ 506 0002 80F8C630 		strb	r3, [r0, #198]
  128:modules/can_comm/can_comm.c ****     return instance->unpacked_recv_data;
- 512              		.loc 1 128 5 is_stmt 1 view .LVU148
+ 507              		.loc 1 128 5 is_stmt 1 view .LVU147
  129:modules/can_comm/can_comm.c **** }
- 513              		.loc 1 129 1 is_stmt 0 view .LVU149
- 514 0006 8830     		adds	r0, r0, #136
- 515              	.LVL42:
- 516              		.loc 1 129 1 view .LVU150
- 517 0008 7047     		bx	lr
- 518              		.cfi_endproc
- 519              	.LFE358:
- 521              		.section	.text.CANCommIsOnline,"ax",%progbits
- 522              		.align	1
- 523              		.global	CANCommIsOnline
- 524              		.syntax unified
- 525              		.thumb
- 526              		.thumb_func
- 528              	CANCommIsOnline:
- 529              	.LVL43:
- 530              	.LFB359:
+ 508              		.loc 1 129 1 is_stmt 0 view .LVU148
+ARM GAS  /tmp/ccNRpnLG.s 			page 13
+
+
+ 509 0006 8830     		adds	r0, r0, #136
+ 510              	.LVL41:
+ 511              		.loc 1 129 1 view .LVU149
+ 512 0008 7047     		bx	lr
+ 513              		.cfi_endproc
+ 514              	.LFE358:
+ 516              		.section	.text.CANCommIsOnline,"ax",%progbits
+ 517              		.align	1
+ 518              		.global	CANCommIsOnline
+ 519              		.syntax unified
+ 520              		.thumb
+ 521              		.thumb_func
+ 523              	CANCommIsOnline:
+ 524              	.LVL42:
+ 525              	.LFB359:
  130:modules/can_comm/can_comm.c **** 
  131:modules/can_comm/can_comm.c **** uint8_t CANCommIsOnline(CANCommInstance *instance)
  132:modules/can_comm/can_comm.c **** {
- 531              		.loc 1 132 1 is_stmt 1 view -0
- 532              		.cfi_startproc
- 533              		@ args = 0, pretend = 0, frame = 0
- 534              		@ frame_needed = 0, uses_anonymous_args = 0
- 535              		.loc 1 132 1 is_stmt 0 view .LVU152
- 536 0000 08B5     		push	{r3, lr}
- 537              	.LCFI7:
- 538              		.cfi_def_cfa_offset 8
- 539              		.cfi_offset 3, -8
- 540              		.cfi_offset 14, -4
+ 526              		.loc 1 132 1 is_stmt 1 view -0
+ 527              		.cfi_startproc
+ 528              		@ args = 0, pretend = 0, frame = 0
+ 529              		@ frame_needed = 0, uses_anonymous_args = 0
+ 530              		.loc 1 132 1 is_stmt 0 view .LVU151
+ 531 0000 08B5     		push	{r3, lr}
+ 532              	.LCFI7:
+ 533              		.cfi_def_cfa_offset 8
+ 534              		.cfi_offset 3, -8
+ 535              		.cfi_offset 14, -4
  133:modules/can_comm/can_comm.c ****     return DaemonIsOnline(instance->comm_daemon);
- 541              		.loc 1 133 5 is_stmt 1 view .LVU153
- 542              		.loc 1 133 12 is_stmt 0 view .LVU154
- 543 0002 D0F8C700 		ldr	r0, [r0, #199]	@ unaligned
- 544              	.LVL44:
- 545              		.loc 1 133 12 view .LVU155
- 546 0006 FFF7FEFF 		bl	DaemonIsOnline
- 547              	.LVL45:
+ 536              		.loc 1 133 5 is_stmt 1 view .LVU152
+ 537              		.loc 1 133 12 is_stmt 0 view .LVU153
+ 538 0002 D0F8C700 		ldr	r0, [r0, #199]	@ unaligned
+ 539              	.LVL43:
+ 540              		.loc 1 133 12 view .LVU154
+ 541 0006 FFF7FEFF 		bl	DaemonIsOnline
+ 542              	.LVL44:
  134:modules/can_comm/can_comm.c **** }
- 548              		.loc 1 134 1 view .LVU156
- 549 000a 08BD     		pop	{r3, pc}
- 550              		.cfi_endproc
- 551              	.LFE359:
- 553              		.section	.bss.send_len.0,"aw",%nobits
- 556              	send_len.0:
+ 543              		.loc 1 134 1 view .LVU155
+ 544 000a 08BD     		pop	{r3, pc}
+ 545              		.cfi_endproc
+ 546              	.LFE359:
+ 548              		.section	.bss.send_len.0,"aw",%nobits
+ 551              	send_len.0:
+ 552 0000 00       		.space	1
+ 553              		.section	.bss.crc8.1,"aw",%nobits
+ 556              	crc8.1:
  557 0000 00       		.space	1
- 558              		.section	.bss.crc8.1,"aw",%nobits
- 561              	crc8.1:
- 562 0000 00       		.space	1
- 563              		.text
- 564              	.Letext0:
- 565              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
- 566              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
- 567              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
-ARM GAS  /tmp/ccYeT7fY.s 			page 14
+ 558              		.text
+ 559              	.Letext0:
+ 560              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
+ 561              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
+ 562              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
+ 563              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 564              		.file 6 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/1
+ 565              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 566              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
+ 567              		.file 9 "bsp/can/bsp_can.h"
+ARM GAS  /tmp/ccNRpnLG.s 			page 14
 
 
- 568              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
- 569              		.file 6 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/1
- 570              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 571              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
- 572              		.file 9 "bsp/can/bsp_can.h"
- 573              		.file 10 "modules/daemon/daemon.h"
- 574              		.file 11 "modules/can_comm/can_comm.h"
- 575              		.file 12 "modules/algorithm/crc8.h"
- 576              		.file 13 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
- 577              		.file 14 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
- 578              		.file 15 "<built-in>"
-ARM GAS  /tmp/ccYeT7fY.s 			page 15
+ 568              		.file 10 "modules/daemon/daemon.h"
+ 569              		.file 11 "modules/can_comm/can_comm.h"
+ 570              		.file 12 "modules/algorithm/crc8.h"
+ 571              		.file 13 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
+ 572              		.file 14 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
+ 573              		.file 15 "<built-in>"
+ARM GAS  /tmp/ccNRpnLG.s 			page 15
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 can_comm.c
-     /tmp/ccYeT7fY.s:20     .text.CANCommResetRx:00000000 $t
-     /tmp/ccYeT7fY.s:25     .text.CANCommResetRx:00000000 CANCommResetRx
-     /tmp/ccYeT7fY.s:61     .text.CANCommLostCallback:00000000 $t
-     /tmp/ccYeT7fY.s:66     .text.CANCommLostCallback:00000000 CANCommLostCallback
-     /tmp/ccYeT7fY.s:91     .text.CANCommRxCallback:00000000 $t
-     /tmp/ccYeT7fY.s:96     .text.CANCommRxCallback:00000000 CANCommRxCallback
-     /tmp/ccYeT7fY.s:252    .text.CANCommInit:00000000 $t
-     /tmp/ccYeT7fY.s:258    .text.CANCommInit:00000000 CANCommInit
-     /tmp/ccYeT7fY.s:371    .text.CANCommInit:0000006c $d
-     /tmp/ccYeT7fY.s:377    .text.CANCommSend:00000000 $t
-     /tmp/ccYeT7fY.s:383    .text.CANCommSend:00000000 CANCommSend
-     /tmp/ccYeT7fY.s:488    .text.CANCommSend:00000060 $d
-     /tmp/ccYeT7fY.s:561    .bss.crc8.1:00000000 crc8.1
-     /tmp/ccYeT7fY.s:556    .bss.send_len.0:00000000 send_len.0
-     /tmp/ccYeT7fY.s:494    .text.CANCommGet:00000000 $t
-     /tmp/ccYeT7fY.s:500    .text.CANCommGet:00000000 CANCommGet
-     /tmp/ccYeT7fY.s:522    .text.CANCommIsOnline:00000000 $t
-     /tmp/ccYeT7fY.s:528    .text.CANCommIsOnline:00000000 CANCommIsOnline
-     /tmp/ccYeT7fY.s:557    .bss.send_len.0:00000000 $d
-     /tmp/ccYeT7fY.s:562    .bss.crc8.1:00000000 $d
+     /tmp/ccNRpnLG.s:20     .text.CANCommResetRx:00000000 $t
+     /tmp/ccNRpnLG.s:25     .text.CANCommResetRx:00000000 CANCommResetRx
+     /tmp/ccNRpnLG.s:61     .text.CANCommLostCallback:00000000 $t
+     /tmp/ccNRpnLG.s:66     .text.CANCommLostCallback:00000000 CANCommLostCallback
+     /tmp/ccNRpnLG.s:91     .text.CANCommRxCallback:00000000 $t
+     /tmp/ccNRpnLG.s:96     .text.CANCommRxCallback:00000000 CANCommRxCallback
+     /tmp/ccNRpnLG.s:252    .text.CANCommInit:00000000 $t
+     /tmp/ccNRpnLG.s:258    .text.CANCommInit:00000000 CANCommInit
+     /tmp/ccNRpnLG.s:371    .text.CANCommInit:0000006c $d
+     /tmp/ccNRpnLG.s:377    .text.CANCommSend:00000000 $t
+     /tmp/ccNRpnLG.s:383    .text.CANCommSend:00000000 CANCommSend
+     /tmp/ccNRpnLG.s:483    .text.CANCommSend:00000058 $d
+     /tmp/ccNRpnLG.s:556    .bss.crc8.1:00000000 crc8.1
+     /tmp/ccNRpnLG.s:551    .bss.send_len.0:00000000 send_len.0
+     /tmp/ccNRpnLG.s:489    .text.CANCommGet:00000000 $t
+     /tmp/ccNRpnLG.s:495    .text.CANCommGet:00000000 CANCommGet
+     /tmp/ccNRpnLG.s:517    .text.CANCommIsOnline:00000000 $t
+     /tmp/ccNRpnLG.s:523    .text.CANCommIsOnline:00000000 CANCommIsOnline
+     /tmp/ccNRpnLG.s:552    .bss.send_len.0:00000000 $d
+     /tmp/ccNRpnLG.s:557    .bss.crc8.1:00000000 $d
 
 UNDEFINED SYMBOLS
 memset
@@ -826,6 +821,5 @@ DaemonReload
 malloc
 CANRegister
 DaemonRegister
-CANSetDLC
 CANTransmit
 DaemonIsOnline
