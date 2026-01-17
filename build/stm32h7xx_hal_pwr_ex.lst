@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccvjZ8p3.s 			page 1
+ARM GAS  /tmp/ccCWkf3U.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
   28:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        (+) PWR_SMPS_1V8_SUPPLIES_LDO
   29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        (+) PWR_SMPS_2V5_SUPPLIES_LDO
   30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        (+) PWR_SMPS_1V8_SUPPLIES_EXT_AND_LDO
-ARM GAS  /tmp/ccvjZ8p3.s 			page 2
+ARM GAS  /tmp/ccCWkf3U.s 			page 2
 
 
   31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        (+) PWR_SMPS_2V5_SUPPLIES_EXT_AND_LDO
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
   85:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        selected power domain. This API is used only for dual core devices.
   86:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
   87:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****    (#) Call HAL_PWREx_HoldCore() and HAL_PWREx_ReleaseCore() functions to hold
-ARM GAS  /tmp/ccvjZ8p3.s 			page 3
+ARM GAS  /tmp/ccCWkf3U.s 			page 3
 
 
   88:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        and release the selected CPU and and their domain peripherals when
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  142:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****              (++) 2V1
  143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****              (++) 2V5
  144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****              (++) 2V8
-ARM GAS  /tmp/ccvjZ8p3.s 			page 4
+ARM GAS  /tmp/ccCWkf3U.s 			page 4
 
 
  145:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  199:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****                                     EXTI_IMR2_IM57 | EXTI_IMR2_IM58 |\
  200:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****                                     EXTI_IMR2_IM59 | EXTI_IMR2_IM60)
  201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #else
-ARM GAS  /tmp/ccvjZ8p3.s 			page 5
+ARM GAS  /tmp/ccCWkf3U.s 			page 5
 
 
  202:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #define PWR_EXTI_WAKEUP_PINS_MASK  (EXTI_IMR2_IM55 | EXTI_IMR2_IM56 |\
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****             is in normal Run mode, write accesses to RAMs are allowed and VOS
  257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****             can be changed.
  258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 6
+ARM GAS  /tmp/ccCWkf3U.s 			page 6
 
 
  259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** @endverbatim
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  313:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_ConfigSupply (uint32_t SupplySource)
  314:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** {
   29              		.loc 1 314 1 view -0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 7
+ARM GAS  /tmp/ccCWkf3U.s 			page 7
 
 
   30              		.cfi_startproc
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  334:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     {
  335:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       /* Supply configuration update locked, but new supply configuration
  336:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****          matches with old supply configuration : nothing to do
-ARM GAS  /tmp/ccvjZ8p3.s 			page 8
+ARM GAS  /tmp/ccCWkf3U.s 			page 8
 
 
  337:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       */
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  356:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
  357:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #if defined (SMPS)
  358:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* When the SMPS supplies external circuits verify that SDEXTRDY flag is set */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 9
+ARM GAS  /tmp/ccCWkf3U.s 			page 9
 
 
  359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   if ((SupplySource == PWR_SMPS_1V8_SUPPLIES_EXT_AND_LDO) ||
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  382:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @brief Get the power supply configuration.
  383:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @retval The supply configuration.
  384:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 10
+ARM GAS  /tmp/ccCWkf3U.s 			page 10
 
 
  385:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** uint32_t HAL_PWREx_GetSupplyConfig (void)
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  412:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   */
  413:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** HAL_StatusTypeDef HAL_PWREx_ControlVoltageScaling (uint32_t VoltageScaling)
  414:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** {
-ARM GAS  /tmp/ccvjZ8p3.s 			page 11
+ARM GAS  /tmp/ccCWkf3U.s 			page 11
 
 
  160              		.loc 1 414 1 is_stmt 1 view -0
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  447:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****           return HAL_ERROR;
  448:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         }
  449:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       }
-ARM GAS  /tmp/ccvjZ8p3.s 			page 12
+ARM GAS  /tmp/ccCWkf3U.s 			page 12
 
 
  450:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  191              		.loc 1 493 15 view .LVU45
  192 001e 0446     		mov	r4, r0
  193              	.LVL10:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 13
+ARM GAS  /tmp/ccCWkf3U.s 			page 13
 
 
  494:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  235 0044 00480258 		.word	1476544512
  236              		.cfi_endproc
  237              	.LFE352:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 14
+ARM GAS  /tmp/ccCWkf3U.s 			page 14
 
 
  239              		.section	.text.HAL_PWREx_GetVoltageRange,"ax",%progbits
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  525:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *                                             3 mode.
  526:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_REGULATOR_SVOS_SCALE4 : Regulator voltage output range
  527:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *                                             4 mode.
-ARM GAS  /tmp/ccvjZ8p3.s 			page 15
+ARM GAS  /tmp/ccCWkf3U.s 			page 15
 
 
  528:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_REGULATOR_SVOS_SCALE5 : Regulator voltage output range
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  550:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @brief Get the main internal regulator output voltage in STOP mode.
  551:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @retval The actual applied VOS selection.
  552:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 16
+ARM GAS  /tmp/ccCWkf3U.s 			page 16
 
 
  553:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** uint32_t HAL_PWREx_GetStopModeVoltageRange (void)
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  580:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****             domain.
  581:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****             In DSTOP mode the domain bus matrix clock is stopped.
  582:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****        (++) The system enters STOP mode using one of the following scenarios:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 17
+ARM GAS  /tmp/ccCWkf3U.s 			page 17
 
 
  583:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         (+++) D1 domain enters DSTANDBY mode (powered off) and D2, D3 domains
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  637:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       (+) Exit:
  638:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         Any EXTI Line (Internal or External) configured in Interrupt/Event mode.
  639:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 18
+ARM GAS  /tmp/ccCWkf3U.s 			page 18
 
 
  640:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****    *** DSTANDBY mode ***
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  694:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         (++) PinPolarity: Wakeup pin polarity (rising or falling edge).
  695:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         (++) PinPull: Wakeup pin pull (no pull, pull-up or pull-down).
  696:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     [..]
-ARM GAS  /tmp/ccvjZ8p3.s 			page 19
+ARM GAS  /tmp/ccCWkf3U.s 			page 19
 
 
  697:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       The wakeup pins are internally connected to the EXTI lines [55-60] to
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  751:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Keep DSTOP mode when SmartRun domain enters Deepsleep */
  752:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   CLEAR_BIT (PWR->CPUCR, PWR_CPUCR_PDDS_SRD);
  753:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 20
+ARM GAS  /tmp/ccCWkf3U.s 			page 20
 
 
  754:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Set SLEEPDEEP bit of Cortex System Control Register */
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  808:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_STOPENTRY_WFE : Enter STOP mode with WFE instruction.
  809:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @param  Domain : Specifies the Domain to enter in DSTOP mode.
  810:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *          This parameter can be one of the following values:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 21
+ARM GAS  /tmp/ccCWkf3U.s 			page 21
 
 
  811:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_D1_DOMAIN : Enter D1/CD Domain to DSTOP mode.
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  362              		.loc 1 842 5 is_stmt 1 view .LVU81
  363 0010 2369     		ldr	r3, [r4, #16]
  364 0012 23F00103 		bic	r3, r3, #1
-ARM GAS  /tmp/ccvjZ8p3.s 			page 22
+ARM GAS  /tmp/ccCWkf3U.s 			page 22
 
 
  365 0016 2361     		str	r3, [r4, #16]
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
   37:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   38:Drivers/CMSIS/Include/cmsis_gcc.h **** 
   39:Drivers/CMSIS/Include/cmsis_gcc.h **** /* CMSIS compiler specific defines */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 23
+ARM GAS  /tmp/ccCWkf3U.s 			page 23
 
 
   40:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ASM
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
   94:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_WRITE
   95:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
   96:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
-ARM GAS  /tmp/ccvjZ8p3.s 			page 24
+ARM GAS  /tmp/ccCWkf3U.s 			page 24
 
 
   97:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  151:Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__copy_table_t const* pTable = &__copy_table_start__; pTable < &__copy_table_end__; ++pTable
  152:Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
  153:Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = pTable->src[i];
-ARM GAS  /tmp/ccvjZ8p3.s 			page 25
+ARM GAS  /tmp/ccCWkf3U.s 			page 25
 
 
  154:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  208:Drivers/CMSIS/Include/cmsis_gcc.h **** {
  209:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
  210:Drivers/CMSIS/Include/cmsis_gcc.h **** }
-ARM GAS  /tmp/ccvjZ8p3.s 			page 26
+ARM GAS  /tmp/ccCWkf3U.s 			page 26
 
 
  211:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  265:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  266:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  267:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
-ARM GAS  /tmp/ccvjZ8p3.s 			page 27
+ARM GAS  /tmp/ccCWkf3U.s 			page 27
 
 
  268:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Get IPSR Register
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  322:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  323:Drivers/CMSIS/Include/cmsis_gcc.h **** #if (defined (__ARM_FEATURE_CMSE ) && (__ARM_FEATURE_CMSE == 3))
  324:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
-ARM GAS  /tmp/ccvjZ8p3.s 			page 28
+ARM GAS  /tmp/ccCWkf3U.s 			page 28
 
 
  325:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Get Process Stack Pointer (non-secure)
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  379:Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Get Main Stack Pointer (non-secure)
  380:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Returns the current value of the non-secure Main Stack Pointer (MSP) when in secure stat
  381:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               MSP Register value
-ARM GAS  /tmp/ccvjZ8p3.s 			page 29
+ARM GAS  /tmp/ccCWkf3U.s 			page 29
 
 
  382:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  436:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  437:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __TZ_set_SP_NS(uint32_t topOfStack)
  438:Drivers/CMSIS/Include/cmsis_gcc.h **** {
-ARM GAS  /tmp/ccvjZ8p3.s 			page 30
+ARM GAS  /tmp/ccCWkf3U.s 			page 30
 
 
  439:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("MSR sp_ns, %0" : : "r" (topOfStack) : );
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  493:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("MSR primask_ns, %0" : : "r" (priMask) : "memory");
  494:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  495:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccvjZ8p3.s 			page 31
+ARM GAS  /tmp/ccCWkf3U.s 			page 31
 
 
  496:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  550:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  551:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  552:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 32
+ARM GAS  /tmp/ccCWkf3U.s 			page 32
 
 
  553:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  607:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Fault Mask register value
  608:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
  609:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __TZ_get_FAULTMASK_NS(void)
-ARM GAS  /tmp/ccvjZ8p3.s 			page 33
+ARM GAS  /tmp/ccCWkf3U.s 			page 33
 
 
  610:Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  664:Drivers/CMSIS/Include/cmsis_gcc.h ****   return 0U;
  665:Drivers/CMSIS/Include/cmsis_gcc.h **** #else
  666:Drivers/CMSIS/Include/cmsis_gcc.h ****   uint32_t result;
-ARM GAS  /tmp/ccvjZ8p3.s 			page 34
+ARM GAS  /tmp/ccCWkf3U.s 			page 34
 
 
  667:Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("MRS %0, psplim"  : "=r" (result) );
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  721:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  722:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Assigns the given value to the non-secure Process Stack Pointer Limit (PSPLIM) when in s
  723:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    ProcStackPtrLimit  Process Stack Pointer Limit value to set
-ARM GAS  /tmp/ccvjZ8p3.s 			page 35
+ARM GAS  /tmp/ccCWkf3U.s 			page 35
 
 
  724:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  778:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  779:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  780:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
-ARM GAS  /tmp/ccvjZ8p3.s 			page 36
+ARM GAS  /tmp/ccCWkf3U.s 			page 36
 
 
  781:Drivers/CMSIS/Include/cmsis_gcc.h **** 
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  835:Drivers/CMSIS/Include/cmsis_gcc.h **** #if ((defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)) && \
  836:Drivers/CMSIS/Include/cmsis_gcc.h ****      (defined (__FPU_USED   ) && (__FPU_USED    == 1U))     )
  837:Drivers/CMSIS/Include/cmsis_gcc.h **** #if __has_builtin(__builtin_arm_get_fpscr) 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 37
+ARM GAS  /tmp/ccCWkf3U.s 			page 37
 
 
  838:Drivers/CMSIS/Include/cmsis_gcc.h **** // Re-enable using built-in when GCC has been fixed
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  892:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_USE_REG(r) "l" (r)
  893:Drivers/CMSIS/Include/cmsis_gcc.h **** #else
  894:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=r" (r)
-ARM GAS  /tmp/ccvjZ8p3.s 			page 38
+ARM GAS  /tmp/ccCWkf3U.s 			page 38
 
 
  895:Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_RW_REG(r) "+r" (r)
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  379              		.loc 2 946 3 view .LVU86
  380              		.syntax unified
  381              	@ 946 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
-ARM GAS  /tmp/ccvjZ8p3.s 			page 39
+ARM GAS  /tmp/ccCWkf3U.s 			page 39
 
 
  382 0022 BFF34F8F 		dsb 0xF
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  418 0038 1361     		str	r3, [r2, #16]
  419              	.L39:
  865:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
-ARM GAS  /tmp/ccvjZ8p3.s 			page 40
+ARM GAS  /tmp/ccCWkf3U.s 			page 40
 
 
  866:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #if defined (PWR_CPUCR_PDDS_D2)
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  920:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     {
  921:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       /* Keep DSTOP mode when D3 domain enters Deepsleep */
  922:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       CLEAR_BIT (PWR->CPU2CR, PWR_CPU2CR_PDDS_D3);
-ARM GAS  /tmp/ccvjZ8p3.s 			page 41
+ARM GAS  /tmp/ccCWkf3U.s 			page 41
 
 
  923:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     }
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  460 0058 23F00203 		bic	r3, r3, #2
  461 005c 1361     		str	r3, [r2, #16]
  462 005e ECE7     		b	.L39
-ARM GAS  /tmp/ccvjZ8p3.s 			page 42
+ARM GAS  /tmp/ccCWkf3U.s 			page 42
 
 
  463              	.L49:
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  493 0002 7047     		bx	lr
  494              		.cfi_endproc
  495              	.LFE357:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 43
+ARM GAS  /tmp/ccCWkf3U.s 			page 43
 
 
  497              		.section	.text.HAL_PWREx_EnterSTANDBYMode,"ax",%progbits
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  515 0000 58B9     		cbnz	r0, .L52
  993:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
  994:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #if defined (DUAL_CORE)
-ARM GAS  /tmp/ccvjZ8p3.s 			page 44
+ARM GAS  /tmp/ccCWkf3U.s 			page 44
 
 
  995:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     /* Check current core */
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  538 001c 05D0     		beq	.L55
 1027:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
 1028:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     /* Allow DSTANDBY mode when D2 domain enters Deepsleep */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 45
+ARM GAS  /tmp/ccCWkf3U.s 			page 45
 
 
 1029:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     SET_BIT (PWR-> CPUCR, PWR_CPUCR_PDDS_D2);
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  552 0034 7047     		bx	lr
  553              	.L57:
  554 0036 00BF     		.align	2
-ARM GAS  /tmp/ccvjZ8p3.s 			page 46
+ARM GAS  /tmp/ccCWkf3U.s 			page 46
 
 
  555              	.L56:
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  592              		.section	.text.HAL_PWREx_EnableFlashPowerDown,"ax",%progbits
  593              		.align	1
  594              		.global	HAL_PWREx_EnableFlashPowerDown
-ARM GAS  /tmp/ccvjZ8p3.s 			page 47
+ARM GAS  /tmp/ccCWkf3U.s 			page 47
 
 
  595              		.syntax unified
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
 1139:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Check the parameters */
 1140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   assert_param (IS_PWR_CORE (CPU));
-ARM GAS  /tmp/ccvjZ8p3.s 			page 48
+ARM GAS  /tmp/ccCWkf3U.s 			page 48
 
 
 1141:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1195:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   else
 1196:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
 1197:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     /* Reset HOLD1 bit */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 49
+ARM GAS  /tmp/ccCWkf3U.s 			page 49
 
 
 1198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     CLEAR_BIT (PWR->CPU2CR, PWR_CPU2CR_HOLD1);
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1226:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** void HAL_PWREx_DisableFlashPowerDown (void)
 1227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** {
  629              		.loc 1 1227 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 50
+ARM GAS  /tmp/ccCWkf3U.s 			page 50
 
 
  630              		.cfi_startproc
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** {
 1257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Check the parameter */
 1258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   assert_param (IS_PWR_MEMORY_BLOCK (MemoryBlock));
-ARM GAS  /tmp/ccvjZ8p3.s 			page 51
+ARM GAS  /tmp/ccCWkf3U.s 			page 51
 
 
 1259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  667              		.cfi_offset 4, -4
 1304:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   uint32_t pinConfig;
  668              		.loc 1 1304 3 is_stmt 1 view .LVU130
-ARM GAS  /tmp/ccvjZ8p3.s 			page 52
+ARM GAS  /tmp/ccCWkf3U.s 			page 52
 
 
 1305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   uint32_t regMask;
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  977:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  978:Drivers/CMSIS/Include/cmsis_gcc.h **** 
  979:Drivers/CMSIS/Include/cmsis_gcc.h **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 53
+ARM GAS  /tmp/ccCWkf3U.s 			page 53
 
 
  980:Drivers/CMSIS/Include/cmsis_gcc.h **** /**
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1034:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Causes the processor to enter Debug state.
 1035:Drivers/CMSIS/Include/cmsis_gcc.h ****            Debug tools can use this to investigate system state when the instruction at a particula
 1036:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]    value  is ignored by the processor.
-ARM GAS  /tmp/ccvjZ8p3.s 			page 54
+ARM GAS  /tmp/ccCWkf3U.s 			page 54
 
 
 1037:Drivers/CMSIS/Include/cmsis_gcc.h ****                  If required, a debugger can use it to store additional information about the break
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1074:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Counts the number of leading zeros of a data value.
 1075:Drivers/CMSIS/Include/cmsis_gcc.h ****   \param [in]  value  Value to count the leading zeros
 1076:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return             number of leading zeros in value
-ARM GAS  /tmp/ccvjZ8p3.s 			page 55
+ARM GAS  /tmp/ccCWkf3U.s 			page 55
 
 
 1077:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  732              	@ 1055 "Drivers/CMSIS/Include/cmsis_gcc.h" 1
  733 0022 93FAA3F2 		rbit r2, r3
  734              	@ 0 "" 2
-ARM GAS  /tmp/ccvjZ8p3.s 			page 56
+ARM GAS  /tmp/ccCWkf3U.s 			page 56
 
 
  735              	.LVL30:
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  778              	.LVL33:
 1068:Drivers/CMSIS/Include/cmsis_gcc.h **** }
  779              		.loc 2 1068 3 view .LVU174
-ARM GAS  /tmp/ccvjZ8p3.s 			page 57
+ARM GAS  /tmp/ccCWkf3U.s 			page 57
 
 
 1068:Drivers/CMSIS/Include/cmsis_gcc.h **** }
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  823              	.LBE42:
  824              	.LBE41:
  825              	.LBB43:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 58
+ARM GAS  /tmp/ccCWkf3U.s 			page 58
 
 
  826              	.LBI43:
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1328:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** }
  867              		.loc 1 1328 1 view .LVU204
  868 008e 5DF8044B 		ldr	r4, [sp], #4
-ARM GAS  /tmp/ccvjZ8p3.s 			page 59
+ARM GAS  /tmp/ccCWkf3U.s 			page 59
 
 
  869              	.LCFI8:
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1091:Drivers/CMSIS/Include/cmsis_gcc.h ****   }
  916              		.loc 2 1091 12 view .LVU212
  917 00a2 DBE7     		b	.L71
-ARM GAS  /tmp/ccvjZ8p3.s 			page 60
+ARM GAS  /tmp/ccCWkf3U.s 			page 60
 
 
  918              	.L78:
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  951              		.align	2
  952              	.L80:
  953 000c 00480258 		.word	1476544512
-ARM GAS  /tmp/ccvjZ8p3.s 			page 61
+ARM GAS  /tmp/ccCWkf3U.s 			page 61
 
 
  954              		.cfi_endproc
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  985 0008 00480258 		.word	1476544512
  986              		.cfi_endproc
  987              	.LFE364:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 62
+ARM GAS  /tmp/ccCWkf3U.s 			page 62
 
 
  989              		.section	.text.HAL_PWREx_ClearWakeupFlag,"ax",%progbits
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1405:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     return HAL_ERROR;
 1406:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
 1407:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 63
+ARM GAS  /tmp/ccCWkf3U.s 			page 63
 
 
 1408:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   return HAL_OK;
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1435:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #if defined (PWR_WKUPFR_WKUPF3)
 1436:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   else if (READ_BIT (PWR->WKUPFR, PWR_WKUPFR_WKUPF3) != 0U)
 1437:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
-ARM GAS  /tmp/ccvjZ8p3.s 			page 64
+ARM GAS  /tmp/ccCWkf3U.s 			page 64
 
 
 1438:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     /* Clear PWR WKUPF3 flag */
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1054              		.section	.text.HAL_PWREx_WKUP2_Callback,"ax",%progbits
  1055              		.align	1
  1056              		.weak	HAL_PWREx_WKUP2_Callback
-ARM GAS  /tmp/ccvjZ8p3.s 			page 65
+ARM GAS  /tmp/ccCWkf3U.s 			page 65
 
 
  1057              		.syntax unified
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1083              		.cfi_startproc
  1084              		@ args = 0, pretend = 0, frame = 0
  1085              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 66
+ARM GAS  /tmp/ccCWkf3U.s 			page 66
 
 
  1086              		@ link register save eliminated.
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1115              		.thumb
  1116              		.thumb_func
  1118              	HAL_PWREx_WAKEUP_PIN_IRQHandler:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 67
+ARM GAS  /tmp/ccCWkf3U.s 			page 67
 
 
  1119              	.LFB366:
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1160              		.loc 1 1422 5 view .LVU253
  1161 0030 0B4A     		ldr	r2, .L102
  1162 0032 136A     		ldr	r3, [r2, #32]
-ARM GAS  /tmp/ccvjZ8p3.s 			page 68
+ARM GAS  /tmp/ccCWkf3U.s 			page 68
 
 
  1163 0034 43F00103 		orr	r3, r3, #1
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1546:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** /** @defgroup PWREx_Exported_Functions_Group3 Peripherals control functions
 1547:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @brief    Peripherals control functions
 1548:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *
-ARM GAS  /tmp/ccvjZ8p3.s 			page 69
+ARM GAS  /tmp/ccCWkf3U.s 			page 69
 
 
 1549:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** @verbatim
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1603:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     *** VBAT battery charging ***
 1604:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     =============================
 1605:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     [..]
-ARM GAS  /tmp/ccvjZ8p3.s 			page 70
+ARM GAS  /tmp/ccCWkf3U.s 			page 70
 
 
 1606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****       (+) When VDD is present, the external battery connected to VBAT can be
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1231              		.loc 1 1636 44 view .LVU267
  1232              		.loc 1 1636 10 is_stmt 0 view .LVU268
  1233 0012 074B     		ldr	r3, .L111
-ARM GAS  /tmp/ccvjZ8p3.s 			page 71
+ARM GAS  /tmp/ccCWkf3U.s 			page 71
 
 
  1234 0014 9B68     		ldr	r3, [r3, #8]
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1274              		.loc 1 1652 1 is_stmt 1 view -0
  1275              		.cfi_startproc
  1276              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 72
+ARM GAS  /tmp/ccCWkf3U.s 			page 72
 
 
  1277              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1667:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     }
 1668:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
 1669:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 73
+ARM GAS  /tmp/ccCWkf3U.s 			page 73
 
 
 1670:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   return HAL_OK;
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1357 000c FFF7FEFF 		bl	HAL_GetTick
  1358              	.LVL68:
  1359 0010 0446     		mov	r4, r0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 74
+ARM GAS  /tmp/ccCWkf3U.s 			page 74
 
 
  1360              	.LVL69:
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1404              	HAL_PWREx_DisableUSBReg:
  1405              	.LFB374:
 1698:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 75
+ARM GAS  /tmp/ccCWkf3U.s 			page 75
 
 
 1699:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** /**
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1442              		.loc 1 1716 8 discriminator 1 view .LVU324
  1443 0022 B0F57A7F 		cmp	r0, #1000
  1444 0026 F4D9     		bls	.L132
-ARM GAS  /tmp/ccvjZ8p3.s 			page 76
+ARM GAS  /tmp/ccCWkf3U.s 			page 76
 
 
 1717:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     {
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1484              	.L142:
  1485              		.align	2
  1486              	.L141:
-ARM GAS  /tmp/ccvjZ8p3.s 			page 77
+ARM GAS  /tmp/ccCWkf3U.s 			page 77
 
 
  1487 000c 00480258 		.word	1476544512
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1750:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *          This parameter can be one of the following values :
 1751:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_BATTERY_CHARGING_RESISTOR_5 : 5 KOhm resistor.
 1752:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   *            @arg PWR_BATTERY_CHARGING_RESISTOR_1_5 : 1.5 KOhm resistor.
-ARM GAS  /tmp/ccvjZ8p3.s 			page 78
+ARM GAS  /tmp/ccCWkf3U.s 			page 78
 
 
 1753:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @retval None.
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1565              		@ args = 0, pretend = 0, frame = 0
  1566              		@ frame_needed = 0, uses_anonymous_args = 0
  1567              		@ link register save eliminated.
-ARM GAS  /tmp/ccvjZ8p3.s 			page 79
+ARM GAS  /tmp/ccCWkf3U.s 			page 79
 
 
 1773:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Disable the Battery charging */
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1806:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #endif /* defined (PWR_CR1_BOOSTE) */
 1807:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** /**
 1808:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   * @}
-ARM GAS  /tmp/ccvjZ8p3.s 			page 80
+ARM GAS  /tmp/ccCWkf3U.s 			page 80
 
 
 1809:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   */
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1591              		.loc 1 1862 1 is_stmt 1 view -0
  1592              		.cfi_startproc
  1593              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/ccvjZ8p3.s 			page 81
+ARM GAS  /tmp/ccCWkf3U.s 			page 81
 
 
  1594              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1638              		.section	.text.HAL_PWREx_GetTemperatureLevel,"ax",%progbits
  1639              		.align	1
  1640              		.global	HAL_PWREx_GetTemperatureLevel
-ARM GAS  /tmp/ccvjZ8p3.s 			page 82
+ARM GAS  /tmp/ccCWkf3U.s 			page 82
 
 
  1641              		.syntax unified
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1669 0014 0020     		movs	r0, #0
  1670              	.LVL78:
 1903:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
-ARM GAS  /tmp/ccvjZ8p3.s 			page 83
+ARM GAS  /tmp/ccCWkf3U.s 			page 83
 
 
 1904:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1923:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     VBATLevel = PWR_VBAT_BELOW_LOW_THRESHOLD;
 1924:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
 1925:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Check if the VBAT is above the threshold */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 84
+ARM GAS  /tmp/ccCWkf3U.s 			page 84
 
 
 1926:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   else if (regValue == PWR_CR2_VBATH)
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 1954:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
 1955:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****     mmc_voltage = PWR_MMC_VOLTAGE_EQUAL_ABOVE_1V2;
 1956:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   }
-ARM GAS  /tmp/ccvjZ8p3.s 			page 85
+ARM GAS  /tmp/ccCWkf3U.s 			page 85
 
 
 1957:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1758 0026 C3F88020 		str	r2, [r3, #128]
 1989:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** #endif /* !defined (DUAL_CORE) */
 1990:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
-ARM GAS  /tmp/ccvjZ8p3.s 			page 86
+ARM GAS  /tmp/ccCWkf3U.s 			page 86
 
 
 1991:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   __HAL_PWR_AVD_EXTI_DISABLE_RISING_EDGE ();
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1794              		.loc 1 2009 6 view .LVU391
  1795 006c 13F0010F 		tst	r3, #1
  1796 0070 05D0     		beq	.L171
-ARM GAS  /tmp/ccvjZ8p3.s 			page 87
+ARM GAS  /tmp/ccCWkf3U.s 			page 87
 
 
 2010:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1836              		@ frame_needed = 0, uses_anonymous_args = 0
  1837              		@ link register save eliminated.
 2027:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   /* Enable the Analog Voltage Detector */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 88
+ARM GAS  /tmp/ccCWkf3U.s 			page 88
 
 
 2028:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   SET_BIT (PWR->CR1, PWR_CR1_AVDEN);
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1883              		.syntax unified
  1884              		.thumb
  1885              		.thumb_func
-ARM GAS  /tmp/ccvjZ8p3.s 			page 89
+ARM GAS  /tmp/ccCWkf3U.s 			page 89
 
 
  1887              	HAL_PWREx_AVDCallback:
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
 2092:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         HAL_PWREx_AVDCallback ();
 2093:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c **** 
 2094:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         /* Clear PWR EXTI D1/CD pending bit */
-ARM GAS  /tmp/ccvjZ8p3.s 			page 90
+ARM GAS  /tmp/ccCWkf3U.s 			page 90
 
 
 2095:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****         __HAL_PWR_AVD_EXTI_CLEAR_FLAG ();
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1914              		.cfi_def_cfa_offset 8
  1915              		.cfi_offset 3, -8
  1916              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccvjZ8p3.s 			page 91
+ARM GAS  /tmp/ccCWkf3U.s 			page 91
 
 
 2049:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pwr_ex.c ****   {
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1956 0040 43F48033 		orr	r3, r3, #65536
  1957 0044 C2F88830 		str	r3, [r2, #136]
  1958 0048 E7E7     		b	.L183
-ARM GAS  /tmp/ccvjZ8p3.s 			page 92
+ARM GAS  /tmp/ccCWkf3U.s 			page 92
 
 
  1959              	.L187:
@@ -5491,126 +5491,126 @@ ARM GAS  /tmp/ccvjZ8p3.s 			page 1
  1984              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h"
  1985              		.file 9 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr.h"
  1986              		.file 10 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccvjZ8p3.s 			page 93
+ARM GAS  /tmp/ccCWkf3U.s 			page 93
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_hal_pwr_ex.c
-     /tmp/ccvjZ8p3.s:20     .text.HAL_PWREx_ConfigSupply:00000000 $t
-     /tmp/ccvjZ8p3.s:26     .text.HAL_PWREx_ConfigSupply:00000000 HAL_PWREx_ConfigSupply
-     /tmp/ccvjZ8p3.s:118    .text.HAL_PWREx_ConfigSupply:00000050 $d
-     /tmp/ccvjZ8p3.s:123    .text.HAL_PWREx_GetSupplyConfig:00000000 $t
-     /tmp/ccvjZ8p3.s:129    .text.HAL_PWREx_GetSupplyConfig:00000000 HAL_PWREx_GetSupplyConfig
-     /tmp/ccvjZ8p3.s:146    .text.HAL_PWREx_GetSupplyConfig:0000000c $d
-     /tmp/ccvjZ8p3.s:151    .text.HAL_PWREx_ControlVoltageScaling:00000000 $t
-     /tmp/ccvjZ8p3.s:157    .text.HAL_PWREx_ControlVoltageScaling:00000000 HAL_PWREx_ControlVoltageScaling
-     /tmp/ccvjZ8p3.s:235    .text.HAL_PWREx_ControlVoltageScaling:00000044 $d
-     /tmp/ccvjZ8p3.s:240    .text.HAL_PWREx_GetVoltageRange:00000000 $t
-     /tmp/ccvjZ8p3.s:246    .text.HAL_PWREx_GetVoltageRange:00000000 HAL_PWREx_GetVoltageRange
-     /tmp/ccvjZ8p3.s:263    .text.HAL_PWREx_GetVoltageRange:0000000c $d
-     /tmp/ccvjZ8p3.s:268    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000000 $t
-     /tmp/ccvjZ8p3.s:274    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000000 HAL_PWREx_ControlStopModeVoltageScaling
-     /tmp/ccvjZ8p3.s:298    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000010 $d
-     /tmp/ccvjZ8p3.s:303    .text.HAL_PWREx_GetStopModeVoltageRange:00000000 $t
-     /tmp/ccvjZ8p3.s:309    .text.HAL_PWREx_GetStopModeVoltageRange:00000000 HAL_PWREx_GetStopModeVoltageRange
-     /tmp/ccvjZ8p3.s:326    .text.HAL_PWREx_GetStopModeVoltageRange:0000000c $d
-     /tmp/ccvjZ8p3.s:331    .text.HAL_PWREx_EnterSTOPMode:00000000 $t
-     /tmp/ccvjZ8p3.s:337    .text.HAL_PWREx_EnterSTOPMode:00000000 HAL_PWREx_EnterSTOPMode
-     /tmp/ccvjZ8p3.s:466    .text.HAL_PWREx_EnterSTOPMode:00000060 $d
-     /tmp/ccvjZ8p3.s:472    .text.HAL_PWREx_ClearPendingEvent:00000000 $t
-     /tmp/ccvjZ8p3.s:478    .text.HAL_PWREx_ClearPendingEvent:00000000 HAL_PWREx_ClearPendingEvent
-     /tmp/ccvjZ8p3.s:498    .text.HAL_PWREx_EnterSTANDBYMode:00000000 $t
-     /tmp/ccvjZ8p3.s:504    .text.HAL_PWREx_EnterSTANDBYMode:00000000 HAL_PWREx_EnterSTANDBYMode
-     /tmp/ccvjZ8p3.s:556    .text.HAL_PWREx_EnterSTANDBYMode:00000038 $d
-     /tmp/ccvjZ8p3.s:562    .text.HAL_PWREx_ConfigD3Domain:00000000 $t
-     /tmp/ccvjZ8p3.s:568    .text.HAL_PWREx_ConfigD3Domain:00000000 HAL_PWREx_ConfigD3Domain
-     /tmp/ccvjZ8p3.s:588    .text.HAL_PWREx_ConfigD3Domain:00000010 $d
-     /tmp/ccvjZ8p3.s:593    .text.HAL_PWREx_EnableFlashPowerDown:00000000 $t
-     /tmp/ccvjZ8p3.s:599    .text.HAL_PWREx_EnableFlashPowerDown:00000000 HAL_PWREx_EnableFlashPowerDown
-     /tmp/ccvjZ8p3.s:616    .text.HAL_PWREx_EnableFlashPowerDown:0000000c $d
-     /tmp/ccvjZ8p3.s:621    .text.HAL_PWREx_DisableFlashPowerDown:00000000 $t
-     /tmp/ccvjZ8p3.s:627    .text.HAL_PWREx_DisableFlashPowerDown:00000000 HAL_PWREx_DisableFlashPowerDown
-     /tmp/ccvjZ8p3.s:644    .text.HAL_PWREx_DisableFlashPowerDown:0000000c $d
-     /tmp/ccvjZ8p3.s:649    .text.HAL_PWREx_EnableWakeUpPin:00000000 $t
-     /tmp/ccvjZ8p3.s:655    .text.HAL_PWREx_EnableWakeUpPin:00000000 HAL_PWREx_EnableWakeUpPin
-     /tmp/ccvjZ8p3.s:921    .text.HAL_PWREx_EnableWakeUpPin:000000a4 $d
-     /tmp/ccvjZ8p3.s:928    .text.HAL_PWREx_DisableWakeUpPin:00000000 $t
-     /tmp/ccvjZ8p3.s:934    .text.HAL_PWREx_DisableWakeUpPin:00000000 HAL_PWREx_DisableWakeUpPin
-     /tmp/ccvjZ8p3.s:953    .text.HAL_PWREx_DisableWakeUpPin:0000000c $d
-     /tmp/ccvjZ8p3.s:958    .text.HAL_PWREx_GetWakeupFlag:00000000 $t
-     /tmp/ccvjZ8p3.s:964    .text.HAL_PWREx_GetWakeupFlag:00000000 HAL_PWREx_GetWakeupFlag
-     /tmp/ccvjZ8p3.s:985    .text.HAL_PWREx_GetWakeupFlag:00000008 $d
-     /tmp/ccvjZ8p3.s:990    .text.HAL_PWREx_ClearWakeupFlag:00000000 $t
-     /tmp/ccvjZ8p3.s:996    .text.HAL_PWREx_ClearWakeupFlag:00000000 HAL_PWREx_ClearWakeupFlag
-     /tmp/ccvjZ8p3.s:1031   .text.HAL_PWREx_ClearWakeupFlag:00000018 $d
-     /tmp/ccvjZ8p3.s:1036   .text.HAL_PWREx_WKUP1_Callback:00000000 $t
-     /tmp/ccvjZ8p3.s:1042   .text.HAL_PWREx_WKUP1_Callback:00000000 HAL_PWREx_WKUP1_Callback
-     /tmp/ccvjZ8p3.s:1055   .text.HAL_PWREx_WKUP2_Callback:00000000 $t
-     /tmp/ccvjZ8p3.s:1061   .text.HAL_PWREx_WKUP2_Callback:00000000 HAL_PWREx_WKUP2_Callback
-     /tmp/ccvjZ8p3.s:1074   .text.HAL_PWREx_WKUP4_Callback:00000000 $t
-     /tmp/ccvjZ8p3.s:1080   .text.HAL_PWREx_WKUP4_Callback:00000000 HAL_PWREx_WKUP4_Callback
-     /tmp/ccvjZ8p3.s:1093   .text.HAL_PWREx_WKUP6_Callback:00000000 $t
-     /tmp/ccvjZ8p3.s:1099   .text.HAL_PWREx_WKUP6_Callback:00000000 HAL_PWREx_WKUP6_Callback
-ARM GAS  /tmp/ccvjZ8p3.s 			page 94
+     /tmp/ccCWkf3U.s:20     .text.HAL_PWREx_ConfigSupply:00000000 $t
+     /tmp/ccCWkf3U.s:26     .text.HAL_PWREx_ConfigSupply:00000000 HAL_PWREx_ConfigSupply
+     /tmp/ccCWkf3U.s:118    .text.HAL_PWREx_ConfigSupply:00000050 $d
+     /tmp/ccCWkf3U.s:123    .text.HAL_PWREx_GetSupplyConfig:00000000 $t
+     /tmp/ccCWkf3U.s:129    .text.HAL_PWREx_GetSupplyConfig:00000000 HAL_PWREx_GetSupplyConfig
+     /tmp/ccCWkf3U.s:146    .text.HAL_PWREx_GetSupplyConfig:0000000c $d
+     /tmp/ccCWkf3U.s:151    .text.HAL_PWREx_ControlVoltageScaling:00000000 $t
+     /tmp/ccCWkf3U.s:157    .text.HAL_PWREx_ControlVoltageScaling:00000000 HAL_PWREx_ControlVoltageScaling
+     /tmp/ccCWkf3U.s:235    .text.HAL_PWREx_ControlVoltageScaling:00000044 $d
+     /tmp/ccCWkf3U.s:240    .text.HAL_PWREx_GetVoltageRange:00000000 $t
+     /tmp/ccCWkf3U.s:246    .text.HAL_PWREx_GetVoltageRange:00000000 HAL_PWREx_GetVoltageRange
+     /tmp/ccCWkf3U.s:263    .text.HAL_PWREx_GetVoltageRange:0000000c $d
+     /tmp/ccCWkf3U.s:268    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000000 $t
+     /tmp/ccCWkf3U.s:274    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000000 HAL_PWREx_ControlStopModeVoltageScaling
+     /tmp/ccCWkf3U.s:298    .text.HAL_PWREx_ControlStopModeVoltageScaling:00000010 $d
+     /tmp/ccCWkf3U.s:303    .text.HAL_PWREx_GetStopModeVoltageRange:00000000 $t
+     /tmp/ccCWkf3U.s:309    .text.HAL_PWREx_GetStopModeVoltageRange:00000000 HAL_PWREx_GetStopModeVoltageRange
+     /tmp/ccCWkf3U.s:326    .text.HAL_PWREx_GetStopModeVoltageRange:0000000c $d
+     /tmp/ccCWkf3U.s:331    .text.HAL_PWREx_EnterSTOPMode:00000000 $t
+     /tmp/ccCWkf3U.s:337    .text.HAL_PWREx_EnterSTOPMode:00000000 HAL_PWREx_EnterSTOPMode
+     /tmp/ccCWkf3U.s:466    .text.HAL_PWREx_EnterSTOPMode:00000060 $d
+     /tmp/ccCWkf3U.s:472    .text.HAL_PWREx_ClearPendingEvent:00000000 $t
+     /tmp/ccCWkf3U.s:478    .text.HAL_PWREx_ClearPendingEvent:00000000 HAL_PWREx_ClearPendingEvent
+     /tmp/ccCWkf3U.s:498    .text.HAL_PWREx_EnterSTANDBYMode:00000000 $t
+     /tmp/ccCWkf3U.s:504    .text.HAL_PWREx_EnterSTANDBYMode:00000000 HAL_PWREx_EnterSTANDBYMode
+     /tmp/ccCWkf3U.s:556    .text.HAL_PWREx_EnterSTANDBYMode:00000038 $d
+     /tmp/ccCWkf3U.s:562    .text.HAL_PWREx_ConfigD3Domain:00000000 $t
+     /tmp/ccCWkf3U.s:568    .text.HAL_PWREx_ConfigD3Domain:00000000 HAL_PWREx_ConfigD3Domain
+     /tmp/ccCWkf3U.s:588    .text.HAL_PWREx_ConfigD3Domain:00000010 $d
+     /tmp/ccCWkf3U.s:593    .text.HAL_PWREx_EnableFlashPowerDown:00000000 $t
+     /tmp/ccCWkf3U.s:599    .text.HAL_PWREx_EnableFlashPowerDown:00000000 HAL_PWREx_EnableFlashPowerDown
+     /tmp/ccCWkf3U.s:616    .text.HAL_PWREx_EnableFlashPowerDown:0000000c $d
+     /tmp/ccCWkf3U.s:621    .text.HAL_PWREx_DisableFlashPowerDown:00000000 $t
+     /tmp/ccCWkf3U.s:627    .text.HAL_PWREx_DisableFlashPowerDown:00000000 HAL_PWREx_DisableFlashPowerDown
+     /tmp/ccCWkf3U.s:644    .text.HAL_PWREx_DisableFlashPowerDown:0000000c $d
+     /tmp/ccCWkf3U.s:649    .text.HAL_PWREx_EnableWakeUpPin:00000000 $t
+     /tmp/ccCWkf3U.s:655    .text.HAL_PWREx_EnableWakeUpPin:00000000 HAL_PWREx_EnableWakeUpPin
+     /tmp/ccCWkf3U.s:921    .text.HAL_PWREx_EnableWakeUpPin:000000a4 $d
+     /tmp/ccCWkf3U.s:928    .text.HAL_PWREx_DisableWakeUpPin:00000000 $t
+     /tmp/ccCWkf3U.s:934    .text.HAL_PWREx_DisableWakeUpPin:00000000 HAL_PWREx_DisableWakeUpPin
+     /tmp/ccCWkf3U.s:953    .text.HAL_PWREx_DisableWakeUpPin:0000000c $d
+     /tmp/ccCWkf3U.s:958    .text.HAL_PWREx_GetWakeupFlag:00000000 $t
+     /tmp/ccCWkf3U.s:964    .text.HAL_PWREx_GetWakeupFlag:00000000 HAL_PWREx_GetWakeupFlag
+     /tmp/ccCWkf3U.s:985    .text.HAL_PWREx_GetWakeupFlag:00000008 $d
+     /tmp/ccCWkf3U.s:990    .text.HAL_PWREx_ClearWakeupFlag:00000000 $t
+     /tmp/ccCWkf3U.s:996    .text.HAL_PWREx_ClearWakeupFlag:00000000 HAL_PWREx_ClearWakeupFlag
+     /tmp/ccCWkf3U.s:1031   .text.HAL_PWREx_ClearWakeupFlag:00000018 $d
+     /tmp/ccCWkf3U.s:1036   .text.HAL_PWREx_WKUP1_Callback:00000000 $t
+     /tmp/ccCWkf3U.s:1042   .text.HAL_PWREx_WKUP1_Callback:00000000 HAL_PWREx_WKUP1_Callback
+     /tmp/ccCWkf3U.s:1055   .text.HAL_PWREx_WKUP2_Callback:00000000 $t
+     /tmp/ccCWkf3U.s:1061   .text.HAL_PWREx_WKUP2_Callback:00000000 HAL_PWREx_WKUP2_Callback
+     /tmp/ccCWkf3U.s:1074   .text.HAL_PWREx_WKUP4_Callback:00000000 $t
+     /tmp/ccCWkf3U.s:1080   .text.HAL_PWREx_WKUP4_Callback:00000000 HAL_PWREx_WKUP4_Callback
+     /tmp/ccCWkf3U.s:1093   .text.HAL_PWREx_WKUP6_Callback:00000000 $t
+     /tmp/ccCWkf3U.s:1099   .text.HAL_PWREx_WKUP6_Callback:00000000 HAL_PWREx_WKUP6_Callback
+ARM GAS  /tmp/ccCWkf3U.s 			page 94
 
 
-     /tmp/ccvjZ8p3.s:1112   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000000 $t
-     /tmp/ccvjZ8p3.s:1118   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000000 HAL_PWREx_WAKEUP_PIN_IRQHandler
-     /tmp/ccvjZ8p3.s:1195   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000060 $d
-     /tmp/ccvjZ8p3.s:1200   .text.HAL_PWREx_EnableBkUpReg:00000000 $t
-     /tmp/ccvjZ8p3.s:1206   .text.HAL_PWREx_EnableBkUpReg:00000000 HAL_PWREx_EnableBkUpReg
-     /tmp/ccvjZ8p3.s:1261   .text.HAL_PWREx_EnableBkUpReg:00000030 $d
-     /tmp/ccvjZ8p3.s:1266   .text.HAL_PWREx_DisableBkUpReg:00000000 $t
-     /tmp/ccvjZ8p3.s:1272   .text.HAL_PWREx_DisableBkUpReg:00000000 HAL_PWREx_DisableBkUpReg
-     /tmp/ccvjZ8p3.s:1327   .text.HAL_PWREx_DisableBkUpReg:00000030 $d
-     /tmp/ccvjZ8p3.s:1332   .text.HAL_PWREx_EnableUSBReg:00000000 $t
-     /tmp/ccvjZ8p3.s:1338   .text.HAL_PWREx_EnableUSBReg:00000000 HAL_PWREx_EnableUSBReg
-     /tmp/ccvjZ8p3.s:1393   .text.HAL_PWREx_EnableUSBReg:00000030 $d
-     /tmp/ccvjZ8p3.s:1398   .text.HAL_PWREx_DisableUSBReg:00000000 $t
-     /tmp/ccvjZ8p3.s:1404   .text.HAL_PWREx_DisableUSBReg:00000000 HAL_PWREx_DisableUSBReg
-     /tmp/ccvjZ8p3.s:1459   .text.HAL_PWREx_DisableUSBReg:00000030 $d
-     /tmp/ccvjZ8p3.s:1464   .text.HAL_PWREx_EnableUSBVoltageDetector:00000000 $t
-     /tmp/ccvjZ8p3.s:1470   .text.HAL_PWREx_EnableUSBVoltageDetector:00000000 HAL_PWREx_EnableUSBVoltageDetector
-     /tmp/ccvjZ8p3.s:1487   .text.HAL_PWREx_EnableUSBVoltageDetector:0000000c $d
-     /tmp/ccvjZ8p3.s:1492   .text.HAL_PWREx_DisableUSBVoltageDetector:00000000 $t
-     /tmp/ccvjZ8p3.s:1498   .text.HAL_PWREx_DisableUSBVoltageDetector:00000000 HAL_PWREx_DisableUSBVoltageDetector
-     /tmp/ccvjZ8p3.s:1515   .text.HAL_PWREx_DisableUSBVoltageDetector:0000000c $d
-     /tmp/ccvjZ8p3.s:1520   .text.HAL_PWREx_EnableBatteryCharging:00000000 $t
-     /tmp/ccvjZ8p3.s:1526   .text.HAL_PWREx_EnableBatteryCharging:00000000 HAL_PWREx_EnableBatteryCharging
-     /tmp/ccvjZ8p3.s:1550   .text.HAL_PWREx_EnableBatteryCharging:00000018 $d
-     /tmp/ccvjZ8p3.s:1555   .text.HAL_PWREx_DisableBatteryCharging:00000000 $t
-     /tmp/ccvjZ8p3.s:1561   .text.HAL_PWREx_DisableBatteryCharging:00000000 HAL_PWREx_DisableBatteryCharging
-     /tmp/ccvjZ8p3.s:1578   .text.HAL_PWREx_DisableBatteryCharging:0000000c $d
-     /tmp/ccvjZ8p3.s:1583   .text.HAL_PWREx_EnableMonitoring:00000000 $t
-     /tmp/ccvjZ8p3.s:1589   .text.HAL_PWREx_EnableMonitoring:00000000 HAL_PWREx_EnableMonitoring
-     /tmp/ccvjZ8p3.s:1606   .text.HAL_PWREx_EnableMonitoring:0000000c $d
-     /tmp/ccvjZ8p3.s:1611   .text.HAL_PWREx_DisableMonitoring:00000000 $t
-     /tmp/ccvjZ8p3.s:1617   .text.HAL_PWREx_DisableMonitoring:00000000 HAL_PWREx_DisableMonitoring
-     /tmp/ccvjZ8p3.s:1634   .text.HAL_PWREx_DisableMonitoring:0000000c $d
-     /tmp/ccvjZ8p3.s:1639   .text.HAL_PWREx_GetTemperatureLevel:00000000 $t
-     /tmp/ccvjZ8p3.s:1645   .text.HAL_PWREx_GetTemperatureLevel:00000000 HAL_PWREx_GetTemperatureLevel
-     /tmp/ccvjZ8p3.s:1678   .text.HAL_PWREx_GetTemperatureLevel:00000018 $d
-     /tmp/ccvjZ8p3.s:1683   .text.HAL_PWREx_GetVBATLevel:00000000 $t
-     /tmp/ccvjZ8p3.s:1689   .text.HAL_PWREx_GetVBATLevel:00000000 HAL_PWREx_GetVBATLevel
-     /tmp/ccvjZ8p3.s:1722   .text.HAL_PWREx_GetVBATLevel:00000018 $d
-     /tmp/ccvjZ8p3.s:1727   .text.HAL_PWREx_ConfigAVD:00000000 $t
-     /tmp/ccvjZ8p3.s:1733   .text.HAL_PWREx_ConfigAVD:00000000 HAL_PWREx_ConfigAVD
-     /tmp/ccvjZ8p3.s:1820   .text.HAL_PWREx_ConfigAVD:00000094 $d
-     /tmp/ccvjZ8p3.s:1825   .text.HAL_PWREx_EnableAVD:00000000 $t
-     /tmp/ccvjZ8p3.s:1831   .text.HAL_PWREx_EnableAVD:00000000 HAL_PWREx_EnableAVD
-     /tmp/ccvjZ8p3.s:1848   .text.HAL_PWREx_EnableAVD:0000000c $d
-     /tmp/ccvjZ8p3.s:1853   .text.HAL_PWREx_DisableAVD:00000000 $t
-     /tmp/ccvjZ8p3.s:1859   .text.HAL_PWREx_DisableAVD:00000000 HAL_PWREx_DisableAVD
-     /tmp/ccvjZ8p3.s:1876   .text.HAL_PWREx_DisableAVD:0000000c $d
-     /tmp/ccvjZ8p3.s:1881   .text.HAL_PWREx_AVDCallback:00000000 $t
-     /tmp/ccvjZ8p3.s:1887   .text.HAL_PWREx_AVDCallback:00000000 HAL_PWREx_AVDCallback
-     /tmp/ccvjZ8p3.s:1900   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000000 $t
-     /tmp/ccvjZ8p3.s:1906   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000000 HAL_PWREx_PVD_AVD_IRQHandler
-     /tmp/ccvjZ8p3.s:1973   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000060 $d
+     /tmp/ccCWkf3U.s:1112   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000000 $t
+     /tmp/ccCWkf3U.s:1118   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000000 HAL_PWREx_WAKEUP_PIN_IRQHandler
+     /tmp/ccCWkf3U.s:1195   .text.HAL_PWREx_WAKEUP_PIN_IRQHandler:00000060 $d
+     /tmp/ccCWkf3U.s:1200   .text.HAL_PWREx_EnableBkUpReg:00000000 $t
+     /tmp/ccCWkf3U.s:1206   .text.HAL_PWREx_EnableBkUpReg:00000000 HAL_PWREx_EnableBkUpReg
+     /tmp/ccCWkf3U.s:1261   .text.HAL_PWREx_EnableBkUpReg:00000030 $d
+     /tmp/ccCWkf3U.s:1266   .text.HAL_PWREx_DisableBkUpReg:00000000 $t
+     /tmp/ccCWkf3U.s:1272   .text.HAL_PWREx_DisableBkUpReg:00000000 HAL_PWREx_DisableBkUpReg
+     /tmp/ccCWkf3U.s:1327   .text.HAL_PWREx_DisableBkUpReg:00000030 $d
+     /tmp/ccCWkf3U.s:1332   .text.HAL_PWREx_EnableUSBReg:00000000 $t
+     /tmp/ccCWkf3U.s:1338   .text.HAL_PWREx_EnableUSBReg:00000000 HAL_PWREx_EnableUSBReg
+     /tmp/ccCWkf3U.s:1393   .text.HAL_PWREx_EnableUSBReg:00000030 $d
+     /tmp/ccCWkf3U.s:1398   .text.HAL_PWREx_DisableUSBReg:00000000 $t
+     /tmp/ccCWkf3U.s:1404   .text.HAL_PWREx_DisableUSBReg:00000000 HAL_PWREx_DisableUSBReg
+     /tmp/ccCWkf3U.s:1459   .text.HAL_PWREx_DisableUSBReg:00000030 $d
+     /tmp/ccCWkf3U.s:1464   .text.HAL_PWREx_EnableUSBVoltageDetector:00000000 $t
+     /tmp/ccCWkf3U.s:1470   .text.HAL_PWREx_EnableUSBVoltageDetector:00000000 HAL_PWREx_EnableUSBVoltageDetector
+     /tmp/ccCWkf3U.s:1487   .text.HAL_PWREx_EnableUSBVoltageDetector:0000000c $d
+     /tmp/ccCWkf3U.s:1492   .text.HAL_PWREx_DisableUSBVoltageDetector:00000000 $t
+     /tmp/ccCWkf3U.s:1498   .text.HAL_PWREx_DisableUSBVoltageDetector:00000000 HAL_PWREx_DisableUSBVoltageDetector
+     /tmp/ccCWkf3U.s:1515   .text.HAL_PWREx_DisableUSBVoltageDetector:0000000c $d
+     /tmp/ccCWkf3U.s:1520   .text.HAL_PWREx_EnableBatteryCharging:00000000 $t
+     /tmp/ccCWkf3U.s:1526   .text.HAL_PWREx_EnableBatteryCharging:00000000 HAL_PWREx_EnableBatteryCharging
+     /tmp/ccCWkf3U.s:1550   .text.HAL_PWREx_EnableBatteryCharging:00000018 $d
+     /tmp/ccCWkf3U.s:1555   .text.HAL_PWREx_DisableBatteryCharging:00000000 $t
+     /tmp/ccCWkf3U.s:1561   .text.HAL_PWREx_DisableBatteryCharging:00000000 HAL_PWREx_DisableBatteryCharging
+     /tmp/ccCWkf3U.s:1578   .text.HAL_PWREx_DisableBatteryCharging:0000000c $d
+     /tmp/ccCWkf3U.s:1583   .text.HAL_PWREx_EnableMonitoring:00000000 $t
+     /tmp/ccCWkf3U.s:1589   .text.HAL_PWREx_EnableMonitoring:00000000 HAL_PWREx_EnableMonitoring
+     /tmp/ccCWkf3U.s:1606   .text.HAL_PWREx_EnableMonitoring:0000000c $d
+     /tmp/ccCWkf3U.s:1611   .text.HAL_PWREx_DisableMonitoring:00000000 $t
+     /tmp/ccCWkf3U.s:1617   .text.HAL_PWREx_DisableMonitoring:00000000 HAL_PWREx_DisableMonitoring
+     /tmp/ccCWkf3U.s:1634   .text.HAL_PWREx_DisableMonitoring:0000000c $d
+     /tmp/ccCWkf3U.s:1639   .text.HAL_PWREx_GetTemperatureLevel:00000000 $t
+     /tmp/ccCWkf3U.s:1645   .text.HAL_PWREx_GetTemperatureLevel:00000000 HAL_PWREx_GetTemperatureLevel
+     /tmp/ccCWkf3U.s:1678   .text.HAL_PWREx_GetTemperatureLevel:00000018 $d
+     /tmp/ccCWkf3U.s:1683   .text.HAL_PWREx_GetVBATLevel:00000000 $t
+     /tmp/ccCWkf3U.s:1689   .text.HAL_PWREx_GetVBATLevel:00000000 HAL_PWREx_GetVBATLevel
+     /tmp/ccCWkf3U.s:1722   .text.HAL_PWREx_GetVBATLevel:00000018 $d
+     /tmp/ccCWkf3U.s:1727   .text.HAL_PWREx_ConfigAVD:00000000 $t
+     /tmp/ccCWkf3U.s:1733   .text.HAL_PWREx_ConfigAVD:00000000 HAL_PWREx_ConfigAVD
+     /tmp/ccCWkf3U.s:1820   .text.HAL_PWREx_ConfigAVD:00000094 $d
+     /tmp/ccCWkf3U.s:1825   .text.HAL_PWREx_EnableAVD:00000000 $t
+     /tmp/ccCWkf3U.s:1831   .text.HAL_PWREx_EnableAVD:00000000 HAL_PWREx_EnableAVD
+     /tmp/ccCWkf3U.s:1848   .text.HAL_PWREx_EnableAVD:0000000c $d
+     /tmp/ccCWkf3U.s:1853   .text.HAL_PWREx_DisableAVD:00000000 $t
+     /tmp/ccCWkf3U.s:1859   .text.HAL_PWREx_DisableAVD:00000000 HAL_PWREx_DisableAVD
+     /tmp/ccCWkf3U.s:1876   .text.HAL_PWREx_DisableAVD:0000000c $d
+     /tmp/ccCWkf3U.s:1881   .text.HAL_PWREx_AVDCallback:00000000 $t
+     /tmp/ccCWkf3U.s:1887   .text.HAL_PWREx_AVDCallback:00000000 HAL_PWREx_AVDCallback
+     /tmp/ccCWkf3U.s:1900   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000000 $t
+     /tmp/ccCWkf3U.s:1906   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000000 HAL_PWREx_PVD_AVD_IRQHandler
+     /tmp/ccCWkf3U.s:1973   .text.HAL_PWREx_PVD_AVD_IRQHandler:00000060 $d
 
 UNDEFINED SYMBOLS
 HAL_GetTick
 HAL_PWR_PVDCallback
-ARM GAS  /tmp/ccvjZ8p3.s 			page 95
+ARM GAS  /tmp/ccCWkf3U.s 			page 95
 
 

@@ -61,20 +61,20 @@ void GimbalInit()
     // PITCH
     Motor_Init_Config_s pitch_config = {
         .can_init_config = {
-            .can_handle = &hcan3,
+            .can_handle = &hcan1,
             .tx_id = 3,
         },
         .controller_param_init_config = {
             .angle_PID = {
-                .Kp = 4, // 10
+                .Kp = 8, // 10
                 .Ki = 1,
-                .Kd = 0,
+                .Kd = 0.05,
                 .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
                 .IntegralLimit = 100,
                 .MaxOut = 180,
             },
             .speed_PID = {
-                .Kp = 0.12,  // 50
+                .Kp = 0.15,  // 50
                 .Ki = 0, // 350
                 .Kd = 0,   // 0
                 .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
@@ -135,6 +135,7 @@ void GimbalTask()
         DJIMotorChangeFeed(yaw_motor, SPEED_LOOP, OTHER_FEED);
         DJIMotorSetRef(yaw_motor, gimbal_cmd_recv.yaw); // yaw和pitch会在robot_cmd中处理好多圈和单圈
         MTMotorSetRef(pitch_motor, gimbal_cmd_recv.pitch);
+        
         break;
     default:
         break;

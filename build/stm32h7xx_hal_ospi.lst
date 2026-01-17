@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccd60Yvq.s 			page 1
+ARM GAS  /tmp/ccC2Ucgu.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
   29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   @verbatim
   30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****  ===============================================================================
   31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                         ##### How to use this driver #####
-ARM GAS  /tmp/ccd60Yvq.s 			page 2
+ARM GAS  /tmp/ccC2Ucgu.s 			page 2
 
 
   32:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****  ===============================================================================
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
   86:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      (+) In interrupt mode, HAL_OSPI_CmdCpltCallback() will be called when the transfer is complete
   87:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     [..]
   88:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      For the indirect write mode, use HAL_OSPI_Transmit(), HAL_OSPI_Transmit_DMA() or
-ARM GAS  /tmp/ccd60Yvq.s 			page 3
+ARM GAS  /tmp/ccC2Ucgu.s 			page 3
 
 
   89:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      HAL_OSPI_Transmit_IT() after the command configuration :
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     *** Memory-mapped functional mode ***
  144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     =====================================
  145:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     [..]
-ARM GAS  /tmp/ccd60Yvq.s 			page 4
+ARM GAS  /tmp/ccC2Ucgu.s 			page 4
 
 
  146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      Configure the command sequence by the same way than the indirect mode except
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  200:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      (+) AbortCpltCallback : callback when abort is completed.
  201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      (+) FifoThresholdCallback : callback when the fifo threshold is reached.
  202:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      (+) CmdCpltCallback : callback when a command without data is completed.
-ARM GAS  /tmp/ccd60Yvq.s 			page 5
+ARM GAS  /tmp/ccC2Ucgu.s 			page 5
 
 
  203:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****      (+) RxCpltCallback : callback when a reception transfer is completed.
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   ******************************************************************************
  258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   */
  259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 6
+ARM GAS  /tmp/ccC2Ucgu.s 			page 6
 
 
  260:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /* Includes ------------------------------------------------------------------*/
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  314:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /* Exported functions --------------------------------------------------------*/
  315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /** @defgroup OSPI_Exported_Functions OSPI Exported Functions
-ARM GAS  /tmp/ccd60Yvq.s 			page 7
+ARM GAS  /tmp/ccC2Ucgu.s 			page 7
 
 
  317:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @{
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  371:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* Initialize error code */
  372:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_NONE;
  373:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 8
+ARM GAS  /tmp/ccC2Ucgu.s 			page 8
 
 
  374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* Check if the state is the reset state */
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  428:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       status = OSPI_WaitFlagStateUntilTimeout(hospi, HAL_OSPI_FLAG_BUSY, RESET, tickstart, hospi->T
  429:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  430:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if (status == HAL_OK)
-ARM GAS  /tmp/ccd60Yvq.s 			page 9
+ARM GAS  /tmp/ccC2Ucgu.s 			page 9
 
 
  431:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  485:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @brief  De-Initialize the OSPI peripheral.
  486:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @param  hospi : OSPI handle
  487:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @retval HAL status
-ARM GAS  /tmp/ccd60Yvq.s 			page 10
+ARM GAS  /tmp/ccC2Ucgu.s 			page 10
 
 
  488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   */
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /**
  543:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @}
  544:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   */
-ARM GAS  /tmp/ccd60Yvq.s 			page 11
+ARM GAS  /tmp/ccC2Ucgu.s 			page 11
 
 
  545:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  599:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
  600:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  601:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     if (hospi->XferCount == 0U)
-ARM GAS  /tmp/ccd60Yvq.s 			page 12
+ARM GAS  /tmp/ccC2Ucgu.s 			page 12
 
 
  602:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       __HAL_OSPI_DISABLE_IT(hospi, HAL_OSPI_IT_TC | HAL_OSPI_IT_FT | HAL_OSPI_IT_TE);
  657:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  658:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Update state */
-ARM GAS  /tmp/ccd60Yvq.s 			page 13
+ARM GAS  /tmp/ccC2Ucgu.s 			page 13
 
 
  659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->State = HAL_OSPI_STATE_READY;
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  713:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  714:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* Check if automatic poll mode stop is activated */
  715:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     if ((hospi->Instance->CR & OCTOSPI_CR_APMS) != 0U)
-ARM GAS  /tmp/ccd60Yvq.s 			page 14
+ARM GAS  /tmp/ccC2Ucgu.s 			page 14
 
 
  716:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  770:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** #if defined (USE_HAL_OSPI_REGISTER_CALLBACKS) && (USE_HAL_OSPI_REGISTER_CALLBACKS == 1U)
  771:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->ErrorCallback(hospi);
  772:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** #else
-ARM GAS  /tmp/ccd60Yvq.s 			page 15
+ARM GAS  /tmp/ccC2Ucgu.s 			page 15
 
 
  773:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       HAL_OSPI_ErrorCallback(hospi);
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  827:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     assert_param(IS_OSPI_ADDRESS_SIZE    (cmd->AddressSize));
  828:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     assert_param(IS_OSPI_ADDRESS_DTR_MODE(cmd->AddressDtrMode));
  829:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
-ARM GAS  /tmp/ccd60Yvq.s 			page 16
+ARM GAS  /tmp/ccC2Ucgu.s 			page 16
 
 
  830:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  884:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           if (cmd->OperationType == HAL_OSPI_OPTYPE_COMMON_CFG)
  885:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           {
  886:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             hospi->State = HAL_OSPI_STATE_CMD_CFG;
-ARM GAS  /tmp/ccd60Yvq.s 			page 17
+ARM GAS  /tmp/ccC2Ucgu.s 			page 17
 
 
  887:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           }
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  941:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPI_OPERATION_TYPE(cmd->OperationType));
  942:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  943:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   if (hospi->Init.DualQuad == HAL_OSPI_DUALQUAD_DISABLE)
-ARM GAS  /tmp/ccd60Yvq.s 			page 18
+ARM GAS  /tmp/ccC2Ucgu.s 			page 18
 
 
  944:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  998:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if (status == HAL_OK)
  999:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
 1000:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* Update the state */
-ARM GAS  /tmp/ccd60Yvq.s 			page 19
+ARM GAS  /tmp/ccC2Ucgu.s 			page 19
 
 
 1001:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           hospi->State = HAL_OSPI_STATE_BUSY_CMD;
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1055:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   else
 1056:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
 1057:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     status = HAL_ERROR;
-ARM GAS  /tmp/ccd60Yvq.s 			page 20
+ARM GAS  /tmp/ccC2Ucgu.s 			page 20
 
 
 1058:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1112:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Update the state */
 1113:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->State = HAL_OSPI_STATE_CMD_CFG;
 1114:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
-ARM GAS  /tmp/ccd60Yvq.s 			page 21
+ARM GAS  /tmp/ccC2Ucgu.s 			page 21
 
 
 1115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1169:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         *((__IO uint8_t *)data_reg) = *hospi->pBuffPtr;
 1170:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         hospi->pBuffPtr++;
 1171:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         hospi->XferCount--;
-ARM GAS  /tmp/ccd60Yvq.s 			page 22
+ARM GAS  /tmp/ccC2Ucgu.s 			page 22
 
 
 1172:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       } while (hospi->XferCount > 0U);
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1226:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
 1227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Configure counters and size */
 1228:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferCount = READ_REG(hospi->Instance->DLR) + 1U;
-ARM GAS  /tmp/ccd60Yvq.s 			page 23
+ARM GAS  /tmp/ccC2Ucgu.s 			page 23
 
 
 1229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferSize  = hospi->XferCount;
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1283:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
 1284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       status = HAL_ERROR;
 1285:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
-ARM GAS  /tmp/ccd60Yvq.s 			page 24
+ARM GAS  /tmp/ccC2Ucgu.s 			page 24
 
 
 1286:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1340:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   return status;
 1341:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
 1342:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 25
+ARM GAS  /tmp/ccC2Ucgu.s 			page 25
 
 
 1343:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /**
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1397:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           WRITE_REG(hospi->Instance->IR, ir_reg);
 1398:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         }
 1399:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       }
-ARM GAS  /tmp/ccd60Yvq.s 			page 26
+ARM GAS  /tmp/ccC2Ucgu.s 			page 26
 
 
 1400:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1454:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* Set the MDMA transfer complete callback */
 1455:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         hospi->hmdma->XferCpltCallback = OSPI_DMACplt;
 1456:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 27
+ARM GAS  /tmp/ccC2Ucgu.s 			page 27
 
 
 1457:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* Set the MDMA error callback */
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1511:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
 1512:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 1513:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /**
-ARM GAS  /tmp/ccd60Yvq.s 			page 28
+ARM GAS  /tmp/ccC2Ucgu.s 			page 28
 
 
 1514:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @brief  Receive an amount of data in non-blocking mode with DMA.
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1568:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* Update MDMA configuration with the correct DestinationInc field for read operation */
 1569:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         if (hospi->hmdma->Init.DestDataSize == MDMA_DEST_DATASIZE_BYTE)
 1570:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
-ARM GAS  /tmp/ccd60Yvq.s 			page 29
+ARM GAS  /tmp/ccC2Ucgu.s 			page 29
 
 
 1571:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           MODIFY_REG(hospi->hmdma->Instance->CTCR, (MDMA_CTCR_DINC | MDMA_CTCR_DINCOS) , MDMA_DEST_
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1625:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
 1626:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
 1627:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 30
+ARM GAS  /tmp/ccC2Ucgu.s 			page 30
 
 
 1628:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Return function status */
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1682:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         else
 1683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
 1684:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           WRITE_REG(hospi->Instance->IR, ir_reg);
-ARM GAS  /tmp/ccd60Yvq.s 			page 31
+ARM GAS  /tmp/ccC2Ucgu.s 			page 31
 
 
 1685:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         }
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1739:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 1740:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     if (status == HAL_OK)
 1741:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
-ARM GAS  /tmp/ccd60Yvq.s 			page 32
+ARM GAS  /tmp/ccC2Ucgu.s 			page 32
 
 
 1742:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Configure registers */
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1796:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t tickstart = HAL_GetTick();
 1797:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 1798:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Check the parameters of the memory-mapped configuration structure */
-ARM GAS  /tmp/ccd60Yvq.s 			page 33
+ARM GAS  /tmp/ccC2Ucgu.s 			page 33
 
 
 1799:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPI_TIMEOUT_ACTIVATION(cfg->TimeOutActivation));
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1853:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****    */
 1854:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
 1855:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 34
+ARM GAS  /tmp/ccC2Ucgu.s 			page 34
 
 
 1856:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /**
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1910:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 1911:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* NOTE: This function should not be modified, when the callback is needed,
 1912:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****            the HAL_OSPI_RxCpltCallback could be implemented in the user file
-ARM GAS  /tmp/ccd60Yvq.s 			page 35
+ARM GAS  /tmp/ccC2Ucgu.s 			page 35
 
 
 1913:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****    */
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1967:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** {
 1968:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Prevent unused argument(s) compilation warning */
 1969:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   UNUSED(hospi);
-ARM GAS  /tmp/ccd60Yvq.s 			page 36
+ARM GAS  /tmp/ccC2Ucgu.s 			page 36
 
 
 1970:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2024:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 2025:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   if(hospi->State == HAL_OSPI_STATE_READY)
 2026:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
-ARM GAS  /tmp/ccd60Yvq.s 			page 37
+ARM GAS  /tmp/ccC2Ucgu.s 			page 37
 
 
 2027:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     switch (CallbackID)
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2081:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->MspDeInitCallback = pCallback;
 2082:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       break;
 2083:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     default :
-ARM GAS  /tmp/ccd60Yvq.s 			page 38
+ARM GAS  /tmp/ccC2Ucgu.s 			page 38
 
 
 2084:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Update the error code */
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       break;
 2139:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     case HAL_OSPI_CMD_CPLT_CB_ID :
 2140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->CmdCpltCallback = HAL_OSPI_CmdCpltCallback;
-ARM GAS  /tmp/ccd60Yvq.s 			page 39
+ARM GAS  /tmp/ccC2Ucgu.s 			page 39
 
 
 2141:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       break;
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2195:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode |= HAL_OSPI_ERROR_INVALID_CALLBACK;
 2196:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* update return status */
 2197:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     status =  HAL_ERROR;
-ARM GAS  /tmp/ccd60Yvq.s 			page 40
+ARM GAS  /tmp/ccC2Ucgu.s 			page 40
 
 
 2198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2252:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         hospi->ErrorCode = HAL_OSPI_ERROR_DMA;
 2253:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       }
 2254:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     }
-ARM GAS  /tmp/ccd60Yvq.s 			page 41
+ARM GAS  /tmp/ccC2Ucgu.s 			page 41
 
 
 2255:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2309:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* Disable all interrupts */
 2310:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     __HAL_OSPI_DISABLE_IT(hospi, (HAL_OSPI_IT_TO | HAL_OSPI_IT_SM | HAL_OSPI_IT_FT | HAL_OSPI_IT_TC
 2311:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 42
+ARM GAS  /tmp/ccC2Ucgu.s 			page 42
 
 
 2312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* Update state */
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2366:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
 2367:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
 2368:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 43
+ARM GAS  /tmp/ccC2Ucgu.s 			page 43
 
 
 2369:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Return function status */
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2423:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** * @brief  Return the OSPI error code.
 2424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** * @param  hospi : OSPI handle
 2425:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** * @retval OSPI Error Code
-ARM GAS  /tmp/ccd60Yvq.s 			page 44
+ARM GAS  /tmp/ccC2Ucgu.s 			page 44
 
 
 2426:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** */
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2480:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 2481:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Check the parameters of the OctoSPI IO Manager configuration structure */
 2482:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPIM_PORT(cfg->ClkPort));
-ARM GAS  /tmp/ccd60Yvq.s 			page 45
+ARM GAS  /tmp/ccC2Ucgu.s 			page 45
 
 
 2483:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPIM_DQS_PORT(cfg->DQSPort));
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         }
 2538:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         if (IOM_cfg[other_instance].IOLowPort != HAL_OSPIM_IOPORT_NONE)
 2539:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
-ARM GAS  /tmp/ccd60Yvq.s 			page 46
+ARM GAS  /tmp/ccC2Ucgu.s 			page 46
 
 
 2540:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           SET_BIT(OCTOSPIM->PCR[((IOM_cfg[other_instance].IOLowPort-1U)& OSPI_IOM_PORT_MASK)], OCTO
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2594:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         if (IOM_cfg[other_instance].IOHighPort != HAL_OSPIM_IOPORT_NONE)
 2595:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
 2596:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           CLEAR_BIT(OCTOSPIM->PCR[((IOM_cfg[other_instance].IOHighPort-1U)& OSPI_IOM_PORT_MASK)],
-ARM GAS  /tmp/ccd60Yvq.s 			page 47
+ARM GAS  /tmp/ccC2Ucgu.s 			page 47
 
 
 2597:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                     OCTOSPIM_PCR_IOHEN);
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2651:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       MODIFY_REG(OCTOSPIM->PCR[(cfg->ClkPort-1U)], (OCTOSPIM_PCR_CLKEN | OCTOSPIM_PCR_CLKSRC),
 2652:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                 (OCTOSPIM_PCR_CLKEN | (instance << OCTOSPIM_PCR_CLKSRC_Pos)));
 2653:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if (cfg->DQSPort != 0U)
-ARM GAS  /tmp/ccd60Yvq.s 			page 48
+ARM GAS  /tmp/ccC2Ucgu.s 			page 48
 
 
 2654:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2708:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 2709:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** /**
 2710:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   * @}
-ARM GAS  /tmp/ccd60Yvq.s 			page 49
+ARM GAS  /tmp/ccC2Ucgu.s 			page 49
 
 
 2711:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   */
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
   58              		.loc 1 2734 1 view .LVU9
   59 0024 7047     		bx	lr
   60              		.cfi_endproc
-ARM GAS  /tmp/ccd60Yvq.s 			page 50
+ARM GAS  /tmp/ccC2Ucgu.s 			page 50
 
 
   61              	.LFE386:
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2780:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
 2781:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* DMA abort called by OctoSPI abort */
 2782:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     if (__HAL_OSPI_GET_FLAG(hospi, HAL_OSPI_FLAG_BUSY) != RESET)
-ARM GAS  /tmp/ccd60Yvq.s 			page 51
+ARM GAS  /tmp/ccC2Ucgu.s 			page 51
 
 
 2783:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2837:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     if (Timeout != HAL_MAX_DELAY)
 2838:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
 2839:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if(((HAL_GetTick() - Tickstart) > Timeout) || (Timeout == 0U))
-ARM GAS  /tmp/ccd60Yvq.s 			page 52
+ARM GAS  /tmp/ccC2Ucgu.s 			page 52
 
 
 2840:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
   96              		.loc 1 2869 3 view .LVU18
   97              		.loc 1 2869 18 is_stmt 0 view .LVU19
   98 000c 8368     		ldr	r3, [r0, #8]
-ARM GAS  /tmp/ccd60Yvq.s 			page 53
+ARM GAS  /tmp/ccC2Ucgu.s 			page 53
 
 
   99              		.loc 1 2869 6 view .LVU20
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  130              		.loc 1 2892 13 is_stmt 0 view .LVU33
  131 0032 03F5887C 		add	ip, r3, #272
  132              	.LVL7:
-ARM GAS  /tmp/ccd60Yvq.s 			page 54
+ARM GAS  /tmp/ccC2Ucgu.s 			page 54
 
 
 2893:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     abr_reg = &(hospi->Instance->ABR);
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  169              		.loc 1 2910 3 is_stmt 1 view .LVU48
  170 005e DEF80030 		ldr	r3, [lr]
  171 0062 23F01F03 		bic	r3, r3, #31
-ARM GAS  /tmp/ccd60Yvq.s 			page 55
+ARM GAS  /tmp/ccC2Ucgu.s 			page 55
 
 
  172 0066 4C6C     		ldr	r4, [r1, #68]
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  211 008c 65B3     		cbz	r5, .L11
 2926:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
 2927:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* ---- Command with instruction, address and data ---- */
-ARM GAS  /tmp/ccd60Yvq.s 			page 56
+ARM GAS  /tmp/ccC2Ucgu.s 			page 56
 
 
 2928:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2958:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       /* Configure the AR register with the address value */
 2959:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->Instance->AR = cmd->Address;
  236              		.loc 1 2959 7 is_stmt 1 view .LVU73
-ARM GAS  /tmp/ccd60Yvq.s 			page 57
+ARM GAS  /tmp/ccC2Ucgu.s 			page 57
 
 
  237              		.loc 1 2959 12 is_stmt 0 view .LVU74
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 3002:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         /* Configure the CCR register with all communication parameters */
 3003:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         MODIFY_REG((*ccr_reg), (OCTOSPI_CCR_ADMODE | OCTOSPI_CCR_ADDTR | OCTOSPI_CCR_ADSIZE |
 3004:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                                 OCTOSPI_CCR_DMODE  | OCTOSPI_CCR_DDTR),
-ARM GAS  /tmp/ccd60Yvq.s 			page 58
+ARM GAS  /tmp/ccC2Ucgu.s 			page 58
 
 
 3005:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                                (cmd->AddressMode | cmd->AddressDtrMode | cmd->AddressSize     |
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2879:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
  268              		.loc 1 2879 13 is_stmt 0 view .LVU88
  269 00ce 03F5D073 		add	r3, r3, #416
-ARM GAS  /tmp/ccd60Yvq.s 			page 59
+ARM GAS  /tmp/ccC2Ucgu.s 			page 59
 
 
  270              	.LVL16:
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2948:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             (cmd->InstructionDtrMode == HAL_OSPI_INSTRUCTION_DTR_ENABLE))
  312              		.loc 1 2948 9 view .LVU101
 2948:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             (cmd->InstructionDtrMode == HAL_OSPI_INSTRUCTION_DTR_ENABLE))
-ARM GAS  /tmp/ccd60Yvq.s 			page 60
+ARM GAS  /tmp/ccC2Ucgu.s 			page 60
 
 
  313              		.loc 1 2948 25 is_stmt 0 view .LVU102
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2859:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   __IO uint32_t *ccr_reg;
  355              		.loc 1 2859 21 view .LVU115
  356 013e 0020     		movs	r0, #0
-ARM GAS  /tmp/ccd60Yvq.s 			page 61
+ARM GAS  /tmp/ccC2Ucgu.s 			page 61
 
 
  357 0140 BDE7     		b	.L13
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  397 0174 1668     		ldr	r6, [r2]
  398 0176 124D     		ldr	r5, .L22+12
  399 0178 3540     		ands	r5, r5, r6
-ARM GAS  /tmp/ccd60Yvq.s 			page 62
+ARM GAS  /tmp/ccC2Ucgu.s 			page 62
 
 
  400 017a 4E6A     		ldr	r6, [r1, #36]
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  443 01ae 0120     		movs	r0, #1
  444              	.LVL29:
 3023:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_PARAM;
-ARM GAS  /tmp/ccd60Yvq.s 			page 63
+ARM GAS  /tmp/ccC2Ucgu.s 			page 63
 
 
  445              		.loc 1 3023 14 view .LVU141
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  483 0008 0120     		movs	r0, #1
  484              	.LVL31:
  485              		.loc 1 3048 12 view .LVU151
-ARM GAS  /tmp/ccd60Yvq.s 			page 64
+ARM GAS  /tmp/ccC2Ucgu.s 			page 64
 
 
  486 000a 7047     		bx	lr
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 3065:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       }
 3066:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       else
 3067:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
-ARM GAS  /tmp/ccd60Yvq.s 			page 65
+ARM GAS  /tmp/ccC2Ucgu.s 			page 65
 
 
 3068:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         value = OCTOSPIM_PCR_NCSSRC;
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 3094:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         }
 3095:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       }
 3096:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 66
+ARM GAS  /tmp/ccC2Ucgu.s 			page 66
 
 
 3097:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if ((reg & OCTOSPIM_PCR_NCSEN) != 0U)
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  558 0048 43F08073 		orr	r3, r3, #16777216
  559              		.loc 1 3136 29 view .LVU182
  560 004c 0B61     		str	r3, [r1, #16]
-ARM GAS  /tmp/ccd60Yvq.s 			page 67
+ARM GAS  /tmp/ccC2Ucgu.s 			page 67
 
 
  561              	.L33:
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  598              		.loc 1 3090 12 view .LVU199
  599 0078 10F0200F 		tst	r0, #32
  600 007c 01D1     		bne	.L29
-ARM GAS  /tmp/ccd60Yvq.s 			page 68
+ARM GAS  /tmp/ccC2Ucgu.s 			page 68
 
 
 3093:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         }
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 3115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           }
  637              		.loc 1 3115 13 is_stmt 1 view .LVU218
 3115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           }
-ARM GAS  /tmp/ccd60Yvq.s 			page 69
+ARM GAS  /tmp/ccC2Ucgu.s 			page 69
 
 
  638              		.loc 1 3115 58 is_stmt 0 view .LVU219
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 3142:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
 3143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Return function status */
 3144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   return status;
-ARM GAS  /tmp/ccd60Yvq.s 			page 70
+ARM GAS  /tmp/ccC2Ucgu.s 			page 70
 
 
  673              		.loc 1 3144 3 is_stmt 1 view .LVU234
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  724 0004 0546     		mov	r5, r0
  725 0006 0F46     		mov	r7, r1
  726 0008 1646     		mov	r6, r2
-ARM GAS  /tmp/ccd60Yvq.s 			page 71
+ARM GAS  /tmp/ccC2Ucgu.s 			page 71
 
 
  727 000a 9946     		mov	r9, r3
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  766 0042 6B6D     		ldr	r3, [r5, #84]
 2842:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  767              		.loc 1 2842 26 view .LVU257
-ARM GAS  /tmp/ccd60Yvq.s 			page 72
+ARM GAS  /tmp/ccC2Ucgu.s 			page 72
 
 
  768 0044 43F00103 		orr	r3, r3, #1
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  817              		@ args = 0, pretend = 0, frame = 0
  818              		@ frame_needed = 0, uses_anonymous_args = 0
  819              		@ link register save eliminated.
-ARM GAS  /tmp/ccd60Yvq.s 			page 73
+ARM GAS  /tmp/ccC2Ucgu.s 			page 73
 
 
  535:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  521:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
  865              		.loc 1 521 19 is_stmt 0 view .LVU278
  866 001e 0020     		movs	r0, #0
-ARM GAS  /tmp/ccd60Yvq.s 			page 74
+ARM GAS  /tmp/ccC2Ucgu.s 			page 74
 
 
  867 0020 2065     		str	r0, [r4, #80]
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  916 000a 1746     		mov	r7, r2
  805:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t state;
  917              		.loc 1 805 3 is_stmt 1 view .LVU286
-ARM GAS  /tmp/ccd60Yvq.s 			page 75
+ARM GAS  /tmp/ccC2Ucgu.s 			page 75
 
 
  806:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t tickstart = HAL_GetTick();
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  849:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPI_SIOO_MODE(cmd->SIOOMode));
  947              		.loc 1 849 3 view .LVU312
  850:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 76
+ARM GAS  /tmp/ccC2Ucgu.s 			page 76
 
 
  948              		.loc 1 850 3 view .LVU313
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  989 002c E368     		ldr	r3, [r4, #12]
  854:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       ((state == HAL_OSPI_STATE_READ_CMD_CFG)  && ((cmd->OperationType == HAL_OSPI_OPTYPE_WRITE_CFG
  990              		.loc 1 854 48 discriminator 1 view .LVU327
-ARM GAS  /tmp/ccd60Yvq.s 			page 77
+ARM GAS  /tmp/ccC2Ucgu.s 			page 77
 
 
  991 002e B3F1806F 		cmp	r3, #67108864
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1029              		.loc 1 884 11 is_stmt 1 view .LVU343
  884:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           {
  1030              		.loc 1 884 18 is_stmt 0 view .LVU344
-ARM GAS  /tmp/ccd60Yvq.s 			page 78
+ARM GAS  /tmp/ccC2Ucgu.s 			page 78
 
 
  1031 005a D8F80030 		ldr	r3, [r8]
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1073 0090 0222     		movs	r2, #2
  1074 0092 5A62     		str	r2, [r3, #36]
  1075 0094 C7E7     		b	.L71
-ARM GAS  /tmp/ccd60Yvq.s 			page 79
+ARM GAS  /tmp/ccC2Ucgu.s 			page 79
 
 
  1076              	.L73:
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1114              	.L83:
  903:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             }
  1115              		.loc 1 903 15 is_stmt 1 view .LVU373
-ARM GAS  /tmp/ccd60Yvq.s 			page 80
+ARM GAS  /tmp/ccC2Ucgu.s 			page 80
 
 
  903:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             }
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  952:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
  1160              		.loc 1 952 5 view .LVU386
  955:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   if (cmd->AddressMode != HAL_OSPI_ADDRESS_NONE)
-ARM GAS  /tmp/ccd60Yvq.s 			page 81
+ARM GAS  /tmp/ccC2Ucgu.s 			page 81
 
 
  1161              		.loc 1 955 3 view .LVU387
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1193              		.loc 1 1015 3 is_stmt 1 view .LVU409
 1016:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  1194              		.loc 1 1016 1 is_stmt 0 view .LVU410
-ARM GAS  /tmp/ccd60Yvq.s 			page 82
+ARM GAS  /tmp/ccC2Ucgu.s 			page 82
 
 
  1195 0018 03B0     		add	sp, sp, #12
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  990:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  1237              		.loc 1 990 24 is_stmt 0 view .LVU423
  1238 0044 6065     		str	r0, [r4, #84]
-ARM GAS  /tmp/ccd60Yvq.s 			page 83
+ARM GAS  /tmp/ccC2Ucgu.s 			page 83
 
 
  993:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1284              	.LCFI14:
  1285              		.cfi_def_cfa_offset 20
  1286              		.cfi_offset 4, -20
-ARM GAS  /tmp/ccd60Yvq.s 			page 84
+ARM GAS  /tmp/ccC2Ucgu.s 			page 84
 
 
  1287              		.cfi_offset 5, -16
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1324 001e 0120     		movs	r0, #1
  1325              	.LVL83:
  1326              	.L92:
-ARM GAS  /tmp/ccd60Yvq.s 			page 85
+ARM GAS  /tmp/ccC2Ucgu.s 			page 85
 
 
 1062:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1371              	.LFE357:
  1373              		.section	.text.HAL_OSPI_HyperbusCmd,"ax",%progbits
  1374              		.align	1
-ARM GAS  /tmp/ccd60Yvq.s 			page 86
+ARM GAS  /tmp/ccC2Ucgu.s 			page 86
 
 
  1375              		.global	HAL_OSPI_HyperbusCmd
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1417              		.loc 1 1118 5 is_stmt 1 view .LVU474
  1418              	.LVL89:
 1119:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
-ARM GAS  /tmp/ccd60Yvq.s 			page 87
+ARM GAS  /tmp/ccC2Ucgu.s 			page 87
 
 
  1419              		.loc 1 1119 5 view .LVU475
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1461 003a 1368     		ldr	r3, [r2]
  1462 003c 23F04053 		bic	r3, r3, #805306368
  1463 0040 1360     		str	r3, [r2]
-ARM GAS  /tmp/ccd60Yvq.s 			page 88
+ARM GAS  /tmp/ccC2Ucgu.s 			page 88
 
 
 1095:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1512              		.loc 1 1135 1 is_stmt 1 view -0
  1513              		.cfi_startproc
  1514              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/ccd60Yvq.s 			page 89
+ARM GAS  /tmp/ccC2Ucgu.s 			page 89
 
 
  1515              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1555              		.loc 1 1192 24 is_stmt 0 view .LVU509
  1556 0020 1023     		movs	r3, #16
  1557 0022 6365     		str	r3, [r4, #84]
-ARM GAS  /tmp/ccd60Yvq.s 			page 90
+ARM GAS  /tmp/ccC2Ucgu.s 			page 90
 
 
 1191:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1597              		.loc 1 1154 7 is_stmt 1 view .LVU524
 1154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  1598              		.loc 1 1154 24 is_stmt 0 view .LVU525
-ARM GAS  /tmp/ccd60Yvq.s 			page 91
+ARM GAS  /tmp/ccC2Ucgu.s 			page 91
 
 
  1599 0040 C4F84080 		str	r8, [r4, #64]
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1637 006e 0139     		subs	r1, r1, #1
  1638 0070 A164     		str	r1, [r4, #72]
 1172:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 92
+ARM GAS  /tmp/ccC2Ucgu.s 			page 92
 
 
  1639              		.loc 1 1172 33 is_stmt 1 view .LVU542
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1682              		.thumb_func
  1684              	HAL_OSPI_Receive:
  1685              	.LVL105:
-ARM GAS  /tmp/ccd60Yvq.s 			page 93
+ARM GAS  /tmp/ccC2Ucgu.s 			page 93
 
 
  1686              	.LFB360:
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1727 001c 0AD0     		beq	.L119
  1728 001e 0646     		mov	r6, r0
 1225:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
-ARM GAS  /tmp/ccd60Yvq.s 			page 94
+ARM GAS  /tmp/ccC2Ucgu.s 			page 94
 
 
  1729              		.loc 1 1225 5 is_stmt 1 view .LVU568
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1769              		.loc 1 1228 26 is_stmt 0 view .LVU582
  1770 003c 2B6C     		ldr	r3, [r5, #64]
 1228:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferSize  = hospi->XferCount;
-ARM GAS  /tmp/ccd60Yvq.s 			page 95
+ARM GAS  /tmp/ccC2Ucgu.s 			page 95
 
 
  1771              		.loc 1 1228 57 view .LVU583
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1810              	.LVL116:
  1811              	.L117:
 1252:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
-ARM GAS  /tmp/ccd60Yvq.s 			page 96
+ARM GAS  /tmp/ccC2Ucgu.s 			page 96
 
 
  1812              		.loc 1 1252 7 view .LVU599
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1849 009a 002A     		cmp	r2, #0
  1850 009c E9D1     		bne	.L117
  1851              	.L116:
-ARM GAS  /tmp/ccd60Yvq.s 			page 97
+ARM GAS  /tmp/ccC2Ucgu.s 			page 97
 
 
 1267:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1897              	.LFB361:
 1301:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   HAL_StatusTypeDef status = HAL_OK;
  1898              		.loc 1 1301 1 view -0
-ARM GAS  /tmp/ccd60Yvq.s 			page 98
+ARM GAS  /tmp/ccC2Ucgu.s 			page 98
 
 
  1899              		.cfi_startproc
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1936              		.loc 1 1307 12 view .LVU645
  1937 0018 7047     		bx	lr
  1938              	.LVL126:
-ARM GAS  /tmp/ccd60Yvq.s 			page 99
+ARM GAS  /tmp/ccC2Ucgu.s 			page 99
 
 
  1939              	.L127:
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  1977              		.loc 1 1302 21 is_stmt 0 view .LVU661
  1978 0044 0020     		movs	r0, #0
  1979              	.LVL130:
-ARM GAS  /tmp/ccd60Yvq.s 			page 100
+ARM GAS  /tmp/ccC2Ucgu.s 			page 100
 
 
 1302:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2023              		.loc 1 1365 14 is_stmt 0 view .LVU674
  2024 000c 026D     		ldr	r2, [r0, #80]
 1365:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
-ARM GAS  /tmp/ccd60Yvq.s 			page 101
+ARM GAS  /tmp/ccC2Ucgu.s 			page 101
 
 
  2025              		.loc 1 1365 8 view .LVU675
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2066              		.loc 1 1368 7 is_stmt 1 view .LVU688
 1368:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferSize  = hospi->XferCount;
  2067              		.loc 1 1368 26 is_stmt 0 view .LVU689
-ARM GAS  /tmp/ccd60Yvq.s 			page 102
+ARM GAS  /tmp/ccC2Ucgu.s 			page 102
 
 
  2068 0024 1A6C     		ldr	r2, [r3, #64]
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1391:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
  2106              		.loc 1 1391 13 is_stmt 0 view .LVU706
  2107 0058 0368     		ldr	r3, [r0]
-ARM GAS  /tmp/ccd60Yvq.s 			page 103
+ARM GAS  /tmp/ccC2Ucgu.s 			page 103
 
 
  2108 005a D3F80021 		ldr	r2, [r3, #256]
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2153              		@ args = 0, pretend = 0, frame = 0
  2154              		@ frame_needed = 0, uses_anonymous_args = 0
 1424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   HAL_StatusTypeDef status = HAL_OK;
-ARM GAS  /tmp/ccd60Yvq.s 			page 104
+ARM GAS  /tmp/ccC2Ucgu.s 			page 104
 
 
  2155              		.loc 1 1424 1 is_stmt 0 view .LVU718
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2195              		.loc 1 1505 24 view .LVU732
  2196 0018 6365     		str	r3, [r4, #84]
 1504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
-ARM GAS  /tmp/ccd60Yvq.s 			page 105
+ARM GAS  /tmp/ccC2Ucgu.s 			page 105
 
 
  2197              		.loc 1 1504 14 view .LVU733
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2237              		.loc 1 1443 25 is_stmt 0 view .LVU747
  2238 0030 2064     		str	r0, [r4, #64]
 1446:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 106
+ARM GAS  /tmp/ccC2Ucgu.s 			page 106
 
 
  2239              		.loc 1 1446 9 is_stmt 1 view .LVU748
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2278 0062 E26C     		ldr	r2, [r4, #76]
 1467:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
  2279              		.loc 1 1467 31 view .LVU764
-ARM GAS  /tmp/ccd60Yvq.s 			page 107
+ARM GAS  /tmp/ccC2Ucgu.s 			page 107
 
 
  2280 0064 D369     		ldr	r3, [r2, #28]
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2322 009c 07D0     		beq	.L150
 1475:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
  2323              		.loc 1 1475 14 is_stmt 1 view .LVU777
-ARM GAS  /tmp/ccd60Yvq.s 			page 108
+ARM GAS  /tmp/ccC2Ucgu.s 			page 108
 
 
 1475:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1497:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****               hospi->State = HAL_OSPI_STATE_READY;
  2366              		.loc 1 1497 32 is_stmt 0 view .LVU790
  2367 00d6 0423     		movs	r3, #4
-ARM GAS  /tmp/ccd60Yvq.s 			page 109
+ARM GAS  /tmp/ccC2Ucgu.s 			page 109
 
 
  2368 00d8 6365     		str	r3, [r4, #84]
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2416              		.loc 1 1527 29 is_stmt 0 view .LVU798
  2417 0006 0368     		ldr	r3, [r0]
 1527:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t addr_reg = hospi->Instance->AR;
-ARM GAS  /tmp/ccd60Yvq.s 			page 110
+ARM GAS  /tmp/ccC2Ucgu.s 			page 110
 
 
  2418              		.loc 1 1527 39 view .LVU799
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2456 0024 03B0     		add	sp, sp, #12
  2457              	.LCFI39:
  2458              		.cfi_remember_state
-ARM GAS  /tmp/ccd60Yvq.s 			page 111
+ARM GAS  /tmp/ccC2Ucgu.s 			page 111
 
 
  2459              		.cfi_def_cfa_offset 20
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2498 004a 2823     		movs	r3, #40
  2499 004c 2365     		str	r3, [r4, #80]
 1557:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 112
+ARM GAS  /tmp/ccC2Ucgu.s 			page 112
 
 
  2500              		.loc 1 1557 9 is_stmt 1 view .LVU831
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2539 007c 43F00803 		orr	r3, r3, #8
  2540 0080 0B61     		str	r3, [r1, #16]
 1526:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t data_size = hospi->Instance->DLR + 1U;
-ARM GAS  /tmp/ccd60Yvq.s 			page 113
+ARM GAS  /tmp/ccC2Ucgu.s 			page 113
 
 
  2541              		.loc 1 1526 21 is_stmt 0 view .LVU847
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2582              	.L158:
 1573:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
  2583              		.loc 1 1573 14 view .LVU861
-ARM GAS  /tmp/ccd60Yvq.s 			page 114
+ARM GAS  /tmp/ccC2Ucgu.s 			page 114
 
 
 1573:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2626              	.LVL184:
  2627              	.L168:
 1597:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****             }
-ARM GAS  /tmp/ccd60Yvq.s 			page 115
+ARM GAS  /tmp/ccC2Ucgu.s 			page 115
 
 
  2628              		.loc 1 1597 15 is_stmt 1 view .LVU874
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2675 0000 2DE9F043 		push	{r4, r5, r6, r7, r8, r9, lr}
  2676              	.LCFI41:
  2677              		.cfi_def_cfa_offset 28
-ARM GAS  /tmp/ccd60Yvq.s 			page 116
+ARM GAS  /tmp/ccC2Ucgu.s 			page 116
 
 
  2678              		.cfi_offset 4, -28
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1703:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
  2717              		.loc 1 1703 5 is_stmt 1 view .LVU899
  2718              	.LVL190:
-ARM GAS  /tmp/ccd60Yvq.s 			page 117
+ARM GAS  /tmp/ccC2Ucgu.s 			page 117
 
 
 1704:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2760 0046 EDD1     		bne	.L175
 1665:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       WRITE_REG (hospi->Instance->PSMKR, cfg->Mask);
  2761              		.loc 1 1665 7 is_stmt 1 view .LVU913
-ARM GAS  /tmp/ccd60Yvq.s 			page 118
+ARM GAS  /tmp/ccC2Ucgu.s 			page 118
 
 
  2762 0048 2368     		ldr	r3, [r4]
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2804 0090 9F64     		str	r7, [r3, #72]
  2805              	.L177:
 1689:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 119
+ARM GAS  /tmp/ccC2Ucgu.s 			page 119
 
 
  2806              		.loc 1 1689 7 view .LVU926
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2853              		.cfi_def_cfa_offset 20
  2854              		.cfi_offset 4, -20
  2855              		.cfi_offset 5, -16
-ARM GAS  /tmp/ccd60Yvq.s 			page 120
+ARM GAS  /tmp/ccC2Ucgu.s 			page 120
 
 
  2856              		.cfi_offset 6, -12
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2892              		.loc 1 1779 22 is_stmt 0 view .LVU953
  2893 001a 1023     		movs	r3, #16
  2894 001c 6365     		str	r3, [r4, #84]
-ARM GAS  /tmp/ccd60Yvq.s 			page 121
+ARM GAS  /tmp/ccC2Ucgu.s 			page 121
 
 
 1778:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2938 004c C3F89020 		str	r2, [r3, #144]
 1746:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                  (cfg->MatchMode | cfg->AutomaticStop | OSPI_FUNCTIONAL_MODE_AUTO_POLLING));
  2939              		.loc 1 1746 7 view .LVU965
-ARM GAS  /tmp/ccd60Yvq.s 			page 122
+ARM GAS  /tmp/ccC2Ucgu.s 			page 122
 
 
  2940 0050 2168     		ldr	r1, [r4]
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  2981              		.loc 1 1761 9 view .LVU978
  2982 0092 2368     		ldr	r3, [r4]
  2983 0094 9E64     		str	r6, [r3, #72]
-ARM GAS  /tmp/ccd60Yvq.s 			page 123
+ARM GAS  /tmp/ccC2Ucgu.s 			page 123
 
 
  2984 0096 C3E7     		b	.L184
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1833:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     hospi->ErrorCode = HAL_OSPI_ERROR_INVALID_SEQUENCE;
  3030              		.loc 1 1833 5 is_stmt 1 view .LVU989
  3031              	.LVL210:
-ARM GAS  /tmp/ccd60Yvq.s 			page 124
+ARM GAS  /tmp/ccC2Ucgu.s 			page 124
 
 
 1834:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   }
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1812:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
  3073              		.loc 1 1812 14 is_stmt 0 view .LVU1003
  3074 0034 2B68     		ldr	r3, [r5]
-ARM GAS  /tmp/ccd60Yvq.s 			page 125
+ARM GAS  /tmp/ccC2Ucgu.s 			page 125
 
 
 1812:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3124              		@ args = 0, pretend = 0, frame = 0
  3125              		@ frame_needed = 0, uses_anonymous_args = 0
  3126              		@ link register save eliminated.
-ARM GAS  /tmp/ccd60Yvq.s 			page 126
+ARM GAS  /tmp/ccC2Ucgu.s 			page 126
 
 
 1849:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3176              	.LVL218:
 2776:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  3177              		.loc 1 2776 3 is_stmt 1 view .LVU1020
-ARM GAS  /tmp/ccd60Yvq.s 			page 127
+ARM GAS  /tmp/ccC2Ucgu.s 			page 127
 
 
 2776:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3218              	.LVL220:
  3219              	.L202:
 2810:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 128
+ARM GAS  /tmp/ccC2Ucgu.s 			page 128
 
 
  3220              		.loc 1 2810 5 is_stmt 1 view .LVU1035
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 1899:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  3270              		.loc 1 1899 1 is_stmt 0 view .LVU1044
  3271 0000 7047     		bx	lr
-ARM GAS  /tmp/ccd60Yvq.s 			page 129
+ARM GAS  /tmp/ccC2Ucgu.s 			page 129
 
 
  3272              		.cfi_endproc
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3326              	.LFB374:
 1937:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   /* Prevent unused argument(s) compilation warning */
  3327              		.loc 1 1937 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccd60Yvq.s 			page 130
+ARM GAS  /tmp/ccC2Ucgu.s 			page 130
 
 
  3328              		.cfi_startproc
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3378              	.LFE376:
  3380              		.section	.text.HAL_OSPI_TimeOutCallback,"ax",%progbits
  3381              		.align	1
-ARM GAS  /tmp/ccd60Yvq.s 			page 131
+ARM GAS  /tmp/ccC2Ucgu.s 			page 131
 
 
  3382              		.weak	HAL_OSPI_TimeOutCallback
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  576:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t currentstate   = hospi->State;
  3430              		.loc 1 576 3 is_stmt 1 view .LVU1069
  576:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   uint32_t currentstate   = hospi->State;
-ARM GAS  /tmp/ccd60Yvq.s 			page 132
+ARM GAS  /tmp/ccC2Ucgu.s 			page 132
 
 
  3431              		.loc 1 576 12 is_stmt 0 view .LVU1070
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** #endif /* (USE_HAL_OSPI_REGISTER_CALLBACKS) && (USE_HAL_OSPI_REGISTER_CALLBACKS == 1U)*/
  3470              		.loc 1 612 5 is_stmt 0 view .LVU1086
  3471 0030 FFF7FEFF 		bl	HAL_OSPI_FifoThresholdCallback
-ARM GAS  /tmp/ccd60Yvq.s 			page 133
+ARM GAS  /tmp/ccC2Ucgu.s 			page 133
 
 
  3472              	.LVL237:
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  593:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferCount--;
  3511              		.loc 1 593 7 is_stmt 1 view .LVU1102
  593:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       hospi->XferCount--;
-ARM GAS  /tmp/ccd60Yvq.s 			page 134
+ARM GAS  /tmp/ccC2Ucgu.s 			page 134
 
 
  3512              		.loc 1 593 12 is_stmt 0 view .LVU1103
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3551 007e 1360     		str	r3, [r2]
  659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  3552              		.loc 1 659 7 is_stmt 1 view .LVU1119
-ARM GAS  /tmp/ccd60Yvq.s 			page 135
+ARM GAS  /tmp/ccC2Ucgu.s 			page 135
 
 
  659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3590              		.loc 1 623 9 is_stmt 1 view .LVU1136
  623:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         hospi->pBuffPtr++;
  3591              		.loc 1 623 15 is_stmt 0 view .LVU1137
-ARM GAS  /tmp/ccd60Yvq.s 			page 136
+ARM GAS  /tmp/ccC2Ucgu.s 			page 136
 
 
  3592 00a6 236C     		ldr	r3, [r4, #64]
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3631 00ca 23F4E023 		bic	r3, r3, #458752
  3632 00ce 1360     		str	r3, [r2]
  636:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 137
+ARM GAS  /tmp/ccC2Ucgu.s 			page 137
 
 
  3633              		.loc 1 636 9 is_stmt 1 view .LVU1153
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  709:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
  3676              		.loc 1 709 46 discriminator 1 view .LVU1165
  3677 00f8 11F4002F 		tst	r1, #524288
-ARM GAS  /tmp/ccd60Yvq.s 			page 138
+ARM GAS  /tmp/ccC2Ucgu.s 			page 138
 
 
  3678 00fc 10D0     		beq	.L226
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  732:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
  3717              		.loc 1 732 46 discriminator 1 view .LVU1181
  3718 0126 11F4803F 		tst	r1, #65536
-ARM GAS  /tmp/ccd60Yvq.s 			page 139
+ARM GAS  /tmp/ccC2Ucgu.s 			page 139
 
 
  3719 012a 26D0     		beq	.L228
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3756              		.loc 1 751 11 is_stmt 0 view .LVU1198
  3757 0156 E06C     		ldr	r0, [r4, #76]
  3758              	.LVL277:
-ARM GAS  /tmp/ccd60Yvq.s 			page 140
+ARM GAS  /tmp/ccC2Ucgu.s 			page 140
 
 
  751:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3798              		.loc 1 781 26 is_stmt 0 view .LVU1213
  3799 018a 1023     		movs	r3, #16
  3800              	.LVL284:
-ARM GAS  /tmp/ccd60Yvq.s 			page 141
+ARM GAS  /tmp/ccC2Ucgu.s 			page 141
 
 
  781:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3847              		.loc 1 2236 3 view .LVU1223
 2236:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  3848              		.loc 1 2236 24 is_stmt 0 view .LVU1224
-ARM GAS  /tmp/ccd60Yvq.s 			page 142
+ARM GAS  /tmp/ccC2Ucgu.s 			page 142
 
 
  3849 0006 FFF7FEFF 		bl	HAL_GetTick
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3888 0030 1A68     		ldr	r2, [r3]
  3889 0032 22F00402 		bic	r2, r2, #4
  3890 0036 1A60     		str	r2, [r3]
-ARM GAS  /tmp/ccd60Yvq.s 			page 143
+ARM GAS  /tmp/ccC2Ucgu.s 			page 143
 
 
 2249:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       if (status != HAL_OK)
@@ -8578,7 +8578,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  3931              		.loc 1 2270 9 view .LVU1254
 2270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 144
+ARM GAS  /tmp/ccC2Ucgu.s 			page 144
 
 
  3932              		.loc 1 2270 18 is_stmt 0 view .LVU1255
@@ -8638,7 +8638,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  3975              		.global	HAL_OSPI_Abort_IT
  3976              		.syntax unified
  3977              		.thumb
-ARM GAS  /tmp/ccd60Yvq.s 			page 145
+ARM GAS  /tmp/ccC2Ucgu.s 			page 145
 
 
  3978              		.thumb_func
@@ -8698,7 +8698,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
  4019              		.loc 1 2316 25 view .LVU1282
  4020 001e 1A68     		ldr	r2, [r3]
-ARM GAS  /tmp/ccd60Yvq.s 			page 146
+ARM GAS  /tmp/ccC2Ucgu.s 			page 146
 
 
 2316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
@@ -8758,7 +8758,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2323:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
  4061              		.loc 1 2323 11 is_stmt 0 view .LVU1297
  4062 0058 C06C     		ldr	r0, [r0, #76]
-ARM GAS  /tmp/ccd60Yvq.s 			page 147
+ARM GAS  /tmp/ccC2Ucgu.s 			page 147
 
 
  4063              	.LVL308:
@@ -8818,7 +8818,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4102 007e 0120     		movs	r0, #1
  4103              	.LVL315:
  4104              	.L250:
-ARM GAS  /tmp/ccd60Yvq.s 			page 148
+ARM GAS  /tmp/ccC2Ucgu.s 			page 148
 
 
 2370:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
@@ -8878,7 +8878,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4149 000c 2268     		ldr	r2, [r4]
  4150 000e 1368     		ldr	r3, [r2]
  4151 0010 23F00403 		bic	r3, r3, #4
-ARM GAS  /tmp/ccd60Yvq.s 			page 149
+ARM GAS  /tmp/ccC2Ucgu.s 			page 149
 
 
  4152 0014 1360     		str	r3, [r2]
@@ -8938,7 +8938,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4197              		@ args = 0, pretend = 0, frame = 0
  4198              		@ frame_needed = 0, uses_anonymous_args = 0
  4199              		@ link register save eliminated.
-ARM GAS  /tmp/ccd60Yvq.s 			page 150
+ARM GAS  /tmp/ccC2Ucgu.s 			page 150
 
 
 2380:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
@@ -8998,7 +8998,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4238              		.cfi_endproc
  4239              	.LFE380:
  4241              		.section	.text.HAL_OSPI_GetFifoThreshold,"ax",%progbits
-ARM GAS  /tmp/ccd60Yvq.s 			page 151
+ARM GAS  /tmp/ccC2Ucgu.s 			page 151
 
 
  4242              		.align	1
@@ -9058,7 +9058,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4289 0002 0020     		movs	r0, #0
  4290              	.LVL332:
 2420:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
-ARM GAS  /tmp/ccd60Yvq.s 			page 152
+ARM GAS  /tmp/ccC2Ucgu.s 			page 152
 
 
  4291              		.loc 1 2420 1 view .LVU1362
@@ -9118,7 +9118,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  360:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     assert_param(IS_OSPI_FREE_RUN_CLK   (hospi->Init.FreeRunningClock));
  4336              		.loc 1 360 5 view .LVU1374
  361:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     assert_param(IS_OSPI_CLOCK_MODE     (hospi->Init.ClockMode));
-ARM GAS  /tmp/ccd60Yvq.s 			page 153
+ARM GAS  /tmp/ccC2Ucgu.s 			page 153
 
 
  4337              		.loc 1 361 5 view .LVU1375
@@ -9178,7 +9178,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  399:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** #endif /* defined (USE_HAL_OSPI_REGISTER_CALLBACKS) && (USE_HAL_OSPI_REGISTER_CALLBACKS == 1U) */
  4374              		.loc 1 399 7 is_stmt 0 view .LVU1393
  4375 0020 FFF7FEFF 		bl	HAL_OSPI_MspInit
-ARM GAS  /tmp/ccd60Yvq.s 			page 154
+ARM GAS  /tmp/ccC2Ucgu.s 			page 154
 
 
  4376              	.LVL339:
@@ -9238,7 +9238,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4419              		.loc 1 422 7 is_stmt 1 view .LVU1404
  422:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** 
  4420              		.loc 1 422 12 is_stmt 0 view .LVU1405
-ARM GAS  /tmp/ccd60Yvq.s 			page 155
+ARM GAS  /tmp/ccC2Ucgu.s 			page 155
 
 
  4421 006e 2368     		ldr	r3, [r4]
@@ -9298,7 +9298,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4465 00ba D1F80831 		ldr	r3, [r1, #264]
  4466 00be 23F0A043 		bic	r3, r3, #1342177280
  4467 00c2 A26A     		ldr	r2, [r4, #40]
-ARM GAS  /tmp/ccd60Yvq.s 			page 156
+ARM GAS  /tmp/ccC2Ucgu.s 			page 156
 
 
  4468 00c4 E56A     		ldr	r5, [r4, #44]
@@ -9358,7 +9358,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4509 00fc 8DE7     		b	.L266
  4510              	.LVL343:
  4511              	.L269:
-ARM GAS  /tmp/ccd60Yvq.s 			page 157
+ARM GAS  /tmp/ccC2Ucgu.s 			page 157
 
 
  350:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     /* No error code can be set set as the handler is null */
@@ -9418,7 +9418,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2440:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
  4563              		.loc 1 2440 3 view .LVU1436
 2440:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c **** }
-ARM GAS  /tmp/ccd60Yvq.s 			page 158
+ARM GAS  /tmp/ccC2Ucgu.s 			page 158
 
 
  4564              		.loc 1 2440 15 is_stmt 0 view .LVU1437
@@ -9478,7 +9478,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2482:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPIM_DQS_PORT(cfg->DQSPort));
  4610              		.loc 1 2482 3 view .LVU1448
 2483:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   assert_param(IS_OSPIM_PORT(cfg->NCSPort));
-ARM GAS  /tmp/ccd60Yvq.s 			page 159
+ARM GAS  /tmp/ccC2Ucgu.s 			page 159
 
 
  4611              		.loc 1 2483 3 view .LVU1449
@@ -9538,7 +9538,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4649              	.L281:
 2501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****   {
  4650              		.loc 1 2501 26 is_stmt 1 discriminator 1 view .LVU1466
-ARM GAS  /tmp/ccd60Yvq.s 			page 160
+ARM GAS  /tmp/ccC2Ucgu.s 			page 160
 
 
  4651 0028 012B     		cmp	r3, #1
@@ -9598,7 +9598,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2515:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       ospi_enabled |= 0x1U;
  4691              		.loc 1 2515 7 is_stmt 1 view .LVU1481
  4692 005e 864A     		ldr	r2, .L317
-ARM GAS  /tmp/ccd60Yvq.s 			page 161
+ARM GAS  /tmp/ccC2Ucgu.s 			page 161
 
 
  4693 0060 1368     		ldr	r3, [r2]
@@ -9658,7 +9658,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4735 00a2 0368     		ldr	r3, [r0]
 2526:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
  4736              		.loc 1 2526 8 view .LVU1494
-ARM GAS  /tmp/ccd60Yvq.s 			page 162
+ARM GAS  /tmp/ccC2Ucgu.s 			page 162
 
 
  4737 00a4 13F0010F 		tst	r3, #1
@@ -9718,7 +9718,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4778 00f2 58F8242C 		ldr	r2, [r8, #-36]
 2570:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         (cfg->IOHighPort == IOM_cfg[other_instance].IOHighPort))
  4779              		.loc 1 2570 59 view .LVU1508
-ARM GAS  /tmp/ccd60Yvq.s 			page 163
+ARM GAS  /tmp/ccC2Ucgu.s 			page 163
 
 
  4780 00f6 EC68     		ldr	r4, [r5, #12]
@@ -9778,7 +9778,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4824 0146 50F8282C 		ldr	r2, [r0, #-40]
  4825 014a 013A     		subs	r2, r2, #1
  4826 014c 9200     		lsls	r2, r2, #2
-ARM GAS  /tmp/ccd60Yvq.s 			page 164
+ARM GAS  /tmp/ccC2Ucgu.s 			page 164
 
 
  4827 014e 4C4C     		ldr	r4, .L317+8
@@ -9838,7 +9838,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  4872 01a8 43EA4623 		orr	r3, r3, r6, lsl #9
  4873 01ac 43F48073 		orr	r3, r3, #256
  4874 01b0 5360     		str	r3, [r2, #4]
-ARM GAS  /tmp/ccd60Yvq.s 			page 165
+ARM GAS  /tmp/ccC2Ucgu.s 			page 165
 
 
 2606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
@@ -9898,7 +9898,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2616:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       }
  4915              		.loc 1 2616 9 is_stmt 1 view .LVU1542
  4916 01f2 013B     		subs	r3, r3, #1
-ARM GAS  /tmp/ccd60Yvq.s 			page 166
+ARM GAS  /tmp/ccC2Ucgu.s 			page 166
 
 
  4917 01f4 9B00     		lsls	r3, r3, #2
@@ -9958,7 +9958,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2695:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
  4961              		.loc 1 2695 5 view .LVU1553
 2695:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****     {
-ARM GAS  /tmp/ccd60Yvq.s 			page 167
+ARM GAS  /tmp/ccC2Ucgu.s 			page 167
 
 
  4962              		.loc 1 2695 8 is_stmt 0 view .LVU1554
@@ -10018,7 +10018,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5008 0286 08EB4800 		add	r0, r8, r8, lsl #1
  5009 028a 0CAA     		add	r2, sp, #48
  5010 028c 02EBC000 		add	r0, r2, r0, lsl #3
-ARM GAS  /tmp/ccd60Yvq.s 			page 168
+ARM GAS  /tmp/ccC2Ucgu.s 			page 168
 
 
  5011 0290 50F8302C 		ldr	r2, [r0, #-48]
@@ -10078,7 +10078,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5055 02e4 02EBC303 		add	r3, r2, r3, lsl #3
  5056 02e8 53F8203C 		ldr	r3, [r3, #-32]
 2542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
-ARM GAS  /tmp/ccd60Yvq.s 			page 169
+ARM GAS  /tmp/ccC2Ucgu.s 			page 169
 
 
  5057              		.loc 1 2542 12 view .LVU1573
@@ -10138,7 +10138,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5102 0346 23F01003 		bic	r3, r3, #16
  5103 034a 5360     		str	r3, [r2, #4]
  5104              	.L291:
-ARM GAS  /tmp/ccd60Yvq.s 			page 170
+ARM GAS  /tmp/ccC2Ucgu.s 			page 170
 
 
 2557:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****         {
@@ -10198,7 +10198,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5149 03a4 0CEBC202 		add	r2, ip, r2, lsl #3
  5150 03a8 52F82C2C 		ldr	r2, [r2, #-44]
 2573:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****           (cfg->DQSPort    == IOM_cfg[other_instance].DQSPort)  &&
-ARM GAS  /tmp/ccd60Yvq.s 			page 171
+ARM GAS  /tmp/ccC2Ucgu.s 			page 171
 
 
  5151              		.loc 1 2573 65 discriminator 1 view .LVU1593
@@ -10258,7 +10258,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
 2639:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
  5195              		.loc 1 2639 12 view .LVU1604
 2639:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****       {
-ARM GAS  /tmp/ccd60Yvq.s 			page 172
+ARM GAS  /tmp/ccC2Ucgu.s 			page 172
 
 
  5196              		.loc 1 2639 15 is_stmt 0 view .LVU1605
@@ -10318,7 +10318,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5241              		.loc 1 2659 10 view .LVU1614
  5242 045e 13F4803F 		tst	r3, #65536
  5243 0462 20D0     		beq	.L306
-ARM GAS  /tmp/ccd60Yvq.s 			page 173
+ARM GAS  /tmp/ccC2Ucgu.s 			page 173
 
 
 2661:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c ****                   (OCTOSPIM_PCR_IOLEN | OCTOSPIM_PCR_IOLSRC),
@@ -10378,7 +10378,7 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5289 04c0 43F08073 		orr	r3, r3, #16777216
  5290 04c4 5360     		str	r3, [r2, #4]
  5291 04c6 DBE7     		b	.L307
-ARM GAS  /tmp/ccd60Yvq.s 			page 174
+ARM GAS  /tmp/ccC2Ucgu.s 			page 174
 
 
  5292              	.L308:
@@ -10417,109 +10417,109 @@ ARM GAS  /tmp/ccd60Yvq.s 			page 1
  5323              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_mdma.h"
  5324              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_ospi.h"
  5325              		.file 9 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccd60Yvq.s 			page 175
+ARM GAS  /tmp/ccC2Ucgu.s 			page 175
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_hal_ospi.c
-     /tmp/ccd60Yvq.s:20     .text.OSPI_DMACplt:00000000 $t
-     /tmp/ccd60Yvq.s:25     .text.OSPI_DMACplt:00000000 OSPI_DMACplt
-     /tmp/ccd60Yvq.s:64     .text.OSPI_ConfigCmd:00000000 $t
-     /tmp/ccd60Yvq.s:69     .text.OSPI_ConfigCmd:00000000 OSPI_ConfigCmd
-     /tmp/ccd60Yvq.s:450    .text.OSPI_ConfigCmd:000001b4 $d
-     /tmp/ccd60Yvq.s:458    .text.OSPIM_GetConfig:00000000 $t
-     /tmp/ccd60Yvq.s:463    .text.OSPIM_GetConfig:00000000 OSPIM_GetConfig
-     /tmp/ccd60Yvq.s:693    .text.OSPIM_GetConfig:000000e0 $d
-     /tmp/ccd60Yvq.s:700    .text.OSPI_WaitFlagStateUntilTimeout:00000000 $t
-     /tmp/ccd60Yvq.s:705    .text.OSPI_WaitFlagStateUntilTimeout:00000000 OSPI_WaitFlagStateUntilTimeout
-     /tmp/ccd60Yvq.s:785    .text.HAL_OSPI_MspInit:00000000 $t
-     /tmp/ccd60Yvq.s:791    .text.HAL_OSPI_MspInit:00000000 HAL_OSPI_MspInit
-     /tmp/ccd60Yvq.s:806    .text.HAL_OSPI_MspDeInit:00000000 $t
-     /tmp/ccd60Yvq.s:812    .text.HAL_OSPI_MspDeInit:00000000 HAL_OSPI_MspDeInit
-     /tmp/ccd60Yvq.s:827    .text.HAL_OSPI_DeInit:00000000 $t
-     /tmp/ccd60Yvq.s:833    .text.HAL_OSPI_DeInit:00000000 HAL_OSPI_DeInit
-     /tmp/ccd60Yvq.s:888    .text.HAL_OSPI_Command:00000000 $t
-     /tmp/ccd60Yvq.s:894    .text.HAL_OSPI_Command:00000000 HAL_OSPI_Command
-     /tmp/ccd60Yvq.s:1124   .text.HAL_OSPI_Command_IT:00000000 $t
-     /tmp/ccd60Yvq.s:1130   .text.HAL_OSPI_Command_IT:00000000 HAL_OSPI_Command_IT
-     /tmp/ccd60Yvq.s:1269   .text.HAL_OSPI_HyperbusCfg:00000000 $t
-     /tmp/ccd60Yvq.s:1275   .text.HAL_OSPI_HyperbusCfg:00000000 HAL_OSPI_HyperbusCfg
-     /tmp/ccd60Yvq.s:1374   .text.HAL_OSPI_HyperbusCmd:00000000 $t
-     /tmp/ccd60Yvq.s:1380   .text.HAL_OSPI_HyperbusCmd:00000000 HAL_OSPI_HyperbusCmd
-     /tmp/ccd60Yvq.s:1503   .text.HAL_OSPI_Transmit:00000000 $t
-     /tmp/ccd60Yvq.s:1509   .text.HAL_OSPI_Transmit:00000000 HAL_OSPI_Transmit
-     /tmp/ccd60Yvq.s:1678   .text.HAL_OSPI_Receive:00000000 $t
-     /tmp/ccd60Yvq.s:1684   .text.HAL_OSPI_Receive:00000000 HAL_OSPI_Receive
-     /tmp/ccd60Yvq.s:1889   .text.HAL_OSPI_Transmit_IT:00000000 $t
-     /tmp/ccd60Yvq.s:1895   .text.HAL_OSPI_Transmit_IT:00000000 HAL_OSPI_Transmit_IT
-     /tmp/ccd60Yvq.s:1986   .text.HAL_OSPI_Receive_IT:00000000 $t
-     /tmp/ccd60Yvq.s:1992   .text.HAL_OSPI_Receive_IT:00000000 HAL_OSPI_Receive_IT
-     /tmp/ccd60Yvq.s:2142   .text.HAL_OSPI_Transmit_DMA:00000000 $t
-     /tmp/ccd60Yvq.s:2148   .text.HAL_OSPI_Transmit_DMA:00000000 HAL_OSPI_Transmit_DMA
-     /tmp/ccd60Yvq.s:2379   .text.HAL_OSPI_Transmit_DMA:000000e4 $d
-     /tmp/ccd60Yvq.s:4123   .text.OSPI_DMAError:00000000 OSPI_DMAError
-     /tmp/ccd60Yvq.s:2387   .text.HAL_OSPI_Receive_DMA:00000000 $t
-     /tmp/ccd60Yvq.s:2393   .text.HAL_OSPI_Receive_DMA:00000000 HAL_OSPI_Receive_DMA
-     /tmp/ccd60Yvq.s:2653   .text.HAL_OSPI_Receive_DMA:00000110 $d
-     /tmp/ccd60Yvq.s:2661   .text.HAL_OSPI_AutoPolling:00000000 $t
-     /tmp/ccd60Yvq.s:2667   .text.HAL_OSPI_AutoPolling:00000000 HAL_OSPI_AutoPolling
-     /tmp/ccd60Yvq.s:2837   .text.HAL_OSPI_AutoPolling_IT:00000000 $t
-     /tmp/ccd60Yvq.s:2843   .text.HAL_OSPI_AutoPolling_IT:00000000 HAL_OSPI_AutoPolling_IT
-     /tmp/ccd60Yvq.s:2993   .text.HAL_OSPI_MemoryMapped:00000000 $t
-     /tmp/ccd60Yvq.s:2999   .text.HAL_OSPI_MemoryMapped:00000000 HAL_OSPI_MemoryMapped
-     /tmp/ccd60Yvq.s:3108   .text.HAL_OSPI_MemoryMapped:00000068 $d
-     /tmp/ccd60Yvq.s:3113   .text.HAL_OSPI_ErrorCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3119   .text.HAL_OSPI_ErrorCallback:00000000 HAL_OSPI_ErrorCallback
-     /tmp/ccd60Yvq.s:3134   .text.HAL_OSPI_AbortCpltCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3140   .text.HAL_OSPI_AbortCpltCallback:00000000 HAL_OSPI_AbortCpltCallback
-     /tmp/ccd60Yvq.s:3155   .text.OSPI_DMAAbortCplt:00000000 $t
-     /tmp/ccd60Yvq.s:3160   .text.OSPI_DMAAbortCplt:00000000 OSPI_DMAAbortCplt
-     /tmp/ccd60Yvq.s:3234   .text.HAL_OSPI_FifoThresholdCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3240   .text.HAL_OSPI_FifoThresholdCallback:00000000 HAL_OSPI_FifoThresholdCallback
-     /tmp/ccd60Yvq.s:3255   .text.HAL_OSPI_CmdCpltCallback:00000000 $t
-ARM GAS  /tmp/ccd60Yvq.s 			page 176
+     /tmp/ccC2Ucgu.s:20     .text.OSPI_DMACplt:00000000 $t
+     /tmp/ccC2Ucgu.s:25     .text.OSPI_DMACplt:00000000 OSPI_DMACplt
+     /tmp/ccC2Ucgu.s:64     .text.OSPI_ConfigCmd:00000000 $t
+     /tmp/ccC2Ucgu.s:69     .text.OSPI_ConfigCmd:00000000 OSPI_ConfigCmd
+     /tmp/ccC2Ucgu.s:450    .text.OSPI_ConfigCmd:000001b4 $d
+     /tmp/ccC2Ucgu.s:458    .text.OSPIM_GetConfig:00000000 $t
+     /tmp/ccC2Ucgu.s:463    .text.OSPIM_GetConfig:00000000 OSPIM_GetConfig
+     /tmp/ccC2Ucgu.s:693    .text.OSPIM_GetConfig:000000e0 $d
+     /tmp/ccC2Ucgu.s:700    .text.OSPI_WaitFlagStateUntilTimeout:00000000 $t
+     /tmp/ccC2Ucgu.s:705    .text.OSPI_WaitFlagStateUntilTimeout:00000000 OSPI_WaitFlagStateUntilTimeout
+     /tmp/ccC2Ucgu.s:785    .text.HAL_OSPI_MspInit:00000000 $t
+     /tmp/ccC2Ucgu.s:791    .text.HAL_OSPI_MspInit:00000000 HAL_OSPI_MspInit
+     /tmp/ccC2Ucgu.s:806    .text.HAL_OSPI_MspDeInit:00000000 $t
+     /tmp/ccC2Ucgu.s:812    .text.HAL_OSPI_MspDeInit:00000000 HAL_OSPI_MspDeInit
+     /tmp/ccC2Ucgu.s:827    .text.HAL_OSPI_DeInit:00000000 $t
+     /tmp/ccC2Ucgu.s:833    .text.HAL_OSPI_DeInit:00000000 HAL_OSPI_DeInit
+     /tmp/ccC2Ucgu.s:888    .text.HAL_OSPI_Command:00000000 $t
+     /tmp/ccC2Ucgu.s:894    .text.HAL_OSPI_Command:00000000 HAL_OSPI_Command
+     /tmp/ccC2Ucgu.s:1124   .text.HAL_OSPI_Command_IT:00000000 $t
+     /tmp/ccC2Ucgu.s:1130   .text.HAL_OSPI_Command_IT:00000000 HAL_OSPI_Command_IT
+     /tmp/ccC2Ucgu.s:1269   .text.HAL_OSPI_HyperbusCfg:00000000 $t
+     /tmp/ccC2Ucgu.s:1275   .text.HAL_OSPI_HyperbusCfg:00000000 HAL_OSPI_HyperbusCfg
+     /tmp/ccC2Ucgu.s:1374   .text.HAL_OSPI_HyperbusCmd:00000000 $t
+     /tmp/ccC2Ucgu.s:1380   .text.HAL_OSPI_HyperbusCmd:00000000 HAL_OSPI_HyperbusCmd
+     /tmp/ccC2Ucgu.s:1503   .text.HAL_OSPI_Transmit:00000000 $t
+     /tmp/ccC2Ucgu.s:1509   .text.HAL_OSPI_Transmit:00000000 HAL_OSPI_Transmit
+     /tmp/ccC2Ucgu.s:1678   .text.HAL_OSPI_Receive:00000000 $t
+     /tmp/ccC2Ucgu.s:1684   .text.HAL_OSPI_Receive:00000000 HAL_OSPI_Receive
+     /tmp/ccC2Ucgu.s:1889   .text.HAL_OSPI_Transmit_IT:00000000 $t
+     /tmp/ccC2Ucgu.s:1895   .text.HAL_OSPI_Transmit_IT:00000000 HAL_OSPI_Transmit_IT
+     /tmp/ccC2Ucgu.s:1986   .text.HAL_OSPI_Receive_IT:00000000 $t
+     /tmp/ccC2Ucgu.s:1992   .text.HAL_OSPI_Receive_IT:00000000 HAL_OSPI_Receive_IT
+     /tmp/ccC2Ucgu.s:2142   .text.HAL_OSPI_Transmit_DMA:00000000 $t
+     /tmp/ccC2Ucgu.s:2148   .text.HAL_OSPI_Transmit_DMA:00000000 HAL_OSPI_Transmit_DMA
+     /tmp/ccC2Ucgu.s:2379   .text.HAL_OSPI_Transmit_DMA:000000e4 $d
+     /tmp/ccC2Ucgu.s:4123   .text.OSPI_DMAError:00000000 OSPI_DMAError
+     /tmp/ccC2Ucgu.s:2387   .text.HAL_OSPI_Receive_DMA:00000000 $t
+     /tmp/ccC2Ucgu.s:2393   .text.HAL_OSPI_Receive_DMA:00000000 HAL_OSPI_Receive_DMA
+     /tmp/ccC2Ucgu.s:2653   .text.HAL_OSPI_Receive_DMA:00000110 $d
+     /tmp/ccC2Ucgu.s:2661   .text.HAL_OSPI_AutoPolling:00000000 $t
+     /tmp/ccC2Ucgu.s:2667   .text.HAL_OSPI_AutoPolling:00000000 HAL_OSPI_AutoPolling
+     /tmp/ccC2Ucgu.s:2837   .text.HAL_OSPI_AutoPolling_IT:00000000 $t
+     /tmp/ccC2Ucgu.s:2843   .text.HAL_OSPI_AutoPolling_IT:00000000 HAL_OSPI_AutoPolling_IT
+     /tmp/ccC2Ucgu.s:2993   .text.HAL_OSPI_MemoryMapped:00000000 $t
+     /tmp/ccC2Ucgu.s:2999   .text.HAL_OSPI_MemoryMapped:00000000 HAL_OSPI_MemoryMapped
+     /tmp/ccC2Ucgu.s:3108   .text.HAL_OSPI_MemoryMapped:00000068 $d
+     /tmp/ccC2Ucgu.s:3113   .text.HAL_OSPI_ErrorCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3119   .text.HAL_OSPI_ErrorCallback:00000000 HAL_OSPI_ErrorCallback
+     /tmp/ccC2Ucgu.s:3134   .text.HAL_OSPI_AbortCpltCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3140   .text.HAL_OSPI_AbortCpltCallback:00000000 HAL_OSPI_AbortCpltCallback
+     /tmp/ccC2Ucgu.s:3155   .text.OSPI_DMAAbortCplt:00000000 $t
+     /tmp/ccC2Ucgu.s:3160   .text.OSPI_DMAAbortCplt:00000000 OSPI_DMAAbortCplt
+     /tmp/ccC2Ucgu.s:3234   .text.HAL_OSPI_FifoThresholdCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3240   .text.HAL_OSPI_FifoThresholdCallback:00000000 HAL_OSPI_FifoThresholdCallback
+     /tmp/ccC2Ucgu.s:3255   .text.HAL_OSPI_CmdCpltCallback:00000000 $t
+ARM GAS  /tmp/ccC2Ucgu.s 			page 176
 
 
-     /tmp/ccd60Yvq.s:3261   .text.HAL_OSPI_CmdCpltCallback:00000000 HAL_OSPI_CmdCpltCallback
-     /tmp/ccd60Yvq.s:3276   .text.HAL_OSPI_RxCpltCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3282   .text.HAL_OSPI_RxCpltCallback:00000000 HAL_OSPI_RxCpltCallback
-     /tmp/ccd60Yvq.s:3297   .text.HAL_OSPI_TxCpltCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3303   .text.HAL_OSPI_TxCpltCallback:00000000 HAL_OSPI_TxCpltCallback
-     /tmp/ccd60Yvq.s:3318   .text.HAL_OSPI_RxHalfCpltCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3324   .text.HAL_OSPI_RxHalfCpltCallback:00000000 HAL_OSPI_RxHalfCpltCallback
-     /tmp/ccd60Yvq.s:3339   .text.HAL_OSPI_TxHalfCpltCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3345   .text.HAL_OSPI_TxHalfCpltCallback:00000000 HAL_OSPI_TxHalfCpltCallback
-     /tmp/ccd60Yvq.s:3360   .text.HAL_OSPI_StatusMatchCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3366   .text.HAL_OSPI_StatusMatchCallback:00000000 HAL_OSPI_StatusMatchCallback
-     /tmp/ccd60Yvq.s:3381   .text.HAL_OSPI_TimeOutCallback:00000000 $t
-     /tmp/ccd60Yvq.s:3387   .text.HAL_OSPI_TimeOutCallback:00000000 HAL_OSPI_TimeOutCallback
-     /tmp/ccd60Yvq.s:3402   .text.HAL_OSPI_IRQHandler:00000000 $t
-     /tmp/ccd60Yvq.s:3408   .text.HAL_OSPI_IRQHandler:00000000 HAL_OSPI_IRQHandler
-     /tmp/ccd60Yvq.s:3815   .text.HAL_OSPI_IRQHandler:00000198 $d
-     /tmp/ccd60Yvq.s:3820   .text.HAL_OSPI_Abort:00000000 $t
-     /tmp/ccd60Yvq.s:3826   .text.HAL_OSPI_Abort:00000000 HAL_OSPI_Abort
-     /tmp/ccd60Yvq.s:3974   .text.HAL_OSPI_Abort_IT:00000000 $t
-     /tmp/ccd60Yvq.s:3980   .text.HAL_OSPI_Abort_IT:00000000 HAL_OSPI_Abort_IT
-     /tmp/ccd60Yvq.s:4113   .text.HAL_OSPI_Abort_IT:00000084 $d
-     /tmp/ccd60Yvq.s:4118   .text.OSPI_DMAError:00000000 $t
-     /tmp/ccd60Yvq.s:4186   .text.HAL_OSPI_SetFifoThreshold:00000000 $t
-     /tmp/ccd60Yvq.s:4192   .text.HAL_OSPI_SetFifoThreshold:00000000 HAL_OSPI_SetFifoThreshold
-     /tmp/ccd60Yvq.s:4242   .text.HAL_OSPI_GetFifoThreshold:00000000 $t
-     /tmp/ccd60Yvq.s:4248   .text.HAL_OSPI_GetFifoThreshold:00000000 HAL_OSPI_GetFifoThreshold
-     /tmp/ccd60Yvq.s:4270   .text.HAL_OSPI_SetTimeout:00000000 $t
-     /tmp/ccd60Yvq.s:4276   .text.HAL_OSPI_SetTimeout:00000000 HAL_OSPI_SetTimeout
-     /tmp/ccd60Yvq.s:4297   .text.HAL_OSPI_Init:00000000 $t
-     /tmp/ccd60Yvq.s:4303   .text.HAL_OSPI_Init:00000000 HAL_OSPI_Init
-     /tmp/ccd60Yvq.s:4520   .text.HAL_OSPI_Init:00000104 $d
-     /tmp/ccd60Yvq.s:4525   .text.HAL_OSPI_GetError:00000000 $t
-     /tmp/ccd60Yvq.s:4531   .text.HAL_OSPI_GetError:00000000 HAL_OSPI_GetError
-     /tmp/ccd60Yvq.s:4549   .text.HAL_OSPI_GetState:00000000 $t
-     /tmp/ccd60Yvq.s:4555   .text.HAL_OSPI_GetState:00000000 HAL_OSPI_GetState
-     /tmp/ccd60Yvq.s:4573   .text.HAL_OSPIM_Config:00000000 $t
-     /tmp/ccd60Yvq.s:4579   .text.HAL_OSPIM_Config:00000000 HAL_OSPIM_Config
-     /tmp/ccd60Yvq.s:5001   .text.HAL_OSPIM_Config:00000278 $d
-     /tmp/ccd60Yvq.s:5007   .text.HAL_OSPIM_Config:00000284 $t
-     /tmp/ccd60Yvq.s:5312   .text.HAL_OSPIM_Config:000004ec $d
+     /tmp/ccC2Ucgu.s:3261   .text.HAL_OSPI_CmdCpltCallback:00000000 HAL_OSPI_CmdCpltCallback
+     /tmp/ccC2Ucgu.s:3276   .text.HAL_OSPI_RxCpltCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3282   .text.HAL_OSPI_RxCpltCallback:00000000 HAL_OSPI_RxCpltCallback
+     /tmp/ccC2Ucgu.s:3297   .text.HAL_OSPI_TxCpltCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3303   .text.HAL_OSPI_TxCpltCallback:00000000 HAL_OSPI_TxCpltCallback
+     /tmp/ccC2Ucgu.s:3318   .text.HAL_OSPI_RxHalfCpltCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3324   .text.HAL_OSPI_RxHalfCpltCallback:00000000 HAL_OSPI_RxHalfCpltCallback
+     /tmp/ccC2Ucgu.s:3339   .text.HAL_OSPI_TxHalfCpltCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3345   .text.HAL_OSPI_TxHalfCpltCallback:00000000 HAL_OSPI_TxHalfCpltCallback
+     /tmp/ccC2Ucgu.s:3360   .text.HAL_OSPI_StatusMatchCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3366   .text.HAL_OSPI_StatusMatchCallback:00000000 HAL_OSPI_StatusMatchCallback
+     /tmp/ccC2Ucgu.s:3381   .text.HAL_OSPI_TimeOutCallback:00000000 $t
+     /tmp/ccC2Ucgu.s:3387   .text.HAL_OSPI_TimeOutCallback:00000000 HAL_OSPI_TimeOutCallback
+     /tmp/ccC2Ucgu.s:3402   .text.HAL_OSPI_IRQHandler:00000000 $t
+     /tmp/ccC2Ucgu.s:3408   .text.HAL_OSPI_IRQHandler:00000000 HAL_OSPI_IRQHandler
+     /tmp/ccC2Ucgu.s:3815   .text.HAL_OSPI_IRQHandler:00000198 $d
+     /tmp/ccC2Ucgu.s:3820   .text.HAL_OSPI_Abort:00000000 $t
+     /tmp/ccC2Ucgu.s:3826   .text.HAL_OSPI_Abort:00000000 HAL_OSPI_Abort
+     /tmp/ccC2Ucgu.s:3974   .text.HAL_OSPI_Abort_IT:00000000 $t
+     /tmp/ccC2Ucgu.s:3980   .text.HAL_OSPI_Abort_IT:00000000 HAL_OSPI_Abort_IT
+     /tmp/ccC2Ucgu.s:4113   .text.HAL_OSPI_Abort_IT:00000084 $d
+     /tmp/ccC2Ucgu.s:4118   .text.OSPI_DMAError:00000000 $t
+     /tmp/ccC2Ucgu.s:4186   .text.HAL_OSPI_SetFifoThreshold:00000000 $t
+     /tmp/ccC2Ucgu.s:4192   .text.HAL_OSPI_SetFifoThreshold:00000000 HAL_OSPI_SetFifoThreshold
+     /tmp/ccC2Ucgu.s:4242   .text.HAL_OSPI_GetFifoThreshold:00000000 $t
+     /tmp/ccC2Ucgu.s:4248   .text.HAL_OSPI_GetFifoThreshold:00000000 HAL_OSPI_GetFifoThreshold
+     /tmp/ccC2Ucgu.s:4270   .text.HAL_OSPI_SetTimeout:00000000 $t
+     /tmp/ccC2Ucgu.s:4276   .text.HAL_OSPI_SetTimeout:00000000 HAL_OSPI_SetTimeout
+     /tmp/ccC2Ucgu.s:4297   .text.HAL_OSPI_Init:00000000 $t
+     /tmp/ccC2Ucgu.s:4303   .text.HAL_OSPI_Init:00000000 HAL_OSPI_Init
+     /tmp/ccC2Ucgu.s:4520   .text.HAL_OSPI_Init:00000104 $d
+     /tmp/ccC2Ucgu.s:4525   .text.HAL_OSPI_GetError:00000000 $t
+     /tmp/ccC2Ucgu.s:4531   .text.HAL_OSPI_GetError:00000000 HAL_OSPI_GetError
+     /tmp/ccC2Ucgu.s:4549   .text.HAL_OSPI_GetState:00000000 $t
+     /tmp/ccC2Ucgu.s:4555   .text.HAL_OSPI_GetState:00000000 HAL_OSPI_GetState
+     /tmp/ccC2Ucgu.s:4573   .text.HAL_OSPIM_Config:00000000 $t
+     /tmp/ccC2Ucgu.s:4579   .text.HAL_OSPIM_Config:00000000 HAL_OSPIM_Config
+     /tmp/ccC2Ucgu.s:5001   .text.HAL_OSPIM_Config:00000278 $d
+     /tmp/ccC2Ucgu.s:5007   .text.HAL_OSPIM_Config:00000284 $t
+     /tmp/ccC2Ucgu.s:5312   .text.HAL_OSPIM_Config:000004ec $d
 
 UNDEFINED SYMBOLS
 HAL_GetTick

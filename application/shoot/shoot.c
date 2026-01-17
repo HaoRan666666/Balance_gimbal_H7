@@ -26,6 +26,8 @@ uint32_t loader_block_start_time=0;
 
 float test_loader_speed = 0;
 float danfa_cnt=0;
+
+float test_speed_measure=0;
 void ShootInit()
 {
     // 左摩擦轮
@@ -206,7 +208,8 @@ void ShootTask()
             break;
         default: // 当前为了调试设定的默认值4000,因为还没有加入裁判系统无法读取弹速.
             DJIMotorSetRef(friction_l, 30000);
-            DJIMotorSetRef(friction_r, 30000);
+            DJIMotorSetRef(friction_r, friction_l->measure.speed_aps);
+            test_speed_measure=-friction_l->measure.speed_aps;
             break;
         }
     }

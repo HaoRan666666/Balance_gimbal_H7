@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccumBVnj.s 			page 1
+ARM GAS  /tmp/ccVpcnei.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
   29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     [..]
   30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       (#) Fill parameters of Init structure in USB_CfgTypeDef structure.
   31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 2
+ARM GAS  /tmp/ccVpcnei.s 			page 2
 
 
   32:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       (#) Call USB_CoreInit() API to initialize the USB Core peripheral.
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
   86:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (cfg.phy_itface == USB_OTG_ULPI_PHY)
   87:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
   88:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx->GCCFG &= ~(USB_OTG_GCCFG_PWRDWN);
-ARM GAS  /tmp/ccumBVnj.s 			page 3
+ARM GAS  /tmp/ccVpcnei.s 			page 3
 
 
   89:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** HAL_StatusTypeDef USB_SetTurnaroundTime(USB_OTG_GlobalTypeDef *USBx,
  144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                         uint32_t hclk, uint8_t speed)
  145:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** {
-ARM GAS  /tmp/ccumBVnj.s 			page 4
+ARM GAS  /tmp/ccVpcnei.s 			page 4
 
 
  146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t UsbTrd;
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  200:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       /* hclk Clock Range between 32-200 MHz */
  202:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       UsbTrd = 0x6U;
-ARM GAS  /tmp/ccumBVnj.s 			page 5
+ARM GAS  /tmp/ccVpcnei.s 			page 5
 
 
  203:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   USBx->GUSBCFG &= ~(USB_OTG_GUSBCFG_FHMOD | USB_OTG_GUSBCFG_FDMOD);
  258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (mode == USB_HOST_MODE)
-ARM GAS  /tmp/ccumBVnj.s 			page 6
+ARM GAS  /tmp/ccVpcnei.s 			page 6
 
 
  260:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  314:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx_DEVICE->DCTL |= USB_OTG_DCTL_SDIS;
  315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     /* Deactivate VBUS Sensing B */
-ARM GAS  /tmp/ccumBVnj.s 			page 7
+ARM GAS  /tmp/ccVpcnei.s 			page 7
 
 
  317:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx->GCCFG &= ~USB_OTG_GCCFG_VBDEN;
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  371:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  372:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     if ((USBx_INEP(i)->DIEPCTL & USB_OTG_DIEPCTL_EPENA) == USB_OTG_DIEPCTL_EPENA)
  373:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 8
+ARM GAS  /tmp/ccVpcnei.s 			page 8
 
 
  374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       if (i == 0U)
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  428:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   /* Enable interrupts matching to the Device mode ONLY */
  429:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   USBx->GINTMSK |= USB_OTG_GINTMSK_USBSUSPM | USB_OTG_GINTMSK_USBRST |
  430:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                    USB_OTG_GINTMSK_ENUMDNEM | USB_OTG_GINTMSK_IEPINT |
-ARM GAS  /tmp/ccumBVnj.s 			page 9
+ARM GAS  /tmp/ccVpcnei.s 			page 9
 
 
  431:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                    USB_OTG_GINTMSK_OEPINT   | USB_OTG_GINTMSK_IISOIXFRM |
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  485:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
  486:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  487:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** /**
-ARM GAS  /tmp/ccumBVnj.s 			page 10
+ARM GAS  /tmp/ccVpcnei.s 			page 10
 
 
  488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @brief  USB_FlushRxFifo  Flush Rx FIFO
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  543:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** /**
  544:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @brief  USB_GetDevSpeed  Return the Dev Speed
-ARM GAS  /tmp/ccumBVnj.s 			page 11
+ARM GAS  /tmp/ccVpcnei.s 			page 11
 
 
  545:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  USBx  Selected device
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  599:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx_DEVICE->DAINTMSK |= USB_OTG_DAINTMSK_OEPM & ((uint32_t)(1UL << (ep->num & EP_ADDR_MSK)) <<
  600:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  601:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     if (((USBx_OUTEP(epnum)->DOEPCTL) & USB_OTG_DOEPCTL_USBAEP) == 0U)
-ARM GAS  /tmp/ccumBVnj.s 			page 12
+ARM GAS  /tmp/ccVpcnei.s 			page 12
 
 
  602:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   */
  657:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** HAL_StatusTypeDef USB_DeactivateEndpoint(USB_OTG_GlobalTypeDef *USBx, USB_OTG_EPTypeDef *ep)
  658:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** {
-ARM GAS  /tmp/ccumBVnj.s 			page 13
+ARM GAS  /tmp/ccVpcnei.s 			page 13
 
 
  659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t USBx_BASE = (uint32_t)USBx;
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  713:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  714:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPCTL  |= USB_OTG_DIEPCTL_SNAK;
  715:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPCTL  |= USB_OTG_DIEPCTL_EPDIS;
-ARM GAS  /tmp/ccumBVnj.s 			page 14
+ARM GAS  /tmp/ccVpcnei.s 			page 14
 
 
  716:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  770:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPTSIZ &= ~(USB_OTG_DIEPTSIZ_PKTCNT);
  771:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  772:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       if (epnum == 0U)
-ARM GAS  /tmp/ccumBVnj.s 			page 15
+ARM GAS  /tmp/ccVpcnei.s 			page 15
 
 
  773:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       {
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  827:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
  828:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****           USBx_DEVICE->DIEPEMPMSK |= 1UL << (ep->num & EP_ADDR_MSK);
  829:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         }
-ARM GAS  /tmp/ccumBVnj.s 			page 16
+ARM GAS  /tmp/ccVpcnei.s 			page 16
 
 
  830:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       }
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  884:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  885:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     if (dma == 1U)
  886:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 17
+ARM GAS  /tmp/ccVpcnei.s 			page 17
 
 
  887:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       if ((uint32_t)ep->xfer_buff != 0U)
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  941:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         }
  942:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       } while (((USBx_INEP(ep->num)->DIEPCTL) & USB_OTG_DIEPCTL_EPENA) ==  USB_OTG_DIEPCTL_EPENA);
  943:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
-ARM GAS  /tmp/ccumBVnj.s 			page 18
+ARM GAS  /tmp/ccVpcnei.s 			page 18
 
 
  944:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  998:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       pSrc++;
  999:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       pSrc++;
 1000:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
-ARM GAS  /tmp/ccumBVnj.s 			page 19
+ARM GAS  /tmp/ccVpcnei.s 			page 19
 
 
 1001:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1055:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** HAL_StatusTypeDef USB_EPSetStall(USB_OTG_GlobalTypeDef *USBx, USB_OTG_EPTypeDef *ep)
 1056:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** {
 1057:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t USBx_BASE = (uint32_t)USBx;
-ARM GAS  /tmp/ccumBVnj.s 			page 20
+ARM GAS  /tmp/ccVpcnei.s 			page 20
 
 
 1058:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t epnum = (uint32_t)ep->num;
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1112:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  USBx  Selected device
 1113:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @retval HAL status
 1114:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   */
-ARM GAS  /tmp/ccumBVnj.s 			page 21
+ARM GAS  /tmp/ccVpcnei.s 			page 21
 
 
 1115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** HAL_StatusTypeDef USB_StopDevice(USB_OTG_GlobalTypeDef *USBx)
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1169:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @retval HAL status
 1170:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   */
 1171:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** HAL_StatusTypeDef USB_DevConnect(USB_OTG_GlobalTypeDef *USBx)
-ARM GAS  /tmp/ccumBVnj.s 			page 22
+ARM GAS  /tmp/ccVpcnei.s 			page 22
 
 
 1172:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** {
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1226:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg = USBx_HC(chnum)->HCINT;
 1227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg &= USBx_HC(chnum)->HCINTMSK;
 1228:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 23
+ARM GAS  /tmp/ccVpcnei.s 			page 23
 
 
 1229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   return tmpreg;
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1283:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @brief  Returns Device IN EP Interrupt register
 1284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  USBx  Selected device
 1285:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  epnum  endpoint number
-ARM GAS  /tmp/ccumBVnj.s 			page 24
+ARM GAS  /tmp/ccVpcnei.s 			page 24
 
 
 1286:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   *          This parameter can be a value from 0 to 15
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1340:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   USBx_DEVICE->DCTL |= USB_OTG_DCTL_CGINAK;
 1341:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 1342:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   return HAL_OK;
-ARM GAS  /tmp/ccumBVnj.s 			page 25
+ARM GAS  /tmp/ccVpcnei.s 			page 25
 
 
 1343:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
   35              	.LCFI0:
   36              		.cfi_def_cfa_offset 8
 1390:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   __IO uint32_t count = 0U;
-ARM GAS  /tmp/ccumBVnj.s 			page 26
+ARM GAS  /tmp/ccVpcnei.s 			page 26
 
 
   37              		.loc 1 1390 3 is_stmt 1 view .LVU2
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1409:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     count++;
   73              		.loc 1 1409 5 view .LVU19
   74              		.loc 1 1409 10 is_stmt 0 view .LVU20
-ARM GAS  /tmp/ccumBVnj.s 			page 27
+ARM GAS  /tmp/ccVpcnei.s 			page 27
 
 
   75 0026 019B     		ldr	r3, [sp, #4]
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  117 0048 FBE7     		b	.L2
  118              	.L9:
  119 004a 00BF     		.align	2
-ARM GAS  /tmp/ccumBVnj.s 			page 28
+ARM GAS  /tmp/ccVpcnei.s 			page 28
 
 
  120              	.L8:
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
   91:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  166              		.loc 1 91 5 is_stmt 1 view .LVU43
   91:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 29
+ARM GAS  /tmp/ccVpcnei.s 			page 29
 
 
  167              		.loc 1 91 9 is_stmt 0 view .LVU44
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  207              	.LVL9:
  134:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  208              		.loc 1 134 1 view .LVU59
-ARM GAS  /tmp/ccumBVnj.s 			page 30
+ARM GAS  /tmp/ccVpcnei.s 			page 30
 
 
  209 0040 04B0     		add	sp, sp, #16
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  119:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
  249              		.loc 1 119 7 is_stmt 1 view .LVU74
  119:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
-ARM GAS  /tmp/ccumBVnj.s 			page 31
+ARM GAS  /tmp/ccVpcnei.s 			page 31
 
 
  250              		.loc 1 119 11 is_stmt 0 view .LVU75
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  292              		.align	1
  293              		.global	USB_SetTurnaroundTime
  294              		.syntax unified
-ARM GAS  /tmp/ccumBVnj.s 			page 32
+ARM GAS  /tmp/ccVpcnei.s 			page 32
 
 
  295              		.thumb
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  335              		.loc 1 154 5 is_stmt 1 view .LVU103
  154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  336              		.loc 1 154 29 is_stmt 0 view .LVU104
-ARM GAS  /tmp/ccumBVnj.s 			page 33
+ARM GAS  /tmp/ccVpcnei.s 			page 33
 
 
  337 001a 204B     		ldr	r3, .L34
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  179:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  377              		.loc 1 179 10 is_stmt 1 view .LVU119
  179:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 34
+ARM GAS  /tmp/ccVpcnei.s 			page 34
 
 
  378              		.loc 1 179 34 is_stmt 0 view .LVU120
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  419 007e C2E7     		b	.L22
  420              	.L26:
  167:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
-ARM GAS  /tmp/ccumBVnj.s 			page 35
+ARM GAS  /tmp/ccVpcnei.s 			page 35
 
 
  421              		.loc 1 167 14 view .LVU134
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  469              		.cfi_endproc
  470              	.LFE351:
  472              		.section	.text.USB_EnableGlobalInt,"ax",%progbits
-ARM GAS  /tmp/ccumBVnj.s 			page 36
+ARM GAS  /tmp/ccVpcnei.s 			page 36
 
 
  473              		.align	1
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  240:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   return HAL_OK;
  520              		.loc 1 240 17 view .LVU151
  521 0002 23F00103 		bic	r3, r3, #1
-ARM GAS  /tmp/ccumBVnj.s 			page 37
+ARM GAS  /tmp/ccVpcnei.s 			page 37
 
 
  522 0006 8360     		str	r3, [r0, #8]
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  565              		.loc 1 464 8 view .LVU164
  566 000e 0F4B     		ldr	r3, .L45
  567 0010 9A42     		cmp	r2, r3
-ARM GAS  /tmp/ccumBVnj.s 			page 38
+ARM GAS  /tmp/ccVpcnei.s 			page 38
 
 
  568 0012 15D8     		bhi	.L42
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  604              		.loc 1 482 54 view .LVU182
  605 0036 13F0200F 		tst	r3, #32
  606 003a F4D1     		bne	.L41
-ARM GAS  /tmp/ccumBVnj.s 			page 39
+ARM GAS  /tmp/ccVpcnei.s 			page 39
 
 
  484:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  493:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   __IO uint32_t count = 0U;
  656              		.loc 1 493 1 is_stmt 0 view .LVU190
  657 0000 82B0     		sub	sp, sp, #8
-ARM GAS  /tmp/ccumBVnj.s 			page 40
+ARM GAS  /tmp/ccVpcnei.s 			page 40
 
 
  658              	.LCFI11:
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  513:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  695              		.loc 1 513 10 is_stmt 0 view .LVU208
  696 0022 019B     		ldr	r3, [sp, #4]
-ARM GAS  /tmp/ccumBVnj.s 			page 41
+ARM GAS  /tmp/ccVpcnei.s 			page 41
 
 
  697 0024 0133     		adds	r3, r3, #1
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  739              	.L55:
  740 0046 00BF     		.align	2
  741              	.L54:
-ARM GAS  /tmp/ccumBVnj.s 			page 42
+ARM GAS  /tmp/ccVpcnei.s 			page 42
 
 
  742 0048 400D0300 		.word	200000
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  790              		.cfi_startproc
  791              		@ args = 56, pretend = 16, frame = 0
  792              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccumBVnj.s 			page 43
+ARM GAS  /tmp/ccVpcnei.s 			page 43
 
 
  301:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   HAL_StatusTypeDef ret = HAL_OK;
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  835              		.loc 1 312 3 view .LVU243
  312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
-ARM GAS  /tmp/ccumBVnj.s 			page 44
+ARM GAS  /tmp/ccVpcnei.s 			page 44
 
 
  836              		.loc 1 312 10 is_stmt 0 view .LVU244
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  873 0056 D4F80038 		ldr	r3, [r4, #2048]
  333:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  874              		.loc 1 333 21 view .LVU262
-ARM GAS  /tmp/ccumBVnj.s 			page 45
+ARM GAS  /tmp/ccVpcnei.s 			page 45
 
 
  875 005a C4F80038 		str	r3, [r4, #2048]
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  914              		.loc 1 351 11 is_stmt 0 view .LVU277
  915 0086 0321     		movs	r1, #3
  916 0088 2046     		mov	r0, r4
-ARM GAS  /tmp/ccumBVnj.s 			page 46
+ARM GAS  /tmp/ccVpcnei.s 			page 46
 
 
  917 008a FFF7FEFF 		bl	USB_SetDevSpeed
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  370:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  956              		.loc 1 370 3 is_stmt 0 view .LVU293
  957 00b2 0AE0     		b	.L67
-ARM GAS  /tmp/ccumBVnj.s 			page 47
+ARM GAS  /tmp/ccVpcnei.s 			page 47
 
 
  958              	.LVL53:
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  995              		.loc 1 385 7 is_stmt 1 view .LVU310
  385:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     }
  996              		.loc 1 385 29 is_stmt 0 view .LVU311
-ARM GAS  /tmp/ccumBVnj.s 			page 48
+ARM GAS  /tmp/ccVpcnei.s 			page 48
 
 
  997 00e0 0020     		movs	r0, #0
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  394:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  1037              		.loc 1 394 5 view .LVU326
  394:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 49
+ARM GAS  /tmp/ccVpcnei.s 			page 49
 
 
  1038              		.loc 1 394 10 is_stmt 0 view .LVU327
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1076              		.loc 1 423 6 view .LVU343
  1077 0148 1BB9     		cbnz	r3, .L77
  425:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
-ARM GAS  /tmp/ccumBVnj.s 			page 50
+ARM GAS  /tmp/ccVpcnei.s 			page 50
 
 
  1078              		.loc 1 425 5 is_stmt 1 view .LVU344
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1117              		.cfi_restore 7
  1118              		.cfi_restore 6
  1119              		.cfi_restore 5
-ARM GAS  /tmp/ccumBVnj.s 			page 51
+ARM GAS  /tmp/ccVpcnei.s 			page 51
 
 
  1120              		.cfi_restore 4
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1167 0000 D0F80838 		ldr	r3, [r0, #2056]
  555:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  1168              		.loc 1 555 12 view .LVU369
-ARM GAS  /tmp/ccumBVnj.s 			page 52
+ARM GAS  /tmp/ccVpcnei.s 			page 52
 
 
  1169 0004 03F00603 		and	r3, r3, #6
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1215              	.LVL70:
  1216              	.LFB360:
  581:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t USBx_BASE = (uint32_t)USBx;
-ARM GAS  /tmp/ccumBVnj.s 			page 53
+ARM GAS  /tmp/ccVpcnei.s 			page 53
 
 
  1217              		.loc 1 581 1 is_stmt 1 view -0
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1256 0028 D0F8003B 		ldr	r3, [r0, #2816]
  601:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  1257              		.loc 1 601 8 view .LVU396
-ARM GAS  /tmp/ccumBVnj.s 			page 54
+ARM GAS  /tmp/ccVpcnei.s 			page 54
 
 
  1258 002c 13F4004F 		tst	r3, #32768
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  589:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  1297              		.loc 1 589 5 is_stmt 1 view .LVU412
  589:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 55
+ARM GAS  /tmp/ccVpcnei.s 			page 55
 
 
  1298              		.loc 1 589 10 is_stmt 0 view .LVU413
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1343              		.loc 1 619 1 is_stmt 1 view -0
  1344              		.cfi_startproc
  1345              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  /tmp/ccumBVnj.s 			page 56
+ARM GAS  /tmp/ccVpcnei.s 			page 56
 
 
  1346              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1383              		.loc 1 640 77 view .LVU441
  1384 0024 43EA8543 		orr	r3, r3, r5, lsl #18
  641:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                     USB_OTG_DOEPCTL_USBAEP;
-ARM GAS  /tmp/ccumBVnj.s 			page 57
+ARM GAS  /tmp/ccVpcnei.s 			page 57
 
 
  1385              		.loc 1 641 64 view .LVU442
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1426              		.loc 1 626 11 is_stmt 0 view .LVU455
  1427 0052 00EB4214 		add	r4, r0, r2, lsl #5
  626:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 58
+ARM GAS  /tmp/ccVpcnei.s 			page 58
 
 
  1428              		.loc 1 626 27 view .LVU456
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1466              		.loc 1 634 52 view .LVU472
  1467 0090 9BB2     		uxth	r3, r3
  634:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
-ARM GAS  /tmp/ccumBVnj.s 			page 59
+ARM GAS  /tmp/ccVpcnei.s 			page 59
 
 
  1468              		.loc 1 634 27 view .LVU473
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1514 000a 00EB4313 		add	r3, r0, r3, lsl #5
  1515              	.LVL92:
  681:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 60
+ARM GAS  /tmp/ccVpcnei.s 			page 60
 
 
  1516              		.loc 1 681 27 view .LVU484
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1554 004c 0A40     		ands	r2, r2, r1
  1555 004e C3F8002B 		str	r2, [r3, #2816]
  1556              	.L115:
-ARM GAS  /tmp/ccumBVnj.s 			page 61
+ARM GAS  /tmp/ccVpcnei.s 			page 61
 
 
  695:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1597 0076 25EA0202 		bic	r2, r5, r2
  1598 007a C0F83C28 		str	r2, [r0, #2108]
  672:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx_INEP(epnum)->DIEPCTL &= ~(USB_OTG_DIEPCTL_USBAEP |
-ARM GAS  /tmp/ccumBVnj.s 			page 62
+ARM GAS  /tmp/ccVpcnei.s 			page 62
 
 
  1599              		.loc 1 672 5 is_stmt 1 view .LVU515
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1638              	.LVL102:
  1639              	.L119:
  683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_OUTEP(epnum)->DOEPCTL |= USB_OTG_DOEPCTL_EPDIS;
-ARM GAS  /tmp/ccumBVnj.s 			page 63
+ARM GAS  /tmp/ccVpcnei.s 			page 63
 
 
  1640              		.loc 1 683 7 is_stmt 1 view .LVU531
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  710:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  1685              		.loc 1 710 6 view .LVU543
  1686 0004 012A     		cmp	r2, #1
-ARM GAS  /tmp/ccumBVnj.s 			page 64
+ARM GAS  /tmp/ccVpcnei.s 			page 64
 
 
  1687 0006 18D0     		beq	.L128
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1725 0038 7047     		bx	lr
  1726              	.LVL110:
  1727              	.L128:
-ARM GAS  /tmp/ccumBVnj.s 			page 65
+ARM GAS  /tmp/ccVpcnei.s 			page 65
 
 
  712:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1766 006c D3F80029 		ldr	r2, [r3, #2304]
  714:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPCTL  |= USB_OTG_DIEPCTL_EPDIS;
  1767              		.loc 1 714 34 view .LVU576
-ARM GAS  /tmp/ccumBVnj.s 			page 66
+ARM GAS  /tmp/ccVpcnei.s 			page 66
 
 
  1768 0070 42F00062 		orr	r2, r2, #134217728
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1813 0000 10B4     		push	{r4}
  1814              	.LCFI26:
  1815              		.cfi_def_cfa_offset 4
-ARM GAS  /tmp/ccumBVnj.s 			page 67
+ARM GAS  /tmp/ccVpcnei.s 			page 67
 
 
  1816              		.cfi_offset 4, -4
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1856              	.LCFI29:
  1857              		.cfi_restore 4
  1858              		.cfi_def_cfa_offset 0
-ARM GAS  /tmp/ccumBVnj.s 			page 68
+ARM GAS  /tmp/ccVpcnei.s 			page 68
 
 
  1859 0026 7047     		bx	lr
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1898              		.loc 1 937 9 is_stmt 1 view .LVU616
  937:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
  1899              		.loc 1 937 19 is_stmt 0 view .LVU617
-ARM GAS  /tmp/ccumBVnj.s 			page 69
+ARM GAS  /tmp/ccVpcnei.s 			page 69
 
 
  1900 005e 019C     		ldr	r4, [sp, #4]
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  956:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
  1939              		.loc 1 956 9 is_stmt 1 view .LVU633
  956:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
-ARM GAS  /tmp/ccumBVnj.s 			page 70
+ARM GAS  /tmp/ccVpcnei.s 			page 70
 
 
  1940              		.loc 1 956 19 is_stmt 0 view .LVU634
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  1986              		.loc 1 985 3 is_stmt 1 view .LVU644
  1987              	.LVL124:
  986:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t count32b;
-ARM GAS  /tmp/ccumBVnj.s 			page 71
+ARM GAS  /tmp/ccVpcnei.s 			page 71
 
 
  1988              		.loc 1 986 3 view .LVU645
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2024              	.L145:
  993:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  2025              		.loc 1 993 20 discriminator 1 view .LVU664
-ARM GAS  /tmp/ccumBVnj.s 			page 72
+ARM GAS  /tmp/ccVpcnei.s 			page 72
 
 
  2026 0026 F445     		cmp	ip, lr
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2072              		.loc 1 750 3 is_stmt 1 view .LVU674
  753:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  2073              		.loc 1 753 3 view .LVU675
-ARM GAS  /tmp/ccumBVnj.s 			page 73
+ARM GAS  /tmp/ccVpcnei.s 			page 73
 
 
  753:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2110              		.loc 1 863 25 is_stmt 0 view .LVU693
  2111 0032 8C68     		ldr	r4, [r1, #8]
  863:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 74
+ARM GAS  /tmp/ccVpcnei.s 			page 74
 
 
  2112              		.loc 1 863 21 view .LVU694
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2150              		.loc 1 908 3 is_stmt 1 view .LVU710
  909:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2151              		.loc 1 909 1 is_stmt 0 view .LVU711
-ARM GAS  /tmp/ccumBVnj.s 			page 75
+ARM GAS  /tmp/ccVpcnei.s 			page 75
 
 
  2152 0062 0020     		movs	r0, #0
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  821:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2192              		.loc 1 821 7 is_stmt 1 view .LVU726
  821:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 76
+ARM GAS  /tmp/ccVpcnei.s 			page 76
 
 
  2193              		.loc 1 821 23 is_stmt 0 view .LVU727
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  769:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPTSIZ &= ~(USB_OTG_DIEPTSIZ_PKTCNT);
  2232              		.loc 1 769 7 is_stmt 1 view .LVU743
  769:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_INEP(epnum)->DIEPTSIZ &= ~(USB_OTG_DIEPTSIZ_PKTCNT);
-ARM GAS  /tmp/ccumBVnj.s 			page 77
+ARM GAS  /tmp/ccVpcnei.s 			page 77
 
 
  2233              		.loc 1 769 23 is_stmt 0 view .LVU744
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2270 00f6 1D69     		ldr	r5, [r3, #16]
  787:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2271              		.loc 1 787 62 view .LVU762
-ARM GAS  /tmp/ccumBVnj.s 			page 78
+ARM GAS  /tmp/ccVpcnei.s 			page 78
 
 
  2272 00f8 0E69     		ldr	r6, [r1, #16]
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2309 0126 B5FBF7F5 		udiv	r5, r5, r7
  783:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                        (((ep->xfer_len + ep->maxpacket - 1U) / ep->maxpacket) << 19
  2310              		.loc 1 783 64 view .LVU780
-ARM GAS  /tmp/ccumBVnj.s 			page 79
+ARM GAS  /tmp/ccVpcnei.s 			page 79
 
 
  2311 012a 424F     		ldr	r7, .L176
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2350 015a D0F80838 		ldr	r3, [r0, #2056]
  805:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
  2351              		.loc 1 805 12 view .LVU796
-ARM GAS  /tmp/ccumBVnj.s 			page 80
+ARM GAS  /tmp/ccVpcnei.s 			page 80
 
 
  2352 015e 13F4807F 		tst	r3, #256
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  842:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       }
  2392              		.loc 1 842 15 view .LVU811
  2393 01a4 C968     		ldr	r1, [r1, #12]
-ARM GAS  /tmp/ccumBVnj.s 			page 81
+ARM GAS  /tmp/ccVpcnei.s 			page 81
 
 
  2394              	.LVL149:
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2432 01d0 1C61     		str	r4, [r3, #16]
  2433 01d2 39E7     		b	.L165
  2434              	.L166:
-ARM GAS  /tmp/ccumBVnj.s 			page 82
+ARM GAS  /tmp/ccVpcnei.s 			page 82
 
 
  877:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         ep->xfer_size = ep->maxpacket * pktcnt;
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2472 01fe 23E7     		b	.L165
  2473              	.LVL157:
  2474              	.L172:
-ARM GAS  /tmp/ccumBVnj.s 			page 83
+ARM GAS  /tmp/ccVpcnei.s 			page 83
 
 
  887:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       {
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2516              		.align	1
  2517              		.global	USB_ReadPacket
  2518              		.syntax unified
-ARM GAS  /tmp/ccumBVnj.s 			page 84
+ARM GAS  /tmp/ccVpcnei.s 			page 84
 
 
  2519              		.thumb
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2560 0018 40F8041B 		str	r1, [r0], #4	@ unaligned
  2561              	.LVL164:
 1025:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     pDest++;
-ARM GAS  /tmp/ccumBVnj.s 			page 85
+ARM GAS  /tmp/ccVpcnei.s 			page 85
 
 
  2562              		.loc 1 1025 5 view .LVU873
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2598              		.loc 1 1040 8 is_stmt 0 view .LVU891
  2599 003a 0131     		adds	r1, r1, #1
  2600              	.LVL170:
-ARM GAS  /tmp/ccumBVnj.s 			page 86
+ARM GAS  /tmp/ccVpcnei.s 			page 86
 
 
 1041:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       remaining_bytes--;
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2643              		.loc 1 1060 6 view .LVU905
  2644 0004 012A     		cmp	r2, #1
  2645 0006 14D0     		beq	.L189
-ARM GAS  /tmp/ccumBVnj.s 			page 87
+ARM GAS  /tmp/ccVpcnei.s 			page 87
 
 
 1070:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2684 0036 D0F80029 		ldr	r2, [r0, #2304]
 1062:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
  2685              		.loc 1 1062 8 view .LVU922
-ARM GAS  /tmp/ccumBVnj.s 			page 88
+ARM GAS  /tmp/ccVpcnei.s 			page 88
 
 
  2686 003a 002A     		cmp	r2, #0
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1091:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  2730              		.loc 1 1091 9 is_stmt 0 view .LVU935
  2731 0002 4A78     		ldrb	r2, [r1, #1]	@ zero_extendqisi2
-ARM GAS  /tmp/ccumBVnj.s 			page 89
+ARM GAS  /tmp/ccVpcnei.s 			page 89
 
 
 1091:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2771 0032 C0F80039 		str	r3, [r0, #2304]
  2772              	.LVL191:
 1094:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 90
+ARM GAS  /tmp/ccVpcnei.s 			page 90
 
 
  2773              		.loc 1 1094 5 is_stmt 1 view .LVU951
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2818              		.cfi_offset 4, -8
  2819              		.cfi_offset 14, -4
  2820 0002 0446     		mov	r4, r0
-ARM GAS  /tmp/ccumBVnj.s 			page 91
+ARM GAS  /tmp/ccVpcnei.s 			page 91
 
 
 1117:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t USBx_BASE = (uint32_t)USBx;
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1131:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2857              		.loc 1 1131 25 is_stmt 0 view .LVU981
  2858 0028 C4F81C28 		str	r2, [r4, #2076]
-ARM GAS  /tmp/ccumBVnj.s 			page 92
+ARM GAS  /tmp/ccVpcnei.s 			page 92
 
 
 1134:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (ret != HAL_OK)
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1158:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2903              		.loc 1 1158 3 view .LVU994
 1160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   USBx_DEVICE->DCFG |= ((uint32_t)address << 4) & USB_OTG_DCFG_DAD;
-ARM GAS  /tmp/ccumBVnj.s 			page 93
+ARM GAS  /tmp/ccVpcnei.s 			page 93
 
 
  2904              		.loc 1 1160 3 view .LVU995
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2947 0000 D0F8003E 		ldr	r3, [r0, #3584]
 1176:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  2948              		.loc 1 1176 16 is_stmt 0 view .LVU1009
-ARM GAS  /tmp/ccumBVnj.s 			page 94
+ARM GAS  /tmp/ccVpcnei.s 			page 94
 
 
  2949 0004 23F00303 		bic	r3, r3, #3
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  2992 0014 C0F80438 		str	r3, [r0, #2052]
 1197:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
  2993              		.loc 1 1197 3 is_stmt 1 view .LVU1023
-ARM GAS  /tmp/ccumBVnj.s 			page 95
+ARM GAS  /tmp/ccVpcnei.s 			page 95
 
 
 1198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3040              		.thumb_func
  3042              	USB_ReadChInterrupts:
  3043              	.LVL213:
-ARM GAS  /tmp/ccumBVnj.s 			page 96
+ARM GAS  /tmp/ccVpcnei.s 			page 96
 
 
  3044              	.LFB375:
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3087              		@ frame_needed = 0, uses_anonymous_args = 0
  3088              		@ link register save eliminated.
 1239:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint32_t tmpreg;
-ARM GAS  /tmp/ccumBVnj.s 			page 97
+ARM GAS  /tmp/ccVpcnei.s 			page 97
 
 
  3089              		.loc 1 1239 3 view .LVU1048
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg &= USBx_DEVICE->DAINTMSK;
  3131              		.loc 1 1258 11 is_stmt 0 view .LVU1063
  3132 0000 D0F81838 		ldr	r3, [r0, #2072]
-ARM GAS  /tmp/ccumBVnj.s 			page 98
+ARM GAS  /tmp/ccVpcnei.s 			page 98
 
 
 1258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg &= USBx_DEVICE->DAINTMSK;
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1277:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  3176              		.loc 1 1277 3 is_stmt 1 view .LVU1077
 1277:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 99
+ARM GAS  /tmp/ccVpcnei.s 			page 99
 
 
  3177              		.loc 1 1277 13 is_stmt 0 view .LVU1078
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3219              		.loc 1 1298 3 is_stmt 1 view .LVU1092
 1298:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg = USBx_INEP((uint32_t)epnum)->DIEPINT & msk;
  3220              		.loc 1 1298 26 is_stmt 0 view .LVU1093
-ARM GAS  /tmp/ccumBVnj.s 			page 100
+ARM GAS  /tmp/ccVpcnei.s 			page 100
 
 
  3221 0008 01F00F0C 		and	ip, r1, #15
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
  3265              		.loc 1 1312 7 is_stmt 0 view .LVU1106
  3266 0000 4369     		ldr	r3, [r0, #20]
-ARM GAS  /tmp/ccumBVnj.s 			page 101
+ARM GAS  /tmp/ccVpcnei.s 			page 101
 
 
 1312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** }
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3317              		.cfi_def_cfa_offset 16
  3318              		.cfi_offset 3, -16
  3319              		.cfi_offset 4, -12
-ARM GAS  /tmp/ccumBVnj.s 			page 102
+ARM GAS  /tmp/ccVpcnei.s 			page 102
 
 
  3320              		.cfi_offset 5, -8
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3357              		.loc 1 277 63 is_stmt 1 discriminator 2 view .LVU1131
  277:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
  3358              		.loc 1 277 15 is_stmt 0 discriminator 2 view .LVU1132
-ARM GAS  /tmp/ccumBVnj.s 			page 103
+ARM GAS  /tmp/ccVpcnei.s 			page 103
 
 
  3359 0024 2846     		mov	r0, r5
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  267:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
  3399              		.loc 1 267 61 is_stmt 1 discriminator 2 view .LVU1147
  267:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
-ARM GAS  /tmp/ccumBVnj.s 			page 104
+ARM GAS  /tmp/ccVpcnei.s 			page 104
 
 
  3400              		.loc 1 267 15 is_stmt 0 discriminator 2 view .LVU1148
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3446 0004 6FF30A03 		bfc	r3, #0, #11
  3447 0008 C0F80039 		str	r3, [r0, #2304]
 1340:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 105
+ARM GAS  /tmp/ccVpcnei.s 			page 105
 
 
  3448              		.loc 1 1340 3 is_stmt 1 view .LVU1159
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3492 0006 9C42     		cmp	r4, r3
  3493 0008 03D9     		bls	.L224
 1362:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     {
-ARM GAS  /tmp/ccumBVnj.s 			page 106
+ARM GAS  /tmp/ccVpcnei.s 			page 106
 
 
  3494              		.loc 1 1362 5 is_stmt 1 view .LVU1172
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3531 0040 0020     		movs	r0, #0
  3532              	.LVL266:
 1381:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 107
+ARM GAS  /tmp/ccVpcnei.s 			page 107
 
 
  3533              		.loc 1 1381 1 view .LVU1190
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3573              		@ args = 56, pretend = 16, frame = 0
  3574              		@ frame_needed = 0, uses_anonymous_args = 0
  3575              		.loc 1 1429 1 is_stmt 0 view .LVU1197
-ARM GAS  /tmp/ccumBVnj.s 			page 108
+ARM GAS  /tmp/ccVpcnei.s 			page 108
 
 
  3576 0000 84B0     		sub	sp, sp, #16
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3615 0024 13F4807F 		tst	r3, #256
  3616 0028 10D0     		beq	.L231
 1445:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
-ARM GAS  /tmp/ccumBVnj.s 			page 109
+ARM GAS  /tmp/ccVpcnei.s 			page 109
 
 
 1446:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     if (cfg.speed == USBH_FSLS_SPEED)
@@ -6538,7 +6538,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3649 005a 2046     		mov	r0, r4
  3650 005c FFF7FEFF 		bl	USB_FlushTxFifo
  3651              	.LVL271:
-ARM GAS  /tmp/ccumBVnj.s 			page 110
+ARM GAS  /tmp/ccVpcnei.s 			page 110
 
 
  3652              		.loc 1 1464 6 discriminator 1 view .LVU1227
@@ -6598,7 +6598,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3690              		.loc 1 1475 18 discriminator 1 view .LVU1241
 1475:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
  3691              		.loc 1 1475 23 is_stmt 0 discriminator 1 view .LVU1242
-ARM GAS  /tmp/ccumBVnj.s 			page 111
+ARM GAS  /tmp/ccVpcnei.s 			page 111
 
 
  3692 0088 069B     		ldr	r3, [sp, #24]
@@ -6658,7 +6658,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 1502:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   /* Enable the common interrupts */
 1503:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (cfg.dma_enable == 0U)
-ARM GAS  /tmp/ccumBVnj.s 			page 112
+ARM GAS  /tmp/ccVpcnei.s 			page 112
 
 
  3723              		.loc 1 1503 3 is_stmt 1 view .LVU1257
@@ -6718,7 +6718,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1497:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     USBx->DIEPTXF0_HNPTXFSIZ = (uint32_t)(((0x60U << 16) & USB_OTG_NPTXFD) | 0x80U);
  3765              		.loc 1 1497 20 is_stmt 0 view .LVU1270
  3766 00d0 8023     		movs	r3, #128
-ARM GAS  /tmp/ccumBVnj.s 			page 113
+ARM GAS  /tmp/ccVpcnei.s 			page 113
 
 
  3767 00d2 6362     		str	r3, [r4, #36]
@@ -6778,7 +6778,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3803              		.loc 1 1530 12 is_stmt 0 view .LVU1278
  3804 0000 00F5806C 		add	ip, r0, #1024
  3805 0004 D0F80034 		ldr	r3, [r0, #1024]
-ARM GAS  /tmp/ccumBVnj.s 			page 114
+ARM GAS  /tmp/ccVpcnei.s 			page 114
 
 
  3806              		.loc 1 1530 19 view .LVU1279
@@ -6838,7 +6838,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3842              	.LVL283:
  3843              		.loc 1 1546 10 view .LVU1295
  3844 003c 7047     		bx	lr
-ARM GAS  /tmp/ccumBVnj.s 			page 115
+ARM GAS  /tmp/ccVpcnei.s 			page 115
 
 
  3845              	.LVL284:
@@ -6898,7 +6898,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1561:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 1562:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   hprt0 = USBx_HPRT0;
  3886              		.loc 1 1562 3 is_stmt 1 view .LVU1303
-ARM GAS  /tmp/ccumBVnj.s 			page 116
+ARM GAS  /tmp/ccVpcnei.s 			page 116
 
 
  3887              		.loc 1 1562 11 is_stmt 0 view .LVU1304
@@ -6958,7 +6958,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3931              		.align	1
  3932              		.global	USB_DriveVbus
  3933              		.syntax unified
-ARM GAS  /tmp/ccumBVnj.s 			page 117
+ARM GAS  /tmp/ccVpcnei.s 			page 117
 
 
  3934              		.thumb
@@ -7018,7 +7018,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  3969 0016 13F4805F 		tst	r3, #4096
  3970 001a 01D1     		bne	.L255
  3971              		.loc 1 1593 43 discriminator 1 view .LVU1333
-ARM GAS  /tmp/ccumBVnj.s 			page 118
+ARM GAS  /tmp/ccVpcnei.s 			page 118
 
 
  3972 001c 0129     		cmp	r1, #1
@@ -7078,7 +7078,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4015              		.section	.text.USB_GetHostSpeed,"ax",%progbits
  4016              		.align	1
  4017              		.global	USB_GetHostSpeed
-ARM GAS  /tmp/ccumBVnj.s 			page 119
+ARM GAS  /tmp/ccVpcnei.s 			page 119
 
 
  4018              		.syntax unified
@@ -7138,7 +7138,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4055 0014 7047     		bx	lr
  4056              		.cfi_endproc
  4057              	.LFE389:
-ARM GAS  /tmp/ccumBVnj.s 			page 120
+ARM GAS  /tmp/ccVpcnei.s 			page 120
 
 
  4059              		.section	.text.USB_GetCurrentFrame,"ax",%progbits
@@ -7198,7 +7198,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1639:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  epnum  Endpoint number
 1640:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   *          This parameter can be a value from 1 to 15
 1641:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  dev_address  Current device address
-ARM GAS  /tmp/ccumBVnj.s 			page 121
+ARM GAS  /tmp/ccVpcnei.s 			page 121
 
 
 1642:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   *          This parameter can be a value from 0 to 255
@@ -7258,7 +7258,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4124 000c 00EB4116 		add	r6, r0, r1, lsl #5
  4125 0010 06F5A063 		add	r3, r6, #1280
  4126              	.LVL303:
-ARM GAS  /tmp/ccumBVnj.s 			page 122
+ARM GAS  /tmp/ccVpcnei.s 			page 122
 
 
  4127              		.loc 1 1669 36 is_stmt 0 view .LVU1372
@@ -7318,7 +7318,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4159 003a DA68     		ldr	r2, [r3, #12]
  4160              		.loc 1 1691 47 view .LVU1384
  4161 003c 42F06002 		orr	r2, r2, #96
-ARM GAS  /tmp/ccumBVnj.s 			page 123
+ARM GAS  /tmp/ccVpcnei.s 			page 123
 
 
  4162 0040 DA60     		str	r2, [r3, #12]
@@ -7378,7 +7378,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1713:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     case EP_TYPE_ISOC:
 1714:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       USBx_HC((uint32_t)ch_num)->HCINTMSK = USB_OTG_HCINTMSK_XFRCM  |
 1715:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                             USB_OTG_HCINTMSK_ACKM   |
-ARM GAS  /tmp/ccumBVnj.s 			page 124
+ARM GAS  /tmp/ccVpcnei.s 			page 124
 
 
 1716:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                             USB_OTG_HCINTMSK_AHBERR |
@@ -7438,7 +7438,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1742:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     HCcharEpDir = (0x1U << 15) & USB_OTG_HCCHAR_EPDIR;
 1743:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
 1744:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   else
-ARM GAS  /tmp/ccumBVnj.s 			page 125
+ARM GAS  /tmp/ccVpcnei.s 			page 125
 
 
 1745:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
@@ -7498,7 +7498,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4252              		.loc 1 1761 92 view .LVU1420
  4253 00b8 43EA0903 		orr	r3, r3, r9
 1763:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****                                       (((uint32_t)ep_type << 18) & USB_OTG_HCCHAR_EPTYP) |
-ARM GAS  /tmp/ccumBVnj.s 			page 126
+ARM GAS  /tmp/ccVpcnei.s 			page 126
 
 
  4254              		.loc 1 1763 59 view .LVU1421
@@ -7558,7 +7558,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1708:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       }
  4294              		.loc 1 1708 34 is_stmt 0 view .LVU1438
  4295 00f6 DA68     		ldr	r2, [r3, #12]
-ARM GAS  /tmp/ccumBVnj.s 			page 127
+ARM GAS  /tmp/ccVpcnei.s 			page 127
 
 
 1708:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       }
@@ -7618,7 +7618,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4336 012a AFE7     		b	.L269
  4337              	.LVL314:
  4338              	.L277:
-ARM GAS  /tmp/ccumBVnj.s 			page 128
+ARM GAS  /tmp/ccVpcnei.s 			page 128
 
 
 1758:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   }
@@ -7678,7 +7678,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1813:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   /* Compute the expected number of packets associated to the transfer */
 1814:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (hc->xfer_len > 0U)
 1815:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
-ARM GAS  /tmp/ccumBVnj.s 			page 129
+ARM GAS  /tmp/ccVpcnei.s 			page 129
 
 
 1816:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****     num_packets = (uint16_t)((hc->xfer_len + hc->max_packet - 1U) / hc->max_packet);
@@ -7738,7 +7738,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1870:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   tmpreg |= USB_OTG_HCCHAR_CHENA;
 1871:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   USBx_HC(ch_num)->HCCHAR = tmpreg;
 1872:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 130
+ARM GAS  /tmp/ccVpcnei.s 			page 130
 
 
 1873:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   if (dma != 0U) /* dma mode */
@@ -7798,7 +7798,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4356              		.cfi_startproc
  4357              		@ args = 0, pretend = 0, frame = 0
  4358              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccumBVnj.s 			page 131
+ARM GAS  /tmp/ccVpcnei.s 			page 131
 
 
  4359              		@ link register save eliminated.
@@ -7858,7 +7858,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4399              		.loc 1 1941 3 view .LVU1463
 1942:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   __IO uint32_t count = 0U;
  4400              		.loc 1 1942 3 view .LVU1464
-ARM GAS  /tmp/ccumBVnj.s 			page 132
+ARM GAS  /tmp/ccVpcnei.s 			page 132
 
 
  4401              		.loc 1 1942 17 is_stmt 0 view .LVU1465
@@ -7918,7 +7918,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4442              		.loc 1 1955 28 view .LVU1481
  4443 0036 43F08043 		orr	r3, r3, #1073741824
  4444 003a C1F80035 		str	r3, [r1, #1280]
-ARM GAS  /tmp/ccumBVnj.s 			page 133
+ARM GAS  /tmp/ccVpcnei.s 			page 133
 
 
 1956:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
@@ -7978,7 +7978,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4483              		.loc 1 1971 33 is_stmt 0 view .LVU1501
  4484 0074 DCF80030 		ldr	r3, [ip]
  4485              		.loc 1 1971 66 view .LVU1502
-ARM GAS  /tmp/ccumBVnj.s 			page 134
+ARM GAS  /tmp/ccVpcnei.s 			page 134
 
 
  4486 0078 002B     		cmp	r3, #0
@@ -8038,7 +8038,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1987:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       do
  4525              		.loc 1 1987 7 is_stmt 1 view .LVU1518
 1988:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       {
-ARM GAS  /tmp/ccumBVnj.s 			page 135
+ARM GAS  /tmp/ccVpcnei.s 			page 135
 
 
 1989:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         count++;
@@ -8098,7 +8098,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4564 00e6 7047     		bx	lr
  4565              		.cfi_endproc
  4566              	.LFE394:
-ARM GAS  /tmp/ccumBVnj.s 			page 136
+ARM GAS  /tmp/ccVpcnei.s 			page 136
 
 
  4568              		.section	.text.USB_DoPing,"ax",%progbits
@@ -8158,7 +8158,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4601              		.loc 1 2026 3 is_stmt 1 view .LVU1543
  4602              		.loc 1 2026 10 is_stmt 0 view .LVU1544
  4603 0012 43F00043 		orr	r3, r3, #-2147483648
-ARM GAS  /tmp/ccumBVnj.s 			page 137
+ARM GAS  /tmp/ccVpcnei.s 			page 137
 
 
  4604              	.LVL333:
@@ -8218,7 +8218,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1790:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint16_t len_words;
  4650              		.loc 1 1790 3 view .LVU1555
 1791:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   uint16_t num_packets;
-ARM GAS  /tmp/ccumBVnj.s 			page 138
+ARM GAS  /tmp/ccVpcnei.s 			page 138
 
 
  4651              		.loc 1 1791 3 view .LVU1556
@@ -8278,7 +8278,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4686              		.loc 1 1816 44 view .LVU1575
  4687 0024 04EB050C 		add	ip, r4, r5
 1816:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
-ARM GAS  /tmp/ccumBVnj.s 			page 139
+ARM GAS  /tmp/ccVpcnei.s 			page 139
 
 
  4688              		.loc 1 1816 61 view .LVU1576
@@ -8338,7 +8338,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4727              		.loc 1 1807 7 is_stmt 1 view .LVU1591
 1807:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       return HAL_OK;
  4728              		.loc 1 1807 13 is_stmt 0 view .LVU1592
-ARM GAS  /tmp/ccumBVnj.s 			page 140
+ARM GAS  /tmp/ccVpcnei.s 			page 140
 
 
  4729 0060 4978     		ldrb	r1, [r1, #1]	@ zero_extendqisi2
@@ -8398,7 +8398,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4767 0086 44EA0C04 		orr	r4, r4, ip
 1845:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  4768              		.loc 1 1845 43 view .LVU1609
-ARM GAS  /tmp/ccumBVnj.s 			page 141
+ARM GAS  /tmp/ccVpcnei.s 			page 141
 
 
  4769 008a 91F80AC0 		ldrb	ip, [r1, #10]	@ zero_extendqisi2
@@ -8458,7 +8458,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4806 00c6 C3F80045 		str	r4, [r3, #1280]
 1855:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
  4807              		.loc 1 1855 3 is_stmt 1 view .LVU1627
-ARM GAS  /tmp/ccumBVnj.s 			page 142
+ARM GAS  /tmp/ccVpcnei.s 			page 142
 
 
 1855:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
@@ -8518,7 +8518,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4844              		.loc 1 1873 6 is_stmt 0 view .LVU1645
  4845 00fe 1ABB     		cbnz	r2, .L299
 1878:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   {
-ARM GAS  /tmp/ccumBVnj.s 			page 143
+ARM GAS  /tmp/ccVpcnei.s 			page 143
 
 
  4846              		.loc 1 1878 3 is_stmt 1 view .LVU1646
@@ -8578,7 +8578,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  4887 0124 0333     		adds	r3, r3, #3
  4888              	.LVL351:
 1889:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         {
-ARM GAS  /tmp/ccumBVnj.s 			page 144
+ARM GAS  /tmp/ccVpcnei.s 			page 144
 
 
  4889              		.loc 1 1889 9 is_stmt 1 view .LVU1660
@@ -8638,7 +8638,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 1899:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         /* check if there is enough space in FIFO space */
  4932              		.loc 1 1899 9 is_stmt 1 view .LVU1672
 1899:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         /* check if there is enough space in FIFO space */
-ARM GAS  /tmp/ccumBVnj.s 			page 145
+ARM GAS  /tmp/ccVpcnei.s 			page 145
 
 
  4933              		.loc 1 1899 46 is_stmt 0 view .LVU1673
@@ -8698,7 +8698,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 2038:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** {
  4973              		.loc 1 2038 1 is_stmt 1 view -0
  4974              		.cfi_startproc
-ARM GAS  /tmp/ccumBVnj.s 			page 146
+ARM GAS  /tmp/ccVpcnei.s 			page 146
 
 
  4975              		@ args = 0, pretend = 0, frame = 8
@@ -8758,7 +8758,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  5014              		.loc 1 2053 3 is_stmt 1 view .LVU1697
  5015              		.loc 1 2053 7 is_stmt 0 view .LVU1698
  5016 001c 2046     		mov	r0, r4
-ARM GAS  /tmp/ccumBVnj.s 			page 147
+ARM GAS  /tmp/ccVpcnei.s 			page 147
 
 
  5017 001e FFF7FEFF 		bl	USB_FlushRxFifo
@@ -8818,7 +8818,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 2067:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 2068:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   /* Halt all channels to put them into a known state. */
 2069:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   for (i = 0U; i <= 15U; i++)
-ARM GAS  /tmp/ccumBVnj.s 			page 148
+ARM GAS  /tmp/ccVpcnei.s 			page 148
 
 
  5056              		.loc 1 2069 10 is_stmt 0 view .LVU1715
@@ -8878,7 +8878,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  5098 006e B3F57A7F 		cmp	r3, #1000
  5099 0072 E9D8     		bhi	.L323
 2082:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****       {
-ARM GAS  /tmp/ccumBVnj.s 			page 149
+ARM GAS  /tmp/ccVpcnei.s 			page 149
 
 
 2083:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****         break;
@@ -8938,7 +8938,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 2096:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 2097:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** /**
 2098:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @brief  USB_ActivateRemoteWakeup active remote wakeup signalling
-ARM GAS  /tmp/ccumBVnj.s 			page 150
+ARM GAS  /tmp/ccVpcnei.s 			page 150
 
 
 2099:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  USBx Selected device
@@ -8998,7 +8998,7 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
 2114:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** 
 2115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c **** /**
 2116:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @brief  USB_DeActivateRemoteWakeup de-active remote wakeup signalling
-ARM GAS  /tmp/ccumBVnj.s 			page 151
+ARM GAS  /tmp/ccVpcnei.s 			page 151
 
 
 2117:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_usb.c ****   * @param  USBx Selected device
@@ -9042,133 +9042,133 @@ ARM GAS  /tmp/ccumBVnj.s 			page 1
  5211              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
  5212              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h"
  5213              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccumBVnj.s 			page 152
+ARM GAS  /tmp/ccVpcnei.s 			page 152
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_ll_usb.c
-     /tmp/ccumBVnj.s:20     .text.USB_CoreReset:00000000 $t
-     /tmp/ccumBVnj.s:25     .text.USB_CoreReset:00000000 USB_CoreReset
-     /tmp/ccumBVnj.s:121    .text.USB_CoreReset:0000004c $d
-     /tmp/ccumBVnj.s:126    .text.USB_CoreInit:00000000 $t
-     /tmp/ccumBVnj.s:132    .text.USB_CoreInit:00000000 USB_CoreInit
-     /tmp/ccumBVnj.s:286    .text.USB_CoreInit:00000094 $d
-     /tmp/ccumBVnj.s:292    .text.USB_SetTurnaroundTime:00000000 $t
-     /tmp/ccumBVnj.s:298    .text.USB_SetTurnaroundTime:00000000 USB_SetTurnaroundTime
-     /tmp/ccumBVnj.s:451    .text.USB_SetTurnaroundTime:0000009c $d
-     /tmp/ccumBVnj.s:473    .text.USB_EnableGlobalInt:00000000 $t
-     /tmp/ccumBVnj.s:479    .text.USB_EnableGlobalInt:00000000 USB_EnableGlobalInt
-     /tmp/ccumBVnj.s:503    .text.USB_DisableGlobalInt:00000000 $t
-     /tmp/ccumBVnj.s:509    .text.USB_DisableGlobalInt:00000000 USB_DisableGlobalInt
-     /tmp/ccumBVnj.s:533    .text.USB_FlushTxFifo:00000000 $t
-     /tmp/ccumBVnj.s:539    .text.USB_FlushTxFifo:00000000 USB_FlushTxFifo
-     /tmp/ccumBVnj.s:637    .text.USB_FlushTxFifo:0000004c $d
-     /tmp/ccumBVnj.s:642    .text.USB_FlushRxFifo:00000000 $t
-     /tmp/ccumBVnj.s:648    .text.USB_FlushRxFifo:00000000 USB_FlushRxFifo
-     /tmp/ccumBVnj.s:742    .text.USB_FlushRxFifo:00000048 $d
-     /tmp/ccumBVnj.s:747    .text.USB_SetDevSpeed:00000000 $t
-     /tmp/ccumBVnj.s:753    .text.USB_SetDevSpeed:00000000 USB_SetDevSpeed
-     /tmp/ccumBVnj.s:780    .text.USB_DevInit:00000000 $t
-     /tmp/ccumBVnj.s:786    .text.USB_DevInit:00000000 USB_DevInit
-     /tmp/ccumBVnj.s:1143   .text.USB_DevInit:00000180 $d
-     /tmp/ccumBVnj.s:1149   .text.USB_GetDevSpeed:00000000 $t
-     /tmp/ccumBVnj.s:1155   .text.USB_GetDevSpeed:00000000 USB_GetDevSpeed
-     /tmp/ccumBVnj.s:1208   .text.USB_ActivateEndpoint:00000000 $t
-     /tmp/ccumBVnj.s:1214   .text.USB_ActivateEndpoint:00000000 USB_ActivateEndpoint
-     /tmp/ccumBVnj.s:1329   .text.USB_ActivateEndpoint:00000094 $d
-     /tmp/ccumBVnj.s:1334   .text.USB_ActivateDedicatedEndpoint:00000000 $t
-     /tmp/ccumBVnj.s:1340   .text.USB_ActivateDedicatedEndpoint:00000000 USB_ActivateDedicatedEndpoint
-     /tmp/ccumBVnj.s:1475   .text.USB_ActivateDedicatedEndpoint:0000009c $d
-     /tmp/ccumBVnj.s:1480   .text.USB_DeactivateEndpoint:00000000 $t
-     /tmp/ccumBVnj.s:1486   .text.USB_DeactivateEndpoint:00000000 USB_DeactivateEndpoint
-     /tmp/ccumBVnj.s:1657   .text.USB_DeactivateEndpoint:000000d8 $d
-     /tmp/ccumBVnj.s:1663   .text.USB_DeactivateDedicatedEndpoint:00000000 $t
-     /tmp/ccumBVnj.s:1669   .text.USB_DeactivateDedicatedEndpoint:00000000 USB_DeactivateDedicatedEndpoint
-     /tmp/ccumBVnj.s:1798   .text.USB_EPStopXfer:00000000 $t
-     /tmp/ccumBVnj.s:1804   .text.USB_EPStopXfer:00000000 USB_EPStopXfer
-     /tmp/ccumBVnj.s:1966   .text.USB_WritePacket:00000000 $t
-     /tmp/ccumBVnj.s:1972   .text.USB_WritePacket:00000000 USB_WritePacket
-     /tmp/ccumBVnj.s:2041   .text.USB_EPStartXfer:00000000 $t
-     /tmp/ccumBVnj.s:2047   .text.USB_EPStartXfer:00000000 USB_EPStartXfer
-     /tmp/ccumBVnj.s:2511   .text.USB_EPStartXfer:00000234 $d
-     /tmp/ccumBVnj.s:2516   .text.USB_ReadPacket:00000000 $t
-     /tmp/ccumBVnj.s:2522   .text.USB_ReadPacket:00000000 USB_ReadPacket
-     /tmp/ccumBVnj.s:2621   .text.USB_EPSetStall:00000000 $t
-     /tmp/ccumBVnj.s:2627   .text.USB_EPSetStall:00000000 USB_EPSetStall
-     /tmp/ccumBVnj.s:2710   .text.USB_EPClearStall:00000000 $t
-     /tmp/ccumBVnj.s:2716   .text.USB_EPClearStall:00000000 USB_EPClearStall
-     /tmp/ccumBVnj.s:2801   .text.USB_StopDevice:00000000 $t
-     /tmp/ccumBVnj.s:2807   .text.USB_StopDevice:00000000 USB_StopDevice
-     /tmp/ccumBVnj.s:2889   .text.USB_SetDevAddress:00000000 $t
-     /tmp/ccumBVnj.s:2895   .text.USB_SetDevAddress:00000000 USB_SetDevAddress
-     /tmp/ccumBVnj.s:2931   .text.USB_DevConnect:00000000 $t
-ARM GAS  /tmp/ccumBVnj.s 			page 153
+     /tmp/ccVpcnei.s:20     .text.USB_CoreReset:00000000 $t
+     /tmp/ccVpcnei.s:25     .text.USB_CoreReset:00000000 USB_CoreReset
+     /tmp/ccVpcnei.s:121    .text.USB_CoreReset:0000004c $d
+     /tmp/ccVpcnei.s:126    .text.USB_CoreInit:00000000 $t
+     /tmp/ccVpcnei.s:132    .text.USB_CoreInit:00000000 USB_CoreInit
+     /tmp/ccVpcnei.s:286    .text.USB_CoreInit:00000094 $d
+     /tmp/ccVpcnei.s:292    .text.USB_SetTurnaroundTime:00000000 $t
+     /tmp/ccVpcnei.s:298    .text.USB_SetTurnaroundTime:00000000 USB_SetTurnaroundTime
+     /tmp/ccVpcnei.s:451    .text.USB_SetTurnaroundTime:0000009c $d
+     /tmp/ccVpcnei.s:473    .text.USB_EnableGlobalInt:00000000 $t
+     /tmp/ccVpcnei.s:479    .text.USB_EnableGlobalInt:00000000 USB_EnableGlobalInt
+     /tmp/ccVpcnei.s:503    .text.USB_DisableGlobalInt:00000000 $t
+     /tmp/ccVpcnei.s:509    .text.USB_DisableGlobalInt:00000000 USB_DisableGlobalInt
+     /tmp/ccVpcnei.s:533    .text.USB_FlushTxFifo:00000000 $t
+     /tmp/ccVpcnei.s:539    .text.USB_FlushTxFifo:00000000 USB_FlushTxFifo
+     /tmp/ccVpcnei.s:637    .text.USB_FlushTxFifo:0000004c $d
+     /tmp/ccVpcnei.s:642    .text.USB_FlushRxFifo:00000000 $t
+     /tmp/ccVpcnei.s:648    .text.USB_FlushRxFifo:00000000 USB_FlushRxFifo
+     /tmp/ccVpcnei.s:742    .text.USB_FlushRxFifo:00000048 $d
+     /tmp/ccVpcnei.s:747    .text.USB_SetDevSpeed:00000000 $t
+     /tmp/ccVpcnei.s:753    .text.USB_SetDevSpeed:00000000 USB_SetDevSpeed
+     /tmp/ccVpcnei.s:780    .text.USB_DevInit:00000000 $t
+     /tmp/ccVpcnei.s:786    .text.USB_DevInit:00000000 USB_DevInit
+     /tmp/ccVpcnei.s:1143   .text.USB_DevInit:00000180 $d
+     /tmp/ccVpcnei.s:1149   .text.USB_GetDevSpeed:00000000 $t
+     /tmp/ccVpcnei.s:1155   .text.USB_GetDevSpeed:00000000 USB_GetDevSpeed
+     /tmp/ccVpcnei.s:1208   .text.USB_ActivateEndpoint:00000000 $t
+     /tmp/ccVpcnei.s:1214   .text.USB_ActivateEndpoint:00000000 USB_ActivateEndpoint
+     /tmp/ccVpcnei.s:1329   .text.USB_ActivateEndpoint:00000094 $d
+     /tmp/ccVpcnei.s:1334   .text.USB_ActivateDedicatedEndpoint:00000000 $t
+     /tmp/ccVpcnei.s:1340   .text.USB_ActivateDedicatedEndpoint:00000000 USB_ActivateDedicatedEndpoint
+     /tmp/ccVpcnei.s:1475   .text.USB_ActivateDedicatedEndpoint:0000009c $d
+     /tmp/ccVpcnei.s:1480   .text.USB_DeactivateEndpoint:00000000 $t
+     /tmp/ccVpcnei.s:1486   .text.USB_DeactivateEndpoint:00000000 USB_DeactivateEndpoint
+     /tmp/ccVpcnei.s:1657   .text.USB_DeactivateEndpoint:000000d8 $d
+     /tmp/ccVpcnei.s:1663   .text.USB_DeactivateDedicatedEndpoint:00000000 $t
+     /tmp/ccVpcnei.s:1669   .text.USB_DeactivateDedicatedEndpoint:00000000 USB_DeactivateDedicatedEndpoint
+     /tmp/ccVpcnei.s:1798   .text.USB_EPStopXfer:00000000 $t
+     /tmp/ccVpcnei.s:1804   .text.USB_EPStopXfer:00000000 USB_EPStopXfer
+     /tmp/ccVpcnei.s:1966   .text.USB_WritePacket:00000000 $t
+     /tmp/ccVpcnei.s:1972   .text.USB_WritePacket:00000000 USB_WritePacket
+     /tmp/ccVpcnei.s:2041   .text.USB_EPStartXfer:00000000 $t
+     /tmp/ccVpcnei.s:2047   .text.USB_EPStartXfer:00000000 USB_EPStartXfer
+     /tmp/ccVpcnei.s:2511   .text.USB_EPStartXfer:00000234 $d
+     /tmp/ccVpcnei.s:2516   .text.USB_ReadPacket:00000000 $t
+     /tmp/ccVpcnei.s:2522   .text.USB_ReadPacket:00000000 USB_ReadPacket
+     /tmp/ccVpcnei.s:2621   .text.USB_EPSetStall:00000000 $t
+     /tmp/ccVpcnei.s:2627   .text.USB_EPSetStall:00000000 USB_EPSetStall
+     /tmp/ccVpcnei.s:2710   .text.USB_EPClearStall:00000000 $t
+     /tmp/ccVpcnei.s:2716   .text.USB_EPClearStall:00000000 USB_EPClearStall
+     /tmp/ccVpcnei.s:2801   .text.USB_StopDevice:00000000 $t
+     /tmp/ccVpcnei.s:2807   .text.USB_StopDevice:00000000 USB_StopDevice
+     /tmp/ccVpcnei.s:2889   .text.USB_SetDevAddress:00000000 $t
+     /tmp/ccVpcnei.s:2895   .text.USB_SetDevAddress:00000000 USB_SetDevAddress
+     /tmp/ccVpcnei.s:2931   .text.USB_DevConnect:00000000 $t
+ARM GAS  /tmp/ccVpcnei.s 			page 153
 
 
-     /tmp/ccumBVnj.s:2937   .text.USB_DevConnect:00000000 USB_DevConnect
-     /tmp/ccumBVnj.s:2967   .text.USB_DevDisconnect:00000000 $t
-     /tmp/ccumBVnj.s:2973   .text.USB_DevDisconnect:00000000 USB_DevDisconnect
-     /tmp/ccumBVnj.s:3003   .text.USB_ReadInterrupts:00000000 $t
-     /tmp/ccumBVnj.s:3009   .text.USB_ReadInterrupts:00000000 USB_ReadInterrupts
-     /tmp/ccumBVnj.s:3036   .text.USB_ReadChInterrupts:00000000 $t
-     /tmp/ccumBVnj.s:3042   .text.USB_ReadChInterrupts:00000000 USB_ReadChInterrupts
-     /tmp/ccumBVnj.s:3075   .text.USB_ReadDevAllOutEpInterrupt:00000000 $t
-     /tmp/ccumBVnj.s:3081   .text.USB_ReadDevAllOutEpInterrupt:00000000 USB_ReadDevAllOutEpInterrupt
-     /tmp/ccumBVnj.s:3114   .text.USB_ReadDevAllInEpInterrupt:00000000 $t
-     /tmp/ccumBVnj.s:3120   .text.USB_ReadDevAllInEpInterrupt:00000000 USB_ReadDevAllInEpInterrupt
-     /tmp/ccumBVnj.s:3153   .text.USB_ReadDevOutEPInterrupt:00000000 $t
-     /tmp/ccumBVnj.s:3159   .text.USB_ReadDevOutEPInterrupt:00000000 USB_ReadDevOutEPInterrupt
-     /tmp/ccumBVnj.s:3193   .text.USB_ReadDevInEPInterrupt:00000000 $t
-     /tmp/ccumBVnj.s:3199   .text.USB_ReadDevInEPInterrupt:00000000 USB_ReadDevInEPInterrupt
-     /tmp/ccumBVnj.s:3250   .text.USB_ClearInterrupts:00000000 $t
-     /tmp/ccumBVnj.s:3256   .text.USB_ClearInterrupts:00000000 USB_ClearInterrupts
-     /tmp/ccumBVnj.s:3276   .text.USB_GetMode:00000000 $t
-     /tmp/ccumBVnj.s:3282   .text.USB_GetMode:00000000 USB_GetMode
-     /tmp/ccumBVnj.s:3301   .text.USB_SetCurrentMode:00000000 $t
-     /tmp/ccumBVnj.s:3307   .text.USB_SetCurrentMode:00000000 USB_SetCurrentMode
-     /tmp/ccumBVnj.s:3427   .text.USB_ActivateSetup:00000000 $t
-     /tmp/ccumBVnj.s:3433   .text.USB_ActivateSetup:00000000 USB_ActivateSetup
-     /tmp/ccumBVnj.s:3464   .text.USB_EP0_OutStart:00000000 $t
-     /tmp/ccumBVnj.s:3470   .text.USB_EP0_OutStart:00000000 USB_EP0_OutStart
-     /tmp/ccumBVnj.s:3557   .text.USB_EP0_OutStart:0000005c $d
-     /tmp/ccumBVnj.s:3562   .text.USB_HostInit:00000000 $t
-     /tmp/ccumBVnj.s:3568   .text.USB_HostInit:00000000 USB_HostInit
-     /tmp/ccumBVnj.s:3780   .text.USB_HostInit:000000e4 $d
-     /tmp/ccumBVnj.s:3787   .text.USB_InitFSLSPClkSel:00000000 $t
-     /tmp/ccumBVnj.s:3793   .text.USB_InitFSLSPClkSel:00000000 USB_InitFSLSPClkSel
-     /tmp/ccumBVnj.s:3856   .text.USB_ResetPort:00000000 $t
-     /tmp/ccumBVnj.s:3862   .text.USB_ResetPort:00000000 USB_ResetPort
-     /tmp/ccumBVnj.s:3931   .text.USB_DriveVbus:00000000 $t
-     /tmp/ccumBVnj.s:3937   .text.USB_DriveVbus:00000000 USB_DriveVbus
-     /tmp/ccumBVnj.s:4016   .text.USB_GetHostSpeed:00000000 $t
-     /tmp/ccumBVnj.s:4022   .text.USB_GetHostSpeed:00000000 USB_GetHostSpeed
-     /tmp/ccumBVnj.s:4060   .text.USB_GetCurrentFrame:00000000 $t
-     /tmp/ccumBVnj.s:4066   .text.USB_GetCurrentFrame:00000000 USB_GetCurrentFrame
-     /tmp/ccumBVnj.s:4089   .text.USB_HC_Init:00000000 $t
-     /tmp/ccumBVnj.s:4095   .text.USB_HC_Init:00000000 USB_HC_Init
-     /tmp/ccumBVnj.s:4137   .text.USB_HC_Init:00000022 $d
-     /tmp/ccumBVnj.s:4141   .text.USB_HC_Init:00000026 $t
-     /tmp/ccumBVnj.s:4346   .text.USB_HC_ReadInterrupt:00000000 $t
-     /tmp/ccumBVnj.s:4352   .text.USB_HC_ReadInterrupt:00000000 USB_HC_ReadInterrupt
-     /tmp/ccumBVnj.s:4375   .text.USB_HC_Halt:00000000 $t
-     /tmp/ccumBVnj.s:4381   .text.USB_HC_Halt:00000000 USB_HC_Halt
-     /tmp/ccumBVnj.s:4569   .text.USB_DoPing:00000000 $t
-     /tmp/ccumBVnj.s:4575   .text.USB_DoPing:00000000 USB_DoPing
-     /tmp/ccumBVnj.s:4615   .text.USB_DoPing:00000020 $d
-     /tmp/ccumBVnj.s:4620   .text.USB_HC_StartXfer:00000000 $t
-     /tmp/ccumBVnj.s:4626   .text.USB_HC_StartXfer:00000000 USB_HC_StartXfer
-     /tmp/ccumBVnj.s:4864   .text.USB_HC_StartXfer:00000112 $d
-     /tmp/ccumBVnj.s:4869   .text.USB_HC_StartXfer:00000116 $t
-     /tmp/ccumBVnj.s:4959   .text.USB_HC_StartXfer:00000168 $d
-     /tmp/ccumBVnj.s:4964   .text.USB_StopHost:00000000 $t
-     /tmp/ccumBVnj.s:4970   .text.USB_StopHost:00000000 USB_StopHost
-ARM GAS  /tmp/ccumBVnj.s 			page 154
+     /tmp/ccVpcnei.s:2937   .text.USB_DevConnect:00000000 USB_DevConnect
+     /tmp/ccVpcnei.s:2967   .text.USB_DevDisconnect:00000000 $t
+     /tmp/ccVpcnei.s:2973   .text.USB_DevDisconnect:00000000 USB_DevDisconnect
+     /tmp/ccVpcnei.s:3003   .text.USB_ReadInterrupts:00000000 $t
+     /tmp/ccVpcnei.s:3009   .text.USB_ReadInterrupts:00000000 USB_ReadInterrupts
+     /tmp/ccVpcnei.s:3036   .text.USB_ReadChInterrupts:00000000 $t
+     /tmp/ccVpcnei.s:3042   .text.USB_ReadChInterrupts:00000000 USB_ReadChInterrupts
+     /tmp/ccVpcnei.s:3075   .text.USB_ReadDevAllOutEpInterrupt:00000000 $t
+     /tmp/ccVpcnei.s:3081   .text.USB_ReadDevAllOutEpInterrupt:00000000 USB_ReadDevAllOutEpInterrupt
+     /tmp/ccVpcnei.s:3114   .text.USB_ReadDevAllInEpInterrupt:00000000 $t
+     /tmp/ccVpcnei.s:3120   .text.USB_ReadDevAllInEpInterrupt:00000000 USB_ReadDevAllInEpInterrupt
+     /tmp/ccVpcnei.s:3153   .text.USB_ReadDevOutEPInterrupt:00000000 $t
+     /tmp/ccVpcnei.s:3159   .text.USB_ReadDevOutEPInterrupt:00000000 USB_ReadDevOutEPInterrupt
+     /tmp/ccVpcnei.s:3193   .text.USB_ReadDevInEPInterrupt:00000000 $t
+     /tmp/ccVpcnei.s:3199   .text.USB_ReadDevInEPInterrupt:00000000 USB_ReadDevInEPInterrupt
+     /tmp/ccVpcnei.s:3250   .text.USB_ClearInterrupts:00000000 $t
+     /tmp/ccVpcnei.s:3256   .text.USB_ClearInterrupts:00000000 USB_ClearInterrupts
+     /tmp/ccVpcnei.s:3276   .text.USB_GetMode:00000000 $t
+     /tmp/ccVpcnei.s:3282   .text.USB_GetMode:00000000 USB_GetMode
+     /tmp/ccVpcnei.s:3301   .text.USB_SetCurrentMode:00000000 $t
+     /tmp/ccVpcnei.s:3307   .text.USB_SetCurrentMode:00000000 USB_SetCurrentMode
+     /tmp/ccVpcnei.s:3427   .text.USB_ActivateSetup:00000000 $t
+     /tmp/ccVpcnei.s:3433   .text.USB_ActivateSetup:00000000 USB_ActivateSetup
+     /tmp/ccVpcnei.s:3464   .text.USB_EP0_OutStart:00000000 $t
+     /tmp/ccVpcnei.s:3470   .text.USB_EP0_OutStart:00000000 USB_EP0_OutStart
+     /tmp/ccVpcnei.s:3557   .text.USB_EP0_OutStart:0000005c $d
+     /tmp/ccVpcnei.s:3562   .text.USB_HostInit:00000000 $t
+     /tmp/ccVpcnei.s:3568   .text.USB_HostInit:00000000 USB_HostInit
+     /tmp/ccVpcnei.s:3780   .text.USB_HostInit:000000e4 $d
+     /tmp/ccVpcnei.s:3787   .text.USB_InitFSLSPClkSel:00000000 $t
+     /tmp/ccVpcnei.s:3793   .text.USB_InitFSLSPClkSel:00000000 USB_InitFSLSPClkSel
+     /tmp/ccVpcnei.s:3856   .text.USB_ResetPort:00000000 $t
+     /tmp/ccVpcnei.s:3862   .text.USB_ResetPort:00000000 USB_ResetPort
+     /tmp/ccVpcnei.s:3931   .text.USB_DriveVbus:00000000 $t
+     /tmp/ccVpcnei.s:3937   .text.USB_DriveVbus:00000000 USB_DriveVbus
+     /tmp/ccVpcnei.s:4016   .text.USB_GetHostSpeed:00000000 $t
+     /tmp/ccVpcnei.s:4022   .text.USB_GetHostSpeed:00000000 USB_GetHostSpeed
+     /tmp/ccVpcnei.s:4060   .text.USB_GetCurrentFrame:00000000 $t
+     /tmp/ccVpcnei.s:4066   .text.USB_GetCurrentFrame:00000000 USB_GetCurrentFrame
+     /tmp/ccVpcnei.s:4089   .text.USB_HC_Init:00000000 $t
+     /tmp/ccVpcnei.s:4095   .text.USB_HC_Init:00000000 USB_HC_Init
+     /tmp/ccVpcnei.s:4137   .text.USB_HC_Init:00000022 $d
+     /tmp/ccVpcnei.s:4141   .text.USB_HC_Init:00000026 $t
+     /tmp/ccVpcnei.s:4346   .text.USB_HC_ReadInterrupt:00000000 $t
+     /tmp/ccVpcnei.s:4352   .text.USB_HC_ReadInterrupt:00000000 USB_HC_ReadInterrupt
+     /tmp/ccVpcnei.s:4375   .text.USB_HC_Halt:00000000 $t
+     /tmp/ccVpcnei.s:4381   .text.USB_HC_Halt:00000000 USB_HC_Halt
+     /tmp/ccVpcnei.s:4569   .text.USB_DoPing:00000000 $t
+     /tmp/ccVpcnei.s:4575   .text.USB_DoPing:00000000 USB_DoPing
+     /tmp/ccVpcnei.s:4615   .text.USB_DoPing:00000020 $d
+     /tmp/ccVpcnei.s:4620   .text.USB_HC_StartXfer:00000000 $t
+     /tmp/ccVpcnei.s:4626   .text.USB_HC_StartXfer:00000000 USB_HC_StartXfer
+     /tmp/ccVpcnei.s:4864   .text.USB_HC_StartXfer:00000112 $d
+     /tmp/ccVpcnei.s:4869   .text.USB_HC_StartXfer:00000116 $t
+     /tmp/ccVpcnei.s:4959   .text.USB_HC_StartXfer:00000168 $d
+     /tmp/ccVpcnei.s:4964   .text.USB_StopHost:00000000 $t
+     /tmp/ccVpcnei.s:4970   .text.USB_StopHost:00000000 USB_StopHost
+ARM GAS  /tmp/ccVpcnei.s 			page 154
 
 
-     /tmp/ccumBVnj.s:5134   .text.USB_ActivateRemoteWakeup:00000000 $t
-     /tmp/ccumBVnj.s:5140   .text.USB_ActivateRemoteWakeup:00000000 USB_ActivateRemoteWakeup
-     /tmp/ccumBVnj.s:5175   .text.USB_DeActivateRemoteWakeup:00000000 $t
-     /tmp/ccumBVnj.s:5181   .text.USB_DeActivateRemoteWakeup:00000000 USB_DeActivateRemoteWakeup
+     /tmp/ccVpcnei.s:5134   .text.USB_ActivateRemoteWakeup:00000000 $t
+     /tmp/ccVpcnei.s:5140   .text.USB_ActivateRemoteWakeup:00000000 USB_ActivateRemoteWakeup
+     /tmp/ccVpcnei.s:5175   .text.USB_DeActivateRemoteWakeup:00000000 $t
+     /tmp/ccVpcnei.s:5181   .text.USB_DeActivateRemoteWakeup:00000000 USB_DeActivateRemoteWakeup
 
 UNDEFINED SYMBOLS
 HAL_Delay

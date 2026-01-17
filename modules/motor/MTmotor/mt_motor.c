@@ -43,6 +43,7 @@ float multi_to_single_angle_pi(float multi_angle_rad)
     } 
     return single_angle;
 }
+
 //在轮腿上用mit模式
 static void MTMotorDecode(CANInstance *motor_can)
 {
@@ -71,6 +72,7 @@ static void MTMotorDecode(CANInstance *motor_can)
     measure->angle_single_round= multi_to_single_angle_pi(measure->position);
 }
 
+
 static void MTMotorLostCallback(void *motor_ptr)
 {
 }
@@ -92,8 +94,8 @@ MTMotorInstance *MTMotorInit(Motor_Init_Config_s *config,MTMotor_WorkMode_e work
     config->can_init_config.id = motor;
     if(work_mode==MTMOTOR_MODE_MIT)
     {
-     config->can_init_config.rx_id = config->can_init_config.tx_id +0x500;
-     config->can_init_config.tx_id = 0x400 + config->can_init_config.tx_id; 
+     config->can_init_config.rx_id =config->can_init_config.tx_id +0x500;
+     config->can_init_config.tx_id =0x400 + config->can_init_config.tx_id; 
     }
     else if(work_mode==MTMOTOR_MODE_POS_VEL)
     {
@@ -128,6 +130,7 @@ MTMotorInstance *MTMotorInit(Motor_Init_Config_s *config,MTMotor_WorkMode_e work
      {
         case MTMOTOR_MODE_MIT:
         MTMotorMITControl(motor);
+
         break;
      
         case MTMOTOR_MODE_POS_VEL:
@@ -160,6 +163,16 @@ void MTMotorSend(MTMotorInstance* motor)
         motor->motor_can_instace->tx_buff[5] = (uint8_t)(motor->mt_send.MIT.Kd >> 4);
         motor->motor_can_instace->tx_buff[6] = (uint8_t)(((motor->mt_send.MIT.Kd & 0xF) << 4) | (motor->mt_send.MIT.torque_des >> 8));
         motor->motor_can_instace->tx_buff[7] = (uint8_t)(motor->mt_send.MIT.torque_des);
+
+        //读取错误码
+        //    motor->motor_can_instace->tx_buff[0]=0x9A;
+        //    motor->motor_can_instace->tx_buff[1]=0x00;
+        //    motor->motor_can_instace->tx_buff[2]=0x00;
+        //    motor->motor_can_instace->tx_buff[3]=0x00;
+        //    motor->motor_can_instace->tx_buff[4]=0x00;
+        //    motor->motor_can_instace->tx_buff[5]=0x00;
+        //    motor->motor_can_instace->tx_buff[6]=0x00;
+        //    motor->motor_can_instace->tx_buff[7]=0x00;
        break;
 
        //位置速度模式
@@ -231,6 +244,14 @@ void MTMotorPosControl(MTMotorInstance *motor,int32_t pos, uint16_t velocity)
     motor->mt_send.POS_VEL.velocity_des = 0;
 
 }
+
+//0x9A
+// void MTMotor_Read_error_cmd(MTMotorInstance *motor)
+// {
+//     // 读取电机错误信息
+//     motor->mt_send.
+    
+// }
 
 void MTMotorMITControl(MTMotorInstance *motor)
 {

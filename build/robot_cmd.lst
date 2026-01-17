@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccNQ7bE1.s 			page 1
+ARM GAS  /tmp/ccZGwZPg.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,12 +58,12 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
   30:application/cmd/robot_cmd.c **** 
   31:application/cmd/robot_cmd.c **** static Chassis_Ctrl_Cmd_s chassis_cmd_send;      // 发送给底盘应用的信息,包括控制信�
   32:application/cmd/robot_cmd.c **** static Chassis_Upload_Data_s chassis_fetch_data; // 从底盘应用接收的反馈信息信息,底�
-ARM GAS  /tmp/ccNQ7bE1.s 			page 2
+ARM GAS  /tmp/ccZGwZPg.s 			page 2
 
 
   33:application/cmd/robot_cmd.c **** 
   34:application/cmd/robot_cmd.c **** static RC_ctrl_t *rc_data;              // 遥控器数据,初始化时返回
-  35:application/cmd/robot_cmd.c **** static Vision_Recv_s *vision_recv_data; // 视觉接收数据指针,初始化时返回
+  35:application/cmd/robot_cmd.c **** static Vision_Recv_s *vision_recv_data; // 接收数据指针,初始化时返回
   36:application/cmd/robot_cmd.c **** static Vision_Send_s vision_send_data;  // 视觉发送数据
   37:application/cmd/robot_cmd.c **** 
   38:application/cmd/robot_cmd.c **** static Publisher_t *gimbal_cmd_pub;            // 云台控制消息发布者
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
   87:application/cmd/robot_cmd.c ****  *
   88:application/cmd/robot_cmd.c ****  */
   89:application/cmd/robot_cmd.c **** static void CalcOffsetAngle()
-ARM GAS  /tmp/ccNQ7bE1.s 			page 3
+ARM GAS  /tmp/ccZGwZPg.s 			page 3
 
 
   90:application/cmd/robot_cmd.c **** {
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
   65 0034 C3ED027A 		vstr.32	s15, [r3, #8]
   66 0038 7047     		bx	lr
   67              	.L4:
-ARM GAS  /tmp/ccNQ7bE1.s 			page 4
+ARM GAS  /tmp/ccZGwZPg.s 			page 4
 
 
  106:application/cmd/robot_cmd.c ****     else
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  110 0006 022A     		cmp	r2, #2
  111 0008 0CD0     		beq	.L21
  120:application/cmd/robot_cmd.c ****     {
-ARM GAS  /tmp/ccNQ7bE1.s 			page 5
+ARM GAS  /tmp/ccZGwZPg.s 			page 5
 
 
  121:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_FOLLOW_GIMBAL_YAW;  
@@ -248,7 +248,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  112              		.loc 1 124 10 is_stmt 1 view .LVU24
  113              		.loc 1 124 13 is_stmt 0 view .LVU25
  114 000a 032A     		cmp	r2, #3
- 115 000c 5ED0     		beq	.L22
+ 115 000c 5FD0     		beq	.L22
  125:application/cmd/robot_cmd.c ****     {
  126:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
  127:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  136:application/cmd/robot_cmd.c **** 
  137:application/cmd/robot_cmd.c ****     //左侧开关定义
  138:application/cmd/robot_cmd.c ****     // 云台参数,确定云台控制数据
-ARM GAS  /tmp/ccNQ7bE1.s 			page 6
+ARM GAS  /tmp/ccZGwZPg.s 			page 6
 
 
  139:application/cmd/robot_cmd.c ****     if(switch_is_up(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[上]
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  160:application/cmd/robot_cmd.c **** 
  161:application/cmd/robot_cmd.c **** 
  162:application/cmd/robot_cmd.c **** 
-ARM GAS  /tmp/ccNQ7bE1.s 			page 7
+ARM GAS  /tmp/ccZGwZPg.s 			page 7
 
 
  163:application/cmd/robot_cmd.c ****     // 云台pitch软件限位
@@ -368,7 +368,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  182 0072 B3EE0B7A 		vmov.f32	s14, #2.7e+1
  183 0076 F4EEC77A 		vcmpe.f32	s15, s14
  184 007a F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 185 007e 2FDD     		ble	.L20
+ 185 007e 30DD     		ble	.L20
  165:application/cmd/robot_cmd.c ****     {
  166:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch = PITCH_MAX_ANGLE;
  186              		.loc 1 166 9 is_stmt 1 view .LVU56
@@ -413,12 +413,12 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  210 00aa D278     		ldrb	r2, [r2, #3]	@ zero_extendqisi2
  211              		.loc 1 181 38 discriminator 1 view .LVU67
  212 00ac 012A     		cmp	r2, #1
- 213 00ae 22D0     		beq	.L23
+ 213 00ae 23D0     		beq	.L23
  214              	.L15:
  182:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_1_BULLET;
  183:application/cmd/robot_cmd.c ****     else
  184:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
-ARM GAS  /tmp/ccNQ7bE1.s 			page 8
+ARM GAS  /tmp/ccZGwZPg.s 			page 8
 
 
  215              		.loc 1 184 9 is_stmt 1 view .LVU68
@@ -438,7 +438,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  227 00be DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
  228              		.loc 1 186 38 discriminator 1 view .LVU73
  229 00c0 012B     		cmp	r3, #1
- 230 00c2 1CD0     		beq	.L24
+ 230 00c2 1DD0     		beq	.L24
  231              	.L17:
  187:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
  188:application/cmd/robot_cmd.c **** 
@@ -446,75 +446,75 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  190:application/cmd/robot_cmd.c ****     shoot_cmd_send.shoot_rate = 6;
  232              		.loc 1 190 5 is_stmt 1 view .LVU74
  233              		.loc 1 190 31 is_stmt 0 view .LVU75
- 234 00c4 134B     		ldr	r3, .L25+12
- 235 00c6 164A     		ldr	r2, .L25+24
- 236 00c8 9A60     		str	r2, [r3, #8]	@ float
+ 234 00c4 164A     		ldr	r2, .L25+24
+ 235 00c6 134B     		ldr	r3, .L25+12
+ 236 00c8 C3F80620 		str	r2, [r3, #6]	@ unaligned
  191:application/cmd/robot_cmd.c **** 
  192:application/cmd/robot_cmd.c **** }
  237              		.loc 1 192 1 view .LVU76
- 238 00ca 7047     		bx	lr
+ 238 00cc 7047     		bx	lr
  239              	.L22:
  126:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
  240              		.loc 1 126 9 is_stmt 1 view .LVU77
  126:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
  241              		.loc 1 126 39 is_stmt 0 view .LVU78
- 242 00cc 0F4A     		ldr	r2, .L25+4
- 243 00ce 0221     		movs	r1, #2
- 244 00d0 1173     		strb	r1, [r2, #12]
+ 242 00ce 0F4A     		ldr	r2, .L25+4
+ 243 00d0 0221     		movs	r1, #2
+ 244 00d2 1173     		strb	r1, [r2, #12]
  127:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
  245              		.loc 1 127 9 is_stmt 1 view .LVU79
  127:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
  246              		.loc 1 127 37 is_stmt 0 view .LVU80
- 247 00d2 0F4A     		ldr	r2, .L25+8
- 248 00d4 0121     		movs	r1, #1
- 249 00d6 1173     		strb	r1, [r2, #12]
+ 247 00d4 0E4A     		ldr	r2, .L25+8
+ 248 00d6 0121     		movs	r1, #1
+ 249 00d8 1173     		strb	r1, [r2, #12]
  128:application/cmd/robot_cmd.c ****     }
  250              		.loc 1 128 9 is_stmt 1 view .LVU81
  128:application/cmd/robot_cmd.c ****     }
  251              		.loc 1 128 38 is_stmt 0 view .LVU82
- 252 00d8 0E4A     		ldr	r2, .L25+12
- 253 00da 0021     		movs	r1, #0
- 254 00dc D170     		strb	r1, [r2, #3]
- 255 00de A7E7     		b	.L9
+ 252 00da 0E4A     		ldr	r2, .L25+12
+ 253 00dc 0021     		movs	r1, #0
+ 254 00de D170     		strb	r1, [r2, #3]
+ 255 00e0 A6E7     		b	.L9
  256              	.L20:
  168:application/cmd/robot_cmd.c ****     {
-ARM GAS  /tmp/ccNQ7bE1.s 			page 9
+ARM GAS  /tmp/ccZGwZPg.s 			page 9
 
 
  257              		.loc 1 168 10 is_stmt 1 view .LVU83
  168:application/cmd/robot_cmd.c ****     {
  258              		.loc 1 168 12 is_stmt 0 view .LVU84
- 259 00e0 BBEE0B7A 		vmov.f32	s14, #-2.7e+1
- 260 00e4 F4EEC77A 		vcmpe.f32	s15, s14
- 261 00e8 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 262 00ec CAD5     		bpl	.L13
+ 259 00e2 BBEE0B7A 		vmov.f32	s14, #-2.7e+1
+ 260 00e6 F4EEC77A 		vcmpe.f32	s15, s14
+ 261 00ea F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 262 00ee C9D5     		bpl	.L13
  170:application/cmd/robot_cmd.c ****     }
  263              		.loc 1 170 9 is_stmt 1 view .LVU85
  170:application/cmd/robot_cmd.c ****     }
  264              		.loc 1 170 31 is_stmt 0 view .LVU86
- 265 00ee 084A     		ldr	r2, .L25+8
- 266 00f0 82ED017A 		vstr.32	s14, [r2, #4]
- 267 00f4 C6E7     		b	.L13
+ 265 00f0 074A     		ldr	r2, .L25+8
+ 266 00f2 82ED017A 		vstr.32	s14, [r2, #4]
+ 267 00f6 C5E7     		b	.L13
  268              	.L23:
  182:application/cmd/robot_cmd.c ****     else
  269              		.loc 1 182 9 is_stmt 1 view .LVU87
  182:application/cmd/robot_cmd.c ****     else
  270              		.loc 1 182 34 is_stmt 0 view .LVU88
- 271 00f6 074A     		ldr	r2, .L25+12
- 272 00f8 0221     		movs	r1, #2
- 273 00fa 5170     		strb	r1, [r2, #1]
- 274 00fc DBE7     		b	.L16
+ 271 00f8 064A     		ldr	r2, .L25+12
+ 272 00fa 0221     		movs	r1, #2
+ 273 00fc 5170     		strb	r1, [r2, #1]
+ 274 00fe DAE7     		b	.L16
  275              	.L24:
  187:application/cmd/robot_cmd.c **** 
  276              		.loc 1 187 9 is_stmt 1 view .LVU89
  187:application/cmd/robot_cmd.c **** 
  277              		.loc 1 187 34 is_stmt 0 view .LVU90
- 278 00fe 054B     		ldr	r3, .L25+12
- 279 0100 0422     		movs	r2, #4
- 280 0102 5A70     		strb	r2, [r3, #1]
- 281 0104 DEE7     		b	.L17
+ 278 0100 044B     		ldr	r3, .L25+12
+ 279 0102 0422     		movs	r2, #4
+ 280 0104 5A70     		strb	r2, [r3, #1]
+ 281 0106 DDE7     		b	.L17
  282              	.L26:
- 283 0106 00BF     		.align	2
+ 283              		.align	2
  284              	.L25:
  285 0108 00000000 		.word	rc_data
  286 010c 00000000 		.word	chassis_cmd_send
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  196:application/cmd/robot_cmd.c ****  *
  197:application/cmd/robot_cmd.c ****  */
  198:application/cmd/robot_cmd.c **** static void MouseKeySet()
-ARM GAS  /tmp/ccNQ7bE1.s 			page 10
+ARM GAS  /tmp/ccZGwZPg.s 			page 10
 
 
  199:application/cmd/robot_cmd.c **** {
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  253:application/cmd/robot_cmd.c ****     case 0:
  254:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 40;
  255:application/cmd/robot_cmd.c ****         break;
-ARM GAS  /tmp/ccNQ7bE1.s 			page 11
+ARM GAS  /tmp/ccZGwZPg.s 			page 11
 
 
  256:application/cmd/robot_cmd.c ****     case 1:
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  290:application/cmd/robot_cmd.c ****         robot_state = ROBOT_STOP;
  323              		.loc 1 290 9 is_stmt 1 view .LVU98
  324              		.loc 1 290 21 is_stmt 0 view .LVU99
-ARM GAS  /tmp/ccNQ7bE1.s 			page 12
+ARM GAS  /tmp/ccZGwZPg.s 			page 12
 
 
  325 0014 0023     		movs	r3, #0
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  302:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
  362              		.loc 1 302 9 is_stmt 1 view .LVU117
  302:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
-ARM GAS  /tmp/ccNQ7bE1.s 			page 13
+ARM GAS  /tmp/ccZGwZPg.s 			page 13
 
 
  363              		.loc 1 302 35 is_stmt 0 view .LVU118
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  409              		.cfi_offset 14, -4
  410 0002 87B0     		sub	sp, sp, #28
  411              	.LCFI1:
-ARM GAS  /tmp/ccNQ7bE1.s 			page 14
+ARM GAS  /tmp/ccZGwZPg.s 			page 14
 
 
  412              		.cfi_def_cfa_offset 32
@@ -808,7 +808,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  429              		.loc 1 58 5 is_stmt 1 view .LVU128
   58:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
  430              		.loc 1 58 22 is_stmt 0 view .LVU129
- 431 0018 1021     		movs	r1, #16
+ 431 0018 0D21     		movs	r1, #13
  432 001a 2048     		ldr	r0, .L36+16
  433 001c FFF7FEFF 		bl	PubRegister
  434              	.LVL2:
@@ -820,7 +820,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  438              		.loc 1 59 5 is_stmt 1 view .LVU131
   59:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
  439              		.loc 1 59 23 is_stmt 0 view .LVU132
- 440 0024 2C21     		movs	r1, #44
+ 440 0024 2A21     		movs	r1, #42
  441 0026 1F48     		ldr	r0, .L36+24
  442 0028 FFF7FEFF 		bl	SubRegister
  443              	.LVL3:
@@ -832,13 +832,13 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  447              		.loc 1 60 5 is_stmt 1 view .LVU134
   60:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
  448              		.loc 1 60 21 is_stmt 0 view .LVU135
- 449 0030 0C21     		movs	r1, #12
+ 449 0030 0A21     		movs	r1, #10
  450 0032 1E48     		ldr	r0, .L36+32
  451 0034 FFF7FEFF 		bl	PubRegister
  452              	.LVL4:
   60:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
  453              		.loc 1 60 19 discriminator 1 view .LVU136
-ARM GAS  /tmp/ccNQ7bE1.s 			page 15
+ARM GAS  /tmp/ccZGwZPg.s 			page 15
 
 
  454 0038 1D4B     		ldr	r3, .L36+36
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  497              		.loc 1 81 5 is_stmt 1 view .LVU147
   81:application/cmd/robot_cmd.c **** }
  498              		.loc 1 81 17 is_stmt 0 view .LVU148
-ARM GAS  /tmp/ccNQ7bE1.s 			page 16
+ARM GAS  /tmp/ccZGwZPg.s 			page 16
 
 
  499 007e 124B     		ldr	r3, .L36+60
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  312:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD
  313:application/cmd/robot_cmd.c ****     SubGetMessage(chassis_feed_sub, (void *)&chassis_fetch_data);
  314:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
-ARM GAS  /tmp/ccNQ7bE1.s 			page 17
+ARM GAS  /tmp/ccZGwZPg.s 			page 17
 
 
  315:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  332:application/cmd/robot_cmd.c ****     // VisionSetFlag(chassis_fetch_data.enemy_color,,chassis_fetch_data.bullet_speed)
  333:application/cmd/robot_cmd.c **** 
  334:application/cmd/robot_cmd.c ****     // 推送消息,双板通信,视觉通信等三
-ARM GAS  /tmp/ccNQ7bE1.s 			page 18
+ARM GAS  /tmp/ccZGwZPg.s 			page 18
 
 
  335:application/cmd/robot_cmd.c ****     // 其他应用所需的控制数据在remotecontrolsetmode和mousekeysetmode中完成设置
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  633 0000 00000000 		.space	28
  633      00000000 
  633      00000000 
-ARM GAS  /tmp/ccNQ7bE1.s 			page 19
+ARM GAS  /tmp/ccZGwZPg.s 			page 19
 
 
  633      00000000 
@@ -1097,9 +1097,9 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  651              		.section	.bss.shoot_cmd_send,"aw",%nobits
  652              		.align	2
  655              	shoot_cmd_send:
- 656 0000 00000000 		.space	12
+ 656 0000 00000000 		.space	10
  656      00000000 
- 656      00000000 
+ 656      0000
  657              		.section	.bss.shoot_feed_sub,"aw",%nobits
  658              		.align	2
  661              	shoot_feed_sub:
@@ -1111,7 +1111,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  669              		.section	.bss.gimbal_fetch_data,"aw",%nobits
  670              		.align	2
  673              	gimbal_fetch_data:
- 674 0000 00000000 		.space	44
+ 674 0000 00000000 		.space	42
  674      00000000 
  674      00000000 
  674      00000000 
@@ -1119,10 +1119,10 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  675              		.section	.bss.gimbal_cmd_send,"aw",%nobits
  676              		.align	2
  679              	gimbal_cmd_send:
- 680 0000 00000000 		.space	16
+ 680 0000 00000000 		.space	13
  680      00000000 
  680      00000000 
- 680      00000000 
+ 680      00
  681              		.section	.bss.gimbal_feed_sub,"aw",%nobits
  682              		.align	2
  685              	gimbal_feed_sub:
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  699              		.section	.bss.rc_data,"aw",%nobits
  700              		.align	2
  703              	rc_data:
-ARM GAS  /tmp/ccNQ7bE1.s 			page 20
+ARM GAS  /tmp/ccZGwZPg.s 			page 20
 
 
  704 0000 00000000 		.space	4
@@ -1187,67 +1187,67 @@ ARM GAS  /tmp/ccNQ7bE1.s 			page 1
  748              		.file 25 "bsp/pwm/bsp_pwm.h"
  749              		.file 26 "modules/BMI088/bmi088.h"
  750              		.file 27 "modules/can_comm/can_comm.h"
-ARM GAS  /tmp/ccNQ7bE1.s 			page 21
+ARM GAS  /tmp/ccZGwZPg.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 robot_cmd.c
-     /tmp/ccNQ7bE1.s:20     .text.CalcOffsetAngle:00000000 $t
-     /tmp/ccNQ7bE1.s:25     .text.CalcOffsetAngle:00000000 CalcOffsetAngle
-     /tmp/ccNQ7bE1.s:83     .text.CalcOffsetAngle:00000054 $d
-     /tmp/ccNQ7bE1.s:673    .bss.gimbal_fetch_data:00000000 gimbal_fetch_data
-     /tmp/ccNQ7bE1.s:625    .bss.angle.0:00000000 angle.0
-     /tmp/ccNQ7bE1.s:715    .bss.chassis_cmd_send:00000000 chassis_cmd_send
-     /tmp/ccNQ7bE1.s:92     .text.RemoteControlSet:00000000 $t
-     /tmp/ccNQ7bE1.s:97     .text.RemoteControlSet:00000000 RemoteControlSet
-     /tmp/ccNQ7bE1.s:285    .text.RemoteControlSet:00000108 $d
-     /tmp/ccNQ7bE1.s:703    .bss.rc_data:00000000 rc_data
-     /tmp/ccNQ7bE1.s:679    .bss.gimbal_cmd_send:00000000 gimbal_cmd_send
-     /tmp/ccNQ7bE1.s:655    .bss.shoot_cmd_send:00000000 shoot_cmd_send
-     /tmp/ccNQ7bE1.s:296    .text.EmergencyHandler:00000000 $t
-     /tmp/ccNQ7bE1.s:301    .text.EmergencyHandler:00000000 EmergencyHandler
-     /tmp/ccNQ7bE1.s:372    .text.EmergencyHandler:0000003c $d
-     /tmp/ccNQ7bE1.s:644    .bss.robot_state:00000000 robot_state
-     /tmp/ccNQ7bE1.s:381    .rodata.RobotCMDInit.str1.4:00000000 $d
-     /tmp/ccNQ7bE1.s:394    .text.RobotCMDInit:00000000 $t
-     /tmp/ccNQ7bE1.s:400    .text.RobotCMDInit:00000000 RobotCMDInit
-     /tmp/ccNQ7bE1.s:511    .text.RobotCMDInit:0000008c $d
-     /tmp/ccNQ7bE1.s:697    .bss.vision_recv_data:00000000 vision_recv_data
-     /tmp/ccNQ7bE1.s:691    .bss.gimbal_cmd_pub:00000000 gimbal_cmd_pub
-     /tmp/ccNQ7bE1.s:685    .bss.gimbal_feed_sub:00000000 gimbal_feed_sub
-     /tmp/ccNQ7bE1.s:667    .bss.shoot_cmd_pub:00000000 shoot_cmd_pub
-     /tmp/ccNQ7bE1.s:661    .bss.shoot_feed_sub:00000000 shoot_feed_sub
-     /tmp/ccNQ7bE1.s:721    .bss.cmd_can_comm:00000000 cmd_can_comm
-     /tmp/ccNQ7bE1.s:531    .text.RobotCMDTask:00000000 $t
-     /tmp/ccNQ7bE1.s:537    .text.RobotCMDTask:00000000 RobotCMDTask
-     /tmp/ccNQ7bE1.s:607    .text.RobotCMDTask:00000058 $d
-     /tmp/ccNQ7bE1.s:709    .bss.chassis_fetch_data:00000000 chassis_fetch_data
-     /tmp/ccNQ7bE1.s:650    .bss.shoot_fetch_data:00000000 shoot_fetch_data
-     /tmp/ccNQ7bE1.s:622    .bss.angle.0:00000000 $d
-     /tmp/ccNQ7bE1.s:632    .bss.bmi088_data:00000000 bmi088_data
-     /tmp/ccNQ7bE1.s:629    .bss.bmi088_data:00000000 $d
-     /tmp/ccNQ7bE1.s:639    .bss.bmi088_test:00000000 bmi088_test
-     /tmp/ccNQ7bE1.s:636    .bss.bmi088_test:00000000 $d
-     /tmp/ccNQ7bE1.s:645    .bss.robot_state:00000000 $d
-     /tmp/ccNQ7bE1.s:652    .bss.shoot_cmd_send:00000000 $d
-     /tmp/ccNQ7bE1.s:658    .bss.shoot_feed_sub:00000000 $d
-     /tmp/ccNQ7bE1.s:664    .bss.shoot_cmd_pub:00000000 $d
-     /tmp/ccNQ7bE1.s:670    .bss.gimbal_fetch_data:00000000 $d
-     /tmp/ccNQ7bE1.s:676    .bss.gimbal_cmd_send:00000000 $d
-     /tmp/ccNQ7bE1.s:682    .bss.gimbal_feed_sub:00000000 $d
-     /tmp/ccNQ7bE1.s:688    .bss.gimbal_cmd_pub:00000000 $d
-     /tmp/ccNQ7bE1.s:694    .bss.vision_recv_data:00000000 $d
-     /tmp/ccNQ7bE1.s:700    .bss.rc_data:00000000 $d
-     /tmp/ccNQ7bE1.s:706    .bss.chassis_fetch_data:00000000 $d
-     /tmp/ccNQ7bE1.s:712    .bss.chassis_cmd_send:00000000 $d
-     /tmp/ccNQ7bE1.s:718    .bss.cmd_can_comm:00000000 $d
+     /tmp/ccZGwZPg.s:20     .text.CalcOffsetAngle:00000000 $t
+     /tmp/ccZGwZPg.s:25     .text.CalcOffsetAngle:00000000 CalcOffsetAngle
+     /tmp/ccZGwZPg.s:83     .text.CalcOffsetAngle:00000054 $d
+     /tmp/ccZGwZPg.s:673    .bss.gimbal_fetch_data:00000000 gimbal_fetch_data
+     /tmp/ccZGwZPg.s:625    .bss.angle.0:00000000 angle.0
+     /tmp/ccZGwZPg.s:715    .bss.chassis_cmd_send:00000000 chassis_cmd_send
+     /tmp/ccZGwZPg.s:92     .text.RemoteControlSet:00000000 $t
+     /tmp/ccZGwZPg.s:97     .text.RemoteControlSet:00000000 RemoteControlSet
+     /tmp/ccZGwZPg.s:285    .text.RemoteControlSet:00000108 $d
+     /tmp/ccZGwZPg.s:703    .bss.rc_data:00000000 rc_data
+     /tmp/ccZGwZPg.s:679    .bss.gimbal_cmd_send:00000000 gimbal_cmd_send
+     /tmp/ccZGwZPg.s:655    .bss.shoot_cmd_send:00000000 shoot_cmd_send
+     /tmp/ccZGwZPg.s:296    .text.EmergencyHandler:00000000 $t
+     /tmp/ccZGwZPg.s:301    .text.EmergencyHandler:00000000 EmergencyHandler
+     /tmp/ccZGwZPg.s:372    .text.EmergencyHandler:0000003c $d
+     /tmp/ccZGwZPg.s:644    .bss.robot_state:00000000 robot_state
+     /tmp/ccZGwZPg.s:381    .rodata.RobotCMDInit.str1.4:00000000 $d
+     /tmp/ccZGwZPg.s:394    .text.RobotCMDInit:00000000 $t
+     /tmp/ccZGwZPg.s:400    .text.RobotCMDInit:00000000 RobotCMDInit
+     /tmp/ccZGwZPg.s:511    .text.RobotCMDInit:0000008c $d
+     /tmp/ccZGwZPg.s:697    .bss.vision_recv_data:00000000 vision_recv_data
+     /tmp/ccZGwZPg.s:691    .bss.gimbal_cmd_pub:00000000 gimbal_cmd_pub
+     /tmp/ccZGwZPg.s:685    .bss.gimbal_feed_sub:00000000 gimbal_feed_sub
+     /tmp/ccZGwZPg.s:667    .bss.shoot_cmd_pub:00000000 shoot_cmd_pub
+     /tmp/ccZGwZPg.s:661    .bss.shoot_feed_sub:00000000 shoot_feed_sub
+     /tmp/ccZGwZPg.s:721    .bss.cmd_can_comm:00000000 cmd_can_comm
+     /tmp/ccZGwZPg.s:531    .text.RobotCMDTask:00000000 $t
+     /tmp/ccZGwZPg.s:537    .text.RobotCMDTask:00000000 RobotCMDTask
+     /tmp/ccZGwZPg.s:607    .text.RobotCMDTask:00000058 $d
+     /tmp/ccZGwZPg.s:709    .bss.chassis_fetch_data:00000000 chassis_fetch_data
+     /tmp/ccZGwZPg.s:650    .bss.shoot_fetch_data:00000000 shoot_fetch_data
+     /tmp/ccZGwZPg.s:622    .bss.angle.0:00000000 $d
+     /tmp/ccZGwZPg.s:632    .bss.bmi088_data:00000000 bmi088_data
+     /tmp/ccZGwZPg.s:629    .bss.bmi088_data:00000000 $d
+     /tmp/ccZGwZPg.s:639    .bss.bmi088_test:00000000 bmi088_test
+     /tmp/ccZGwZPg.s:636    .bss.bmi088_test:00000000 $d
+     /tmp/ccZGwZPg.s:645    .bss.robot_state:00000000 $d
+     /tmp/ccZGwZPg.s:652    .bss.shoot_cmd_send:00000000 $d
+     /tmp/ccZGwZPg.s:658    .bss.shoot_feed_sub:00000000 $d
+     /tmp/ccZGwZPg.s:664    .bss.shoot_cmd_pub:00000000 $d
+     /tmp/ccZGwZPg.s:670    .bss.gimbal_fetch_data:00000000 $d
+     /tmp/ccZGwZPg.s:676    .bss.gimbal_cmd_send:00000000 $d
+     /tmp/ccZGwZPg.s:682    .bss.gimbal_feed_sub:00000000 $d
+     /tmp/ccZGwZPg.s:688    .bss.gimbal_cmd_pub:00000000 $d
+     /tmp/ccZGwZPg.s:694    .bss.vision_recv_data:00000000 $d
+     /tmp/ccZGwZPg.s:700    .bss.rc_data:00000000 $d
+     /tmp/ccZGwZPg.s:706    .bss.chassis_fetch_data:00000000 $d
+     /tmp/ccZGwZPg.s:712    .bss.chassis_cmd_send:00000000 $d
+     /tmp/ccZGwZPg.s:718    .bss.cmd_can_comm:00000000 $d
 
 UNDEFINED SYMBOLS
 RemoteControlInit
 VisionInit
 PubRegister
 SubRegister
-ARM GAS  /tmp/ccNQ7bE1.s 			page 22
+ARM GAS  /tmp/ccZGwZPg.s 			page 22
 
 
 CANCommInit
