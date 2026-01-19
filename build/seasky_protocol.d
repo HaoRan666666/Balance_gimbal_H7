@@ -40,7 +40,10 @@ build/seasky_protocol.o: modules/master_machine/seasky_protocol.c \
  Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd.h \
  Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h \
  Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
- modules/algorithm/crc16.h
+ modules/algorithm/crc16.h bsp/log/bsp_log.h \
+ Middlewares/Third_Party/SEGGER/RTT/SEGGER_RTT.h \
+ Middlewares/Third_Party/SEGGER/RTT/../Config/SEGGER_RTT_Conf.h \
+ Middlewares/Third_Party/SEGGER/Config/SEGGER_RTT_Conf.h
 modules/master_machine/seasky_protocol.h:
 modules/algorithm/crc8.h:
 Core/Inc/main.h:
@@ -87,3 +90,7 @@ Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd.h:
 Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h:
 Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h:
 modules/algorithm/crc16.h:
+bsp/log/bsp_log.h:
+Middlewares/Third_Party/SEGGER/RTT/SEGGER_RTT.h:
+Middlewares/Third_Party/SEGGER/RTT/../Config/SEGGER_RTT_Conf.h:
+Middlewares/Third_Party/SEGGER/Config/SEGGER_RTT_Conf.h:

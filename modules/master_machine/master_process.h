@@ -4,7 +4,7 @@
 #include "bsp_usart.h"
 #include "seasky_protocol.h"
 
-#define VISION_RECV_SIZE 18u // 当前为固定值,36字节
+#define VISION_RECV_SIZE 24u // 当前为固定值,24字节
 #define VISION_SEND_SIZE 36u
 
 #pragma pack(1)
@@ -79,6 +79,15 @@ typedef struct
 	float pitch;
 	float roll;
 } Vision_Send_s;
+
+typedef struct 
+{
+  uint8_t header; // 数据帧头
+  Vision_Send_s data; // 发送的数据
+  uint16_t Check_sum; // 数据帧校验和
+}Vision_Send_protocol_s;
+
+
 #pragma pack()
 
 /**
@@ -110,5 +119,8 @@ void VisionSetFlag(Enemy_Color_e enemy_color, Work_Mode_e work_mode, Bullet_Spee
  * @param pitch
  */
 void VisionSetAltitude(float yaw, float pitch, float roll);
+
+void send_info_to_minipc(Vision_Send_s *send_data, uint8_t *send_buf ,uint16_t *send_data_length);
+
 
 #endif // !MASTER_PROCESS_H

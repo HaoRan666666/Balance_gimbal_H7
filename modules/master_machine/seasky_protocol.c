@@ -14,6 +14,7 @@
 #include "crc8.h"
 #include "crc16.h"
 #include "memory.h"
+#include "bsp_log.h"
 
 /*获取CRC8校验码*/
 uint8_t Get_CRC8_Check(uint8_t *pchMessage,uint16_t dwLength)
@@ -86,14 +87,6 @@ void get_protocol_send_data(uint16_t send_id,        // 信号id
     tx_buf[2] = (data_len >> 8) & 0xff; // 低位在前
     tx_buf[3] = crc_8(&tx_buf[0], 3);   // 获取CRC8校验位
 
-    /*数据的信号id*/
-    tx_buf[4] = send_id & 0xff;
-    tx_buf[5] = (send_id >> 8) & 0xff;
-
-    /*建立16位寄存器*/
-    tx_buf[6] = flags_register & 0xff;
-    tx_buf[7] = (flags_register >> 8) & 0xff;
-
     /*float数据段*/
     for (int i = 0; i < 4 * float_length; i++)
     {
@@ -130,4 +123,33 @@ uint16_t get_protocol_info(uint8_t *rx_buf,          // 接收到的原始数据
         }
     }
     return 0;
+}
+
+
+/*
+ *函数简介:接收上位机发送的控制指令
+ *参数说明:接收到的原始数据rx_buf，数据存放的地址rx_data，数据长度data_length
+ *返回类型:
+ *备注:无
+ */
+void get_minipc_info(uint8_t *rx_buf, uint8_t *rx_data, uint16_t data_length)
+{
+    if(rx_buf[0]==PROTOCOL_CMD_ID)//帧头校验
+    {
+         uint16_t checksum=crc_16(rx_buf,data_length-2);
+        if(rx_buf[data_length-2]==((checksum&0xFF00)>>8)&&(rx_buf[data_length-1]==(checksum&0x00FF)))//帧尾校验
+        {
+            memcpy(&rx_data,rx_buf,sizeof(rx_data));
+        }
+        else
+        {
+        LOGERROR("Receive checksum error");
+        return;
+        }
+    }
+    else
+    {
+        LOGERROR("Receive header error");
+        return;
+    }
 }

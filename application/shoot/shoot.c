@@ -207,8 +207,8 @@ void ShootTask()
             DJIMotorSetRef(friction_r, 0);
             break;
         default: // 当前为了调试设定的默认值4000,因为还没有加入裁判系统无法读取弹速.
-            DJIMotorSetRef(friction_l, 30000);
-            DJIMotorSetRef(friction_r, friction_l->measure.speed_aps);
+            DJIMotorSetRef(friction_l, 30000);  
+            DJIMotorSetRef(friction_r, friction_l->measure.speed_aps); //右轮速度反馈作为左轮目标
             test_speed_measure=-friction_l->measure.speed_aps;
             break;
         }
