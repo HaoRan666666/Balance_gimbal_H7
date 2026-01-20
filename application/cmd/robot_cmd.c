@@ -50,6 +50,8 @@ static Robot_Status_e robot_state; // 机器人整体工作状态
 BMI088Instance *bmi088_test; // 云台IMU
 BMI088_Data_t bmi088_data;
 
+static PIDInstance pid_pitch_vision;
+
 void RobotCMDInit()
 {
     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus协议串口需选用添加了反相器的那个
@@ -78,9 +80,27 @@ void RobotCMDInit()
 #endif // GIMBAL_BOARD
     gimbal_cmd_send.pitch = 0;
 
+
+    // PID_Init_Config_s vision_pitch_config = {
+    //     .Kp = 0,
+    //     .Ki = 0,
+    //     .Kd = 0,
+    //     .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
+    //     .IntegralLimit = 100,
+    //     .MaxOut = 100,
+    // };
+    // pid_pitch_vision = PIDInit(&vision_pitch_config);
+
     robot_state = ROBOT_READY; // 启动时机器人进入工作模式,后续加入所有应用初始化完成之后再进入
 }
 
+
+// void Pitch_vision_pid_init(void)
+// {
+//     pid_pitch_vision.Kp = 0;
+//     pid_pitch_vision.Ki = 0;
+//     pid_pitch_vision.Kd = 0;
+// }
 /**
  * @brief 根据gimbal app传回的当前电机角度计算和零位的误差
  *        单圈绝对角度的范围是0~360,说明文档中有图示
@@ -156,10 +176,11 @@ static void RemoteControlSet()
     // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
     //调时阶段只使用遥控器控制
         gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
-        gimbal_cmd_send.pitch += 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
+        gimbal_cmd_send.pitch -= 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
     // }
 
-
+    
+        gimbal_cmd_send.pitch += (vision_recv_data->pitch/2.5);
 
     // 云台pitch软件限位
     if(gimbal_cmd_send.pitch>PITCH_MAX_ANGLE) 
@@ -171,7 +192,7 @@ static void RemoteControlSet()
         gimbal_cmd_send.pitch = PITCH_MIN_ANGLE;
     }
 
-    
+
     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
     chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_l1; //左竖直
     //角速度在底盘板中处理

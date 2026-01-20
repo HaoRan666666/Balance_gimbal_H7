@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccReU3mM.s 			page 1
+ARM GAS  /tmp/ccpVQckk.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccReU3mM.s 			page 1
   30:application/cmd/robot_cmd.c **** 
   31:application/cmd/robot_cmd.c **** static Chassis_Ctrl_Cmd_s chassis_cmd_send;      // 发送给底盘应用的信息,包括控制信�
   32:application/cmd/robot_cmd.c **** static Chassis_Upload_Data_s chassis_fetch_data; // 从底盘应用接收的反馈信息信息,底�
-ARM GAS  /tmp/ccReU3mM.s 			page 2
+ARM GAS  /tmp/ccpVQckk.s 			page 2
 
 
   33:application/cmd/robot_cmd.c **** 
@@ -81,121 +81,141 @@ ARM GAS  /tmp/ccReU3mM.s 			page 1
   50:application/cmd/robot_cmd.c **** BMI088Instance *bmi088_test; // 云台IMU
   51:application/cmd/robot_cmd.c **** BMI088_Data_t bmi088_data;
   52:application/cmd/robot_cmd.c **** 
-  53:application/cmd/robot_cmd.c **** void RobotCMDInit()
-  54:application/cmd/robot_cmd.c **** {
-  55:application/cmd/robot_cmd.c ****     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus�
-  56:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
-  57:application/cmd/robot_cmd.c **** 
-  58:application/cmd/robot_cmd.c ****     gimbal_cmd_pub = PubRegister("gimbal_cmd", sizeof(Gimbal_Ctrl_Cmd_s));
-  59:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
-  60:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
-  61:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
-  62:application/cmd/robot_cmd.c **** 
-  63:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD // 双板兼容
-  64:application/cmd/robot_cmd.c ****     chassis_cmd_pub = PubRegister("chassis_cmd", sizeof(Chassis_Ctrl_Cmd_s));
-  65:application/cmd/robot_cmd.c ****     chassis_feed_sub = SubRegister("chassis_feed", sizeof(Chassis_Upload_Data_s));
-  66:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
-  67:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
-  68:application/cmd/robot_cmd.c ****     CANComm_Init_Config_s comm_conf = {
-  69:application/cmd/robot_cmd.c ****         .can_config = {
-  70:application/cmd/robot_cmd.c ****             .can_handle = &hcan2,
-  71:application/cmd/robot_cmd.c ****             .tx_id = 0x51,
-  72:application/cmd/robot_cmd.c ****             .rx_id = 0x52,
-  73:application/cmd/robot_cmd.c ****         },
-  74:application/cmd/robot_cmd.c ****         .recv_data_len = sizeof(Chassis_Upload_Data_s),
-  75:application/cmd/robot_cmd.c ****         .send_data_len = sizeof(Chassis_Ctrl_Cmd_s),
-  76:application/cmd/robot_cmd.c ****     };
-  77:application/cmd/robot_cmd.c ****     cmd_can_comm = CANCommInit(&comm_conf);
-  78:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
-  79:application/cmd/robot_cmd.c ****     gimbal_cmd_send.pitch = 0;
-  80:application/cmd/robot_cmd.c **** 
-  81:application/cmd/robot_cmd.c ****     robot_state = ROBOT_READY; // 启动时机器人进入工作模式,后续加入所有应用初�
-  82:application/cmd/robot_cmd.c **** }
+  53:application/cmd/robot_cmd.c **** static PIDInstance pid_pitch_vision;
+  54:application/cmd/robot_cmd.c **** 
+  55:application/cmd/robot_cmd.c **** void RobotCMDInit()
+  56:application/cmd/robot_cmd.c **** {
+  57:application/cmd/robot_cmd.c ****     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus�
+  58:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
+  59:application/cmd/robot_cmd.c **** 
+  60:application/cmd/robot_cmd.c ****     gimbal_cmd_pub = PubRegister("gimbal_cmd", sizeof(Gimbal_Ctrl_Cmd_s));
+  61:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
+  62:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
+  63:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
+  64:application/cmd/robot_cmd.c **** 
+  65:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD // 双板兼容
+  66:application/cmd/robot_cmd.c ****     chassis_cmd_pub = PubRegister("chassis_cmd", sizeof(Chassis_Ctrl_Cmd_s));
+  67:application/cmd/robot_cmd.c ****     chassis_feed_sub = SubRegister("chassis_feed", sizeof(Chassis_Upload_Data_s));
+  68:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
+  69:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
+  70:application/cmd/robot_cmd.c ****     CANComm_Init_Config_s comm_conf = {
+  71:application/cmd/robot_cmd.c ****         .can_config = {
+  72:application/cmd/robot_cmd.c ****             .can_handle = &hcan2,
+  73:application/cmd/robot_cmd.c ****             .tx_id = 0x51,
+  74:application/cmd/robot_cmd.c ****             .rx_id = 0x52,
+  75:application/cmd/robot_cmd.c ****         },
+  76:application/cmd/robot_cmd.c ****         .recv_data_len = sizeof(Chassis_Upload_Data_s),
+  77:application/cmd/robot_cmd.c ****         .send_data_len = sizeof(Chassis_Ctrl_Cmd_s),
+  78:application/cmd/robot_cmd.c ****     };
+  79:application/cmd/robot_cmd.c ****     cmd_can_comm = CANCommInit(&comm_conf);
+  80:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+  81:application/cmd/robot_cmd.c ****     gimbal_cmd_send.pitch = 0;
+  82:application/cmd/robot_cmd.c **** 
   83:application/cmd/robot_cmd.c **** 
-  84:application/cmd/robot_cmd.c **** /**
-  85:application/cmd/robot_cmd.c ****  * @brief 根据gimbal app传回的当前电机角度计算和零位的误差
-  86:application/cmd/robot_cmd.c ****  *        单圈绝对角度的范围是0~360,说明文档中有图示
-  87:application/cmd/robot_cmd.c ****  *
-  88:application/cmd/robot_cmd.c ****  */
-  89:application/cmd/robot_cmd.c **** static void CalcOffsetAngle()
-ARM GAS  /tmp/ccReU3mM.s 			page 3
+  84:application/cmd/robot_cmd.c ****     // PID_Init_Config_s vision_pitch_config = {
+  85:application/cmd/robot_cmd.c ****     //     .Kp = 0,
+  86:application/cmd/robot_cmd.c ****     //     .Ki = 0,
+  87:application/cmd/robot_cmd.c ****     //     .Kd = 0,
+  88:application/cmd/robot_cmd.c ****     //     .Improve = PID_Trapezoid_Intergral | PID_Integral_Limit | PID_Derivative_On_Measurement,
+  89:application/cmd/robot_cmd.c ****     //     .IntegralLimit = 100,
+ARM GAS  /tmp/ccpVQckk.s 			page 3
 
 
-  90:application/cmd/robot_cmd.c **** {
-  27              		.loc 1 90 1 view -0
+  90:application/cmd/robot_cmd.c ****     //     .MaxOut = 100,
+  91:application/cmd/robot_cmd.c ****     // };
+  92:application/cmd/robot_cmd.c ****     // pid_pitch_vision = PIDInit(&vision_pitch_config);
+  93:application/cmd/robot_cmd.c **** 
+  94:application/cmd/robot_cmd.c ****     robot_state = ROBOT_READY; // 启动时机器人进入工作模式,后续加入所有应用初�
+  95:application/cmd/robot_cmd.c **** }
+  96:application/cmd/robot_cmd.c **** 
+  97:application/cmd/robot_cmd.c **** 
+  98:application/cmd/robot_cmd.c **** // void Pitch_vision_pid_init(void)
+  99:application/cmd/robot_cmd.c **** // {
+ 100:application/cmd/robot_cmd.c **** //     pid_pitch_vision.Kp = 0;
+ 101:application/cmd/robot_cmd.c **** //     pid_pitch_vision.Ki = 0;
+ 102:application/cmd/robot_cmd.c **** //     pid_pitch_vision.Kd = 0;
+ 103:application/cmd/robot_cmd.c **** // }
+ 104:application/cmd/robot_cmd.c **** /**
+ 105:application/cmd/robot_cmd.c ****  * @brief 根据gimbal app传回的当前电机角度计算和零位的误差
+ 106:application/cmd/robot_cmd.c ****  *        单圈绝对角度的范围是0~360,说明文档中有图示
+ 107:application/cmd/robot_cmd.c ****  *
+ 108:application/cmd/robot_cmd.c ****  */
+ 109:application/cmd/robot_cmd.c **** static void CalcOffsetAngle()
+ 110:application/cmd/robot_cmd.c **** {
+  27              		.loc 1 110 1 view -0
   28              		.cfi_startproc
   29              		@ args = 0, pretend = 0, frame = 0
   30              		@ frame_needed = 0, uses_anonymous_args = 0
   31              		@ link register save eliminated.
-  91:application/cmd/robot_cmd.c ****     // 别名angle提高可读性,不然太长了不好看,虽然基本不会动这个函数
-  92:application/cmd/robot_cmd.c ****     static float angle;
-  32              		.loc 1 92 5 view .LVU1
-  93:application/cmd/robot_cmd.c ****     angle = gimbal_fetch_data.yaw_motor_single_round_angle; // 从云台获取的当前yaw电机单
-  33              		.loc 1 93 5 view .LVU2
-  34              		.loc 1 93 30 is_stmt 0 view .LVU3
+ 111:application/cmd/robot_cmd.c ****     // 别名angle提高可读性,不然太长了不好看,虽然基本不会动这个函数
+ 112:application/cmd/robot_cmd.c ****     static float angle;
+  32              		.loc 1 112 5 view .LVU1
+ 113:application/cmd/robot_cmd.c ****     angle = gimbal_fetch_data.yaw_motor_single_round_angle; // 从云台获取的当前yaw电机单
+  33              		.loc 1 113 5 view .LVU2
+  34              		.loc 1 113 30 is_stmt 0 view .LVU3
   35 0000 144B     		ldr	r3, .L5
   36 0002 1B8D     		ldrh	r3, [r3, #40]
-  37              		.loc 1 93 11 view .LVU4
+  37              		.loc 1 113 11 view .LVU4
   38 0004 07EE903A 		vmov	s15, r3	@ int
   39 0008 F8EE677A 		vcvt.f32.u32	s15, s15
   40 000c 124A     		ldr	r2, .L5+4
   41 000e C2ED007A 		vstr.32	s15, [r2]
-  94:application/cmd/robot_cmd.c **** #if YAW_ECD_GREATER_THAN_4096                               // 如果大于180度
-  95:application/cmd/robot_cmd.c ****     if (angle > YAW_ALIGN_ANGLE && angle <= 180.0f + YAW_ALIGN_ANGLE)
-  96:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
-  97:application/cmd/robot_cmd.c ****     else if (angle > 180.0f + YAW_ALIGN_ANGLE)
-  98:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE - 360.0f;
-  99:application/cmd/robot_cmd.c ****     else
- 100:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
- 101:application/cmd/robot_cmd.c **** #else // 小于180度
- 102:application/cmd/robot_cmd.c ****     if (angle > YAW_ALIGN_ANGLE)
-  42              		.loc 1 102 5 is_stmt 1 view .LVU5
-  43              		.loc 1 102 8 is_stmt 0 view .LVU6
+ 114:application/cmd/robot_cmd.c **** #if YAW_ECD_GREATER_THAN_4096                               // 如果大于180度
+ 115:application/cmd/robot_cmd.c ****     if (angle > YAW_ALIGN_ANGLE && angle <= 180.0f + YAW_ALIGN_ANGLE)
+ 116:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
+ 117:application/cmd/robot_cmd.c ****     else if (angle > 180.0f + YAW_ALIGN_ANGLE)
+ 118:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE - 360.0f;
+ 119:application/cmd/robot_cmd.c ****     else
+ 120:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
+ 121:application/cmd/robot_cmd.c **** #else // 小于180度
+ 122:application/cmd/robot_cmd.c ****     if (angle > YAW_ALIGN_ANGLE)
+  42              		.loc 1 122 5 is_stmt 1 view .LVU5
+  43              		.loc 1 122 8 is_stmt 0 view .LVU6
   44 0012 772B     		cmp	r3, #119
   45 0014 07D9     		bls	.L2
- 103:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
-  46              		.loc 1 103 9 is_stmt 1 view .LVU7
-  47              		.loc 1 103 47 is_stmt 0 view .LVU8
+ 123:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
+  46              		.loc 1 123 9 is_stmt 1 view .LVU7
+  47              		.loc 1 123 47 is_stmt 0 view .LVU8
   48 0016 9FED117A 		vldr.32	s14, .L5+8
   49 001a 77EEC77A 		vsub.f32	s15, s15, s14
-  50              		.loc 1 103 39 view .LVU9
+ARM GAS  /tmp/ccpVQckk.s 			page 4
+
+
+  50              		.loc 1 123 39 view .LVU9
   51 001e 104B     		ldr	r3, .L5+12
   52 0020 C3ED027A 		vstr.32	s15, [r3, #8]
   53 0024 7047     		bx	lr
   54              	.L2:
- 104:application/cmd/robot_cmd.c ****     else if (angle <= YAW_ALIGN_ANGLE && angle >= YAW_ALIGN_ANGLE - 180.0f)
-  55              		.loc 1 104 10 is_stmt 1 view .LVU10
-  56              		.loc 1 104 13 is_stmt 0 view .LVU11
+ 124:application/cmd/robot_cmd.c ****     else if (angle <= YAW_ALIGN_ANGLE && angle >= YAW_ALIGN_ANGLE - 180.0f)
+  55              		.loc 1 124 10 is_stmt 1 view .LVU10
+  56              		.loc 1 124 13 is_stmt 0 view .LVU11
   57 0026 772B     		cmp	r3, #119
   58 0028 07D8     		bhi	.L4
- 105:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
-  59              		.loc 1 105 9 is_stmt 1 view .LVU12
-  60              		.loc 1 105 47 is_stmt 0 view .LVU13
+ 125:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE;
+  59              		.loc 1 125 9 is_stmt 1 view .LVU12
+  60              		.loc 1 125 47 is_stmt 0 view .LVU13
   61 002a 9FED0C7A 		vldr.32	s14, .L5+8
   62 002e 77EEC77A 		vsub.f32	s15, s15, s14
-  63              		.loc 1 105 39 view .LVU14
+  63              		.loc 1 125 39 view .LVU14
   64 0032 0B4B     		ldr	r3, .L5+12
   65 0034 C3ED027A 		vstr.32	s15, [r3, #8]
   66 0038 7047     		bx	lr
   67              	.L4:
-ARM GAS  /tmp/ccReU3mM.s 			page 4
-
-
- 106:application/cmd/robot_cmd.c ****     else
- 107:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE + 360.0f;
-  68              		.loc 1 107 9 is_stmt 1 view .LVU15
-  69              		.loc 1 107 47 is_stmt 0 view .LVU16
+ 126:application/cmd/robot_cmd.c ****     else
+ 127:application/cmd/robot_cmd.c ****         chassis_cmd_send.offset_angle = angle - YAW_ALIGN_ANGLE + 360.0f;
+  68              		.loc 1 127 9 is_stmt 1 view .LVU15
+  69              		.loc 1 127 47 is_stmt 0 view .LVU16
   70 003a 9FED087A 		vldr.32	s14, .L5+8
   71 003e 77EEC77A 		vsub.f32	s15, s15, s14
-  72              		.loc 1 107 65 view .LVU17
+  72              		.loc 1 127 65 view .LVU17
   73 0042 9FED087A 		vldr.32	s14, .L5+16
   74 0046 77EE877A 		vadd.f32	s15, s15, s14
-  75              		.loc 1 107 39 view .LVU18
+  75              		.loc 1 127 39 view .LVU18
   76 004a 054B     		ldr	r3, .L5+12
   77 004c C3ED027A 		vstr.32	s15, [r3, #8]
- 108:application/cmd/robot_cmd.c **** #endif
- 109:application/cmd/robot_cmd.c **** }
-  78              		.loc 1 109 1 view .LVU19
+ 128:application/cmd/robot_cmd.c **** #endif
+ 129:application/cmd/robot_cmd.c **** }
+  78              		.loc 1 129 1 view .LVU19
   79 0050 7047     		bx	lr
   80              	.L6:
   81 0052 00BF     		.align	2
@@ -214,1077 +234,1098 @@ ARM GAS  /tmp/ccReU3mM.s 			page 1
   95              		.thumb_func
   97              	RemoteControlSet:
   98              	.LFB399:
- 110:application/cmd/robot_cmd.c **** 
- 111:application/cmd/robot_cmd.c **** /**
- 112:application/cmd/robot_cmd.c ****  * @brief 控制输入为遥控器(调试时)的模式和控制量设置
- 113:application/cmd/robot_cmd.c ****  *
- 114:application/cmd/robot_cmd.c ****  */
- 115:application/cmd/robot_cmd.c **** static void RemoteControlSet()
- 116:application/cmd/robot_cmd.c **** {
-  99              		.loc 1 116 1 is_stmt 1 view -0
+ 130:application/cmd/robot_cmd.c **** 
+ 131:application/cmd/robot_cmd.c **** /**
+ 132:application/cmd/robot_cmd.c ****  * @brief 控制输入为遥控器(调试时)的模式和控制量设置
+ 133:application/cmd/robot_cmd.c ****  *
+ARM GAS  /tmp/ccpVQckk.s 			page 5
+
+
+ 134:application/cmd/robot_cmd.c ****  */
+ 135:application/cmd/robot_cmd.c **** static void RemoteControlSet()
+ 136:application/cmd/robot_cmd.c **** {
+  99              		.loc 1 136 1 is_stmt 1 view -0
  100              		.cfi_startproc
  101              		@ args = 0, pretend = 0, frame = 0
  102              		@ frame_needed = 0, uses_anonymous_args = 0
  103              		@ link register save eliminated.
- 117:application/cmd/robot_cmd.c **** 
- 118:application/cmd/robot_cmd.c ****     //右侧开关定义
- 119:application/cmd/robot_cmd.c ****     if (switch_is_down(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[下],底盘跟随云�
- 104              		.loc 1 119 5 view .LVU21
- 105              		.loc 1 119 9 is_stmt 0 view .LVU22
- 106 0000 464B     		ldr	r3, .L27
+ 137:application/cmd/robot_cmd.c **** 
+ 138:application/cmd/robot_cmd.c ****     //右侧开关定义
+ 139:application/cmd/robot_cmd.c ****     if (switch_is_down(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[下],底盘跟随云�
+ 104              		.loc 1 139 5 view .LVU21
+ 105              		.loc 1 139 9 is_stmt 0 view .LVU22
+ 106 0000 504B     		ldr	r3, .L27
  107 0002 1B68     		ldr	r3, [r3]
  108 0004 DA7A     		ldrb	r2, [r3, #11]	@ zero_extendqisi2
- 109              		.loc 1 119 8 view .LVU23
+ 109              		.loc 1 139 8 view .LVU23
  110 0006 022A     		cmp	r2, #2
  111 0008 0CD0     		beq	.L22
- 120:application/cmd/robot_cmd.c ****     {
-ARM GAS  /tmp/ccReU3mM.s 			page 5
-
-
- 121:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_FOLLOW_GIMBAL_YAW;  
- 122:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
- 123:application/cmd/robot_cmd.c ****     }
- 124:application/cmd/robot_cmd.c ****     else if (switch_is_mid(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[中],底盘和云�
- 112              		.loc 1 124 10 is_stmt 1 view .LVU24
- 113              		.loc 1 124 13 is_stmt 0 view .LVU25
+ 140:application/cmd/robot_cmd.c ****     {
+ 141:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_FOLLOW_GIMBAL_YAW;  
+ 142:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
+ 143:application/cmd/robot_cmd.c ****     }
+ 144:application/cmd/robot_cmd.c ****     else if (switch_is_mid(rc_data[TEMP].rc.switch_right)) // 右侧开关状态[中],底盘和云�
+ 112              		.loc 1 144 10 is_stmt 1 view .LVU24
+ 113              		.loc 1 144 13 is_stmt 0 view .LVU25
  114 000a 032A     		cmp	r2, #3
- 115 000c 64D0     		beq	.L23
- 125:application/cmd/robot_cmd.c ****     {
- 126:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
- 127:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
- 128:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
- 129:application/cmd/robot_cmd.c ****     }
- 130:application/cmd/robot_cmd.c ****     else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台
- 116              		.loc 1 130 10 is_stmt 1 view .LVU26
- 117              		.loc 1 130 13 is_stmt 0 view .LVU27
+ 115 000c 78D0     		beq	.L23
+ 145:application/cmd/robot_cmd.c ****     {
+ 146:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
+ 147:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+ 148:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 149:application/cmd/robot_cmd.c ****     }
+ 150:application/cmd/robot_cmd.c ****     else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台
+ 116              		.loc 1 150 10 is_stmt 1 view .LVU26
+ 117              		.loc 1 150 13 is_stmt 0 view .LVU27
  118 000e 012A     		cmp	r2, #1
  119 0010 0ED1     		bne	.L9
- 131:application/cmd/robot_cmd.c ****     {
- 132:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
- 120              		.loc 1 132 9 is_stmt 1 view .LVU28
- 121              		.loc 1 132 39 is_stmt 0 view .LVU29
- 122 0012 434A     		ldr	r2, .L27+4
+ 151:application/cmd/robot_cmd.c ****     {
+ 152:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
+ 120              		.loc 1 152 9 is_stmt 1 view .LVU28
+ 121              		.loc 1 152 39 is_stmt 0 view .LVU29
+ 122 0012 4D4A     		ldr	r2, .L27+4
  123 0014 0221     		movs	r1, #2
  124 0016 1173     		strb	r1, [r2, #12]
- 133:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
- 125              		.loc 1 133 9 is_stmt 1 view .LVU30
- 126              		.loc 1 133 37 is_stmt 0 view .LVU31
+ 153:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+ 125              		.loc 1 153 9 is_stmt 1 view .LVU30
+ 126              		.loc 1 153 37 is_stmt 0 view .LVU31
  127 0018 0122     		movs	r2, #1
- 128 001a 4249     		ldr	r1, .L27+8
+ 128 001a 4C49     		ldr	r1, .L27+8
  129 001c 0A73     		strb	r2, [r1, #12]
- 134:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_ON;
- 130              		.loc 1 134 9 is_stmt 1 view .LVU32
- 131              		.loc 1 134 38 is_stmt 0 view .LVU33
- 132 001e 4249     		ldr	r1, .L27+12
+ 154:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_ON;
+ 130              		.loc 1 154 9 is_stmt 1 view .LVU32
+ 131              		.loc 1 154 38 is_stmt 0 view .LVU33
+ 132 001e 4C49     		ldr	r1, .L27+12
  133 0020 CA70     		strb	r2, [r1, #3]
  134 0022 05E0     		b	.L9
+ARM GAS  /tmp/ccpVQckk.s 			page 6
+
+
  135              	.L22:
- 121:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
- 136              		.loc 1 121 9 is_stmt 1 view .LVU34
- 121:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
- 137              		.loc 1 121 39 is_stmt 0 view .LVU35
- 138 0024 3E4A     		ldr	r2, .L27+4
+ 141:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
+ 136              		.loc 1 141 9 is_stmt 1 view .LVU34
+ 141:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_GYRO_MODE;
+ 137              		.loc 1 141 39 is_stmt 0 view .LVU35
+ 138 0024 484A     		ldr	r2, .L27+4
  139 0026 0321     		movs	r1, #3
  140 0028 1173     		strb	r1, [r2, #12]
- 122:application/cmd/robot_cmd.c ****     }
- 141              		.loc 1 122 9 is_stmt 1 view .LVU36
- 122:application/cmd/robot_cmd.c ****     }
- 142              		.loc 1 122 37 is_stmt 0 view .LVU37
- 143 002a 3E4A     		ldr	r2, .L27+8
+ 142:application/cmd/robot_cmd.c ****     }
+ 141              		.loc 1 142 9 is_stmt 1 view .LVU36
+ 142:application/cmd/robot_cmd.c ****     }
+ 142              		.loc 1 142 37 is_stmt 0 view .LVU37
+ 143 002a 484A     		ldr	r2, .L27+8
  144 002c 0221     		movs	r1, #2
  145 002e 1173     		strb	r1, [r2, #12]
  146              	.L9:
- 135:application/cmd/robot_cmd.c ****     }
- 136:application/cmd/robot_cmd.c **** 
- 137:application/cmd/robot_cmd.c ****     //左侧开关定义
- 138:application/cmd/robot_cmd.c ****     // 云台参数,确定云台控制数据
-ARM GAS  /tmp/ccReU3mM.s 			page 6
-
-
- 139:application/cmd/robot_cmd.c ****     if(switch_is_up(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[上]
- 147              		.loc 1 139 5 is_stmt 1 view .LVU38
- 148              		.loc 1 139 8 is_stmt 0 view .LVU39
+ 155:application/cmd/robot_cmd.c ****     }
+ 156:application/cmd/robot_cmd.c **** 
+ 157:application/cmd/robot_cmd.c ****     //左侧开关定义
+ 158:application/cmd/robot_cmd.c ****     // 云台参数,确定云台控制数据
+ 159:application/cmd/robot_cmd.c ****     if(switch_is_up(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[上]
+ 147              		.loc 1 159 5 is_stmt 1 view .LVU38
+ 148              		.loc 1 159 8 is_stmt 0 view .LVU39
  149 0030 9A7A     		ldrb	r2, [r3, #10]	@ zero_extendqisi2
- 150              		.loc 1 139 7 view .LVU40
+ 150              		.loc 1 159 7 view .LVU40
  151 0032 012A     		cmp	r2, #1
  152 0034 01D0     		beq	.L11
- 140:application/cmd/robot_cmd.c ****     {
- 141:application/cmd/robot_cmd.c ****     }
- 142:application/cmd/robot_cmd.c ****     else
- 143:application/cmd/robot_cmd.c ****     if (switch_is_mid(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[中],视觉模式
- 153              		.loc 1 143 5 is_stmt 1 view .LVU41
- 154              		.loc 1 143 8 is_stmt 0 view .LVU42
+ 160:application/cmd/robot_cmd.c ****     {
+ 161:application/cmd/robot_cmd.c ****     }
+ 162:application/cmd/robot_cmd.c ****     else
+ 163:application/cmd/robot_cmd.c ****     if (switch_is_mid(rc_data[TEMP].rc.switch_left)) // 左侧开关状态为[中],视觉模式
+ 153              		.loc 1 163 5 is_stmt 1 view .LVU41
+ 154              		.loc 1 163 8 is_stmt 0 view .LVU42
  155 0036 032A     		cmp	r2, #3
- 156 0038 58D0     		beq	.L24
+ 156 0038 6CD0     		beq	.L24
  157              	.L11:
- 144:application/cmd/robot_cmd.c ****     {
- 145:application/cmd/robot_cmd.c ****         vision_send_data.bullet_speed = shoot_cmd_send.bullet_speed;
- 146:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
- 147:application/cmd/robot_cmd.c ****         // ...
- 148:application/cmd/robot_cmd.c ****     }
- 149:application/cmd/robot_cmd.c ****     else if (switch_is_down(rc_data[TEMP].rc.switch_left)) //左侧开关状态为[下],遥控器�
- 150:application/cmd/robot_cmd.c ****     {
- 151:application/cmd/robot_cmd.c ****         
- 152:application/cmd/robot_cmd.c ****     }
- 158              		.loc 1 152 5 is_stmt 1 view .LVU43
- 153:application/cmd/robot_cmd.c **** 
- 154:application/cmd/robot_cmd.c ****     // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
- 155:application/cmd/robot_cmd.c ****     // if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TAR
- 156:application/cmd/robot_cmd.c ****     // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
- 157:application/cmd/robot_cmd.c ****     //调时阶段只使用遥控器控制
- 158:application/cmd/robot_cmd.c ****         gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
- 159              		.loc 1 158 9 view .LVU44
- 160              		.loc 1 158 24 is_stmt 0 view .LVU45
- 161 003a 3A4A     		ldr	r2, .L27+8
+ 164:application/cmd/robot_cmd.c ****     {
+ 165:application/cmd/robot_cmd.c ****         vision_send_data.bullet_speed = shoot_cmd_send.bullet_speed;
+ 166:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
+ 167:application/cmd/robot_cmd.c ****         // ...
+ 168:application/cmd/robot_cmd.c ****     }
+ 169:application/cmd/robot_cmd.c ****     else if (switch_is_down(rc_data[TEMP].rc.switch_left)) //左侧开关状态为[下],遥控器�
+ 170:application/cmd/robot_cmd.c ****     {
+ 171:application/cmd/robot_cmd.c ****         
+ 172:application/cmd/robot_cmd.c ****     }
+ 158              		.loc 1 172 5 is_stmt 1 view .LVU43
+ 173:application/cmd/robot_cmd.c **** 
+ 174:application/cmd/robot_cmd.c ****     // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
+ 175:application/cmd/robot_cmd.c ****     // if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TAR
+ 176:application/cmd/robot_cmd.c ****     // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
+ 177:application/cmd/robot_cmd.c ****     //调时阶段只使用遥控器控制
+ 178:application/cmd/robot_cmd.c ****         gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
+ 159              		.loc 1 178 9 view .LVU44
+ 160              		.loc 1 178 24 is_stmt 0 view .LVU45
+ 161 003a 444A     		ldr	r2, .L27+8
  162 003c 92ED007A 		vldr.32	s14, [r2]
- 163              		.loc 1 158 64 view .LVU46
+ 163              		.loc 1 178 64 view .LVU46
+ARM GAS  /tmp/ccpVQckk.s 			page 7
+
+
  164 0040 B3F90410 		ldrsh	r1, [r3, #4]
  165 0044 07EE901A 		vmov	s15, r1	@ int
- 166              		.loc 1 158 41 view .LVU47
+ 166              		.loc 1 178 41 view .LVU47
  167 0048 F8EEE77A 		vcvt.f32.s32	s15, s15
- 168              		.loc 1 158 39 view .LVU48
- 169 004c DFED376A 		vldr.32	s13, .L27+16
+ 168              		.loc 1 178 39 view .LVU48
+ 169 004c DFED416A 		vldr.32	s13, .L27+16
  170 0050 67EEA67A 		vmul.f32	s15, s15, s13
- 171              		.loc 1 158 29 view .LVU49
+ 171              		.loc 1 178 29 view .LVU49
  172 0054 77EE277A 		vadd.f32	s15, s14, s15
  173 0058 C2ED007A 		vstr.32	s15, [r2]
- 159:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch += 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
- 174              		.loc 1 159 9 is_stmt 1 view .LVU50
- 175              		.loc 1 159 24 is_stmt 0 view .LVU51
+ 179:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch -= 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
+ 174              		.loc 1 179 9 is_stmt 1 view .LVU50
+ 175              		.loc 1 179 24 is_stmt 0 view .LVU51
  176 005c 92ED017A 		vldr.32	s14, [r2, #4]
- 177              		.loc 1 159 67 view .LVU52
+ 177              		.loc 1 179 67 view .LVU52
  178 0060 B3F90610 		ldrsh	r1, [r3, #6]
  179 0064 07EE901A 		vmov	s15, r1	@ int
- 180              		.loc 1 159 44 view .LVU53
+ 180              		.loc 1 179 44 view .LVU53
  181 0068 F8EEE77A 		vcvt.f32.s32	s15, s15
- 182              		.loc 1 159 42 view .LVU54
-ARM GAS  /tmp/ccReU3mM.s 			page 7
-
-
- 183 006c DFED306A 		vldr.32	s13, .L27+20
+ 182              		.loc 1 179 42 view .LVU54
+ 183 006c DFED3A6A 		vldr.32	s13, .L27+20
  184 0070 67EEA67A 		vmul.f32	s15, s15, s13
- 185              		.loc 1 159 31 view .LVU55
- 186 0074 77EE277A 		vadd.f32	s15, s14, s15
- 187 0078 C2ED017A 		vstr.32	s15, [r2, #4]
- 160:application/cmd/robot_cmd.c ****     // }
- 161:application/cmd/robot_cmd.c **** 
- 162:application/cmd/robot_cmd.c **** 
- 163:application/cmd/robot_cmd.c **** 
- 164:application/cmd/robot_cmd.c ****     // 云台pitch软件限位
- 165:application/cmd/robot_cmd.c ****     if(gimbal_cmd_send.pitch>PITCH_MAX_ANGLE) 
- 188              		.loc 1 165 5 is_stmt 1 view .LVU56
- 189              		.loc 1 165 7 is_stmt 0 view .LVU57
- 190 007c B3EE0B7A 		vmov.f32	s14, #2.7e+1
- 191 0080 F4EEC77A 		vcmpe.f32	s15, s14
- 192 0084 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 193 0088 35DD     		ble	.L21
- 166:application/cmd/robot_cmd.c ****     {
- 167:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch = PITCH_MAX_ANGLE;
- 194              		.loc 1 167 9 is_stmt 1 view .LVU58
- 195              		.loc 1 167 31 is_stmt 0 view .LVU59
- 196 008a 82ED017A 		vstr.32	s14, [r2, #4]
- 197              	.L14:
- 168:application/cmd/robot_cmd.c ****     }
- 169:application/cmd/robot_cmd.c ****     else if(gimbal_cmd_send.pitch<PITCH_MIN_ANGLE)
- 170:application/cmd/robot_cmd.c ****     {
- 171:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch = PITCH_MIN_ANGLE;
- 172:application/cmd/robot_cmd.c ****     }
- 173:application/cmd/robot_cmd.c **** 
- 174:application/cmd/robot_cmd.c ****     
- 175:application/cmd/robot_cmd.c ****     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
- 176:application/cmd/robot_cmd.c ****     chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_l1; //左竖直
- 198              		.loc 1 176 5 is_stmt 1 view .LVU60
- 199              		.loc 1 176 58 is_stmt 0 view .LVU61
- 200 008e B3F90220 		ldrsh	r2, [r3, #2]
- 201 0092 07EE902A 		vmov	s15, r2	@ int
- 202              		.loc 1 176 35 view .LVU62
- 203 0096 F8EEE77A 		vcvt.f32.s32	s15, s15
- 204              		.loc 1 176 33 view .LVU63
- 205 009a B2EE047A 		vmov.f32	s14, #1.0e+1
- 206 009e 67EE877A 		vmul.f32	s15, s15, s14
- 207              		.loc 1 176 25 view .LVU64
- 208 00a2 1F4A     		ldr	r2, .L27+4
- 209 00a4 C2ED007A 		vstr.32	s15, [r2]
- 177:application/cmd/robot_cmd.c ****     //角速度在底盘板中处理
- 178:application/cmd/robot_cmd.c ****     // chassis_cmd_send.wz = -0.1f * (float)rc_data[TEMP].rc.rocker_l_; //左水平
- 179:application/cmd/robot_cmd.c ****     // 发射参数
- 180:application/cmd/robot_cmd.c **** 
- 181:application/cmd/robot_cmd.c ****     // 摩擦轮控制,拨轮向上打为负,向下为正
- 182:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial < -100 && shoot_cmd_send.friction_mode==FRICTION_ON) // 向上超过1
- 210              		.loc 1 182 5 is_stmt 1 view .LVU65
- 211              		.loc 1 182 25 is_stmt 0 view .LVU66
- 212 00a8 B3F90830 		ldrsh	r3, [r3, #8]
- 213              		.loc 1 182 8 view .LVU67
- 214 00ac 13F1640F 		cmn	r3, #100
- 215 00b0 03DA     		bge	.L16
- 216              		.loc 1 182 55 discriminator 1 view .LVU68
-ARM GAS  /tmp/ccReU3mM.s 			page 8
+ 185              		.loc 1 179 31 view .LVU55
+ 186 0074 37EE677A 		vsub.f32	s14, s14, s15
+ 187 0078 82ED017A 		vstr.32	s14, [r2, #4]
+ 180:application/cmd/robot_cmd.c ****     // }
+ 181:application/cmd/robot_cmd.c **** 
+ 182:application/cmd/robot_cmd.c ****     
+ 183:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch += (vision_recv_data->pitch/2.5);
+ 188              		.loc 1 183 9 is_stmt 1 view .LVU56
+ 189              		.loc 1 183 24 is_stmt 0 view .LVU57
+ 190 007c B7EEC77A 		vcvt.f64.f32	d7, s14
+ 191              		.loc 1 183 51 view .LVU58
+ 192 0080 3649     		ldr	r1, .L27+24
+ 193 0082 0968     		ldr	r1, [r1]
+ 194 0084 D1F80210 		ldr	r1, [r1, #2]	@ unaligned
+ 195 0088 06EE101A 		vmov	s12, r1	@ int
+ 196 008c B7EEC66A 		vcvt.f64.f32	d6, s12
+ 197              		.loc 1 183 58 view .LVU59
+ 198 0090 B0EE044B 		vmov.f64	d4, #2.5e+0
+ 199 0094 86EE045B 		vdiv.f64	d5, d6, d4
+ 200              		.loc 1 183 31 view .LVU60
+ 201 0098 37EE057B 		vadd.f64	d7, d7, d5
+ 202 009c B7EEC77B 		vcvt.f32.f64	s14, d7
+ 203 00a0 82ED017A 		vstr.32	s14, [r2, #4]
+ 184:application/cmd/robot_cmd.c **** 
+ 185:application/cmd/robot_cmd.c ****     // 云台pitch软件限位
+ 186:application/cmd/robot_cmd.c ****     if(gimbal_cmd_send.pitch>PITCH_MAX_ANGLE) 
+ 204              		.loc 1 186 5 is_stmt 1 view .LVU61
+ 205              		.loc 1 186 7 is_stmt 0 view .LVU62
+ 206 00a4 F3EE047A 		vmov.f32	s15, #2.0e+1
+ 207 00a8 B4EEE77A 		vcmpe.f32	s14, s15
+ 208 00ac F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 209 00b0 35DD     		ble	.L21
+ 187:application/cmd/robot_cmd.c ****     {
+ 188:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch = PITCH_MAX_ANGLE;
+ 210              		.loc 1 188 9 is_stmt 1 view .LVU63
+ARM GAS  /tmp/ccpVQckk.s 			page 8
 
 
- 217 00b2 1D4A     		ldr	r2, .L27+12
- 218 00b4 D278     		ldrb	r2, [r2, #3]	@ zero_extendqisi2
- 219              		.loc 1 182 38 discriminator 1 view .LVU69
- 220 00b6 012A     		cmp	r2, #1
- 221 00b8 28D0     		beq	.L25
- 222              	.L16:
- 183:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_1_BULLET;
- 184:application/cmd/robot_cmd.c ****     else
- 185:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
- 223              		.loc 1 185 9 is_stmt 1 view .LVU70
- 224              		.loc 1 185 34 is_stmt 0 view .LVU71
- 225 00ba 1B4A     		ldr	r2, .L27+12
- 226 00bc 0021     		movs	r1, #0
- 227 00be 5170     		strb	r1, [r2, #1]
- 228              	.L17:
- 186:application/cmd/robot_cmd.c ****     // 拨弹控制,遥控器固定为一种拨弹模式,可自行选择
- 187:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial < -500 && shoot_cmd_send.friction_mode==FRICTION_ON)//向上超过500
- 229              		.loc 1 187 5 is_stmt 1 view .LVU72
- 230              		.loc 1 187 8 is_stmt 0 view .LVU73
- 231 00c0 13F5FA7F 		cmn	r3, #500
- 232 00c4 03DA     		bge	.L18
- 233              		.loc 1 187 55 discriminator 1 view .LVU74
- 234 00c6 184B     		ldr	r3, .L27+12
- 235 00c8 DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
- 236              		.loc 1 187 38 discriminator 1 view .LVU75
- 237 00ca 012B     		cmp	r3, #1
- 238 00cc 22D0     		beq	.L26
- 239              	.L18:
- 188:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
- 189:application/cmd/robot_cmd.c **** 
- 190:application/cmd/robot_cmd.c ****     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
- 191:application/cmd/robot_cmd.c ****     shoot_cmd_send.shoot_rate = 6;
- 240              		.loc 1 191 5 is_stmt 1 view .LVU76
- 241              		.loc 1 191 31 is_stmt 0 view .LVU77
- 242 00ce 194A     		ldr	r2, .L27+24
- 243 00d0 154B     		ldr	r3, .L27+12
- 244 00d2 C3F80620 		str	r2, [r3, #6]	@ unaligned
- 192:application/cmd/robot_cmd.c **** 
- 193:application/cmd/robot_cmd.c **** }
- 245              		.loc 1 193 1 view .LVU78
- 246 00d6 7047     		bx	lr
- 247              	.L23:
- 126:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
- 248              		.loc 1 126 9 is_stmt 1 view .LVU79
- 126:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
- 249              		.loc 1 126 39 is_stmt 0 view .LVU80
- 250 00d8 114A     		ldr	r2, .L27+4
- 251 00da 0221     		movs	r1, #2
- 252 00dc 1173     		strb	r1, [r2, #12]
- 127:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
- 253              		.loc 1 127 9 is_stmt 1 view .LVU81
- 127:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
- 254              		.loc 1 127 37 is_stmt 0 view .LVU82
- 255 00de 114A     		ldr	r2, .L27+8
- 256 00e0 0121     		movs	r1, #1
- 257 00e2 1173     		strb	r1, [r2, #12]
- 128:application/cmd/robot_cmd.c ****     }
-ARM GAS  /tmp/ccReU3mM.s 			page 9
-
-
- 258              		.loc 1 128 9 is_stmt 1 view .LVU83
- 128:application/cmd/robot_cmd.c ****     }
- 259              		.loc 1 128 38 is_stmt 0 view .LVU84
- 260 00e4 104A     		ldr	r2, .L27+12
- 261 00e6 0021     		movs	r1, #0
- 262 00e8 D170     		strb	r1, [r2, #3]
- 263 00ea A1E7     		b	.L9
- 264              	.L24:
- 145:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
- 265              		.loc 1 145 9 is_stmt 1 view .LVU85
- 145:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
- 266              		.loc 1 145 55 is_stmt 0 view .LVU86
- 267 00ec 0E4A     		ldr	r2, .L27+12
- 268 00ee 1179     		ldrb	r1, [r2, #4]	@ zero_extendqisi2
- 145:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
- 269              		.loc 1 145 39 view .LVU87
- 270 00f0 114A     		ldr	r2, .L27+28
- 271 00f2 9170     		strb	r1, [r2, #2]
- 272 00f4 A1E7     		b	.L11
- 273              	.L21:
- 169:application/cmd/robot_cmd.c ****     {
- 274              		.loc 1 169 10 is_stmt 1 view .LVU88
- 169:application/cmd/robot_cmd.c ****     {
- 275              		.loc 1 169 12 is_stmt 0 view .LVU89
- 276 00f6 BBEE0B7A 		vmov.f32	s14, #-2.7e+1
- 277 00fa F4EEC77A 		vcmpe.f32	s15, s14
- 278 00fe F1EE10FA 		vmrs	APSR_nzcv, FPSCR
- 279 0102 C4D5     		bpl	.L14
- 171:application/cmd/robot_cmd.c ****     }
- 280              		.loc 1 171 9 is_stmt 1 view .LVU90
- 171:application/cmd/robot_cmd.c ****     }
- 281              		.loc 1 171 31 is_stmt 0 view .LVU91
- 282 0104 074A     		ldr	r2, .L27+8
- 283 0106 82ED017A 		vstr.32	s14, [r2, #4]
- 284 010a C0E7     		b	.L14
- 285              	.L25:
- 183:application/cmd/robot_cmd.c ****     else
- 286              		.loc 1 183 9 is_stmt 1 view .LVU92
- 183:application/cmd/robot_cmd.c ****     else
- 287              		.loc 1 183 34 is_stmt 0 view .LVU93
- 288 010c 064A     		ldr	r2, .L27+12
- 289 010e 0221     		movs	r1, #2
- 290 0110 5170     		strb	r1, [r2, #1]
- 291 0112 D5E7     		b	.L17
- 292              	.L26:
- 188:application/cmd/robot_cmd.c **** 
- 293              		.loc 1 188 9 is_stmt 1 view .LVU94
- 188:application/cmd/robot_cmd.c **** 
- 294              		.loc 1 188 34 is_stmt 0 view .LVU95
- 295 0114 044B     		ldr	r3, .L27+12
- 296 0116 0422     		movs	r2, #4
- 297 0118 5A70     		strb	r2, [r3, #1]
- 298 011a D8E7     		b	.L18
- 299              	.L28:
- 300              		.align	2
- 301              	.L27:
- 302 011c 00000000 		.word	rc_data
-ARM GAS  /tmp/ccReU3mM.s 			page 10
-
-
- 303 0120 00000000 		.word	chassis_cmd_send
- 304 0124 00000000 		.word	gimbal_cmd_send
- 305 0128 00000000 		.word	shoot_cmd_send
- 306 012c 0AD7A33B 		.word	1000593162
- 307 0130 17B7D138 		.word	953267991
- 308 0134 0000C040 		.word	1086324736
- 309 0138 00000000 		.word	vision_send_data
- 310              		.cfi_endproc
- 311              	.LFE399:
- 313              		.section	.text.EmergencyHandler,"ax",%progbits
- 314              		.align	1
- 315              		.syntax unified
- 316              		.thumb
- 317              		.thumb_func
- 319              	EmergencyHandler:
- 320              	.LFB401:
+ 211              		.loc 1 188 31 is_stmt 0 view .LVU64
+ 212 00b2 C2ED017A 		vstr.32	s15, [r2, #4]
+ 213              	.L14:
+ 189:application/cmd/robot_cmd.c ****     }
+ 190:application/cmd/robot_cmd.c ****     else if(gimbal_cmd_send.pitch<PITCH_MIN_ANGLE)
+ 191:application/cmd/robot_cmd.c ****     {
+ 192:application/cmd/robot_cmd.c ****         gimbal_cmd_send.pitch = PITCH_MIN_ANGLE;
+ 193:application/cmd/robot_cmd.c ****     }
  194:application/cmd/robot_cmd.c **** 
- 195:application/cmd/robot_cmd.c **** /**
- 196:application/cmd/robot_cmd.c ****  * @brief 输入为键鼠时模式和控制量设置
- 197:application/cmd/robot_cmd.c ****  *
- 198:application/cmd/robot_cmd.c ****  */
- 199:application/cmd/robot_cmd.c **** static void MouseKeySet()
- 200:application/cmd/robot_cmd.c **** {
- 201:application/cmd/robot_cmd.c ****     chassis_cmd_send.vx = rc_data[TEMP].key[KEY_PRESS].w * 300 - rc_data[TEMP].key[KEY_PRESS].s * 3
- 202:application/cmd/robot_cmd.c ****     // chassis_cmd_send.vy = rc_data[TEMP].key[KEY_PRESS].s * 300 - rc_data[TEMP].key[KEY_PRESS].d 
- 203:application/cmd/robot_cmd.c **** 
- 204:application/cmd/robot_cmd.c ****     gimbal_cmd_send.yaw += (float)rc_data[TEMP].mouse.x / 660 * 10; // 系数待测
- 205:application/cmd/robot_cmd.c ****     gimbal_cmd_send.pitch += (float)rc_data[TEMP].mouse.y / 660 * 10;
- 206:application/cmd/robot_cmd.c **** 
- 207:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_Z] % 3) // Z键设置弹速
- 208:application/cmd/robot_cmd.c ****     {
- 209:application/cmd/robot_cmd.c ****     case 0:
- 210:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 15;
- 211:application/cmd/robot_cmd.c ****         break;
- 212:application/cmd/robot_cmd.c ****     case 1:
- 213:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 18;
- 214:application/cmd/robot_cmd.c ****         break;
- 215:application/cmd/robot_cmd.c ****     default:
- 216:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 30;
- 217:application/cmd/robot_cmd.c ****         break;
- 218:application/cmd/robot_cmd.c ****     }
- 219:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_E] % 4) // E键设置发射模式
- 220:application/cmd/robot_cmd.c ****     {
- 221:application/cmd/robot_cmd.c ****     case 0:
- 222:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
- 223:application/cmd/robot_cmd.c ****         break;
- 224:application/cmd/robot_cmd.c ****     case 1:
- 225:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_1_BULLET;
- 226:application/cmd/robot_cmd.c ****         break;
- 227:application/cmd/robot_cmd.c ****     case 2:
- 228:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_3_BULLET;
- 229:application/cmd/robot_cmd.c ****         break;
- 230:application/cmd/robot_cmd.c ****     default:
- 231:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
+ 195:application/cmd/robot_cmd.c **** 
+ 196:application/cmd/robot_cmd.c ****     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
+ 197:application/cmd/robot_cmd.c ****     chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_l1; //左竖直
+ 214              		.loc 1 197 5 is_stmt 1 view .LVU65
+ 215              		.loc 1 197 58 is_stmt 0 view .LVU66
+ 216 00b6 B3F90220 		ldrsh	r2, [r3, #2]
+ 217 00ba 07EE902A 		vmov	s15, r2	@ int
+ 218              		.loc 1 197 35 view .LVU67
+ 219 00be F8EEE77A 		vcvt.f32.s32	s15, s15
+ 220              		.loc 1 197 33 view .LVU68
+ 221 00c2 B2EE047A 		vmov.f32	s14, #1.0e+1
+ 222 00c6 67EE877A 		vmul.f32	s15, s15, s14
+ 223              		.loc 1 197 25 view .LVU69
+ 224 00ca 1F4A     		ldr	r2, .L27+4
+ 225 00cc C2ED007A 		vstr.32	s15, [r2]
+ 198:application/cmd/robot_cmd.c ****     //角速度在底盘板中处理
+ 199:application/cmd/robot_cmd.c ****     // chassis_cmd_send.wz = -0.1f * (float)rc_data[TEMP].rc.rocker_l_; //左水平
+ 200:application/cmd/robot_cmd.c ****     // 发射参数
+ 201:application/cmd/robot_cmd.c **** 
+ 202:application/cmd/robot_cmd.c ****     // 摩擦轮控制,拨轮向上打为负,向下为正
+ 203:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial < -100 && shoot_cmd_send.friction_mode==FRICTION_ON) // 向上超过1
+ 226              		.loc 1 203 5 is_stmt 1 view .LVU70
+ 227              		.loc 1 203 25 is_stmt 0 view .LVU71
+ 228 00d0 B3F90830 		ldrsh	r3, [r3, #8]
+ 229              		.loc 1 203 8 view .LVU72
+ 230 00d4 13F1640F 		cmn	r3, #100
+ 231 00d8 03DA     		bge	.L16
+ 232              		.loc 1 203 55 discriminator 1 view .LVU73
+ 233 00da 1D4A     		ldr	r2, .L27+12
+ 234 00dc D278     		ldrb	r2, [r2, #3]	@ zero_extendqisi2
+ 235              		.loc 1 203 38 discriminator 1 view .LVU74
+ 236 00de 012A     		cmp	r2, #1
+ 237 00e0 28D0     		beq	.L25
+ 238              	.L16:
+ 204:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_1_BULLET;
+ 205:application/cmd/robot_cmd.c ****     else
+ 206:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
+ 239              		.loc 1 206 9 is_stmt 1 view .LVU75
+ 240              		.loc 1 206 34 is_stmt 0 view .LVU76
+ 241 00e2 1B4A     		ldr	r2, .L27+12
+ 242 00e4 0021     		movs	r1, #0
+ 243 00e6 5170     		strb	r1, [r2, #1]
+ 244              	.L17:
+ 207:application/cmd/robot_cmd.c ****     // 拨弹控制,遥控器固定为一种拨弹模式,可自行选择
+ 208:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial < -500 && shoot_cmd_send.friction_mode==FRICTION_ON)//向上超过500
+ 245              		.loc 1 208 5 is_stmt 1 view .LVU77
+ 246              		.loc 1 208 8 is_stmt 0 view .LVU78
+ 247 00e8 13F5FA7F 		cmn	r3, #500
+ARM GAS  /tmp/ccpVQckk.s 			page 9
+
+
+ 248 00ec 03DA     		bge	.L18
+ 249              		.loc 1 208 55 discriminator 1 view .LVU79
+ 250 00ee 184B     		ldr	r3, .L27+12
+ 251 00f0 DB78     		ldrb	r3, [r3, #3]	@ zero_extendqisi2
+ 252              		.loc 1 208 38 discriminator 1 view .LVU80
+ 253 00f2 012B     		cmp	r3, #1
+ 254 00f4 22D0     		beq	.L26
+ 255              	.L18:
+ 209:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
+ 210:application/cmd/robot_cmd.c **** 
+ 211:application/cmd/robot_cmd.c ****     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
+ 212:application/cmd/robot_cmd.c ****     shoot_cmd_send.shoot_rate = 6;
+ 256              		.loc 1 212 5 is_stmt 1 view .LVU81
+ 257              		.loc 1 212 31 is_stmt 0 view .LVU82
+ 258 00f6 1A4A     		ldr	r2, .L27+28
+ 259 00f8 154B     		ldr	r3, .L27+12
+ 260 00fa C3F80620 		str	r2, [r3, #6]	@ unaligned
+ 213:application/cmd/robot_cmd.c **** 
+ 214:application/cmd/robot_cmd.c **** }
+ 261              		.loc 1 214 1 view .LVU83
+ 262 00fe 7047     		bx	lr
+ 263              	.L23:
+ 146:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+ 264              		.loc 1 146 9 is_stmt 1 view .LVU84
+ 146:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
+ 265              		.loc 1 146 39 is_stmt 0 view .LVU85
+ 266 0100 114A     		ldr	r2, .L27+4
+ 267 0102 0221     		movs	r1, #2
+ 268 0104 1173     		strb	r1, [r2, #12]
+ 147:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 269              		.loc 1 147 9 is_stmt 1 view .LVU86
+ 147:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 270              		.loc 1 147 37 is_stmt 0 view .LVU87
+ 271 0106 114A     		ldr	r2, .L27+8
+ 272 0108 0121     		movs	r1, #1
+ 273 010a 1173     		strb	r1, [r2, #12]
+ 148:application/cmd/robot_cmd.c ****     }
+ 274              		.loc 1 148 9 is_stmt 1 view .LVU88
+ 148:application/cmd/robot_cmd.c ****     }
+ 275              		.loc 1 148 38 is_stmt 0 view .LVU89
+ 276 010c 104A     		ldr	r2, .L27+12
+ 277 010e 0021     		movs	r1, #0
+ 278 0110 D170     		strb	r1, [r2, #3]
+ 279 0112 8DE7     		b	.L9
+ 280              	.L24:
+ 165:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
+ 281              		.loc 1 165 9 is_stmt 1 view .LVU90
+ 165:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
+ 282              		.loc 1 165 55 is_stmt 0 view .LVU91
+ 283 0114 0E4A     		ldr	r2, .L27+12
+ 284 0116 1179     		ldrb	r1, [r2, #4]	@ zero_extendqisi2
+ 165:application/cmd/robot_cmd.c ****         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进
+ 285              		.loc 1 165 39 view .LVU92
+ 286 0118 124A     		ldr	r2, .L27+32
+ 287 011a 9170     		strb	r1, [r2, #2]
+ 288 011c 8DE7     		b	.L11
+ 289              	.L21:
+ARM GAS  /tmp/ccpVQckk.s 			page 10
+
+
+ 190:application/cmd/robot_cmd.c ****     {
+ 290              		.loc 1 190 10 is_stmt 1 view .LVU93
+ 190:application/cmd/robot_cmd.c ****     {
+ 291              		.loc 1 190 12 is_stmt 0 view .LVU94
+ 292 011e FBEE047A 		vmov.f32	s15, #-2.0e+1
+ 293 0122 B4EEE77A 		vcmpe.f32	s14, s15
+ 294 0126 F1EE10FA 		vmrs	APSR_nzcv, FPSCR
+ 295 012a C4D5     		bpl	.L14
+ 192:application/cmd/robot_cmd.c ****     }
+ 296              		.loc 1 192 9 is_stmt 1 view .LVU95
+ 192:application/cmd/robot_cmd.c ****     }
+ 297              		.loc 1 192 31 is_stmt 0 view .LVU96
+ 298 012c 074A     		ldr	r2, .L27+8
+ 299 012e C2ED017A 		vstr.32	s15, [r2, #4]
+ 300 0132 C0E7     		b	.L14
+ 301              	.L25:
+ 204:application/cmd/robot_cmd.c ****     else
+ 302              		.loc 1 204 9 is_stmt 1 view .LVU97
+ 204:application/cmd/robot_cmd.c ****     else
+ 303              		.loc 1 204 34 is_stmt 0 view .LVU98
+ 304 0134 064A     		ldr	r2, .L27+12
+ 305 0136 0221     		movs	r1, #2
+ 306 0138 5170     		strb	r1, [r2, #1]
+ 307 013a D5E7     		b	.L17
+ 308              	.L26:
+ 209:application/cmd/robot_cmd.c **** 
+ 309              		.loc 1 209 9 is_stmt 1 view .LVU99
+ 209:application/cmd/robot_cmd.c **** 
+ 310              		.loc 1 209 34 is_stmt 0 view .LVU100
+ 311 013c 044B     		ldr	r3, .L27+12
+ 312 013e 0422     		movs	r2, #4
+ 313 0140 5A70     		strb	r2, [r3, #1]
+ 314 0142 D8E7     		b	.L18
+ 315              	.L28:
+ 316              		.align	2
+ 317              	.L27:
+ 318 0144 00000000 		.word	rc_data
+ 319 0148 00000000 		.word	chassis_cmd_send
+ 320 014c 00000000 		.word	gimbal_cmd_send
+ 321 0150 00000000 		.word	shoot_cmd_send
+ 322 0154 0AD7A33B 		.word	1000593162
+ 323 0158 17B7D138 		.word	953267991
+ 324 015c 00000000 		.word	vision_recv_data
+ 325 0160 0000C040 		.word	1086324736
+ 326 0164 00000000 		.word	vision_send_data
+ 327              		.cfi_endproc
+ 328              	.LFE399:
+ 330              		.section	.text.EmergencyHandler,"ax",%progbits
+ 331              		.align	1
+ 332              		.syntax unified
+ 333              		.thumb
+ 334              		.thumb_func
+ 336              	EmergencyHandler:
+ 337              	.LFB401:
+ 215:application/cmd/robot_cmd.c **** 
+ 216:application/cmd/robot_cmd.c **** /**
+ 217:application/cmd/robot_cmd.c ****  * @brief 输入为键鼠时模式和控制量设置
+ARM GAS  /tmp/ccpVQckk.s 			page 11
+
+
+ 218:application/cmd/robot_cmd.c ****  *
+ 219:application/cmd/robot_cmd.c ****  */
+ 220:application/cmd/robot_cmd.c **** static void MouseKeySet()
+ 221:application/cmd/robot_cmd.c **** {
+ 222:application/cmd/robot_cmd.c ****     chassis_cmd_send.vx = rc_data[TEMP].key[KEY_PRESS].w * 300 - rc_data[TEMP].key[KEY_PRESS].s * 3
+ 223:application/cmd/robot_cmd.c ****     // chassis_cmd_send.vy = rc_data[TEMP].key[KEY_PRESS].s * 300 - rc_data[TEMP].key[KEY_PRESS].d 
+ 224:application/cmd/robot_cmd.c **** 
+ 225:application/cmd/robot_cmd.c ****     gimbal_cmd_send.yaw += (float)rc_data[TEMP].mouse.x / 660 * 10; // 系数待测
+ 226:application/cmd/robot_cmd.c ****     gimbal_cmd_send.pitch += (float)rc_data[TEMP].mouse.y / 660 * 10;
+ 227:application/cmd/robot_cmd.c **** 
+ 228:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_Z] % 3) // Z键设置弹速
+ 229:application/cmd/robot_cmd.c ****     {
+ 230:application/cmd/robot_cmd.c ****     case 0:
+ 231:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 15;
  232:application/cmd/robot_cmd.c ****         break;
- 233:application/cmd/robot_cmd.c ****     }
- 234:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_R] % 2) // R键开关弹舱
-ARM GAS  /tmp/ccReU3mM.s 			page 11
-
-
- 235:application/cmd/robot_cmd.c ****     {
- 236:application/cmd/robot_cmd.c ****     case 0:
- 237:application/cmd/robot_cmd.c ****         shoot_cmd_send.lid_mode = LID_OPEN;
+ 233:application/cmd/robot_cmd.c ****     case 1:
+ 234:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 18;
+ 235:application/cmd/robot_cmd.c ****         break;
+ 236:application/cmd/robot_cmd.c ****     default:
+ 237:application/cmd/robot_cmd.c ****         shoot_cmd_send.bullet_speed = 30;
  238:application/cmd/robot_cmd.c ****         break;
- 239:application/cmd/robot_cmd.c ****     default:
- 240:application/cmd/robot_cmd.c ****         shoot_cmd_send.lid_mode = LID_CLOSE;
- 241:application/cmd/robot_cmd.c ****         break;
- 242:application/cmd/robot_cmd.c ****     }
- 243:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_F] % 2) // F键开关摩擦轮
- 244:application/cmd/robot_cmd.c ****     {
- 245:application/cmd/robot_cmd.c ****     case 0:
- 246:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 239:application/cmd/robot_cmd.c ****     }
+ 240:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_E] % 4) // E键设置发射模式
+ 241:application/cmd/robot_cmd.c ****     {
+ 242:application/cmd/robot_cmd.c ****     case 0:
+ 243:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
+ 244:application/cmd/robot_cmd.c ****         break;
+ 245:application/cmd/robot_cmd.c ****     case 1:
+ 246:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_1_BULLET;
  247:application/cmd/robot_cmd.c ****         break;
- 248:application/cmd/robot_cmd.c ****     default:
- 249:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_ON;
+ 248:application/cmd/robot_cmd.c ****     case 2:
+ 249:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_3_BULLET;
  250:application/cmd/robot_cmd.c ****         break;
- 251:application/cmd/robot_cmd.c ****     }
- 252:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_C] % 4) // C键设置底盘速度
- 253:application/cmd/robot_cmd.c ****     {
- 254:application/cmd/robot_cmd.c ****     case 0:
- 255:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 40;
- 256:application/cmd/robot_cmd.c ****         break;
- 257:application/cmd/robot_cmd.c ****     case 1:
- 258:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 60;
+ 251:application/cmd/robot_cmd.c ****     default:
+ 252:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
+ 253:application/cmd/robot_cmd.c ****         break;
+ 254:application/cmd/robot_cmd.c ****     }
+ 255:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_R] % 2) // R键开关弹舱
+ 256:application/cmd/robot_cmd.c ****     {
+ 257:application/cmd/robot_cmd.c ****     case 0:
+ 258:application/cmd/robot_cmd.c ****         shoot_cmd_send.lid_mode = LID_OPEN;
  259:application/cmd/robot_cmd.c ****         break;
- 260:application/cmd/robot_cmd.c ****     case 2:
- 261:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 80;
+ 260:application/cmd/robot_cmd.c ****     default:
+ 261:application/cmd/robot_cmd.c ****         shoot_cmd_send.lid_mode = LID_CLOSE;
  262:application/cmd/robot_cmd.c ****         break;
- 263:application/cmd/robot_cmd.c ****     default:
- 264:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 100;
- 265:application/cmd/robot_cmd.c ****         break;
- 266:application/cmd/robot_cmd.c ****     }
- 267:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key[KEY_PRESS].shift) // 待添加 按shift允许超功率 消耗缓冲�
- 268:application/cmd/robot_cmd.c ****     {
- 269:application/cmd/robot_cmd.c ****     case 1:
- 270:application/cmd/robot_cmd.c **** 
+ 263:application/cmd/robot_cmd.c ****     }
+ 264:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_F] % 2) // F键开关摩擦轮
+ 265:application/cmd/robot_cmd.c ****     {
+ 266:application/cmd/robot_cmd.c ****     case 0:
+ 267:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 268:application/cmd/robot_cmd.c ****         break;
+ 269:application/cmd/robot_cmd.c ****     default:
+ 270:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_ON;
  271:application/cmd/robot_cmd.c ****         break;
- 272:application/cmd/robot_cmd.c **** 
- 273:application/cmd/robot_cmd.c ****     default:
- 274:application/cmd/robot_cmd.c **** 
- 275:application/cmd/robot_cmd.c ****         break;
- 276:application/cmd/robot_cmd.c ****     }
- 277:application/cmd/robot_cmd.c **** }
- 278:application/cmd/robot_cmd.c **** 
- 279:application/cmd/robot_cmd.c **** /**
- 280:application/cmd/robot_cmd.c ****  * @brief  紧急停止,包括遥控器左上侧拨轮打满/重要模块离线/双板通信失效�
- 281:application/cmd/robot_cmd.c ****  *         停止的阈值'300'待修改成合适的值,或改为开关控制.
- 282:application/cmd/robot_cmd.c ****  *
- 283:application/cmd/robot_cmd.c ****  * @todo   后续修改为遥控器离线则电机停止(关闭遥控器急停),通过给遥控器�
- 284:application/cmd/robot_cmd.c ****  *
- 285:application/cmd/robot_cmd.c ****  */
- 286:application/cmd/robot_cmd.c **** static void EmergencyHandler()
- 287:application/cmd/robot_cmd.c **** {
- 321              		.loc 1 287 1 is_stmt 1 view -0
- 322              		.cfi_startproc
- 323              		@ args = 0, pretend = 0, frame = 0
- 324              		@ frame_needed = 0, uses_anonymous_args = 0
-ARM GAS  /tmp/ccReU3mM.s 			page 12
+ 272:application/cmd/robot_cmd.c ****     }
+ 273:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key_count[KEY_PRESS][Key_C] % 4) // C键设置底盘速度
+ 274:application/cmd/robot_cmd.c ****     {
+ARM GAS  /tmp/ccpVQckk.s 			page 12
 
 
- 325              		@ link register save eliminated.
- 288:application/cmd/robot_cmd.c ****     // 拨轮的向下拨超过一半进入急停模式.注意向打时下拨轮是正
- 289:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial > 300 || robot_state == ROBOT_STOP) // 还需添加重要应用和模
- 326              		.loc 1 289 5 view .LVU97
- 327              		.loc 1 289 16 is_stmt 0 view .LVU98
- 328 0000 0E4B     		ldr	r3, .L34
- 329 0002 1A68     		ldr	r2, [r3]
- 330              		.loc 1 289 25 view .LVU99
- 331 0004 B2F90830 		ldrsh	r3, [r2, #8]
- 332              		.loc 1 289 8 view .LVU100
- 333 0008 B3F5967F 		cmp	r3, #300
- 334 000c 02DC     		bgt	.L30
- 335              		.loc 1 289 52 discriminator 1 view .LVU101
- 336 000e 0C4B     		ldr	r3, .L34+4
- 337 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
- 338              		.loc 1 289 37 discriminator 1 view .LVU102
- 339 0012 53B9     		cbnz	r3, .L31
- 340              	.L30:
- 290:application/cmd/robot_cmd.c ****     {
- 291:application/cmd/robot_cmd.c ****         robot_state = ROBOT_STOP;
- 341              		.loc 1 291 9 is_stmt 1 view .LVU103
- 342              		.loc 1 291 21 is_stmt 0 view .LVU104
- 343 0014 0023     		movs	r3, #0
- 344 0016 0A49     		ldr	r1, .L34+4
- 345 0018 0B70     		strb	r3, [r1]
- 292:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_ZERO_FORCE;
- 346              		.loc 1 292 9 is_stmt 1 view .LVU105
- 347              		.loc 1 292 37 is_stmt 0 view .LVU106
- 348 001a 0A49     		ldr	r1, .L34+8
- 349 001c 0B73     		strb	r3, [r1, #12]
- 293:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_ZERO_FORCE;
- 350              		.loc 1 293 9 is_stmt 1 view .LVU107
- 351              		.loc 1 293 39 is_stmt 0 view .LVU108
- 352 001e 0A49     		ldr	r1, .L34+12
- 353 0020 0B73     		strb	r3, [r1, #12]
- 294:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_OFF;
- 354              		.loc 1 294 9 is_stmt 1 view .LVU109
- 355              		.loc 1 294 35 is_stmt 0 view .LVU110
- 356 0022 0A49     		ldr	r1, .L34+16
- 357 0024 0B70     		strb	r3, [r1]
- 295:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
- 358              		.loc 1 295 9 is_stmt 1 view .LVU111
- 359              		.loc 1 295 38 is_stmt 0 view .LVU112
- 360 0026 CB70     		strb	r3, [r1, #3]
- 296:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
- 361              		.loc 1 296 9 is_stmt 1 view .LVU113
- 362              		.loc 1 296 34 is_stmt 0 view .LVU114
- 363 0028 4B70     		strb	r3, [r1, #1]
- 364              	.L31:
- 297:application/cmd/robot_cmd.c ****         LOGERROR("[CMD] emergency stop!");
- 365              		.loc 1 297 42 is_stmt 1 view .LVU115
- 298:application/cmd/robot_cmd.c ****     }
- 299:application/cmd/robot_cmd.c ****     // 遥控器右侧开关为[上],恢复正常运行
- 300:application/cmd/robot_cmd.c ****     if (switch_is_up(rc_data[TEMP].rc.switch_right))
- 366              		.loc 1 300 5 view .LVU116
- 367              		.loc 1 300 9 is_stmt 0 view .LVU117
- 368 002a D37A     		ldrb	r3, [r2, #11]	@ zero_extendqisi2
-ARM GAS  /tmp/ccReU3mM.s 			page 13
+ 275:application/cmd/robot_cmd.c ****     case 0:
+ 276:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 40;
+ 277:application/cmd/robot_cmd.c ****         break;
+ 278:application/cmd/robot_cmd.c ****     case 1:
+ 279:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 60;
+ 280:application/cmd/robot_cmd.c ****         break;
+ 281:application/cmd/robot_cmd.c ****     case 2:
+ 282:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 80;
+ 283:application/cmd/robot_cmd.c ****         break;
+ 284:application/cmd/robot_cmd.c ****     default:
+ 285:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_speed_buff = 100;
+ 286:application/cmd/robot_cmd.c ****         break;
+ 287:application/cmd/robot_cmd.c ****     }
+ 288:application/cmd/robot_cmd.c ****     switch (rc_data[TEMP].key[KEY_PRESS].shift) // 待添加 按shift允许超功率 消耗缓冲�
+ 289:application/cmd/robot_cmd.c ****     {
+ 290:application/cmd/robot_cmd.c ****     case 1:
+ 291:application/cmd/robot_cmd.c **** 
+ 292:application/cmd/robot_cmd.c ****         break;
+ 293:application/cmd/robot_cmd.c **** 
+ 294:application/cmd/robot_cmd.c ****     default:
+ 295:application/cmd/robot_cmd.c **** 
+ 296:application/cmd/robot_cmd.c ****         break;
+ 297:application/cmd/robot_cmd.c ****     }
+ 298:application/cmd/robot_cmd.c **** }
+ 299:application/cmd/robot_cmd.c **** 
+ 300:application/cmd/robot_cmd.c **** /**
+ 301:application/cmd/robot_cmd.c ****  * @brief  紧急停止,包括遥控器左上侧拨轮打满/重要模块离线/双板通信失效�
+ 302:application/cmd/robot_cmd.c ****  *         停止的阈值'300'待修改成合适的值,或改为开关控制.
+ 303:application/cmd/robot_cmd.c ****  *
+ 304:application/cmd/robot_cmd.c ****  * @todo   后续修改为遥控器离线则电机停止(关闭遥控器急停),通过给遥控器�
+ 305:application/cmd/robot_cmd.c ****  *
+ 306:application/cmd/robot_cmd.c ****  */
+ 307:application/cmd/robot_cmd.c **** static void EmergencyHandler()
+ 308:application/cmd/robot_cmd.c **** {
+ 338              		.loc 1 308 1 is_stmt 1 view -0
+ 339              		.cfi_startproc
+ 340              		@ args = 0, pretend = 0, frame = 0
+ 341              		@ frame_needed = 0, uses_anonymous_args = 0
+ 342              		@ link register save eliminated.
+ 309:application/cmd/robot_cmd.c ****     // 拨轮的向下拨超过一半进入急停模式.注意向打时下拨轮是正
+ 310:application/cmd/robot_cmd.c ****     if (rc_data[TEMP].rc.dial > 300 || robot_state == ROBOT_STOP) // 还需添加重要应用和模
+ 343              		.loc 1 310 5 view .LVU102
+ 344              		.loc 1 310 16 is_stmt 0 view .LVU103
+ 345 0000 0E4B     		ldr	r3, .L34
+ 346 0002 1A68     		ldr	r2, [r3]
+ 347              		.loc 1 310 25 view .LVU104
+ 348 0004 B2F90830 		ldrsh	r3, [r2, #8]
+ 349              		.loc 1 310 8 view .LVU105
+ 350 0008 B3F5967F 		cmp	r3, #300
+ 351 000c 02DC     		bgt	.L30
+ 352              		.loc 1 310 52 discriminator 1 view .LVU106
+ 353 000e 0C4B     		ldr	r3, .L34+4
+ 354 0010 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 355              		.loc 1 310 37 discriminator 1 view .LVU107
+ 356 0012 53B9     		cbnz	r3, .L31
+ 357              	.L30:
+ 311:application/cmd/robot_cmd.c ****     {
+ARM GAS  /tmp/ccpVQckk.s 			page 13
 
 
- 369              		.loc 1 300 8 view .LVU118
- 370 002c 012B     		cmp	r3, #1
- 371 002e 00D0     		beq	.L33
- 372              	.L29:
- 301:application/cmd/robot_cmd.c ****     {
- 302:application/cmd/robot_cmd.c ****         robot_state = ROBOT_READY;
- 303:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
- 304:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
- 305:application/cmd/robot_cmd.c ****     }
- 306:application/cmd/robot_cmd.c **** }
- 373              		.loc 1 306 1 view .LVU119
- 374 0030 7047     		bx	lr
- 375              	.L33:
- 302:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
- 376              		.loc 1 302 9 is_stmt 1 view .LVU120
- 302:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
- 377              		.loc 1 302 21 is_stmt 0 view .LVU121
- 378 0032 034A     		ldr	r2, .L34+4
- 379 0034 1370     		strb	r3, [r2]
- 303:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
- 380              		.loc 1 303 9 is_stmt 1 view .LVU122
- 303:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
- 381              		.loc 1 303 35 is_stmt 0 view .LVU123
- 382 0036 054A     		ldr	r2, .L34+16
- 383 0038 1370     		strb	r3, [r2]
- 304:application/cmd/robot_cmd.c ****     }
- 384              		.loc 1 304 48 is_stmt 1 view .LVU124
- 385              		.loc 1 306 1 is_stmt 0 view .LVU125
- 386 003a F9E7     		b	.L29
- 387              	.L35:
- 388              		.align	2
- 389              	.L34:
- 390 003c 00000000 		.word	rc_data
- 391 0040 00000000 		.word	robot_state
- 392 0044 00000000 		.word	gimbal_cmd_send
- 393 0048 00000000 		.word	chassis_cmd_send
- 394 004c 00000000 		.word	shoot_cmd_send
- 395              		.cfi_endproc
- 396              	.LFE401:
- 398              		.section	.rodata.RobotCMDInit.str1.4,"aMS",%progbits,1
- 399              		.align	2
- 400              	.LC0:
- 401 0000 67696D62 		.ascii	"gimbal_cmd\000"
- 401      616C5F63 
- 401      6D6400
- 402 000b 00       		.align	2
- 403              	.LC1:
- 404 000c 67696D62 		.ascii	"gimbal_feed\000"
- 404      616C5F66 
- 404      65656400 
+ 312:application/cmd/robot_cmd.c ****         robot_state = ROBOT_STOP;
+ 358              		.loc 1 312 9 is_stmt 1 view .LVU108
+ 359              		.loc 1 312 21 is_stmt 0 view .LVU109
+ 360 0014 0023     		movs	r3, #0
+ 361 0016 0A49     		ldr	r1, .L34+4
+ 362 0018 0B70     		strb	r3, [r1]
+ 313:application/cmd/robot_cmd.c ****         gimbal_cmd_send.gimbal_mode = GIMBAL_ZERO_FORCE;
+ 363              		.loc 1 313 9 is_stmt 1 view .LVU110
+ 364              		.loc 1 313 37 is_stmt 0 view .LVU111
+ 365 001a 0A49     		ldr	r1, .L34+8
+ 366 001c 0B73     		strb	r3, [r1, #12]
+ 314:application/cmd/robot_cmd.c ****         chassis_cmd_send.chassis_mode = CHASSIS_ZERO_FORCE;
+ 367              		.loc 1 314 9 is_stmt 1 view .LVU112
+ 368              		.loc 1 314 39 is_stmt 0 view .LVU113
+ 369 001e 0A49     		ldr	r1, .L34+12
+ 370 0020 0B73     		strb	r3, [r1, #12]
+ 315:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_OFF;
+ 371              		.loc 1 315 9 is_stmt 1 view .LVU114
+ 372              		.loc 1 315 35 is_stmt 0 view .LVU115
+ 373 0022 0A49     		ldr	r1, .L34+16
+ 374 0024 0B70     		strb	r3, [r1]
+ 316:application/cmd/robot_cmd.c ****         shoot_cmd_send.friction_mode = FRICTION_OFF;
+ 375              		.loc 1 316 9 is_stmt 1 view .LVU116
+ 376              		.loc 1 316 38 is_stmt 0 view .LVU117
+ 377 0026 CB70     		strb	r3, [r1, #3]
+ 317:application/cmd/robot_cmd.c ****         shoot_cmd_send.load_mode = LOAD_STOP;
+ 378              		.loc 1 317 9 is_stmt 1 view .LVU118
+ 379              		.loc 1 317 34 is_stmt 0 view .LVU119
+ 380 0028 4B70     		strb	r3, [r1, #1]
+ 381              	.L31:
+ 318:application/cmd/robot_cmd.c ****         LOGERROR("[CMD] emergency stop!");
+ 382              		.loc 1 318 42 is_stmt 1 view .LVU120
+ 319:application/cmd/robot_cmd.c ****     }
+ 320:application/cmd/robot_cmd.c ****     // 遥控器右侧开关为[上],恢复正常运行
+ 321:application/cmd/robot_cmd.c ****     if (switch_is_up(rc_data[TEMP].rc.switch_right))
+ 383              		.loc 1 321 5 view .LVU121
+ 384              		.loc 1 321 9 is_stmt 0 view .LVU122
+ 385 002a D37A     		ldrb	r3, [r2, #11]	@ zero_extendqisi2
+ 386              		.loc 1 321 8 view .LVU123
+ 387 002c 012B     		cmp	r3, #1
+ 388 002e 00D0     		beq	.L33
+ 389              	.L29:
+ 322:application/cmd/robot_cmd.c ****     {
+ 323:application/cmd/robot_cmd.c ****         robot_state = ROBOT_READY;
+ 324:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
+ 325:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
+ 326:application/cmd/robot_cmd.c ****     }
+ 327:application/cmd/robot_cmd.c **** }
+ 390              		.loc 1 327 1 view .LVU124
+ 391 0030 7047     		bx	lr
+ 392              	.L33:
+ 323:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
+ 393              		.loc 1 323 9 is_stmt 1 view .LVU125
+ 323:application/cmd/robot_cmd.c ****         shoot_cmd_send.shoot_mode = SHOOT_ON;
+ 394              		.loc 1 323 21 is_stmt 0 view .LVU126
+ 395 0032 034A     		ldr	r2, .L34+4
+ 396 0034 1370     		strb	r3, [r2]
+ARM GAS  /tmp/ccpVQckk.s 			page 14
+
+
+ 324:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
+ 397              		.loc 1 324 9 is_stmt 1 view .LVU127
+ 324:application/cmd/robot_cmd.c ****         LOGINFO("[CMD] reinstate, robot ready");
+ 398              		.loc 1 324 35 is_stmt 0 view .LVU128
+ 399 0036 054A     		ldr	r2, .L34+16
+ 400 0038 1370     		strb	r3, [r2]
+ 325:application/cmd/robot_cmd.c ****     }
+ 401              		.loc 1 325 48 is_stmt 1 view .LVU129
+ 402              		.loc 1 327 1 is_stmt 0 view .LVU130
+ 403 003a F9E7     		b	.L29
+ 404              	.L35:
  405              		.align	2
- 406              	.LC2:
- 407 0018 73686F6F 		.ascii	"shoot_cmd\000"
- 407      745F636D 
- 407      6400
- 408 0022 0000     		.align	2
- 409              	.LC3:
-ARM GAS  /tmp/ccReU3mM.s 			page 14
+ 406              	.L34:
+ 407 003c 00000000 		.word	rc_data
+ 408 0040 00000000 		.word	robot_state
+ 409 0044 00000000 		.word	gimbal_cmd_send
+ 410 0048 00000000 		.word	chassis_cmd_send
+ 411 004c 00000000 		.word	shoot_cmd_send
+ 412              		.cfi_endproc
+ 413              	.LFE401:
+ 415              		.section	.rodata.RobotCMDInit.str1.4,"aMS",%progbits,1
+ 416              		.align	2
+ 417              	.LC0:
+ 418 0000 67696D62 		.ascii	"gimbal_cmd\000"
+ 418      616C5F63 
+ 418      6D6400
+ 419 000b 00       		.align	2
+ 420              	.LC1:
+ 421 000c 67696D62 		.ascii	"gimbal_feed\000"
+ 421      616C5F66 
+ 421      65656400 
+ 422              		.align	2
+ 423              	.LC2:
+ 424 0018 73686F6F 		.ascii	"shoot_cmd\000"
+ 424      745F636D 
+ 424      6400
+ 425 0022 0000     		.align	2
+ 426              	.LC3:
+ 427 0024 73686F6F 		.ascii	"shoot_feed\000"
+ 427      745F6665 
+ 427      656400
+ 428              		.section	.text.RobotCMDInit,"ax",%progbits
+ 429              		.align	1
+ 430              		.global	RobotCMDInit
+ 431              		.syntax unified
+ 432              		.thumb
+ 433              		.thumb_func
+ 435              	RobotCMDInit:
+ 436              	.LFB397:
+  56:application/cmd/robot_cmd.c ****     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus�
+ 437              		.loc 1 56 1 is_stmt 1 view -0
+ 438              		.cfi_startproc
+ 439              		@ args = 0, pretend = 0, frame = 24
+ 440              		@ frame_needed = 0, uses_anonymous_args = 0
+ 441 0000 00B5     		push	{lr}
+ 442              	.LCFI0:
+ 443              		.cfi_def_cfa_offset 4
+ARM GAS  /tmp/ccpVQckk.s 			page 15
 
 
- 410 0024 73686F6F 		.ascii	"shoot_feed\000"
- 410      745F6665 
- 410      656400
- 411              		.section	.text.RobotCMDInit,"ax",%progbits
- 412              		.align	1
- 413              		.global	RobotCMDInit
- 414              		.syntax unified
- 415              		.thumb
- 416              		.thumb_func
- 418              	RobotCMDInit:
- 419              	.LFB397:
-  54:application/cmd/robot_cmd.c ****     rc_data = RemoteControlInit(&huart5);   // 修改为对应串口,注意如果是自研板dbus�
- 420              		.loc 1 54 1 is_stmt 1 view -0
- 421              		.cfi_startproc
- 422              		@ args = 0, pretend = 0, frame = 24
- 423              		@ frame_needed = 0, uses_anonymous_args = 0
- 424 0000 00B5     		push	{lr}
- 425              	.LCFI0:
- 426              		.cfi_def_cfa_offset 4
- 427              		.cfi_offset 14, -4
- 428 0002 87B0     		sub	sp, sp, #28
- 429              	.LCFI1:
- 430              		.cfi_def_cfa_offset 32
-  55:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
- 431              		.loc 1 55 5 view .LVU127
-  55:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
- 432              		.loc 1 55 15 is_stmt 0 view .LVU128
- 433 0004 2148     		ldr	r0, .L38
- 434 0006 FFF7FEFF 		bl	RemoteControlInit
- 435              	.LVL0:
-  55:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
- 436              		.loc 1 55 13 discriminator 1 view .LVU129
- 437 000a 214B     		ldr	r3, .L38+4
- 438 000c 1860     		str	r0, [r3]
-  56:application/cmd/robot_cmd.c **** 
- 439              		.loc 1 56 5 is_stmt 1 view .LVU130
-  56:application/cmd/robot_cmd.c **** 
- 440              		.loc 1 56 24 is_stmt 0 view .LVU131
- 441 000e 2148     		ldr	r0, .L38+8
- 442 0010 FFF7FEFF 		bl	VisionInit
- 443              	.LVL1:
-  56:application/cmd/robot_cmd.c **** 
- 444              		.loc 1 56 22 discriminator 1 view .LVU132
- 445 0014 204B     		ldr	r3, .L38+12
- 446 0016 1860     		str	r0, [r3]
-  58:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
- 447              		.loc 1 58 5 is_stmt 1 view .LVU133
-  58:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
- 448              		.loc 1 58 22 is_stmt 0 view .LVU134
- 449 0018 0D21     		movs	r1, #13
- 450 001a 2048     		ldr	r0, .L38+16
- 451 001c FFF7FEFF 		bl	PubRegister
- 452              	.LVL2:
-  58:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
- 453              		.loc 1 58 20 discriminator 1 view .LVU135
- 454 0020 1F4B     		ldr	r3, .L38+20
- 455 0022 1860     		str	r0, [r3]
-ARM GAS  /tmp/ccReU3mM.s 			page 15
+ 444              		.cfi_offset 14, -4
+ 445 0002 87B0     		sub	sp, sp, #28
+ 446              	.LCFI1:
+ 447              		.cfi_def_cfa_offset 32
+  57:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
+ 448              		.loc 1 57 5 view .LVU132
+  57:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
+ 449              		.loc 1 57 15 is_stmt 0 view .LVU133
+ 450 0004 2148     		ldr	r0, .L38
+ 451 0006 FFF7FEFF 		bl	RemoteControlInit
+ 452              	.LVL0:
+  57:application/cmd/robot_cmd.c ****     vision_recv_data = VisionInit(&huart10); // 视觉通信串口
+ 453              		.loc 1 57 13 discriminator 1 view .LVU134
+ 454 000a 214B     		ldr	r3, .L38+4
+ 455 000c 1860     		str	r0, [r3]
+  58:application/cmd/robot_cmd.c **** 
+ 456              		.loc 1 58 5 is_stmt 1 view .LVU135
+  58:application/cmd/robot_cmd.c **** 
+ 457              		.loc 1 58 24 is_stmt 0 view .LVU136
+ 458 000e 2148     		ldr	r0, .L38+8
+ 459 0010 FFF7FEFF 		bl	VisionInit
+ 460              	.LVL1:
+  58:application/cmd/robot_cmd.c **** 
+ 461              		.loc 1 58 22 discriminator 1 view .LVU137
+ 462 0014 204B     		ldr	r3, .L38+12
+ 463 0016 1860     		str	r0, [r3]
+  60:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
+ 464              		.loc 1 60 5 is_stmt 1 view .LVU138
+  60:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
+ 465              		.loc 1 60 22 is_stmt 0 view .LVU139
+ 466 0018 0D21     		movs	r1, #13
+ 467 001a 2048     		ldr	r0, .L38+16
+ 468 001c FFF7FEFF 		bl	PubRegister
+ 469              	.LVL2:
+  60:application/cmd/robot_cmd.c ****     gimbal_feed_sub = SubRegister("gimbal_feed", sizeof(Gimbal_Upload_Data_s));
+ 470              		.loc 1 60 20 discriminator 1 view .LVU140
+ 471 0020 1F4B     		ldr	r3, .L38+20
+ 472 0022 1860     		str	r0, [r3]
+  61:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
+ 473              		.loc 1 61 5 is_stmt 1 view .LVU141
+  61:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
+ 474              		.loc 1 61 23 is_stmt 0 view .LVU142
+ 475 0024 2A21     		movs	r1, #42
+ 476 0026 1F48     		ldr	r0, .L38+24
+ 477 0028 FFF7FEFF 		bl	SubRegister
+ 478              	.LVL3:
+  61:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
+ 479              		.loc 1 61 21 discriminator 1 view .LVU143
+ 480 002c 1E4B     		ldr	r3, .L38+28
+ 481 002e 1860     		str	r0, [r3]
+  62:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
+ 482              		.loc 1 62 5 is_stmt 1 view .LVU144
+  62:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
+ 483              		.loc 1 62 21 is_stmt 0 view .LVU145
+ 484 0030 0A21     		movs	r1, #10
+ 485 0032 1E48     		ldr	r0, .L38+32
+ 486 0034 FFF7FEFF 		bl	PubRegister
+ARM GAS  /tmp/ccpVQckk.s 			page 16
 
 
-  59:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
- 456              		.loc 1 59 5 is_stmt 1 view .LVU136
-  59:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
- 457              		.loc 1 59 23 is_stmt 0 view .LVU137
- 458 0024 2A21     		movs	r1, #42
- 459 0026 1F48     		ldr	r0, .L38+24
- 460 0028 FFF7FEFF 		bl	SubRegister
- 461              	.LVL3:
-  59:application/cmd/robot_cmd.c ****     shoot_cmd_pub = PubRegister("shoot_cmd", sizeof(Shoot_Ctrl_Cmd_s));
- 462              		.loc 1 59 21 discriminator 1 view .LVU138
- 463 002c 1E4B     		ldr	r3, .L38+28
- 464 002e 1860     		str	r0, [r3]
-  60:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
- 465              		.loc 1 60 5 is_stmt 1 view .LVU139
-  60:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
- 466              		.loc 1 60 21 is_stmt 0 view .LVU140
- 467 0030 0A21     		movs	r1, #10
- 468 0032 1E48     		ldr	r0, .L38+32
- 469 0034 FFF7FEFF 		bl	PubRegister
- 470              	.LVL4:
-  60:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
- 471              		.loc 1 60 19 discriminator 1 view .LVU141
- 472 0038 1D4B     		ldr	r3, .L38+36
- 473 003a 1860     		str	r0, [r3]
-  61:application/cmd/robot_cmd.c **** 
- 474              		.loc 1 61 5 is_stmt 1 view .LVU142
-  61:application/cmd/robot_cmd.c **** 
- 475              		.loc 1 61 22 is_stmt 0 view .LVU143
- 476 003c 0021     		movs	r1, #0
- 477 003e 1D48     		ldr	r0, .L38+40
- 478 0040 FFF7FEFF 		bl	SubRegister
- 479              	.LVL5:
-  61:application/cmd/robot_cmd.c **** 
- 480              		.loc 1 61 20 discriminator 1 view .LVU144
- 481 0044 1C4B     		ldr	r3, .L38+44
- 482 0046 1860     		str	r0, [r3]
-  68:application/cmd/robot_cmd.c ****         .can_config = {
- 483              		.loc 1 68 5 is_stmt 1 view .LVU145
-  68:application/cmd/robot_cmd.c ****         .can_config = {
- 484              		.loc 1 68 27 is_stmt 0 view .LVU146
- 485 0048 0023     		movs	r3, #0
- 486 004a 0093     		str	r3, [sp]
- 487 004c 0193     		str	r3, [sp, #4]
- 488 004e 0293     		str	r3, [sp, #8]
- 489 0050 0393     		str	r3, [sp, #12]
- 490 0052 0493     		str	r3, [sp, #16]
- 491 0054 0593     		str	r3, [sp, #20]
- 492 0056 194B     		ldr	r3, .L38+48
- 493 0058 0093     		str	r3, [sp]
- 494 005a 5123     		movs	r3, #81
- 495 005c 0193     		str	r3, [sp, #4]
- 496 005e 5223     		movs	r3, #82
- 497 0060 0293     		str	r3, [sp, #8]
- 498 0062 1123     		movs	r3, #17
- 499 0064 8DF81430 		strb	r3, [sp, #20]
- 500 0068 0723     		movs	r3, #7
- 501 006a 8DF81530 		strb	r3, [sp, #21]
-ARM GAS  /tmp/ccReU3mM.s 			page 16
+ 487              	.LVL4:
+  62:application/cmd/robot_cmd.c ****     shoot_feed_sub = SubRegister("shoot_feed", sizeof(Shoot_Upload_Data_s));
+ 488              		.loc 1 62 19 discriminator 1 view .LVU146
+ 489 0038 1D4B     		ldr	r3, .L38+36
+ 490 003a 1860     		str	r0, [r3]
+  63:application/cmd/robot_cmd.c **** 
+ 491              		.loc 1 63 5 is_stmt 1 view .LVU147
+  63:application/cmd/robot_cmd.c **** 
+ 492              		.loc 1 63 22 is_stmt 0 view .LVU148
+ 493 003c 0021     		movs	r1, #0
+ 494 003e 1D48     		ldr	r0, .L38+40
+ 495 0040 FFF7FEFF 		bl	SubRegister
+ 496              	.LVL5:
+  63:application/cmd/robot_cmd.c **** 
+ 497              		.loc 1 63 20 discriminator 1 view .LVU149
+ 498 0044 1C4B     		ldr	r3, .L38+44
+ 499 0046 1860     		str	r0, [r3]
+  70:application/cmd/robot_cmd.c ****         .can_config = {
+ 500              		.loc 1 70 5 is_stmt 1 view .LVU150
+  70:application/cmd/robot_cmd.c ****         .can_config = {
+ 501              		.loc 1 70 27 is_stmt 0 view .LVU151
+ 502 0048 0023     		movs	r3, #0
+ 503 004a 0093     		str	r3, [sp]
+ 504 004c 0193     		str	r3, [sp, #4]
+ 505 004e 0293     		str	r3, [sp, #8]
+ 506 0050 0393     		str	r3, [sp, #12]
+ 507 0052 0493     		str	r3, [sp, #16]
+ 508 0054 0593     		str	r3, [sp, #20]
+ 509 0056 194B     		ldr	r3, .L38+48
+ 510 0058 0093     		str	r3, [sp]
+ 511 005a 5123     		movs	r3, #81
+ 512 005c 0193     		str	r3, [sp, #4]
+ 513 005e 5223     		movs	r3, #82
+ 514 0060 0293     		str	r3, [sp, #8]
+ 515 0062 1123     		movs	r3, #17
+ 516 0064 8DF81430 		strb	r3, [sp, #20]
+ 517 0068 0723     		movs	r3, #7
+ 518 006a 8DF81530 		strb	r3, [sp, #21]
+  79:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+ 519              		.loc 1 79 5 is_stmt 1 view .LVU152
+  79:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+ 520              		.loc 1 79 20 is_stmt 0 view .LVU153
+ 521 006e 6846     		mov	r0, sp
+ 522 0070 FFF7FEFF 		bl	CANCommInit
+ 523              	.LVL6:
+  79:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+ 524              		.loc 1 79 18 discriminator 1 view .LVU154
+ 525 0074 124B     		ldr	r3, .L38+52
+ 526 0076 1860     		str	r0, [r3]
+  81:application/cmd/robot_cmd.c **** 
+ 527              		.loc 1 81 5 is_stmt 1 view .LVU155
+  81:application/cmd/robot_cmd.c **** 
+ 528              		.loc 1 81 27 is_stmt 0 view .LVU156
+ 529 0078 124B     		ldr	r3, .L38+56
+ 530 007a 0022     		movs	r2, #0
+ 531 007c 5A60     		str	r2, [r3, #4]	@ float
+  94:application/cmd/robot_cmd.c **** }
+ARM GAS  /tmp/ccpVQckk.s 			page 17
 
 
-  77:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
- 502              		.loc 1 77 5 is_stmt 1 view .LVU147
-  77:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
- 503              		.loc 1 77 20 is_stmt 0 view .LVU148
- 504 006e 6846     		mov	r0, sp
- 505 0070 FFF7FEFF 		bl	CANCommInit
- 506              	.LVL6:
-  77:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
- 507              		.loc 1 77 18 discriminator 1 view .LVU149
- 508 0074 124B     		ldr	r3, .L38+52
- 509 0076 1860     		str	r0, [r3]
-  79:application/cmd/robot_cmd.c **** 
- 510              		.loc 1 79 5 is_stmt 1 view .LVU150
-  79:application/cmd/robot_cmd.c **** 
- 511              		.loc 1 79 27 is_stmt 0 view .LVU151
- 512 0078 124B     		ldr	r3, .L38+56
- 513 007a 0022     		movs	r2, #0
- 514 007c 5A60     		str	r2, [r3, #4]	@ float
-  81:application/cmd/robot_cmd.c **** }
- 515              		.loc 1 81 5 is_stmt 1 view .LVU152
-  81:application/cmd/robot_cmd.c **** }
- 516              		.loc 1 81 17 is_stmt 0 view .LVU153
- 517 007e 124B     		ldr	r3, .L38+60
- 518 0080 0122     		movs	r2, #1
- 519 0082 1A70     		strb	r2, [r3]
-  82:application/cmd/robot_cmd.c **** 
- 520              		.loc 1 82 1 view .LVU154
- 521 0084 07B0     		add	sp, sp, #28
- 522              	.LCFI2:
- 523              		.cfi_def_cfa_offset 4
- 524              		@ sp needed
- 525 0086 5DF804FB 		ldr	pc, [sp], #4
- 526              	.L39:
- 527 008a 00BF     		.align	2
- 528              	.L38:
- 529 008c 00000000 		.word	huart5
- 530 0090 00000000 		.word	rc_data
- 531 0094 00000000 		.word	huart10
- 532 0098 00000000 		.word	vision_recv_data
- 533 009c 00000000 		.word	.LC0
- 534 00a0 00000000 		.word	gimbal_cmd_pub
- 535 00a4 0C000000 		.word	.LC1
- 536 00a8 00000000 		.word	gimbal_feed_sub
- 537 00ac 18000000 		.word	.LC2
- 538 00b0 00000000 		.word	shoot_cmd_pub
- 539 00b4 24000000 		.word	.LC3
- 540 00b8 00000000 		.word	shoot_feed_sub
- 541 00bc 00000000 		.word	hfdcan2
- 542 00c0 00000000 		.word	cmd_can_comm
- 543 00c4 00000000 		.word	gimbal_cmd_send
- 544 00c8 00000000 		.word	robot_state
- 545              		.cfi_endproc
- 546              	.LFE397:
- 548              		.section	.text.RobotCMDTask,"ax",%progbits
- 549              		.align	1
- 550              		.global	RobotCMDTask
- 551              		.syntax unified
-ARM GAS  /tmp/ccReU3mM.s 			page 17
+ 532              		.loc 1 94 5 is_stmt 1 view .LVU157
+  94:application/cmd/robot_cmd.c **** }
+ 533              		.loc 1 94 17 is_stmt 0 view .LVU158
+ 534 007e 124B     		ldr	r3, .L38+60
+ 535 0080 0122     		movs	r2, #1
+ 536 0082 1A70     		strb	r2, [r3]
+  95:application/cmd/robot_cmd.c **** 
+ 537              		.loc 1 95 1 view .LVU159
+ 538 0084 07B0     		add	sp, sp, #28
+ 539              	.LCFI2:
+ 540              		.cfi_def_cfa_offset 4
+ 541              		@ sp needed
+ 542 0086 5DF804FB 		ldr	pc, [sp], #4
+ 543              	.L39:
+ 544 008a 00BF     		.align	2
+ 545              	.L38:
+ 546 008c 00000000 		.word	huart5
+ 547 0090 00000000 		.word	rc_data
+ 548 0094 00000000 		.word	huart10
+ 549 0098 00000000 		.word	vision_recv_data
+ 550 009c 00000000 		.word	.LC0
+ 551 00a0 00000000 		.word	gimbal_cmd_pub
+ 552 00a4 0C000000 		.word	.LC1
+ 553 00a8 00000000 		.word	gimbal_feed_sub
+ 554 00ac 18000000 		.word	.LC2
+ 555 00b0 00000000 		.word	shoot_cmd_pub
+ 556 00b4 24000000 		.word	.LC3
+ 557 00b8 00000000 		.word	shoot_feed_sub
+ 558 00bc 00000000 		.word	hfdcan2
+ 559 00c0 00000000 		.word	cmd_can_comm
+ 560 00c4 00000000 		.word	gimbal_cmd_send
+ 561 00c8 00000000 		.word	robot_state
+ 562              		.cfi_endproc
+ 563              	.LFE397:
+ 565              		.section	.text.RobotCMDTask,"ax",%progbits
+ 566              		.align	1
+ 567              		.global	RobotCMDTask
+ 568              		.syntax unified
+ 569              		.thumb
+ 570              		.thumb_func
+ 572              	RobotCMDTask:
+ 573              	.LFB402:
+ 328:application/cmd/robot_cmd.c **** 
+ 329:application/cmd/robot_cmd.c **** /* 机器人核心控制任务,200Hz频率运行(必须高于视觉发送频率) */
+ 330:application/cmd/robot_cmd.c **** void RobotCMDTask()
+ 331:application/cmd/robot_cmd.c **** {
+ 574              		.loc 1 331 1 is_stmt 1 view -0
+ 575              		.cfi_startproc
+ 576              		@ args = 0, pretend = 0, frame = 0
+ 577              		@ frame_needed = 0, uses_anonymous_args = 0
+ 578 0000 10B5     		push	{r4, lr}
+ 579              	.LCFI3:
+ 580              		.cfi_def_cfa_offset 8
+ 581              		.cfi_offset 4, -8
+ 582              		.cfi_offset 14, -4
+ 332:application/cmd/robot_cmd.c ****    // BMI088Acquire(bmi088_test,&bmi088_data) ;
+ 333:application/cmd/robot_cmd.c ****     // 从其他应用获取回传数据
+ARM GAS  /tmp/ccpVQckk.s 			page 18
 
 
- 552              		.thumb
- 553              		.thumb_func
- 555              	RobotCMDTask:
- 556              	.LFB402:
- 307:application/cmd/robot_cmd.c **** 
- 308:application/cmd/robot_cmd.c **** /* 机器人核心控制任务,200Hz频率运行(必须高于视觉发送频率) */
- 309:application/cmd/robot_cmd.c **** void RobotCMDTask()
- 310:application/cmd/robot_cmd.c **** {
- 557              		.loc 1 310 1 is_stmt 1 view -0
- 558              		.cfi_startproc
- 559              		@ args = 0, pretend = 0, frame = 0
- 560              		@ frame_needed = 0, uses_anonymous_args = 0
- 561 0000 10B5     		push	{r4, lr}
- 562              	.LCFI3:
- 563              		.cfi_def_cfa_offset 8
- 564              		.cfi_offset 4, -8
- 565              		.cfi_offset 14, -4
- 311:application/cmd/robot_cmd.c ****    // BMI088Acquire(bmi088_test,&bmi088_data) ;
- 312:application/cmd/robot_cmd.c ****     // 从其他应用获取回传数据
- 313:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD
- 314:application/cmd/robot_cmd.c ****     SubGetMessage(chassis_feed_sub, (void *)&chassis_fetch_data);
- 315:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
- 316:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
- 317:application/cmd/robot_cmd.c ****     chassis_fetch_data = *(Chassis_Upload_Data_s *)CANCommGet(cmd_can_comm);
- 566              		.loc 1 317 5 view .LVU156
- 567              		.loc 1 317 27 is_stmt 0 view .LVU157
- 568 0002 174C     		ldr	r4, .L42
- 569              		.loc 1 317 52 view .LVU158
- 570 0004 2068     		ldr	r0, [r4]
- 571 0006 FFF7FEFF 		bl	CANCommGet
- 572              	.LVL7:
- 573 000a 0346     		mov	r3, r0
- 574              		.loc 1 317 24 discriminator 1 view .LVU159
- 575 000c 154A     		ldr	r2, .L42+4
- 576 000e 0068     		ldr	r0, [r0]	@ unaligned
- 577 0010 1060     		str	r0, [r2]
- 578 0012 9988     		ldrh	r1, [r3, #4]	@ unaligned
- 579 0014 9B79     		ldrb	r3, [r3, #6]	@ zero_extendqisi2
- 580 0016 9180     		strh	r1, [r2, #4]	@ unaligned
- 581 0018 9371     		strb	r3, [r2, #6]
- 318:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
- 319:application/cmd/robot_cmd.c ****     SubGetMessage(shoot_feed_sub, &shoot_fetch_data);
- 582              		.loc 1 319 5 is_stmt 1 view .LVU160
- 583 001a 1349     		ldr	r1, .L42+8
- 584 001c 134B     		ldr	r3, .L42+12
- 585 001e 1868     		ldr	r0, [r3]
- 586 0020 FFF7FEFF 		bl	SubGetMessage
- 587              	.LVL8:
- 320:application/cmd/robot_cmd.c ****     SubGetMessage(gimbal_feed_sub, &gimbal_fetch_data);
- 588              		.loc 1 320 5 view .LVU161
- 589 0024 1249     		ldr	r1, .L42+16
- 590 0026 134B     		ldr	r3, .L42+20
- 591 0028 1868     		ldr	r0, [r3]
- 592 002a FFF7FEFF 		bl	SubGetMessage
- 593              	.LVL9:
- 321:application/cmd/robot_cmd.c **** 
- 322:application/cmd/robot_cmd.c ****     // 根据gimbal的反馈值计算云台和底盘正方向的夹角,不需要传参,通过static
-ARM GAS  /tmp/ccReU3mM.s 			page 18
+ 334:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD
+ 335:application/cmd/robot_cmd.c ****     SubGetMessage(chassis_feed_sub, (void *)&chassis_fetch_data);
+ 336:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
+ 337:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
+ 338:application/cmd/robot_cmd.c ****     chassis_fetch_data = *(Chassis_Upload_Data_s *)CANCommGet(cmd_can_comm);
+ 583              		.loc 1 338 5 view .LVU161
+ 584              		.loc 1 338 27 is_stmt 0 view .LVU162
+ 585 0002 174C     		ldr	r4, .L42
+ 586              		.loc 1 338 52 view .LVU163
+ 587 0004 2068     		ldr	r0, [r4]
+ 588 0006 FFF7FEFF 		bl	CANCommGet
+ 589              	.LVL7:
+ 590 000a 0346     		mov	r3, r0
+ 591              		.loc 1 338 24 discriminator 1 view .LVU164
+ 592 000c 154A     		ldr	r2, .L42+4
+ 593 000e 0068     		ldr	r0, [r0]	@ unaligned
+ 594 0010 1060     		str	r0, [r2]
+ 595 0012 9988     		ldrh	r1, [r3, #4]	@ unaligned
+ 596 0014 9B79     		ldrb	r3, [r3, #6]	@ zero_extendqisi2
+ 597 0016 9180     		strh	r1, [r2, #4]	@ unaligned
+ 598 0018 9371     		strb	r3, [r2, #6]
+ 339:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+ 340:application/cmd/robot_cmd.c ****     SubGetMessage(shoot_feed_sub, &shoot_fetch_data);
+ 599              		.loc 1 340 5 is_stmt 1 view .LVU165
+ 600 001a 1349     		ldr	r1, .L42+8
+ 601 001c 134B     		ldr	r3, .L42+12
+ 602 001e 1868     		ldr	r0, [r3]
+ 603 0020 FFF7FEFF 		bl	SubGetMessage
+ 604              	.LVL8:
+ 341:application/cmd/robot_cmd.c ****     SubGetMessage(gimbal_feed_sub, &gimbal_fetch_data);
+ 605              		.loc 1 341 5 view .LVU166
+ 606 0024 1249     		ldr	r1, .L42+16
+ 607 0026 134B     		ldr	r3, .L42+20
+ 608 0028 1868     		ldr	r0, [r3]
+ 609 002a FFF7FEFF 		bl	SubGetMessage
+ 610              	.LVL9:
+ 342:application/cmd/robot_cmd.c **** 
+ 343:application/cmd/robot_cmd.c ****     // 根据gimbal的反馈值计算云台和底盘正方向的夹角,不需要传参,通过static
+ 344:application/cmd/robot_cmd.c ****     CalcOffsetAngle();
+ 611              		.loc 1 344 5 view .LVU167
+ 612 002e FFF7FEFF 		bl	CalcOffsetAngle
+ 613              	.LVL10:
+ 345:application/cmd/robot_cmd.c ****     // 根据遥控器左侧开关,确定当前使用的控制模式为遥控器调试还是键鼠
+ 346:application/cmd/robot_cmd.c ****     // if (switch_is_down(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[下],遥
+ 347:application/cmd/robot_cmd.c ****     RemoteControlSet();
+ 614              		.loc 1 347 5 view .LVU168
+ 615 0032 FFF7FEFF 		bl	RemoteControlSet
+ 616              	.LVL11:
+ 348:application/cmd/robot_cmd.c ****     // else if (switch_is_up(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[上],
+ 349:application/cmd/robot_cmd.c ****     //     MouseKeySet();   //先不用键鼠控制
+ 350:application/cmd/robot_cmd.c **** 
+ 351:application/cmd/robot_cmd.c ****     EmergencyHandler(); // 处理模块离线和遥控器急停等紧急情况
+ 617              		.loc 1 351 5 view .LVU169
+ 618 0036 FFF7FEFF 		bl	EmergencyHandler
+ 619              	.LVL12:
+ 352:application/cmd/robot_cmd.c **** 
+ 353:application/cmd/robot_cmd.c ****     // 设置视觉发送数据,还需增加加速度和角速度数据
+ARM GAS  /tmp/ccpVQckk.s 			page 19
 
 
- 323:application/cmd/robot_cmd.c ****     CalcOffsetAngle();
- 594              		.loc 1 323 5 view .LVU162
- 595 002e FFF7FEFF 		bl	CalcOffsetAngle
- 596              	.LVL10:
- 324:application/cmd/robot_cmd.c ****     // 根据遥控器左侧开关,确定当前使用的控制模式为遥控器调试还是键鼠
- 325:application/cmd/robot_cmd.c ****     // if (switch_is_down(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[下],遥
- 326:application/cmd/robot_cmd.c ****     RemoteControlSet();
- 597              		.loc 1 326 5 view .LVU163
- 598 0032 FFF7FEFF 		bl	RemoteControlSet
- 599              	.LVL11:
- 327:application/cmd/robot_cmd.c ****     // else if (switch_is_up(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[上],
- 328:application/cmd/robot_cmd.c ****     //     MouseKeySet();   //先不用键鼠控制
- 329:application/cmd/robot_cmd.c **** 
- 330:application/cmd/robot_cmd.c ****     EmergencyHandler(); // 处理模块离线和遥控器急停等紧急情况
- 600              		.loc 1 330 5 view .LVU164
- 601 0036 FFF7FEFF 		bl	EmergencyHandler
- 602              	.LVL12:
- 331:application/cmd/robot_cmd.c **** 
- 332:application/cmd/robot_cmd.c ****     // 设置视觉发送数据,还需增加加速度和角速度数据
- 333:application/cmd/robot_cmd.c ****     // VisionSetFlag(chassis_fetch_data.enemy_color,chassis_fetch_data.work_mode,chassis_fetch_data
- 334:application/cmd/robot_cmd.c **** 
- 335:application/cmd/robot_cmd.c ****     // 推送消息,双板通信,视觉通信等三
- 336:application/cmd/robot_cmd.c ****     // 其他应用所需的控制数据在remotecontrolsetmode和mousekeysetmode中完成设置
- 337:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD
- 338:application/cmd/robot_cmd.c ****     PubPushMessage(chassis_cmd_pub, (void *)&chassis_cmd_send);
- 339:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
- 340:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
- 341:application/cmd/robot_cmd.c ****     CANCommSend(cmd_can_comm, (void *)&chassis_cmd_send);
- 603              		.loc 1 341 5 view .LVU165
- 604 003a 0F49     		ldr	r1, .L42+24
- 605 003c 2068     		ldr	r0, [r4]
- 606 003e FFF7FEFF 		bl	CANCommSend
- 607              	.LVL13:
- 342:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
- 343:application/cmd/robot_cmd.c ****     PubPushMessage(shoot_cmd_pub, (void *)&shoot_cmd_send);
- 608              		.loc 1 343 5 view .LVU166
- 609 0042 0E49     		ldr	r1, .L42+28
- 610 0044 0E4B     		ldr	r3, .L42+32
- 611 0046 1868     		ldr	r0, [r3]
- 612 0048 FFF7FEFF 		bl	PubPushMessage
- 613              	.LVL14:
- 344:application/cmd/robot_cmd.c ****     PubPushMessage(gimbal_cmd_pub, (void *)&gimbal_cmd_send);
- 614              		.loc 1 344 5 view .LVU167
- 615 004c 0D49     		ldr	r1, .L42+36
- 616 004e 0E4B     		ldr	r3, .L42+40
- 617 0050 1868     		ldr	r0, [r3]
- 618 0052 FFF7FEFF 		bl	PubPushMessage
- 619              	.LVL15:
- 345:application/cmd/robot_cmd.c ****     VisionSend(&vision_send_data); 
- 620              		.loc 1 345 5 view .LVU168
- 621 0056 0D48     		ldr	r0, .L42+44
- 622 0058 FFF7FEFF 		bl	VisionSend
- 623              	.LVL16:
- 346:application/cmd/robot_cmd.c **** }
- 624              		.loc 1 346 1 is_stmt 0 view .LVU169
- 625 005c 10BD     		pop	{r4, pc}
- 626              	.L43:
-ARM GAS  /tmp/ccReU3mM.s 			page 19
+ 354:application/cmd/robot_cmd.c ****     // VisionSetFlag(chassis_fetch_data.enemy_color,chassis_fetch_data.work_mode,chassis_fetch_data
+ 355:application/cmd/robot_cmd.c **** 
+ 356:application/cmd/robot_cmd.c ****     // 推送消息,双板通信,视觉通信等三
+ 357:application/cmd/robot_cmd.c ****     // 其他应用所需的控制数据在remotecontrolsetmode和mousekeysetmode中完成设置
+ 358:application/cmd/robot_cmd.c **** #ifdef ONE_BOARD
+ 359:application/cmd/robot_cmd.c ****     PubPushMessage(chassis_cmd_pub, (void *)&chassis_cmd_send);
+ 360:application/cmd/robot_cmd.c **** #endif // ONE_BOARD
+ 361:application/cmd/robot_cmd.c **** #ifdef GIMBAL_BOARD
+ 362:application/cmd/robot_cmd.c ****     CANCommSend(cmd_can_comm, (void *)&chassis_cmd_send);
+ 620              		.loc 1 362 5 view .LVU170
+ 621 003a 0F49     		ldr	r1, .L42+24
+ 622 003c 2068     		ldr	r0, [r4]
+ 623 003e FFF7FEFF 		bl	CANCommSend
+ 624              	.LVL13:
+ 363:application/cmd/robot_cmd.c **** #endif // GIMBAL_BOARD
+ 364:application/cmd/robot_cmd.c ****     PubPushMessage(shoot_cmd_pub, (void *)&shoot_cmd_send);
+ 625              		.loc 1 364 5 view .LVU171
+ 626 0042 0E49     		ldr	r1, .L42+28
+ 627 0044 0E4B     		ldr	r3, .L42+32
+ 628 0046 1868     		ldr	r0, [r3]
+ 629 0048 FFF7FEFF 		bl	PubPushMessage
+ 630              	.LVL14:
+ 365:application/cmd/robot_cmd.c ****     PubPushMessage(gimbal_cmd_pub, (void *)&gimbal_cmd_send);
+ 631              		.loc 1 365 5 view .LVU172
+ 632 004c 0D49     		ldr	r1, .L42+36
+ 633 004e 0E4B     		ldr	r3, .L42+40
+ 634 0050 1868     		ldr	r0, [r3]
+ 635 0052 FFF7FEFF 		bl	PubPushMessage
+ 636              	.LVL15:
+ 366:application/cmd/robot_cmd.c ****     VisionSend(&vision_send_data); 
+ 637              		.loc 1 366 5 view .LVU173
+ 638 0056 0D48     		ldr	r0, .L42+44
+ 639 0058 FFF7FEFF 		bl	VisionSend
+ 640              	.LVL16:
+ 367:application/cmd/robot_cmd.c **** }
+ 641              		.loc 1 367 1 is_stmt 0 view .LVU174
+ 642 005c 10BD     		pop	{r4, pc}
+ 643              	.L43:
+ 644 005e 00BF     		.align	2
+ 645              	.L42:
+ 646 0060 00000000 		.word	cmd_can_comm
+ 647 0064 00000000 		.word	chassis_fetch_data
+ 648 0068 00000000 		.word	shoot_fetch_data
+ 649 006c 00000000 		.word	shoot_feed_sub
+ 650 0070 00000000 		.word	gimbal_fetch_data
+ 651 0074 00000000 		.word	gimbal_feed_sub
+ 652 0078 00000000 		.word	chassis_cmd_send
+ 653 007c 00000000 		.word	shoot_cmd_send
+ 654 0080 00000000 		.word	shoot_cmd_pub
+ 655 0084 00000000 		.word	gimbal_cmd_send
+ 656 0088 00000000 		.word	gimbal_cmd_pub
+ 657 008c 00000000 		.word	vision_send_data
+ 658              		.cfi_endproc
+ 659              	.LFE402:
+ 661              		.section	.bss.angle.0,"aw",%nobits
+ 662              		.align	2
+ 665              	angle.0:
+ARM GAS  /tmp/ccpVQckk.s 			page 20
 
 
- 627 005e 00BF     		.align	2
- 628              	.L42:
- 629 0060 00000000 		.word	cmd_can_comm
- 630 0064 00000000 		.word	chassis_fetch_data
- 631 0068 00000000 		.word	shoot_fetch_data
- 632 006c 00000000 		.word	shoot_feed_sub
- 633 0070 00000000 		.word	gimbal_fetch_data
- 634 0074 00000000 		.word	gimbal_feed_sub
- 635 0078 00000000 		.word	chassis_cmd_send
- 636 007c 00000000 		.word	shoot_cmd_send
- 637 0080 00000000 		.word	shoot_cmd_pub
- 638 0084 00000000 		.word	gimbal_cmd_send
- 639 0088 00000000 		.word	gimbal_cmd_pub
- 640 008c 00000000 		.word	vision_send_data
- 641              		.cfi_endproc
- 642              	.LFE402:
- 644              		.section	.bss.angle.0,"aw",%nobits
- 645              		.align	2
- 648              	angle.0:
- 649 0000 00000000 		.space	4
- 650              		.global	bmi088_data
- 651              		.section	.bss.bmi088_data,"aw",%nobits
- 652              		.align	2
- 655              	bmi088_data:
- 656 0000 00000000 		.space	28
- 656      00000000 
- 656      00000000 
- 656      00000000 
- 656      00000000 
- 657              		.global	bmi088_test
- 658              		.section	.bss.bmi088_test,"aw",%nobits
- 659              		.align	2
- 662              	bmi088_test:
- 663 0000 00000000 		.space	4
- 664              		.section	.bss.robot_state,"aw",%nobits
- 667              	robot_state:
- 668 0000 00       		.space	1
- 669              		.section	.bss.shoot_fetch_data,"aw",%nobits
- 670              		.align	2
- 673              	shoot_fetch_data:
- 674              		.section	.bss.shoot_cmd_send,"aw",%nobits
- 675              		.align	2
- 678              	shoot_cmd_send:
- 679 0000 00000000 		.space	10
- 679      00000000 
- 679      0000
- 680              		.section	.bss.shoot_feed_sub,"aw",%nobits
- 681              		.align	2
- 684              	shoot_feed_sub:
- 685 0000 00000000 		.space	4
- 686              		.section	.bss.shoot_cmd_pub,"aw",%nobits
+ 666 0000 00000000 		.space	4
+ 667              		.global	bmi088_data
+ 668              		.section	.bss.bmi088_data,"aw",%nobits
+ 669              		.align	2
+ 672              	bmi088_data:
+ 673 0000 00000000 		.space	28
+ 673      00000000 
+ 673      00000000 
+ 673      00000000 
+ 673      00000000 
+ 674              		.global	bmi088_test
+ 675              		.section	.bss.bmi088_test,"aw",%nobits
+ 676              		.align	2
+ 679              	bmi088_test:
+ 680 0000 00000000 		.space	4
+ 681              		.section	.bss.robot_state,"aw",%nobits
+ 684              	robot_state:
+ 685 0000 00       		.space	1
+ 686              		.section	.bss.shoot_fetch_data,"aw",%nobits
  687              		.align	2
- 690              	shoot_cmd_pub:
- 691 0000 00000000 		.space	4
- 692              		.section	.bss.gimbal_fetch_data,"aw",%nobits
- 693              		.align	2
- 696              	gimbal_fetch_data:
-ARM GAS  /tmp/ccReU3mM.s 			page 20
+ 690              	shoot_fetch_data:
+ 691              		.section	.bss.shoot_cmd_send,"aw",%nobits
+ 692              		.align	2
+ 695              	shoot_cmd_send:
+ 696 0000 00000000 		.space	10
+ 696      00000000 
+ 696      0000
+ 697              		.section	.bss.shoot_feed_sub,"aw",%nobits
+ 698              		.align	2
+ 701              	shoot_feed_sub:
+ 702 0000 00000000 		.space	4
+ 703              		.section	.bss.shoot_cmd_pub,"aw",%nobits
+ 704              		.align	2
+ 707              	shoot_cmd_pub:
+ 708 0000 00000000 		.space	4
+ 709              		.section	.bss.gimbal_fetch_data,"aw",%nobits
+ 710              		.align	2
+ 713              	gimbal_fetch_data:
+ 714 0000 00000000 		.space	42
+ 714      00000000 
+ 714      00000000 
+ 714      00000000 
+ 714      00000000 
+ 715              		.section	.bss.gimbal_cmd_send,"aw",%nobits
+ 716              		.align	2
+ 719              	gimbal_cmd_send:
+ 720 0000 00000000 		.space	13
+ 720      00000000 
+ 720      00000000 
+ 720      00
+ 721              		.section	.bss.gimbal_feed_sub,"aw",%nobits
+ 722              		.align	2
+ 725              	gimbal_feed_sub:
+ 726 0000 00000000 		.space	4
+ 727              		.section	.bss.gimbal_cmd_pub,"aw",%nobits
+ 728              		.align	2
+ 731              	gimbal_cmd_pub:
+ARM GAS  /tmp/ccpVQckk.s 			page 21
 
 
- 697 0000 00000000 		.space	42
- 697      00000000 
- 697      00000000 
- 697      00000000 
- 697      00000000 
- 698              		.section	.bss.gimbal_cmd_send,"aw",%nobits
- 699              		.align	2
- 702              	gimbal_cmd_send:
- 703 0000 00000000 		.space	13
- 703      00000000 
- 703      00000000 
- 703      00
- 704              		.section	.bss.gimbal_feed_sub,"aw",%nobits
- 705              		.align	2
- 708              	gimbal_feed_sub:
- 709 0000 00000000 		.space	4
- 710              		.section	.bss.gimbal_cmd_pub,"aw",%nobits
- 711              		.align	2
- 714              	gimbal_cmd_pub:
- 715 0000 00000000 		.space	4
- 716              		.section	.bss.vision_send_data,"aw",%nobits
- 717              		.align	2
- 720              	vision_send_data:
- 721 0000 00000000 		.space	15
- 721      00000000 
- 721      00000000 
- 721      000000
- 722              		.section	.bss.vision_recv_data,"aw",%nobits
- 723              		.align	2
- 726              	vision_recv_data:
- 727 0000 00000000 		.space	4
- 728              		.section	.bss.rc_data,"aw",%nobits
- 729              		.align	2
- 732              	rc_data:
- 733 0000 00000000 		.space	4
- 734              		.section	.bss.chassis_fetch_data,"aw",%nobits
- 735              		.align	2
- 738              	chassis_fetch_data:
- 739 0000 00000000 		.space	7
- 739      000000
- 740              		.section	.bss.chassis_cmd_send,"aw",%nobits
- 741              		.align	2
- 744              	chassis_cmd_send:
- 745 0000 00000000 		.space	17
- 745      00000000 
- 745      00000000 
- 745      00000000 
- 745      00
- 746              		.section	.bss.cmd_can_comm,"aw",%nobits
- 747              		.align	2
- 750              	cmd_can_comm:
- 751 0000 00000000 		.space	4
- 752              		.text
- 753              	.Letext0:
- 754              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
- 755              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
- 756              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
-ARM GAS  /tmp/ccReU3mM.s 			page 21
+ 732 0000 00000000 		.space	4
+ 733              		.section	.bss.vision_send_data,"aw",%nobits
+ 734              		.align	2
+ 737              	vision_send_data:
+ 738 0000 00000000 		.space	15
+ 738      00000000 
+ 738      00000000 
+ 738      000000
+ 739              		.section	.bss.vision_recv_data,"aw",%nobits
+ 740              		.align	2
+ 743              	vision_recv_data:
+ 744 0000 00000000 		.space	4
+ 745              		.section	.bss.rc_data,"aw",%nobits
+ 746              		.align	2
+ 749              	rc_data:
+ 750 0000 00000000 		.space	4
+ 751              		.section	.bss.chassis_fetch_data,"aw",%nobits
+ 752              		.align	2
+ 755              	chassis_fetch_data:
+ 756 0000 00000000 		.space	7
+ 756      000000
+ 757              		.section	.bss.chassis_cmd_send,"aw",%nobits
+ 758              		.align	2
+ 761              	chassis_cmd_send:
+ 762 0000 00000000 		.space	17
+ 762      00000000 
+ 762      00000000 
+ 762      00000000 
+ 762      00
+ 763              		.section	.bss.cmd_can_comm,"aw",%nobits
+ 764              		.align	2
+ 767              	cmd_can_comm:
+ 768 0000 00000000 		.space	4
+ 769              		.text
+ 770              	.Letext0:
+ 771              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
+ 772              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
+ 773              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
+ 774              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 775              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 776              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 777              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 778              		.file 9 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
+ 779              		.file 10 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
+ 780              		.file 11 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
+ 781              		.file 12 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 782              		.file 13 "modules/imu/ins_task.h"
+ 783              		.file 14 "modules/master_machine/master_process.h"
+ 784              		.file 15 "application/robot_def.h"
+ 785              		.file 16 "Core/Inc/usart.h"
+ 786              		.file 17 "modules/remote/remote_control.h"
+ 787              		.file 18 "modules/message_center/message_center.h"
+ 788              		.file 19 "Core/Inc/fdcan.h"
+ 789              		.file 20 "bsp/can/bsp_can.h"
+ 790              		.file 21 "modules/algorithm/controller.h"
+ 791              		.file 22 "modules/daemon/daemon.h"
+ 792              		.file 23 "bsp/spi/bsp_spi.h"
+ARM GAS  /tmp/ccpVQckk.s 			page 22
 
 
- 757              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
- 758              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 759              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
- 760              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
- 761              		.file 9 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_fdcan.h"
- 762              		.file 10 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_spi.h"
- 763              		.file 11 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_tim.h"
- 764              		.file 12 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
- 765              		.file 13 "modules/imu/ins_task.h"
- 766              		.file 14 "modules/master_machine/master_process.h"
- 767              		.file 15 "application/robot_def.h"
- 768              		.file 16 "Core/Inc/usart.h"
- 769              		.file 17 "modules/remote/remote_control.h"
- 770              		.file 18 "modules/message_center/message_center.h"
- 771              		.file 19 "Core/Inc/fdcan.h"
- 772              		.file 20 "bsp/can/bsp_can.h"
- 773              		.file 21 "modules/algorithm/controller.h"
- 774              		.file 22 "modules/daemon/daemon.h"
- 775              		.file 23 "bsp/spi/bsp_spi.h"
- 776              		.file 24 "bsp/gpio/bsp_gpio.h"
- 777              		.file 25 "bsp/pwm/bsp_pwm.h"
- 778              		.file 26 "modules/BMI088/bmi088.h"
- 779              		.file 27 "modules/can_comm/can_comm.h"
-ARM GAS  /tmp/ccReU3mM.s 			page 22
+ 793              		.file 24 "bsp/gpio/bsp_gpio.h"
+ 794              		.file 25 "bsp/pwm/bsp_pwm.h"
+ 795              		.file 26 "modules/BMI088/bmi088.h"
+ 796              		.file 27 "modules/can_comm/can_comm.h"
+ARM GAS  /tmp/ccpVQckk.s 			page 23
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 robot_cmd.c
-     /tmp/ccReU3mM.s:20     .text.CalcOffsetAngle:00000000 $t
-     /tmp/ccReU3mM.s:25     .text.CalcOffsetAngle:00000000 CalcOffsetAngle
-     /tmp/ccReU3mM.s:83     .text.CalcOffsetAngle:00000054 $d
-     /tmp/ccReU3mM.s:696    .bss.gimbal_fetch_data:00000000 gimbal_fetch_data
-     /tmp/ccReU3mM.s:648    .bss.angle.0:00000000 angle.0
-     /tmp/ccReU3mM.s:744    .bss.chassis_cmd_send:00000000 chassis_cmd_send
-     /tmp/ccReU3mM.s:92     .text.RemoteControlSet:00000000 $t
-     /tmp/ccReU3mM.s:97     .text.RemoteControlSet:00000000 RemoteControlSet
-     /tmp/ccReU3mM.s:302    .text.RemoteControlSet:0000011c $d
-     /tmp/ccReU3mM.s:732    .bss.rc_data:00000000 rc_data
-     /tmp/ccReU3mM.s:702    .bss.gimbal_cmd_send:00000000 gimbal_cmd_send
-     /tmp/ccReU3mM.s:678    .bss.shoot_cmd_send:00000000 shoot_cmd_send
-     /tmp/ccReU3mM.s:720    .bss.vision_send_data:00000000 vision_send_data
-     /tmp/ccReU3mM.s:314    .text.EmergencyHandler:00000000 $t
-     /tmp/ccReU3mM.s:319    .text.EmergencyHandler:00000000 EmergencyHandler
-     /tmp/ccReU3mM.s:390    .text.EmergencyHandler:0000003c $d
-     /tmp/ccReU3mM.s:667    .bss.robot_state:00000000 robot_state
-     /tmp/ccReU3mM.s:399    .rodata.RobotCMDInit.str1.4:00000000 $d
-     /tmp/ccReU3mM.s:412    .text.RobotCMDInit:00000000 $t
-     /tmp/ccReU3mM.s:418    .text.RobotCMDInit:00000000 RobotCMDInit
-     /tmp/ccReU3mM.s:529    .text.RobotCMDInit:0000008c $d
-     /tmp/ccReU3mM.s:726    .bss.vision_recv_data:00000000 vision_recv_data
-     /tmp/ccReU3mM.s:714    .bss.gimbal_cmd_pub:00000000 gimbal_cmd_pub
-     /tmp/ccReU3mM.s:708    .bss.gimbal_feed_sub:00000000 gimbal_feed_sub
-     /tmp/ccReU3mM.s:690    .bss.shoot_cmd_pub:00000000 shoot_cmd_pub
-     /tmp/ccReU3mM.s:684    .bss.shoot_feed_sub:00000000 shoot_feed_sub
-     /tmp/ccReU3mM.s:750    .bss.cmd_can_comm:00000000 cmd_can_comm
-     /tmp/ccReU3mM.s:549    .text.RobotCMDTask:00000000 $t
-     /tmp/ccReU3mM.s:555    .text.RobotCMDTask:00000000 RobotCMDTask
-     /tmp/ccReU3mM.s:629    .text.RobotCMDTask:00000060 $d
-     /tmp/ccReU3mM.s:738    .bss.chassis_fetch_data:00000000 chassis_fetch_data
-     /tmp/ccReU3mM.s:673    .bss.shoot_fetch_data:00000000 shoot_fetch_data
-     /tmp/ccReU3mM.s:645    .bss.angle.0:00000000 $d
-     /tmp/ccReU3mM.s:655    .bss.bmi088_data:00000000 bmi088_data
-     /tmp/ccReU3mM.s:652    .bss.bmi088_data:00000000 $d
-     /tmp/ccReU3mM.s:662    .bss.bmi088_test:00000000 bmi088_test
-     /tmp/ccReU3mM.s:659    .bss.bmi088_test:00000000 $d
-     /tmp/ccReU3mM.s:668    .bss.robot_state:00000000 $d
-     /tmp/ccReU3mM.s:675    .bss.shoot_cmd_send:00000000 $d
-     /tmp/ccReU3mM.s:681    .bss.shoot_feed_sub:00000000 $d
-     /tmp/ccReU3mM.s:687    .bss.shoot_cmd_pub:00000000 $d
-     /tmp/ccReU3mM.s:693    .bss.gimbal_fetch_data:00000000 $d
-     /tmp/ccReU3mM.s:699    .bss.gimbal_cmd_send:00000000 $d
-     /tmp/ccReU3mM.s:705    .bss.gimbal_feed_sub:00000000 $d
-     /tmp/ccReU3mM.s:711    .bss.gimbal_cmd_pub:00000000 $d
-     /tmp/ccReU3mM.s:717    .bss.vision_send_data:00000000 $d
-     /tmp/ccReU3mM.s:723    .bss.vision_recv_data:00000000 $d
-     /tmp/ccReU3mM.s:729    .bss.rc_data:00000000 $d
-     /tmp/ccReU3mM.s:735    .bss.chassis_fetch_data:00000000 $d
-     /tmp/ccReU3mM.s:741    .bss.chassis_cmd_send:00000000 $d
-     /tmp/ccReU3mM.s:747    .bss.cmd_can_comm:00000000 $d
+     /tmp/ccpVQckk.s:20     .text.CalcOffsetAngle:00000000 $t
+     /tmp/ccpVQckk.s:25     .text.CalcOffsetAngle:00000000 CalcOffsetAngle
+     /tmp/ccpVQckk.s:83     .text.CalcOffsetAngle:00000054 $d
+     /tmp/ccpVQckk.s:713    .bss.gimbal_fetch_data:00000000 gimbal_fetch_data
+     /tmp/ccpVQckk.s:665    .bss.angle.0:00000000 angle.0
+     /tmp/ccpVQckk.s:761    .bss.chassis_cmd_send:00000000 chassis_cmd_send
+     /tmp/ccpVQckk.s:92     .text.RemoteControlSet:00000000 $t
+     /tmp/ccpVQckk.s:97     .text.RemoteControlSet:00000000 RemoteControlSet
+     /tmp/ccpVQckk.s:318    .text.RemoteControlSet:00000144 $d
+     /tmp/ccpVQckk.s:749    .bss.rc_data:00000000 rc_data
+     /tmp/ccpVQckk.s:719    .bss.gimbal_cmd_send:00000000 gimbal_cmd_send
+     /tmp/ccpVQckk.s:695    .bss.shoot_cmd_send:00000000 shoot_cmd_send
+     /tmp/ccpVQckk.s:743    .bss.vision_recv_data:00000000 vision_recv_data
+     /tmp/ccpVQckk.s:737    .bss.vision_send_data:00000000 vision_send_data
+     /tmp/ccpVQckk.s:331    .text.EmergencyHandler:00000000 $t
+     /tmp/ccpVQckk.s:336    .text.EmergencyHandler:00000000 EmergencyHandler
+     /tmp/ccpVQckk.s:407    .text.EmergencyHandler:0000003c $d
+     /tmp/ccpVQckk.s:684    .bss.robot_state:00000000 robot_state
+     /tmp/ccpVQckk.s:416    .rodata.RobotCMDInit.str1.4:00000000 $d
+     /tmp/ccpVQckk.s:429    .text.RobotCMDInit:00000000 $t
+     /tmp/ccpVQckk.s:435    .text.RobotCMDInit:00000000 RobotCMDInit
+     /tmp/ccpVQckk.s:546    .text.RobotCMDInit:0000008c $d
+     /tmp/ccpVQckk.s:731    .bss.gimbal_cmd_pub:00000000 gimbal_cmd_pub
+     /tmp/ccpVQckk.s:725    .bss.gimbal_feed_sub:00000000 gimbal_feed_sub
+     /tmp/ccpVQckk.s:707    .bss.shoot_cmd_pub:00000000 shoot_cmd_pub
+     /tmp/ccpVQckk.s:701    .bss.shoot_feed_sub:00000000 shoot_feed_sub
+     /tmp/ccpVQckk.s:767    .bss.cmd_can_comm:00000000 cmd_can_comm
+     /tmp/ccpVQckk.s:566    .text.RobotCMDTask:00000000 $t
+     /tmp/ccpVQckk.s:572    .text.RobotCMDTask:00000000 RobotCMDTask
+     /tmp/ccpVQckk.s:646    .text.RobotCMDTask:00000060 $d
+     /tmp/ccpVQckk.s:755    .bss.chassis_fetch_data:00000000 chassis_fetch_data
+     /tmp/ccpVQckk.s:690    .bss.shoot_fetch_data:00000000 shoot_fetch_data
+     /tmp/ccpVQckk.s:662    .bss.angle.0:00000000 $d
+     /tmp/ccpVQckk.s:672    .bss.bmi088_data:00000000 bmi088_data
+     /tmp/ccpVQckk.s:669    .bss.bmi088_data:00000000 $d
+     /tmp/ccpVQckk.s:679    .bss.bmi088_test:00000000 bmi088_test
+     /tmp/ccpVQckk.s:676    .bss.bmi088_test:00000000 $d
+     /tmp/ccpVQckk.s:685    .bss.robot_state:00000000 $d
+     /tmp/ccpVQckk.s:692    .bss.shoot_cmd_send:00000000 $d
+     /tmp/ccpVQckk.s:698    .bss.shoot_feed_sub:00000000 $d
+     /tmp/ccpVQckk.s:704    .bss.shoot_cmd_pub:00000000 $d
+     /tmp/ccpVQckk.s:710    .bss.gimbal_fetch_data:00000000 $d
+     /tmp/ccpVQckk.s:716    .bss.gimbal_cmd_send:00000000 $d
+     /tmp/ccpVQckk.s:722    .bss.gimbal_feed_sub:00000000 $d
+     /tmp/ccpVQckk.s:728    .bss.gimbal_cmd_pub:00000000 $d
+     /tmp/ccpVQckk.s:734    .bss.vision_send_data:00000000 $d
+     /tmp/ccpVQckk.s:740    .bss.vision_recv_data:00000000 $d
+     /tmp/ccpVQckk.s:746    .bss.rc_data:00000000 $d
+     /tmp/ccpVQckk.s:752    .bss.chassis_fetch_data:00000000 $d
+     /tmp/ccpVQckk.s:758    .bss.chassis_cmd_send:00000000 $d
+     /tmp/ccpVQckk.s:764    .bss.cmd_can_comm:00000000 $d
 
 UNDEFINED SYMBOLS
 RemoteControlInit
 VisionInit
-ARM GAS  /tmp/ccReU3mM.s 			page 23
+ARM GAS  /tmp/ccpVQckk.s 			page 24
 
 
 PubRegister

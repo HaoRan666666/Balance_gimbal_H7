@@ -4,7 +4,7 @@
 #include "bsp_usart.h"
 #include "seasky_protocol.h"
 
-#define VISION_RECV_SIZE 24u // 当前为固定值,24字节
+#define VISION_RECV_SIZE 48u // 当前为固定值,24字节
 #define VISION_SEND_SIZE 36u
 
 #pragma pack(1)
@@ -37,12 +37,17 @@ typedef enum
 
 typedef struct
 {
+
+  uint8_t header;     //0xA5
+
 	Fire_Mode_e fire_mode;
-	Target_State_e target_state;
-	Target_Type_e target_type;
+	// Target_State_e target_state;
+	// Target_Type_e target_type;
 
 	float pitch;
 	float yaw;
+
+    uint16_t checksum;
 } Vision_Recv_s;
 
 typedef enum
@@ -121,6 +126,8 @@ void VisionSetFlag(Enemy_Color_e enemy_color, Work_Mode_e work_mode, Bullet_Spee
 void VisionSetAltitude(float yaw, float pitch, float roll);
 
 void send_info_to_minipc(Vision_Send_s *send_data, uint8_t *send_buf ,uint16_t *send_data_length);
+void get_minipc_info(Vision_Recv_s *rx_buf, uint8_t *rx_data, uint16_t data_length);
 
+void parse_rv2_receive_data(Vision_Recv_s *receive, uint8_t *rx_buf, uint16_t rx_buf_len);
 
 #endif // !MASTER_PROCESS_H

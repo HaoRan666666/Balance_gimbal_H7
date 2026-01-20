@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccsjfeb2.s 			page 1
+ARM GAS  /tmp/cch4t77l.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
   18:application/gimbal/gimbal.c **** 
   19:application/gimbal/gimbal.c **** // static BMI088Instance *bmi088; // 云台IMU
   20:application/gimbal/gimbal.c **** 
-ARM GAS  /tmp/ccsjfeb2.s 			page 2
+ARM GAS  /tmp/cch4t77l.s 			page 2
 
 
   21:application/gimbal/gimbal.c **** float test_pitch_angle=0;
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
   41:application/gimbal/gimbal.c ****             .speed_PID = {
   42:application/gimbal/gimbal.c ****                 .Kp = 0,  // 50
   43:application/gimbal/gimbal.c ****                 .Ki = 0, // 200
-ARM GAS  /tmp/ccsjfeb2.s 			page 3
+ARM GAS  /tmp/cch4t77l.s 			page 3
 
 
   44:application/gimbal/gimbal.c ****                 .Kd = 0,
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  102 006e 0021     		movs	r1, #0
  103 0070 6846     		mov	r0, sp
  104 0072 FFF7FEFF 		bl	memset
-ARM GAS  /tmp/ccsjfeb2.s 			page 4
+ARM GAS  /tmp/cch4t77l.s 			page 4
 
 
  105              	.LVL2:
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
   85:application/gimbal/gimbal.c ****             // 还需要增加角速度额外反馈指针,注意方向,ins_task.md中有c板的body
   86:application/gimbal/gimbal.c ****             .other_speed_feedback_ptr = (&gimba_IMU_data->Gyro[0]),
   87:application/gimbal/gimbal.c ****         },
-ARM GAS  /tmp/ccsjfeb2.s 			page 5
+ARM GAS  /tmp/cch4t77l.s 			page 5
 
 
   88:application/gimbal/gimbal.c ****         .controller_setting_init_config = {
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  174              		.cfi_def_cfa_offset 32
  175              		@ sp needed
  176 00f8 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
-ARM GAS  /tmp/ccsjfeb2.s 			page 6
+ARM GAS  /tmp/cch4t77l.s 			page 6
 
 
  177              	.L4:
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  111:application/gimbal/gimbal.c **** 
  112:application/gimbal/gimbal.c ****     // @todo:现在已不再需要电机反馈,实际上可以始终使用IMU的姿态数据来作�
  113:application/gimbal/gimbal.c ****     // 根据控制模式进行电机反馈切换和过渡,视觉模式在robot_cmd模块就已经�
-ARM GAS  /tmp/ccsjfeb2.s 			page 7
+ARM GAS  /tmp/cch4t77l.s 			page 7
 
 
  114:application/gimbal/gimbal.c ****     switch (gimbal_cmd_recv.gimbal_mode)
@@ -406,23 +406,24 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  135:application/gimbal/gimbal.c ****         DJIMotorChangeFeed(yaw_motor, SPEED_LOOP, OTHER_FEED);
  136:application/gimbal/gimbal.c ****         DJIMotorSetRef(yaw_motor, gimbal_cmd_recv.yaw); // yaw和pitch会在robot_cmd中处理好�
  137:application/gimbal/gimbal.c ****         MTMotorSetRef(pitch_motor, gimbal_cmd_recv.pitch);
- 138:application/gimbal/gimbal.c ****         
- 139:application/gimbal/gimbal.c ****         break;
- 140:application/gimbal/gimbal.c ****     default:
- 141:application/gimbal/gimbal.c ****         break;
- 142:application/gimbal/gimbal.c ****     }
- 143:application/gimbal/gimbal.c **** 
- 144:application/gimbal/gimbal.c ****     // 在合适的地方添加pitch重力补偿前馈力矩
- 145:application/gimbal/gimbal.c ****     // 根据IMU姿态/pitch电机角度反馈计算出当前配重下的重力矩
- 146:application/gimbal/gimbal.c ****     // ...
- 147:application/gimbal/gimbal.c **** 
- 148:application/gimbal/gimbal.c ****     // 设置反馈数据,主要是imu和yaw的ecd
- 149:application/gimbal/gimbal.c ****     gimbal_feedback_data.gimbal_imu_data = *gimba_IMU_data;
-ARM GAS  /tmp/ccsjfeb2.s 			page 8
+ 138:application/gimbal/gimbal.c ****     
+ 139:application/gimbal/gimbal.c ****         
+ 140:application/gimbal/gimbal.c ****         break;
+ 141:application/gimbal/gimbal.c ****     default:
+ 142:application/gimbal/gimbal.c ****         break;
+ 143:application/gimbal/gimbal.c ****     }
+ 144:application/gimbal/gimbal.c **** 
+ 145:application/gimbal/gimbal.c ****     // 在合适的地方添加pitch重力补偿前馈力矩
+ 146:application/gimbal/gimbal.c ****     // 根据IMU姿态/pitch电机角度反馈计算出当前配重下的重力矩
+ 147:application/gimbal/gimbal.c ****     // ...
+ 148:application/gimbal/gimbal.c **** 
+ 149:application/gimbal/gimbal.c ****     // 设置反馈数据,主要是imu和yaw的ecd
+ARM GAS  /tmp/cch4t77l.s 			page 8
 
 
- 247              		.loc 1 149 5 view .LVU35
- 248              		.loc 1 149 42 is_stmt 0 view .LVU36
+ 150:application/gimbal/gimbal.c ****     gimbal_feedback_data.gimbal_imu_data = *gimba_IMU_data;
+ 247              		.loc 1 150 5 view .LVU35
+ 248              		.loc 1 150 42 is_stmt 0 view .LVU36
  249 002a 304D     		ldr	r5, .L10+16
  250 002c AC46     		mov	ip, r5
  251 002e 304B     		ldr	r3, .L10+20
@@ -433,28 +434,28 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  256 003a ACE80F00 		stmia	ip!, {r0, r1, r2, r3}
  257 003e 94E80300 		ldm	r4, {r0, r1}
  258 0042 8CE80300 		stm	ip, {r0, r1}
- 150:application/gimbal/gimbal.c ****     gimbal_feedback_data.yaw_motor_single_round_angle = yaw_motor->measure.angle_single_round;
- 259              		.loc 1 150 5 is_stmt 1 view .LVU37
- 260              		.loc 1 150 66 is_stmt 0 view .LVU38
+ 151:application/gimbal/gimbal.c ****     gimbal_feedback_data.yaw_motor_single_round_angle = yaw_motor->measure.angle_single_round;
+ 259              		.loc 1 151 5 is_stmt 1 view .LVU37
+ 260              		.loc 1 151 66 is_stmt 0 view .LVU38
  261 0046 274B     		ldr	r3, .L10+8
  262 0048 1B68     		ldr	r3, [r3]
- 263              		.loc 1 150 75 view .LVU39
+ 263              		.loc 1 151 75 view .LVU39
  264 004a D3ED017A 		vldr.32	s15, [r3, #4]
- 265              		.loc 1 150 55 view .LVU40
+ 265              		.loc 1 151 55 view .LVU40
  266 004e FCEEE77A 		vcvt.u32.f32	s15, s15
  267 0052 17EE903A 		vmov	r3, s15	@ int
  268 0056 2B85     		strh	r3, [r5, #40]	@ movhi
- 151:application/gimbal/gimbal.c **** 
- 152:application/gimbal/gimbal.c ****     // 推送消息
- 153:application/gimbal/gimbal.c ****     PubPushMessage(gimbal_pub, (void *)&gimbal_feedback_data);
- 269              		.loc 1 153 5 is_stmt 1 view .LVU41
+ 152:application/gimbal/gimbal.c **** 
+ 153:application/gimbal/gimbal.c ****     // 推送消息
+ 154:application/gimbal/gimbal.c ****     PubPushMessage(gimbal_pub, (void *)&gimbal_feedback_data);
+ 269              		.loc 1 154 5 is_stmt 1 view .LVU41
  270 0058 2946     		mov	r1, r5
  271 005a 264B     		ldr	r3, .L10+24
  272 005c 1868     		ldr	r0, [r3]
  273 005e FFF7FEFF 		bl	PubPushMessage
  274              	.LVL10:
- 154:application/gimbal/gimbal.c **** }...
- 275              		.loc 1 154 1 is_stmt 0 view .LVU42
+ 155:application/gimbal/gimbal.c **** }...
+ 275              		.loc 1 155 1 is_stmt 0 view .LVU42
  276 0062 70BD     		pop	{r4, r5, r6, pc}
  277              	.L7:
  123:application/gimbal/gimbal.c ****         DJIMotorEnable(yaw_motor);
@@ -477,10 +478,10 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  292 007a FFF7FEFF 		bl	DJIMotorChangeFeed
  293              	.LVL13:
  126:application/gimbal/gimbal.c ****         DJIMotorChangeFeed(yaw_motor, SPEED_LOOP, OTHER_FEED); //速度和角度都来自IMU
+ARM GAS  /tmp/cch4t77l.s 			page 9
+
+
  294              		.loc 1 126 9 view .LVU46
-ARM GAS  /tmp/ccsjfeb2.s 			page 9
-
-
  295 007e 0122     		movs	r2, #1
  296 0080 0221     		movs	r1, #2
  297 0082 2068     		ldr	r0, [r4]
@@ -537,16 +538,16 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  340 00cc FFF7FEFF 		bl	DJIMotorSetRef
  341              	.LVL21:
  137:application/gimbal/gimbal.c ****         MTMotorSetRef(pitch_motor, gimbal_cmd_recv.pitch);
+ARM GAS  /tmp/cch4t77l.s 			page 10
+
+
  342              		.loc 1 137 9 view .LVU55
-ARM GAS  /tmp/ccsjfeb2.s 			page 10
-
-
  343 00d0 96ED010A 		vldr.32	s0, [r6, #4]
  344 00d4 2868     		ldr	r0, [r5]
  345 00d6 FFF7FEFF 		bl	MTMotorSetRef
  346              	.LVL22:
- 139:application/gimbal/gimbal.c ****         break;
- 347              		.loc 1 139 9 view .LVU56
+ 140:application/gimbal/gimbal.c ****         break;
+ 347              		.loc 1 140 9 view .LVU56
  348 00da A6E7     		b	.L8
  349              	.L11:
  350              		.align	2
@@ -597,10 +598,10 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  403              	yaw_motor:
  404 0000 00000000 		.space	4
  405              		.section	.bss.gimba_IMU_data,"aw",%nobits
+ARM GAS  /tmp/cch4t77l.s 			page 11
+
+
  406              		.align	2
-ARM GAS  /tmp/ccsjfeb2.s 			page 11
-
-
  409              	gimba_IMU_data:
  410 0000 00000000 		.space	4
  411              		.text
@@ -622,34 +623,34 @@ ARM GAS  /tmp/ccsjfeb2.s 			page 1
  427              		.file 16 "modules/message_center/message_center.h"
  428              		.file 17 "modules/motor/MTmotor/mt_motor.h"
  429              		.file 18 "<built-in>"
-ARM GAS  /tmp/ccsjfeb2.s 			page 12
+ARM GAS  /tmp/cch4t77l.s 			page 12
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 gimbal.c
-     /tmp/ccsjfeb2.s:20     .rodata.GimbalInit.str1.4:00000000 $d
-     /tmp/ccsjfeb2.s:27     .text.GimbalInit:00000000 $t
-     /tmp/ccsjfeb2.s:33     .text.GimbalInit:00000000 GimbalInit
-     /tmp/ccsjfeb2.s:180    .text.GimbalInit:000000fc $d
-     /tmp/ccsjfeb2.s:409    .bss.gimba_IMU_data:00000000 gimba_IMU_data
-     /tmp/ccsjfeb2.s:403    .bss.yaw_motor:00000000 yaw_motor
-     /tmp/ccsjfeb2.s:397    .bss.pitch_motor:00000000 pitch_motor
-     /tmp/ccsjfeb2.s:391    .bss.gimbal_pub:00000000 gimbal_pub
-     /tmp/ccsjfeb2.s:385    .bss.gimbal_sub:00000000 gimbal_sub
-     /tmp/ccsjfeb2.s:200    .text.GimbalTask:00000000 $t
-     /tmp/ccsjfeb2.s:206    .text.GimbalTask:00000000 GimbalTask
-     /tmp/ccsjfeb2.s:352    .text.GimbalTask:000000dc $d
-     /tmp/ccsjfeb2.s:373    .bss.gimbal_cmd_recv:00000000 gimbal_cmd_recv
-     /tmp/ccsjfeb2.s:379    .bss.gimbal_feedback_data:00000000 gimbal_feedback_data
-     /tmp/ccsjfeb2.s:367    .bss.test_pitch_angle:00000000 test_pitch_angle
-     /tmp/ccsjfeb2.s:364    .bss.test_pitch_angle:00000000 $d
-     /tmp/ccsjfeb2.s:370    .bss.gimbal_cmd_recv:00000000 $d
-     /tmp/ccsjfeb2.s:376    .bss.gimbal_feedback_data:00000000 $d
-     /tmp/ccsjfeb2.s:382    .bss.gimbal_sub:00000000 $d
-     /tmp/ccsjfeb2.s:388    .bss.gimbal_pub:00000000 $d
-     /tmp/ccsjfeb2.s:394    .bss.pitch_motor:00000000 $d
-     /tmp/ccsjfeb2.s:400    .bss.yaw_motor:00000000 $d
-     /tmp/ccsjfeb2.s:406    .bss.gimba_IMU_data:00000000 $d
+     /tmp/cch4t77l.s:20     .rodata.GimbalInit.str1.4:00000000 $d
+     /tmp/cch4t77l.s:27     .text.GimbalInit:00000000 $t
+     /tmp/cch4t77l.s:33     .text.GimbalInit:00000000 GimbalInit
+     /tmp/cch4t77l.s:180    .text.GimbalInit:000000fc $d
+     /tmp/cch4t77l.s:409    .bss.gimba_IMU_data:00000000 gimba_IMU_data
+     /tmp/cch4t77l.s:403    .bss.yaw_motor:00000000 yaw_motor
+     /tmp/cch4t77l.s:397    .bss.pitch_motor:00000000 pitch_motor
+     /tmp/cch4t77l.s:391    .bss.gimbal_pub:00000000 gimbal_pub
+     /tmp/cch4t77l.s:385    .bss.gimbal_sub:00000000 gimbal_sub
+     /tmp/cch4t77l.s:200    .text.GimbalTask:00000000 $t
+     /tmp/cch4t77l.s:206    .text.GimbalTask:00000000 GimbalTask
+     /tmp/cch4t77l.s:352    .text.GimbalTask:000000dc $d
+     /tmp/cch4t77l.s:373    .bss.gimbal_cmd_recv:00000000 gimbal_cmd_recv
+     /tmp/cch4t77l.s:379    .bss.gimbal_feedback_data:00000000 gimbal_feedback_data
+     /tmp/cch4t77l.s:367    .bss.test_pitch_angle:00000000 test_pitch_angle
+     /tmp/cch4t77l.s:364    .bss.test_pitch_angle:00000000 $d
+     /tmp/cch4t77l.s:370    .bss.gimbal_cmd_recv:00000000 $d
+     /tmp/cch4t77l.s:376    .bss.gimbal_feedback_data:00000000 $d
+     /tmp/cch4t77l.s:382    .bss.gimbal_sub:00000000 $d
+     /tmp/cch4t77l.s:388    .bss.gimbal_pub:00000000 $d
+     /tmp/cch4t77l.s:394    .bss.pitch_motor:00000000 $d
+     /tmp/cch4t77l.s:400    .bss.yaw_motor:00000000 $d
+     /tmp/cch4t77l.s:406    .bss.gimba_IMU_data:00000000 $d
 
 UNDEFINED SYMBOLS
 INS_Init

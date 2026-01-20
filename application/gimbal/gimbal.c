@@ -135,6 +135,7 @@ void GimbalTask()
         DJIMotorChangeFeed(yaw_motor, SPEED_LOOP, OTHER_FEED);
         DJIMotorSetRef(yaw_motor, gimbal_cmd_recv.yaw); // yaw和pitch会在robot_cmd中处理好多圈和单圈
         MTMotorSetRef(pitch_motor, gimbal_cmd_recv.pitch);
+    
         
         break;
     default:

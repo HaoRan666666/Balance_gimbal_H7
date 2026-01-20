@@ -16,7 +16,7 @@
 
 static USARTInstance *vision_usart_instance;
 
-static Vision_Recv_s recv_data;
+static Vision_Recv_s recv_data={0};
 static Vision_Send_s send_data;
 static DaemonInstance *vision_daemon_instance;
 
@@ -66,7 +66,9 @@ static void DecodeVision()
     DaemonReload(vision_daemon_instance); // 喂狗
     // get_protocol_info(vision_usart_instance->recv_buff, &flag_register, (uint8_t *)&recv_data.pitch);
 
-    get_minipc_info(vision_usart_instance->recv_buff, (uint8_t *)&recv_data, VISION_RECV_SIZE);
+    get_minipc_info(&recv_data, vision_usart_instance->recv_buff, VISION_RECV_SIZE);
+    // parse_rv2_receive_data(&recv_data,vision_usart_instance->recv_buff,VISION_RECV_SIZE);
+
     // TODO: code to resolve flag_register;
 }
 
@@ -85,6 +87,8 @@ Vision_Recv_s *VisionInit(UART_HandleTypeDef *_handle)
         .reload_count = 10,
     };
     vision_daemon_instance = DaemonRegister(&daemon_conf);
+
+    memset(&recv_data,0,sizeof(recv_data));
 
     return &recv_data;
 }
@@ -129,6 +133,36 @@ void send_info_to_minipc(Vision_Send_s *send_data, uint8_t *send_buf ,uint16_t *
     memcpy(send_buf,&vision_send_data,sizeof(vision_send_data));
     *send_data_length=sizeof(vision_send_data);
 }
+
+/*
+ *函数简介:接收上位机发送的控制指令
+ *参数说明:接收到的原始数据rx_buf，数据存放的地址rx_data，数据长度data_length
+ *返回类型:
+ *备注:无
+ */
+void get_minipc_info(Vision_Recv_s *recv, uint8_t *rx_buf, uint16_t data_length)
+{
+    if(rx_buf[0]==0xA5)//帧头校验
+    {
+         uint16_t checksum=crc_16(rx_buf,data_length-2);
+        // if(rx_buf[data_length-2]==((checksum&0xFF00)>>8)&&(rx_buf[data_length-1]==(checksum&0x00FF)))//帧尾校验
+        {
+            memcpy(&recv_data,rx_buf,sizeof(recv_data));
+        }
+        // else
+        // {
+        // LOGERROR("Receive checksum error");
+        // return;
+        // }
+    // }
+    // else
+    // {
+    //     LOGERROR("Receive header error");
+    //     return;
+    }
+}
+
+
 #endif // VISION_USE_UART
 
 #ifdef VISION_USE_VCP

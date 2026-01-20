@@ -126,30 +126,3 @@ uint16_t get_protocol_info(uint8_t *rx_buf,          // 接收到的原始数据
 }
 
 
-/*
- *函数简介:接收上位机发送的控制指令
- *参数说明:接收到的原始数据rx_buf，数据存放的地址rx_data，数据长度data_length
- *返回类型:
- *备注:无
- */
-void get_minipc_info(uint8_t *rx_buf, uint8_t *rx_data, uint16_t data_length)
-{
-    if(rx_buf[0]==PROTOCOL_CMD_ID)//帧头校验
-    {
-         uint16_t checksum=crc_16(rx_buf,data_length-2);
-        if(rx_buf[data_length-2]==((checksum&0xFF00)>>8)&&(rx_buf[data_length-1]==(checksum&0x00FF)))//帧尾校验
-        {
-            memcpy(&rx_data,rx_buf,sizeof(rx_data));
-        }
-        else
-        {
-        LOGERROR("Receive checksum error");
-        return;
-        }
-    }
-    else
-    {
-        LOGERROR("Receive header error");
-        return;
-    }
-}

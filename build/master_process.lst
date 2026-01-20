@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccCXV3lW.s 			page 1
+ARM GAS  /tmp/ccoWxfaH.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -45,7 +45,7 @@ ARM GAS  /tmp/ccCXV3lW.s 			page 1
   16:modules/master_machine/master_process.c **** 
   17:modules/master_machine/master_process.c **** static USARTInstance *vision_usart_instance;
   18:modules/master_machine/master_process.c **** 
-  19:modules/master_machine/master_process.c **** static Vision_Recv_s recv_data;
+  19:modules/master_machine/master_process.c **** static Vision_Recv_s recv_data={0};
   20:modules/master_machine/master_process.c **** static Vision_Send_s send_data;
   21:modules/master_machine/master_process.c **** static DaemonInstance *vision_daemon_instance;
   22:modules/master_machine/master_process.c **** 
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccCXV3lW.s 			page 1
   29:modules/master_machine/master_process.c **** 
   30:modules/master_machine/master_process.c **** void VisionSetAltitude(float yaw, float pitch, float roll)
   31:modules/master_machine/master_process.c **** {
-ARM GAS  /tmp/ccCXV3lW.s 			page 2
+ARM GAS  /tmp/ccoWxfaH.s 			page 2
 
 
   32:modules/master_machine/master_process.c ****     send_data.yaw = yaw;
@@ -106,21 +106,109 @@ ARM GAS  /tmp/ccCXV3lW.s 			page 1
   51 000c 00000000 		.word	vision_usart_instance
   52              		.cfi_endproc
   53              	.LFE399:
-  55              		.section	.text.DecodeVision,"ax",%progbits
+  55              		.section	.text.VisionSetFlag,"ax",%progbits
   56              		.align	1
-  57              		.syntax unified
-  58              		.thumb
-  59              		.thumb_func
-  61              	DecodeVision:
-  62              	.LFB400:
+  57              		.global	VisionSetFlag
+  58              		.syntax unified
+  59              		.thumb
+  60              		.thumb_func
+  62              	VisionSetFlag:
+  63              	.LVL3:
+  64              	.LFB397:
+  24:modules/master_machine/master_process.c ****     send_data.enemy_color = enemy_color;
+  65              		.loc 1 24 1 is_stmt 1 view -0
+  66              		.cfi_startproc
+ARM GAS  /tmp/ccoWxfaH.s 			page 3
+
+
+  67              		@ args = 0, pretend = 0, frame = 0
+  68              		@ frame_needed = 0, uses_anonymous_args = 0
+  69              		@ link register save eliminated.
+  25:modules/master_machine/master_process.c ****     send_data.work_mode = work_mode;
+  70              		.loc 1 25 5 view .LVU7
+  25:modules/master_machine/master_process.c ****     send_data.work_mode = work_mode;
+  71              		.loc 1 25 27 is_stmt 0 view .LVU8
+  72 0000 024B     		ldr	r3, .L6
+  73 0002 1870     		strb	r0, [r3]
+  26:modules/master_machine/master_process.c ****     send_data.bullet_speed = bullet_speed;
+  74              		.loc 1 26 5 is_stmt 1 view .LVU9
+  26:modules/master_machine/master_process.c ****     send_data.bullet_speed = bullet_speed;
+  75              		.loc 1 26 25 is_stmt 0 view .LVU10
+  76 0004 5970     		strb	r1, [r3, #1]
+  27:modules/master_machine/master_process.c **** }
+  77              		.loc 1 27 5 is_stmt 1 view .LVU11
+  27:modules/master_machine/master_process.c **** }
+  78              		.loc 1 27 28 is_stmt 0 view .LVU12
+  79 0006 9A70     		strb	r2, [r3, #2]
+  28:modules/master_machine/master_process.c **** 
+  80              		.loc 1 28 1 view .LVU13
+  81 0008 7047     		bx	lr
+  82              	.L7:
+  83 000a 00BF     		.align	2
+  84              	.L6:
+  85 000c 00000000 		.word	send_data
+  86              		.cfi_endproc
+  87              	.LFE397:
+  89              		.section	.text.VisionSetAltitude,"ax",%progbits
+  90              		.align	1
+  91              		.global	VisionSetAltitude
+  92              		.syntax unified
+  93              		.thumb
+  94              		.thumb_func
+  96              	VisionSetAltitude:
+  97              	.LVL4:
+  98              	.LFB398:
+  31:modules/master_machine/master_process.c ****     send_data.yaw = yaw;
+  99              		.loc 1 31 1 is_stmt 1 view -0
+ 100              		.cfi_startproc
+ 101              		@ args = 0, pretend = 0, frame = 0
+ 102              		@ frame_needed = 0, uses_anonymous_args = 0
+ 103              		@ link register save eliminated.
+  32:modules/master_machine/master_process.c ****     send_data.pitch = pitch;
+ 104              		.loc 1 32 5 view .LVU15
+  32:modules/master_machine/master_process.c ****     send_data.pitch = pitch;
+ 105              		.loc 1 32 19 is_stmt 0 view .LVU16
+ 106 0000 064B     		ldr	r3, .L9
+ 107 0002 10EE102A 		vmov	r2, s0
+ 108 0006 C3F80320 		str	r2, [r3, #3]	@ unaligned
+  33:modules/master_machine/master_process.c ****     send_data.roll = roll;
+ 109              		.loc 1 33 5 is_stmt 1 view .LVU17
+  33:modules/master_machine/master_process.c ****     send_data.roll = roll;
+ 110              		.loc 1 33 21 is_stmt 0 view .LVU18
+ 111 000a 10EE902A 		vmov	r2, s1
+ 112 000e C3F80720 		str	r2, [r3, #7]	@ unaligned
+  34:modules/master_machine/master_process.c **** }
+ARM GAS  /tmp/ccoWxfaH.s 			page 4
+
+
+ 113              		.loc 1 34 5 is_stmt 1 view .LVU19
+  34:modules/master_machine/master_process.c **** }
+ 114              		.loc 1 34 20 is_stmt 0 view .LVU20
+ 115 0012 11EE102A 		vmov	r2, s2
+ 116 0016 C3F80B20 		str	r2, [r3, #11]	@ unaligned
+  35:modules/master_machine/master_process.c **** 
+ 117              		.loc 1 35 1 view .LVU21
+ 118 001a 7047     		bx	lr
+ 119              	.L10:
+ 120              		.align	2
+ 121              	.L9:
+ 122 001c 00000000 		.word	send_data
+ 123              		.cfi_endproc
+ 124              	.LFE398:
+ 126              		.section	.text.VisionInit,"ax",%progbits
+ 127              		.align	1
+ 128              		.global	VisionInit
+ 129              		.syntax unified
+ 130              		.thumb
+ 131              		.thumb_func
+ 133              	VisionInit:
+ 134              	.LVL5:
+ 135              	.LFB401:
   51:modules/master_machine/master_process.c **** 
   52:modules/master_machine/master_process.c **** #ifdef VISION_USE_UART
   53:modules/master_machine/master_process.c **** 
   54:modules/master_machine/master_process.c **** #include "bsp_usart.h"
   55:modules/master_machine/master_process.c **** 
-ARM GAS  /tmp/ccCXV3lW.s 			page 3
-
-
   56:modules/master_machine/master_process.c **** 
   57:modules/master_machine/master_process.c **** 
   58:modules/master_machine/master_process.c **** /**
@@ -130,271 +218,149 @@ ARM GAS  /tmp/ccCXV3lW.s 			page 1
   62:modules/master_machine/master_process.c ****  */
   63:modules/master_machine/master_process.c **** static void DecodeVision()
   64:modules/master_machine/master_process.c **** {
-  63              		.loc 1 64 1 is_stmt 1 view -0
-  64              		.cfi_startproc
-  65              		@ args = 0, pretend = 0, frame = 0
-  66              		@ frame_needed = 0, uses_anonymous_args = 0
-  67 0000 08B5     		push	{r3, lr}
-  68              	.LCFI1:
-  69              		.cfi_def_cfa_offset 8
-  70              		.cfi_offset 3, -8
-  71              		.cfi_offset 14, -4
   65:modules/master_machine/master_process.c ****     uint16_t flag_register;
-  72              		.loc 1 65 5 view .LVU7
   66:modules/master_machine/master_process.c ****     DaemonReload(vision_daemon_instance); // 喂狗
-  73              		.loc 1 66 5 view .LVU8
-  74 0002 054B     		ldr	r3, .L7
-  75 0004 1868     		ldr	r0, [r3]
-  76 0006 FFF7FEFF 		bl	DaemonReload
-  77              	.LVL3:
   67:modules/master_machine/master_process.c ****     // get_protocol_info(vision_usart_instance->recv_buff, &flag_register, (uint8_t *)&recv_data.pi
   68:modules/master_machine/master_process.c **** 
-  69:modules/master_machine/master_process.c ****     get_minipc_info(vision_usart_instance->recv_buff, (uint8_t *)&recv_data, VISION_RECV_SIZE);
-  78              		.loc 1 69 5 view .LVU9
-  79 000a 1822     		movs	r2, #24
-  80 000c 0349     		ldr	r1, .L7+4
-  81 000e 044B     		ldr	r3, .L7+8
-  82 0010 1868     		ldr	r0, [r3]
-  83 0012 FFF7FEFF 		bl	get_minipc_info
-  84              	.LVL4:
-  70:modules/master_machine/master_process.c ****     // TODO: code to resolve flag_register;
-  71:modules/master_machine/master_process.c **** }
-  85              		.loc 1 71 1 is_stmt 0 view .LVU10
-  86 0016 08BD     		pop	{r3, pc}
-  87              	.L8:
-  88              		.align	2
-  89              	.L7:
-  90 0018 00000000 		.word	vision_daemon_instance
-  91 001c 00000000 		.word	recv_data
-  92 0020 00000000 		.word	vision_usart_instance
-  93              		.cfi_endproc
-  94              	.LFE400:
-  96              		.section	.text.VisionSetFlag,"ax",%progbits
-  97              		.align	1
-  98              		.global	VisionSetFlag
-  99              		.syntax unified
- 100              		.thumb
- 101              		.thumb_func
- 103              	VisionSetFlag:
- 104              	.LVL5:
- 105              	.LFB397:
-ARM GAS  /tmp/ccCXV3lW.s 			page 4
+  69:modules/master_machine/master_process.c ****     get_minipc_info(&recv_data, vision_usart_instance->recv_buff, VISION_RECV_SIZE);
+  70:modules/master_machine/master_process.c ****     // parse_rv2_receive_data(&recv_data,vision_usart_instance->recv_buff,VISION_RECV_SIZE);
+  71:modules/master_machine/master_process.c **** 
+  72:modules/master_machine/master_process.c ****     // TODO: code to resolve flag_register;
+  73:modules/master_machine/master_process.c **** }
+  74:modules/master_machine/master_process.c **** 
+  75:modules/master_machine/master_process.c **** Vision_Recv_s *VisionInit(UART_HandleTypeDef *_handle)
+  76:modules/master_machine/master_process.c **** {
+ 136              		.loc 1 76 1 is_stmt 1 view -0
+ 137              		.cfi_startproc
+ 138              		@ args = 0, pretend = 0, frame = 24
+ 139              		@ frame_needed = 0, uses_anonymous_args = 0
+ 140              		.loc 1 76 1 is_stmt 0 view .LVU23
+ 141 0000 10B5     		push	{r4, lr}
+ 142              	.LCFI1:
+ 143              		.cfi_def_cfa_offset 8
+ARM GAS  /tmp/ccoWxfaH.s 			page 5
 
 
-  24:modules/master_machine/master_process.c ****     send_data.enemy_color = enemy_color;
- 106              		.loc 1 24 1 is_stmt 1 view -0
- 107              		.cfi_startproc
- 108              		@ args = 0, pretend = 0, frame = 0
- 109              		@ frame_needed = 0, uses_anonymous_args = 0
- 110              		@ link register save eliminated.
-  25:modules/master_machine/master_process.c ****     send_data.work_mode = work_mode;
- 111              		.loc 1 25 5 view .LVU12
-  25:modules/master_machine/master_process.c ****     send_data.work_mode = work_mode;
- 112              		.loc 1 25 27 is_stmt 0 view .LVU13
- 113 0000 024B     		ldr	r3, .L10
- 114 0002 1870     		strb	r0, [r3]
-  26:modules/master_machine/master_process.c ****     send_data.bullet_speed = bullet_speed;
- 115              		.loc 1 26 5 is_stmt 1 view .LVU14
-  26:modules/master_machine/master_process.c ****     send_data.bullet_speed = bullet_speed;
- 116              		.loc 1 26 25 is_stmt 0 view .LVU15
- 117 0004 5970     		strb	r1, [r3, #1]
-  27:modules/master_machine/master_process.c **** }
- 118              		.loc 1 27 5 is_stmt 1 view .LVU16
-  27:modules/master_machine/master_process.c **** }
- 119              		.loc 1 27 28 is_stmt 0 view .LVU17
- 120 0006 9A70     		strb	r2, [r3, #2]
-  28:modules/master_machine/master_process.c **** 
- 121              		.loc 1 28 1 view .LVU18
- 122 0008 7047     		bx	lr
- 123              	.L11:
- 124 000a 00BF     		.align	2
- 125              	.L10:
- 126 000c 00000000 		.word	send_data
- 127              		.cfi_endproc
- 128              	.LFE397:
- 130              		.section	.text.VisionSetAltitude,"ax",%progbits
- 131              		.align	1
- 132              		.global	VisionSetAltitude
- 133              		.syntax unified
- 134              		.thumb
- 135              		.thumb_func
- 137              	VisionSetAltitude:
- 138              	.LVL6:
- 139              	.LFB398:
-  31:modules/master_machine/master_process.c ****     send_data.yaw = yaw;
- 140              		.loc 1 31 1 is_stmt 1 view -0
- 141              		.cfi_startproc
- 142              		@ args = 0, pretend = 0, frame = 0
- 143              		@ frame_needed = 0, uses_anonymous_args = 0
- 144              		@ link register save eliminated.
-  32:modules/master_machine/master_process.c ****     send_data.pitch = pitch;
- 145              		.loc 1 32 5 view .LVU20
-  32:modules/master_machine/master_process.c ****     send_data.pitch = pitch;
- 146              		.loc 1 32 19 is_stmt 0 view .LVU21
- 147 0000 064B     		ldr	r3, .L13
- 148 0002 10EE102A 		vmov	r2, s0
- 149 0006 C3F80320 		str	r2, [r3, #3]	@ unaligned
-  33:modules/master_machine/master_process.c ****     send_data.roll = roll;
- 150              		.loc 1 33 5 is_stmt 1 view .LVU22
-  33:modules/master_machine/master_process.c ****     send_data.roll = roll;
- 151              		.loc 1 33 21 is_stmt 0 view .LVU23
-ARM GAS  /tmp/ccCXV3lW.s 			page 5
+ 144              		.cfi_offset 4, -8
+ 145              		.cfi_offset 14, -4
+ 146 0002 86B0     		sub	sp, sp, #24
+ 147              	.LCFI2:
+ 148              		.cfi_def_cfa_offset 32
+  77:modules/master_machine/master_process.c ****     USART_Init_Config_s conf;
+ 149              		.loc 1 77 5 is_stmt 1 view .LVU24
+  78:modules/master_machine/master_process.c ****     conf.module_callback = DecodeVision;
+ 150              		.loc 1 78 5 view .LVU25
+ 151              		.loc 1 78 26 is_stmt 0 view .LVU26
+ 152 0004 0F4B     		ldr	r3, .L13
+ 153 0006 0593     		str	r3, [sp, #20]
+  79:modules/master_machine/master_process.c ****     conf.recv_buff_size = VISION_RECV_SIZE;
+ 154              		.loc 1 79 5 is_stmt 1 view .LVU27
+ 155              		.loc 1 79 25 is_stmt 0 view .LVU28
+ 156 0008 3023     		movs	r3, #48
+ 157 000a 8DF80C30 		strb	r3, [sp, #12]
+  80:modules/master_machine/master_process.c ****     conf.usart_handle = _handle;
+ 158              		.loc 1 80 5 is_stmt 1 view .LVU29
+ 159              		.loc 1 80 23 is_stmt 0 view .LVU30
+ 160 000e 0490     		str	r0, [sp, #16]
+  81:modules/master_machine/master_process.c ****     vision_usart_instance = USARTRegister(&conf);
+ 161              		.loc 1 81 5 is_stmt 1 view .LVU31
+ 162              		.loc 1 81 29 is_stmt 0 view .LVU32
+ 163 0010 03A8     		add	r0, sp, #12
+ 164              	.LVL6:
+ 165              		.loc 1 81 29 view .LVU33
+ 166 0012 FFF7FEFF 		bl	USARTRegister
+ 167              	.LVL7:
+ 168              		.loc 1 81 27 discriminator 1 view .LVU34
+ 169 0016 0C4B     		ldr	r3, .L13+4
+ 170 0018 1860     		str	r0, [r3]
+  82:modules/master_machine/master_process.c **** 
+  83:modules/master_machine/master_process.c ****     // 为master process注册daemon,用于判断视觉通信是否离线
+  84:modules/master_machine/master_process.c ****     Daemon_Init_Config_s daemon_conf = {
+ 171              		.loc 1 84 5 is_stmt 1 view .LVU35
+ 172              		.loc 1 84 26 is_stmt 0 view .LVU36
+ 173 001a 0024     		movs	r4, #0
+ 174 001c 0094     		str	r4, [sp]
+ 175 001e 0194     		str	r4, [sp, #4]
+ 176 0020 0294     		str	r4, [sp, #8]
+ 177 0022 0A23     		movs	r3, #10
+ 178 0024 ADF80030 		strh	r3, [sp]	@ movhi
+ 179 0028 084B     		ldr	r3, .L13+8
+ 180 002a 0193     		str	r3, [sp, #4]
+ 181 002c 0290     		str	r0, [sp, #8]
+  85:modules/master_machine/master_process.c ****         .callback = VisionOfflineCallback, // 离线时调用的回调函数,会重启串口接收
+  86:modules/master_machine/master_process.c ****         .owner_id = vision_usart_instance,
+  87:modules/master_machine/master_process.c ****         .reload_count = 10,
+  88:modules/master_machine/master_process.c ****     };
+  89:modules/master_machine/master_process.c ****     vision_daemon_instance = DaemonRegister(&daemon_conf);
+ 182              		.loc 1 89 5 is_stmt 1 view .LVU37
+ 183              		.loc 1 89 30 is_stmt 0 view .LVU38
+ 184 002e 6846     		mov	r0, sp
+ 185 0030 FFF7FEFF 		bl	DaemonRegister
+ 186              	.LVL8:
+ 187              		.loc 1 89 28 discriminator 1 view .LVU39
+ARM GAS  /tmp/ccoWxfaH.s 			page 6
 
 
- 152 000a 10EE902A 		vmov	r2, s1
- 153 000e C3F80720 		str	r2, [r3, #7]	@ unaligned
-  34:modules/master_machine/master_process.c **** }
- 154              		.loc 1 34 5 is_stmt 1 view .LVU24
-  34:modules/master_machine/master_process.c **** }
- 155              		.loc 1 34 20 is_stmt 0 view .LVU25
- 156 0012 11EE102A 		vmov	r2, s2
- 157 0016 C3F80B20 		str	r2, [r3, #11]	@ unaligned
-  35:modules/master_machine/master_process.c **** 
- 158              		.loc 1 35 1 view .LVU26
- 159 001a 7047     		bx	lr
- 160              	.L14:
- 161              		.align	2
- 162              	.L13:
- 163 001c 00000000 		.word	send_data
- 164              		.cfi_endproc
- 165              	.LFE398:
- 167              		.section	.text.VisionInit,"ax",%progbits
- 168              		.align	1
- 169              		.global	VisionInit
- 170              		.syntax unified
- 171              		.thumb
- 172              		.thumb_func
- 174              	VisionInit:
- 175              	.LVL7:
- 176              	.LFB401:
-  72:modules/master_machine/master_process.c **** 
-  73:modules/master_machine/master_process.c **** Vision_Recv_s *VisionInit(UART_HandleTypeDef *_handle)
-  74:modules/master_machine/master_process.c **** {
- 177              		.loc 1 74 1 is_stmt 1 view -0
- 178              		.cfi_startproc
- 179              		@ args = 0, pretend = 0, frame = 24
- 180              		@ frame_needed = 0, uses_anonymous_args = 0
- 181              		.loc 1 74 1 is_stmt 0 view .LVU28
- 182 0000 00B5     		push	{lr}
- 183              	.LCFI2:
- 184              		.cfi_def_cfa_offset 4
- 185              		.cfi_offset 14, -4
- 186 0002 87B0     		sub	sp, sp, #28
- 187              	.LCFI3:
- 188              		.cfi_def_cfa_offset 32
-  75:modules/master_machine/master_process.c ****     USART_Init_Config_s conf;
- 189              		.loc 1 75 5 is_stmt 1 view .LVU29
-  76:modules/master_machine/master_process.c ****     conf.module_callback = DecodeVision;
- 190              		.loc 1 76 5 view .LVU30
- 191              		.loc 1 76 26 is_stmt 0 view .LVU31
- 192 0004 0E4B     		ldr	r3, .L17
- 193 0006 0593     		str	r3, [sp, #20]
-  77:modules/master_machine/master_process.c ****     conf.recv_buff_size = VISION_RECV_SIZE;
- 194              		.loc 1 77 5 is_stmt 1 view .LVU32
- 195              		.loc 1 77 25 is_stmt 0 view .LVU33
- 196 0008 1823     		movs	r3, #24
- 197 000a 8DF80C30 		strb	r3, [sp, #12]
-  78:modules/master_machine/master_process.c ****     conf.usart_handle = _handle;
- 198              		.loc 1 78 5 is_stmt 1 view .LVU34
- 199              		.loc 1 78 23 is_stmt 0 view .LVU35
- 200 000e 0490     		str	r0, [sp, #16]
-ARM GAS  /tmp/ccCXV3lW.s 			page 6
-
-
-  79:modules/master_machine/master_process.c ****     vision_usart_instance = USARTRegister(&conf);
- 201              		.loc 1 79 5 is_stmt 1 view .LVU36
- 202              		.loc 1 79 29 is_stmt 0 view .LVU37
- 203 0010 03A8     		add	r0, sp, #12
- 204              	.LVL8:
- 205              		.loc 1 79 29 view .LVU38
- 206 0012 FFF7FEFF 		bl	USARTRegister
- 207              	.LVL9:
- 208              		.loc 1 79 27 discriminator 1 view .LVU39
- 209 0016 0B4B     		ldr	r3, .L17+4
- 210 0018 1860     		str	r0, [r3]
-  80:modules/master_machine/master_process.c **** 
-  81:modules/master_machine/master_process.c ****     // 为master process注册daemon,用于判断视觉通信是否离线
-  82:modules/master_machine/master_process.c ****     Daemon_Init_Config_s daemon_conf = {
- 211              		.loc 1 82 5 is_stmt 1 view .LVU40
- 212              		.loc 1 82 26 is_stmt 0 view .LVU41
- 213 001a 0023     		movs	r3, #0
- 214 001c 0093     		str	r3, [sp]
- 215 001e 0193     		str	r3, [sp, #4]
- 216 0020 0293     		str	r3, [sp, #8]
- 217 0022 0A23     		movs	r3, #10
- 218 0024 ADF80030 		strh	r3, [sp]	@ movhi
- 219 0028 074B     		ldr	r3, .L17+8
- 220 002a 0193     		str	r3, [sp, #4]
- 221 002c 0290     		str	r0, [sp, #8]
-  83:modules/master_machine/master_process.c ****         .callback = VisionOfflineCallback, // 离线时调用的回调函数,会重启串口接收
-  84:modules/master_machine/master_process.c ****         .owner_id = vision_usart_instance,
-  85:modules/master_machine/master_process.c ****         .reload_count = 10,
-  86:modules/master_machine/master_process.c ****     };
-  87:modules/master_machine/master_process.c ****     vision_daemon_instance = DaemonRegister(&daemon_conf);
- 222              		.loc 1 87 5 is_stmt 1 view .LVU42
- 223              		.loc 1 87 30 is_stmt 0 view .LVU43
- 224 002e 6846     		mov	r0, sp
- 225 0030 FFF7FEFF 		bl	DaemonRegister
- 226              	.LVL10:
- 227              		.loc 1 87 28 discriminator 1 view .LVU44
- 228 0034 054B     		ldr	r3, .L17+12
- 229 0036 1860     		str	r0, [r3]
-  88:modules/master_machine/master_process.c **** 
-  89:modules/master_machine/master_process.c ****     return &recv_data;
- 230              		.loc 1 89 5 is_stmt 1 view .LVU45
-  90:modules/master_machine/master_process.c **** }
- 231              		.loc 1 90 1 is_stmt 0 view .LVU46
- 232 0038 0548     		ldr	r0, .L17+16
- 233 003a 07B0     		add	sp, sp, #28
- 234              	.LCFI4:
- 235              		.cfi_def_cfa_offset 4
- 236              		@ sp needed
- 237 003c 5DF804FB 		ldr	pc, [sp], #4
- 238              	.L18:
- 239              		.align	2
- 240              	.L17:
- 241 0040 00000000 		.word	DecodeVision
- 242 0044 00000000 		.word	vision_usart_instance
- 243 0048 00000000 		.word	VisionOfflineCallback
- 244 004c 00000000 		.word	vision_daemon_instance
- 245 0050 00000000 		.word	recv_data
-ARM GAS  /tmp/ccCXV3lW.s 			page 7
-
-
- 246              		.cfi_endproc
- 247              	.LFE401:
- 249              		.section	.text.send_info_to_minipc,"ax",%progbits
- 250              		.align	1
- 251              		.global	send_info_to_minipc
- 252              		.syntax unified
- 253              		.thumb
- 254              		.thumb_func
- 256              	send_info_to_minipc:
- 257              	.LVL11:
- 258              	.LFB403:
-  91:modules/master_machine/master_process.c **** 
-  92:modules/master_machine/master_process.c **** /**
-  93:modules/master_machine/master_process.c ****  * @brief 发送函数
-  94:modules/master_machine/master_process.c ****  *
-  95:modules/master_machine/master_process.c ****  * @param send 待发送数据
-  96:modules/master_machine/master_process.c ****  *
-  97:modules/master_machine/master_process.c ****  */
-  98:modules/master_machine/master_process.c **** void VisionSend()
-  99:modules/master_machine/master_process.c **** {
- 100:modules/master_machine/master_process.c ****     static uint32_t vision_send_count=0;
- 101:modules/master_machine/master_process.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
- 102:modules/master_machine/master_process.c ****     // 析构后的陷阱需要特别注意!
- 103:modules/master_machine/master_process.c ****     static uint8_t send_buff[VISION_SEND_SIZE];
- 104:modules/master_machine/master_process.c ****     static uint16_t tx_len;
- 105:modules/master_machine/master_process.c ****     // TODO: code to set flag_register
- 106:modules/master_machine/master_process.c ****     // 将数据转化为seasky协议的数据包
- 107:modules/master_machine/master_process.c ****     // get_protocol_send_data(0x02, flag_register, &send_data.yaw, 3, send_buff, &tx_len);
- 108:modules/master_machine/master_process.c **** 
+ 188 0034 064B     		ldr	r3, .L13+12
+ 189 0036 1860     		str	r0, [r3]
+  90:modules/master_machine/master_process.c **** 
+  91:modules/master_machine/master_process.c ****     memset(&recv_data,0,sizeof(recv_data));
+ 190              		.loc 1 91 5 is_stmt 1 view .LVU40
+ 191 0038 0648     		ldr	r0, .L13+16
+ 192 003a 0460     		str	r4, [r0]
+ 193 003c 4460     		str	r4, [r0, #4]
+ 194 003e 8460     		str	r4, [r0, #8]
+  92:modules/master_machine/master_process.c **** 
+  93:modules/master_machine/master_process.c ****     return &recv_data;
+ 195              		.loc 1 93 5 view .LVU41
+  94:modules/master_machine/master_process.c **** }
+ 196              		.loc 1 94 1 is_stmt 0 view .LVU42
+ 197 0040 06B0     		add	sp, sp, #24
+ 198              	.LCFI3:
+ 199              		.cfi_def_cfa_offset 8
+ 200              		@ sp needed
+ 201 0042 10BD     		pop	{r4, pc}
+ 202              	.L14:
+ 203              		.align	2
+ 204              	.L13:
+ 205 0044 00000000 		.word	DecodeVision
+ 206 0048 00000000 		.word	vision_usart_instance
+ 207 004c 00000000 		.word	VisionOfflineCallback
+ 208 0050 00000000 		.word	vision_daemon_instance
+ 209 0054 00000000 		.word	recv_data
+ 210              		.cfi_endproc
+ 211              	.LFE401:
+ 213              		.section	.text.send_info_to_minipc,"ax",%progbits
+ 214              		.align	1
+ 215              		.global	send_info_to_minipc
+ 216              		.syntax unified
+ 217              		.thumb
+ 218              		.thumb_func
+ 220              	send_info_to_minipc:
+ 221              	.LVL9:
+ 222              	.LFB403:
+  95:modules/master_machine/master_process.c **** 
+  96:modules/master_machine/master_process.c **** /**
+  97:modules/master_machine/master_process.c ****  * @brief 发送函数
+  98:modules/master_machine/master_process.c ****  *
+  99:modules/master_machine/master_process.c ****  * @param send 待发送数据
+ 100:modules/master_machine/master_process.c ****  *
+ 101:modules/master_machine/master_process.c ****  */
+ 102:modules/master_machine/master_process.c **** void VisionSend()
+ 103:modules/master_machine/master_process.c **** {
+ 104:modules/master_machine/master_process.c ****     static uint32_t vision_send_count=0;
+ 105:modules/master_machine/master_process.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
+ 106:modules/master_machine/master_process.c ****     // 析构后的陷阱需要特别注意!
+ 107:modules/master_machine/master_process.c ****     static uint8_t send_buff[VISION_SEND_SIZE];
+ 108:modules/master_machine/master_process.c ****     static uint16_t tx_len;
  109:modules/master_machine/master_process.c ****     send_info_to_minipc(&send_data, send_buff, &tx_len);
  110:modules/master_machine/master_process.c ****     USARTSend(vision_usart_instance, send_buff, tx_len, USART_TRANSFER_DMA); // 和视觉通信使�
  111:modules/master_machine/master_process.c ****     // 此处为HAL设计的缺陷,DMASTOP会停止发送和接收,导致再也无法进入接收�
  112:modules/master_machine/master_process.c ****     // 也可在发送完成中断中重新启动DMA接收,但较为复杂.因此,此处使用IT发
  113:modules/master_machine/master_process.c ****     // 若使用了daemon,则也可以使用DMA发送.
+ARM GAS  /tmp/ccoWxfaH.s 			page 7
+
+
  114:modules/master_machine/master_process.c ****     vision_send_count++;
  115:modules/master_machine/master_process.c **** }
  116:modules/master_machine/master_process.c **** 
@@ -407,278 +373,416 @@ ARM GAS  /tmp/ccCXV3lW.s 			page 1
  123:modules/master_machine/master_process.c ****  */
  124:modules/master_machine/master_process.c **** void send_info_to_minipc(Vision_Send_s *send_data, uint8_t *send_buf ,uint16_t *send_data_length)
  125:modules/master_machine/master_process.c **** {
- 259              		.loc 1 125 1 is_stmt 1 view -0
- 260              		.cfi_startproc
- 261              		@ args = 0, pretend = 0, frame = 0
- 262              		@ frame_needed = 0, uses_anonymous_args = 0
- 263              		.loc 1 125 1 is_stmt 0 view .LVU48
- 264 0000 70B5     		push	{r4, r5, r6, lr}
- 265              	.LCFI5:
- 266              		.cfi_def_cfa_offset 16
- 267              		.cfi_offset 4, -16
- 268              		.cfi_offset 5, -12
- 269              		.cfi_offset 6, -8
-ARM GAS  /tmp/ccCXV3lW.s 			page 8
-
-
- 270              		.cfi_offset 14, -4
- 271 0002 0D46     		mov	r5, r1
- 272 0004 1646     		mov	r6, r2
+ 223              		.loc 1 125 1 is_stmt 1 view -0
+ 224              		.cfi_startproc
+ 225              		@ args = 0, pretend = 0, frame = 0
+ 226              		@ frame_needed = 0, uses_anonymous_args = 0
+ 227              		.loc 1 125 1 is_stmt 0 view .LVU44
+ 228 0000 70B5     		push	{r4, r5, r6, lr}
+ 229              	.LCFI4:
+ 230              		.cfi_def_cfa_offset 16
+ 231              		.cfi_offset 4, -16
+ 232              		.cfi_offset 5, -12
+ 233              		.cfi_offset 6, -8
+ 234              		.cfi_offset 14, -4
+ 235 0002 0D46     		mov	r5, r1
+ 236 0004 1646     		mov	r6, r2
  126:modules/master_machine/master_process.c ****   static Vision_Send_protocol_s vision_send_data;
- 273              		.loc 1 126 3 is_stmt 1 view .LVU49
+ 237              		.loc 1 126 3 is_stmt 1 view .LVU45
  127:modules/master_machine/master_process.c ****     vision_send_data.header = PROTOCOL_CMD_ID; //数据帧头
- 274              		.loc 1 127 5 view .LVU50
- 275              		.loc 1 127 29 is_stmt 0 view .LVU51
- 276 0006 144C     		ldr	r4, .L21
- 277 0008 2346     		mov	r3, r4
- 278 000a A522     		movs	r2, #165
- 279              	.LVL12:
- 280              		.loc 1 127 29 view .LVU52
- 281 000c 03F8012B 		strb	r2, [r3], #1
+ 238              		.loc 1 127 5 view .LVU46
+ 239              		.loc 1 127 29 is_stmt 0 view .LVU47
+ 240 0006 144C     		ldr	r4, .L17
+ 241 0008 2346     		mov	r3, r4
+ 242 000a A522     		movs	r2, #165
+ 243              	.LVL10:
+ 244              		.loc 1 127 29 view .LVU48
+ 245 000c 03F8012B 		strb	r2, [r3], #1
  128:modules/master_machine/master_process.c ****     vision_send_data.data = *send_data; //发送的数据
- 282              		.loc 1 128 5 is_stmt 1 view .LVU53
- 283              		.loc 1 128 27 is_stmt 0 view .LVU54
- 284 0010 D0F800C0 		ldr	ip, [r0]	@ unaligned
- 285 0014 4168     		ldr	r1, [r0, #4]	@ unaligned
- 286              	.LVL13:
- 287              		.loc 1 128 27 view .LVU55
- 288 0016 8268     		ldr	r2, [r0, #8]	@ unaligned
- 289 0018 C4F801C0 		str	ip, [r4, #1]	@ unaligned
- 290 001c 5960     		str	r1, [r3, #4]	@ unaligned
- 291 001e 9A60     		str	r2, [r3, #8]	@ unaligned
- 292 0020 8189     		ldrh	r1, [r0, #12]	@ unaligned
- 293 0022 827B     		ldrb	r2, [r0, #14]	@ zero_extendqisi2
- 294 0024 9981     		strh	r1, [r3, #12]	@ unaligned
- 295 0026 9A73     		strb	r2, [r3, #14]
+ 246              		.loc 1 128 5 is_stmt 1 view .LVU49
+ 247              		.loc 1 128 27 is_stmt 0 view .LVU50
+ 248 0010 D0F800C0 		ldr	ip, [r0]	@ unaligned
+ 249 0014 4168     		ldr	r1, [r0, #4]	@ unaligned
+ 250              	.LVL11:
+ 251              		.loc 1 128 27 view .LVU51
+ 252 0016 8268     		ldr	r2, [r0, #8]	@ unaligned
+ 253 0018 C4F801C0 		str	ip, [r4, #1]	@ unaligned
+ 254 001c 5960     		str	r1, [r3, #4]	@ unaligned
+ 255 001e 9A60     		str	r2, [r3, #8]	@ unaligned
+ 256 0020 8189     		ldrh	r1, [r0, #12]	@ unaligned
+ 257 0022 827B     		ldrb	r2, [r0, #14]	@ zero_extendqisi2
+ 258 0024 9981     		strh	r1, [r3, #12]	@ unaligned
+ 259 0026 9A73     		strb	r2, [r3, #14]
  129:modules/master_machine/master_process.c ****     //CRC校验
  130:modules/master_machine/master_process.c ****     uint16_t crc_value = crc_16((uint8_t *)&vision_send_data, sizeof(vision_send_data)-2);
- 296              		.loc 1 130 5 is_stmt 1 view .LVU56
- 297              		.loc 1 130 26 is_stmt 0 view .LVU57
- 298 0028 1021     		movs	r1, #16
- 299 002a 2046     		mov	r0, r4
- 300              	.LVL14:
- 301              		.loc 1 130 26 view .LVU58
- 302 002c FFF7FEFF 		bl	crc_16
- 303              	.LVL15:
- 304              		.loc 1 130 14 discriminator 1 view .LVU59
- 305 0030 83B2     		uxth	r3, r0
- 306              	.LVL16:
+ 260              		.loc 1 130 5 is_stmt 1 view .LVU52
+ 261              		.loc 1 130 26 is_stmt 0 view .LVU53
+ 262 0028 1021     		movs	r1, #16
+ARM GAS  /tmp/ccoWxfaH.s 			page 8
+
+
+ 263 002a 2046     		mov	r0, r4
+ 264              	.LVL12:
+ 265              		.loc 1 130 26 view .LVU54
+ 266 002c FFF7FEFF 		bl	crc_16
+ 267              	.LVL13:
+ 268              		.loc 1 130 14 discriminator 1 view .LVU55
+ 269 0030 83B2     		uxth	r3, r0
+ 270              	.LVL14:
  131:modules/master_machine/master_process.c ****     // 交换字节序，确保高位在前，低位在后
  132:modules/master_machine/master_process.c ****     vision_send_data.Check_sum = ((crc_value & 0x00FF) << 8) | ((crc_value & 0xFF00) >> 8);
- 307              		.loc 1 132 5 is_stmt 1 view .LVU60
- 308              		.loc 1 132 86 is_stmt 0 view .LVU61
- 309 0032 C0F30720 		ubfx	r0, r0, #8, #8
- 310              		.loc 1 132 62 view .LVU62
- 311 0036 40EA0320 		orr	r0, r0, r3, lsl #8
- 312              		.loc 1 132 32 view .LVU63
- 313 003a 2082     		strh	r0, [r4, #16]	@ movhi
+ 271              		.loc 1 132 5 is_stmt 1 view .LVU56
+ 272              		.loc 1 132 86 is_stmt 0 view .LVU57
+ 273 0032 C0F30720 		ubfx	r0, r0, #8, #8
+ 274              		.loc 1 132 62 view .LVU58
+ 275 0036 40EA0320 		orr	r0, r0, r3, lsl #8
+ 276              		.loc 1 132 32 view .LVU59
+ 277 003a 2082     		strh	r0, [r4, #16]	@ movhi
  133:modules/master_machine/master_process.c ****     memcpy(send_buf,&vision_send_data,sizeof(vision_send_data));
- 314              		.loc 1 133 5 is_stmt 1 view .LVU64
- 315 003c A446     		mov	ip, r4
- 316 003e BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
- 317              	.LVL17:
- 318              		.loc 1 133 5 is_stmt 0 view .LVU65
-ARM GAS  /tmp/ccCXV3lW.s 			page 9
-
-
- 319 0042 2860     		str	r0, [r5]	@ unaligned
- 320 0044 6960     		str	r1, [r5, #4]	@ unaligned
- 321 0046 AA60     		str	r2, [r5, #8]	@ unaligned
- 322 0048 EB60     		str	r3, [r5, #12]	@ unaligned
- 323 004a BCF80030 		ldrh	r3, [ip]	@ unaligned
- 324 004e 2B82     		strh	r3, [r5, #16]	@ unaligned
+ 278              		.loc 1 133 5 is_stmt 1 view .LVU60
+ 279 003c A446     		mov	ip, r4
+ 280 003e BCE80F00 		ldmia	ip!, {r0, r1, r2, r3}
+ 281              	.LVL15:
+ 282              		.loc 1 133 5 is_stmt 0 view .LVU61
+ 283 0042 2860     		str	r0, [r5]	@ unaligned
+ 284 0044 6960     		str	r1, [r5, #4]	@ unaligned
+ 285 0046 AA60     		str	r2, [r5, #8]	@ unaligned
+ 286 0048 EB60     		str	r3, [r5, #12]	@ unaligned
+ 287 004a BCF80030 		ldrh	r3, [ip]	@ unaligned
+ 288 004e 2B82     		strh	r3, [r5, #16]	@ unaligned
  134:modules/master_machine/master_process.c ****     *send_data_length=sizeof(vision_send_data);
- 325              		.loc 1 134 5 is_stmt 1 view .LVU66
- 326              		.loc 1 134 22 is_stmt 0 view .LVU67
- 327 0050 1223     		movs	r3, #18
- 328 0052 3380     		strh	r3, [r6]	@ movhi
+ 289              		.loc 1 134 5 is_stmt 1 view .LVU62
+ 290              		.loc 1 134 22 is_stmt 0 view .LVU63
+ 291 0050 1223     		movs	r3, #18
+ 292 0052 3380     		strh	r3, [r6]	@ movhi
  135:modules/master_machine/master_process.c **** }
- 329              		.loc 1 135 1 view .LVU68
- 330 0054 70BD     		pop	{r4, r5, r6, pc}
- 331              	.LVL18:
- 332              	.L22:
- 333              		.loc 1 135 1 view .LVU69
- 334 0056 00BF     		.align	2
- 335              	.L21:
- 336 0058 00000000 		.word	vision_send_data.0
- 337              		.cfi_endproc
- 338              	.LFE403:
- 340              		.section	.text.VisionSend,"ax",%progbits
- 341              		.align	1
- 342              		.global	VisionSend
- 343              		.syntax unified
- 344              		.thumb
- 345              		.thumb_func
- 347              	VisionSend:
- 348              	.LFB402:
-  99:modules/master_machine/master_process.c ****     static uint32_t vision_send_count=0;
- 349              		.loc 1 99 1 is_stmt 1 view -0
- 350              		.cfi_startproc
- 351              		@ args = 0, pretend = 0, frame = 0
- 352              		@ frame_needed = 0, uses_anonymous_args = 0
- 353 0000 38B5     		push	{r3, r4, r5, lr}
- 354              	.LCFI6:
- 355              		.cfi_def_cfa_offset 16
- 356              		.cfi_offset 3, -16
- 357              		.cfi_offset 4, -12
- 358              		.cfi_offset 5, -8
- 359              		.cfi_offset 14, -4
- 100:modules/master_machine/master_process.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
- 360              		.loc 1 100 5 view .LVU71
- 103:modules/master_machine/master_process.c ****     static uint16_t tx_len;
- 361              		.loc 1 103 5 view .LVU72
- 104:modules/master_machine/master_process.c ****     // TODO: code to set flag_register
- 362              		.loc 1 104 5 view .LVU73
+ 293              		.loc 1 135 1 view .LVU64
+ 294 0054 70BD     		pop	{r4, r5, r6, pc}
+ 295              	.LVL16:
+ 296              	.L18:
+ 297              		.loc 1 135 1 view .LVU65
+ 298 0056 00BF     		.align	2
+ 299              	.L17:
+ 300 0058 00000000 		.word	vision_send_data.0
+ 301              		.cfi_endproc
+ 302              	.LFE403:
+ 304              		.section	.text.VisionSend,"ax",%progbits
+ 305              		.align	1
+ 306              		.global	VisionSend
+ 307              		.syntax unified
+ 308              		.thumb
+ 309              		.thumb_func
+ 311              	VisionSend:
+ 312              	.LFB402:
+ 103:modules/master_machine/master_process.c ****     static uint32_t vision_send_count=0;
+ 313              		.loc 1 103 1 is_stmt 1 view -0
+ 314              		.cfi_startproc
+ 315              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  /tmp/ccoWxfaH.s 			page 9
+
+
+ 316              		@ frame_needed = 0, uses_anonymous_args = 0
+ 317 0000 38B5     		push	{r3, r4, r5, lr}
+ 318              	.LCFI5:
+ 319              		.cfi_def_cfa_offset 16
+ 320              		.cfi_offset 3, -16
+ 321              		.cfi_offset 4, -12
+ 322              		.cfi_offset 5, -8
+ 323              		.cfi_offset 14, -4
+ 104:modules/master_machine/master_process.c ****     // buff和txlen必须为static,才能保证在函数退出后不被释放,使得DMA正确完成
+ 324              		.loc 1 104 5 view .LVU67
+ 107:modules/master_machine/master_process.c ****     static uint16_t tx_len;
+ 325              		.loc 1 107 5 view .LVU68
+ 108:modules/master_machine/master_process.c ****     send_info_to_minipc(&send_data, send_buff, &tx_len);
+ 326              		.loc 1 108 5 view .LVU69
  109:modules/master_machine/master_process.c ****     USARTSend(vision_usart_instance, send_buff, tx_len, USART_TRANSFER_DMA); // 和视觉通信使�
- 363              		.loc 1 109 5 view .LVU74
- 364 0002 094D     		ldr	r5, .L25
- 365 0004 094C     		ldr	r4, .L25+4
- 366 0006 2A46     		mov	r2, r5
- 367 0008 2146     		mov	r1, r4
- 368 000a 0948     		ldr	r0, .L25+8
- 369 000c FFF7FEFF 		bl	send_info_to_minipc
- 370              	.LVL19:
-ARM GAS  /tmp/ccCXV3lW.s 			page 10
-
-
+ 327              		.loc 1 109 5 view .LVU70
+ 328 0002 094D     		ldr	r5, .L21
+ 329 0004 094C     		ldr	r4, .L21+4
+ 330 0006 2A46     		mov	r2, r5
+ 331 0008 2146     		mov	r1, r4
+ 332 000a 0948     		ldr	r0, .L21+8
+ 333 000c FFF7FEFF 		bl	send_info_to_minipc
+ 334              	.LVL17:
  110:modules/master_machine/master_process.c ****     // 此处为HAL设计的缺陷,DMASTOP会停止发送和接收,导致再也无法进入接收�
- 371              		.loc 1 110 5 view .LVU75
- 372 0010 0323     		movs	r3, #3
- 373 0012 2A88     		ldrh	r2, [r5]
- 374 0014 2146     		mov	r1, r4
- 375 0016 0748     		ldr	r0, .L25+12
- 376 0018 0068     		ldr	r0, [r0]
- 377 001a FFF7FEFF 		bl	USARTSend
- 378              	.LVL20:
+ 335              		.loc 1 110 5 view .LVU71
+ 336 0010 0323     		movs	r3, #3
+ 337 0012 2A88     		ldrh	r2, [r5]
+ 338 0014 2146     		mov	r1, r4
+ 339 0016 0748     		ldr	r0, .L21+12
+ 340 0018 0068     		ldr	r0, [r0]
+ 341 001a FFF7FEFF 		bl	USARTSend
+ 342              	.LVL18:
  114:modules/master_machine/master_process.c **** }
- 379              		.loc 1 114 5 view .LVU76
+ 343              		.loc 1 114 5 view .LVU72
  114:modules/master_machine/master_process.c **** }
- 380              		.loc 1 114 22 is_stmt 0 view .LVU77
- 381 001e 064A     		ldr	r2, .L25+16
- 382 0020 1368     		ldr	r3, [r2]
- 383 0022 0133     		adds	r3, r3, #1
- 384 0024 1360     		str	r3, [r2]
+ 344              		.loc 1 114 22 is_stmt 0 view .LVU73
+ 345 001e 064A     		ldr	r2, .L21+16
+ 346 0020 1368     		ldr	r3, [r2]
+ 347 0022 0133     		adds	r3, r3, #1
+ 348 0024 1360     		str	r3, [r2]
  115:modules/master_machine/master_process.c **** 
- 385              		.loc 1 115 1 view .LVU78
- 386 0026 38BD     		pop	{r3, r4, r5, pc}
- 387              	.L26:
- 388              		.align	2
- 389              	.L25:
- 390 0028 00000000 		.word	tx_len.2
- 391 002c 00000000 		.word	send_buff.3
- 392 0030 00000000 		.word	send_data
- 393 0034 00000000 		.word	vision_usart_instance
- 394 0038 00000000 		.word	vision_send_count.1
- 395              		.cfi_endproc
- 396              	.LFE402:
- 398              		.section	.bss.vision_send_data.0,"aw",%nobits
- 399              		.align	2
- 402              	vision_send_data.0:
- 403 0000 00000000 		.space	18
- 403      00000000 
- 403      00000000 
- 403      00000000 
- 403      0000
- 404              		.section	.bss.vision_send_count.1,"aw",%nobits
- 405              		.align	2
- 408              	vision_send_count.1:
- 409 0000 00000000 		.space	4
- 410              		.section	.bss.tx_len.2,"aw",%nobits
- 411              		.align	1
- 414              	tx_len.2:
- 415 0000 0000     		.space	2
- 416              		.section	.bss.send_buff.3,"aw",%nobits
- 417              		.align	2
- 420              	send_buff.3:
- 421 0000 00000000 		.space	36
- 421      00000000 
- 421      00000000 
- 421      00000000 
- 421      00000000 
- 422              		.section	.bss.vision_daemon_instance,"aw",%nobits
- 423              		.align	2
- 426              	vision_daemon_instance:
-ARM GAS  /tmp/ccCXV3lW.s 			page 11
+ 349              		.loc 1 115 1 view .LVU74
+ 350 0026 38BD     		pop	{r3, r4, r5, pc}
+ 351              	.L22:
+ 352              		.align	2
+ 353              	.L21:
+ 354 0028 00000000 		.word	tx_len.2
+ 355 002c 00000000 		.word	send_buff.3
+ 356 0030 00000000 		.word	send_data
+ 357 0034 00000000 		.word	vision_usart_instance
+ 358 0038 00000000 		.word	vision_send_count.1
+ 359              		.cfi_endproc
+ 360              	.LFE402:
+ 362              		.section	.text.get_minipc_info,"ax",%progbits
+ 363              		.align	1
+ 364              		.global	get_minipc_info
+ 365              		.syntax unified
+ARM GAS  /tmp/ccoWxfaH.s 			page 10
 
 
- 427 0000 00000000 		.space	4
- 428              		.section	.bss.send_data,"aw",%nobits
- 429              		.align	2
- 432              	send_data:
- 433 0000 00000000 		.space	15
- 433      00000000 
- 433      00000000 
- 433      000000
- 434              		.section	.bss.recv_data,"aw",%nobits
- 435              		.align	2
- 438              	recv_data:
- 439 0000 00000000 		.space	11
- 439      00000000 
- 439      000000
- 440              		.section	.bss.vision_usart_instance,"aw",%nobits
- 441              		.align	2
- 444              	vision_usart_instance:
- 445 0000 00000000 		.space	4
- 446              		.text
- 447              	.Letext0:
- 448              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
- 449              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
- 450              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
- 451              		.file 5 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
- 452              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
- 453              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
- 454              		.file 8 "bsp/usart/bsp_usart.h"
- 455              		.file 9 "modules/master_machine/master_process.h"
- 456              		.file 10 "modules/daemon/daemon.h"
- 457              		.file 11 "modules/master_machine/seasky_protocol.h"
-ARM GAS  /tmp/ccCXV3lW.s 			page 12
+ 366              		.thumb
+ 367              		.thumb_func
+ 369              	get_minipc_info:
+ 370              	.LVL19:
+ 371              	.LFB404:
+ 136:modules/master_machine/master_process.c **** 
+ 137:modules/master_machine/master_process.c **** /*
+ 138:modules/master_machine/master_process.c ****  *函数简介:接收上位机发送的控制指令
+ 139:modules/master_machine/master_process.c ****  *参数说明:接收到的原始数据rx_buf，数据存放的地址rx_data，数据长度data_len
+ 140:modules/master_machine/master_process.c ****  *返回类型:
+ 141:modules/master_machine/master_process.c ****  *备注:无
+ 142:modules/master_machine/master_process.c ****  */
+ 143:modules/master_machine/master_process.c **** void get_minipc_info(Vision_Recv_s *recv, uint8_t *rx_buf, uint16_t data_length)
+ 144:modules/master_machine/master_process.c **** {
+ 372              		.loc 1 144 1 is_stmt 1 view -0
+ 373              		.cfi_startproc
+ 374              		@ args = 0, pretend = 0, frame = 0
+ 375              		@ frame_needed = 0, uses_anonymous_args = 0
+ 145:modules/master_machine/master_process.c ****     if(rx_buf[0]==0xA5)//帧头校验
+ 376              		.loc 1 145 5 view .LVU76
+ 377              		.loc 1 145 14 is_stmt 0 view .LVU77
+ 378 0000 0B78     		ldrb	r3, [r1]	@ zero_extendqisi2
+ 379              		.loc 1 145 7 view .LVU78
+ 380 0002 A52B     		cmp	r3, #165
+ 381 0004 00D0     		beq	.L29
+ 382 0006 7047     		bx	lr
+ 383              	.L29:
+ 144:modules/master_machine/master_process.c ****     if(rx_buf[0]==0xA5)//帧头校验
+ 384              		.loc 1 144 1 view .LVU79
+ 385 0008 10B5     		push	{r4, lr}
+ 386              	.LCFI6:
+ 387              		.cfi_def_cfa_offset 8
+ 388              		.cfi_offset 4, -8
+ 389              		.cfi_offset 14, -4
+ 390 000a 0C46     		mov	r4, r1
+ 391              	.LBB2:
+ 146:modules/master_machine/master_process.c ****     {
+ 147:modules/master_machine/master_process.c ****          uint16_t checksum=crc_16(rx_buf,data_length-2);
+ 392              		.loc 1 147 10 is_stmt 1 view .LVU80
+ 393              		.loc 1 147 28 is_stmt 0 view .LVU81
+ 394 000c 911E     		subs	r1, r2, #2
+ 395              	.LVL20:
+ 396              		.loc 1 147 28 view .LVU82
+ 397 000e 2046     		mov	r0, r4
+ 398              	.LVL21:
+ 399              		.loc 1 147 28 view .LVU83
+ 400 0010 FFF7FEFF 		bl	crc_16
+ 401              	.LVL22:
+ 148:modules/master_machine/master_process.c ****         // if(rx_buf[data_length-2]==((checksum&0xFF00)>>8)&&(rx_buf[data_length-1]==(checksum&0x00
+ 149:modules/master_machine/master_process.c ****         {
+ 150:modules/master_machine/master_process.c ****             memcpy(&recv_data,rx_buf,sizeof(recv_data));
+ 402              		.loc 1 150 13 is_stmt 1 view .LVU84
+ 403 0014 024B     		ldr	r3, .L30
+ 404 0016 2068     		ldr	r0, [r4]	@ unaligned
+ 405 0018 6168     		ldr	r1, [r4, #4]	@ unaligned
+ 406 001a A268     		ldr	r2, [r4, #8]	@ unaligned
+ 407 001c 07C3     		stmia	r3!, {r0, r1, r2}
+ARM GAS  /tmp/ccoWxfaH.s 			page 11
+
+
+ 408              	.LBE2:
+ 151:modules/master_machine/master_process.c ****         }
+ 152:modules/master_machine/master_process.c ****         // else
+ 153:modules/master_machine/master_process.c ****         // {
+ 154:modules/master_machine/master_process.c ****         // LOGERROR("Receive checksum error");
+ 155:modules/master_machine/master_process.c ****         // return;
+ 156:modules/master_machine/master_process.c ****         // }
+ 157:modules/master_machine/master_process.c ****     // }
+ 158:modules/master_machine/master_process.c ****     // else
+ 159:modules/master_machine/master_process.c ****     // {
+ 160:modules/master_machine/master_process.c ****     //     LOGERROR("Receive header error");
+ 161:modules/master_machine/master_process.c ****     //     return;
+ 162:modules/master_machine/master_process.c ****     }
+ 163:modules/master_machine/master_process.c **** }
+ 409              		.loc 1 163 1 is_stmt 0 view .LVU85
+ 410 001e 10BD     		pop	{r4, pc}
+ 411              	.LVL23:
+ 412              	.L31:
+ 413              		.loc 1 163 1 view .LVU86
+ 414              		.align	2
+ 415              	.L30:
+ 416 0020 00000000 		.word	recv_data
+ 417              		.cfi_endproc
+ 418              	.LFE404:
+ 420              		.section	.text.DecodeVision,"ax",%progbits
+ 421              		.align	1
+ 422              		.syntax unified
+ 423              		.thumb
+ 424              		.thumb_func
+ 426              	DecodeVision:
+ 427              	.LFB400:
+  64:modules/master_machine/master_process.c ****     uint16_t flag_register;
+ 428              		.loc 1 64 1 is_stmt 1 view -0
+ 429              		.cfi_startproc
+ 430              		@ args = 0, pretend = 0, frame = 0
+ 431              		@ frame_needed = 0, uses_anonymous_args = 0
+ 432 0000 08B5     		push	{r3, lr}
+ 433              	.LCFI7:
+ 434              		.cfi_def_cfa_offset 8
+ 435              		.cfi_offset 3, -8
+ 436              		.cfi_offset 14, -4
+  65:modules/master_machine/master_process.c ****     DaemonReload(vision_daemon_instance); // 喂狗
+ 437              		.loc 1 65 5 view .LVU88
+  66:modules/master_machine/master_process.c ****     // get_protocol_info(vision_usart_instance->recv_buff, &flag_register, (uint8_t *)&recv_data.pi
+ 438              		.loc 1 66 5 view .LVU89
+ 439 0002 054B     		ldr	r3, .L34
+ 440 0004 1868     		ldr	r0, [r3]
+ 441 0006 FFF7FEFF 		bl	DaemonReload
+ 442              	.LVL24:
+  69:modules/master_machine/master_process.c ****     // parse_rv2_receive_data(&recv_data,vision_usart_instance->recv_buff,VISION_RECV_SIZE);
+ 443              		.loc 1 69 5 view .LVU90
+ 444 000a 3022     		movs	r2, #48
+ 445 000c 034B     		ldr	r3, .L34+4
+ 446 000e 1968     		ldr	r1, [r3]
+ 447 0010 0348     		ldr	r0, .L34+8
+ 448 0012 FFF7FEFF 		bl	get_minipc_info
+ 449              	.LVL25:
+ARM GAS  /tmp/ccoWxfaH.s 			page 12
+
+
+  73:modules/master_machine/master_process.c **** 
+ 450              		.loc 1 73 1 is_stmt 0 view .LVU91
+ 451 0016 08BD     		pop	{r3, pc}
+ 452              	.L35:
+ 453              		.align	2
+ 454              	.L34:
+ 455 0018 00000000 		.word	vision_daemon_instance
+ 456 001c 00000000 		.word	vision_usart_instance
+ 457 0020 00000000 		.word	recv_data
+ 458              		.cfi_endproc
+ 459              	.LFE400:
+ 461              		.section	.bss.vision_send_data.0,"aw",%nobits
+ 462              		.align	2
+ 465              	vision_send_data.0:
+ 466 0000 00000000 		.space	18
+ 466      00000000 
+ 466      00000000 
+ 466      00000000 
+ 466      0000
+ 467              		.section	.bss.vision_send_count.1,"aw",%nobits
+ 468              		.align	2
+ 471              	vision_send_count.1:
+ 472 0000 00000000 		.space	4
+ 473              		.section	.bss.tx_len.2,"aw",%nobits
+ 474              		.align	1
+ 477              	tx_len.2:
+ 478 0000 0000     		.space	2
+ 479              		.section	.bss.send_buff.3,"aw",%nobits
+ 480              		.align	2
+ 483              	send_buff.3:
+ 484 0000 00000000 		.space	36
+ 484      00000000 
+ 484      00000000 
+ 484      00000000 
+ 484      00000000 
+ 485              		.section	.bss.vision_daemon_instance,"aw",%nobits
+ 486              		.align	2
+ 489              	vision_daemon_instance:
+ 490 0000 00000000 		.space	4
+ 491              		.section	.bss.send_data,"aw",%nobits
+ 492              		.align	2
+ 495              	send_data:
+ 496 0000 00000000 		.space	15
+ 496      00000000 
+ 496      00000000 
+ 496      000000
+ 497              		.section	.bss.recv_data,"aw",%nobits
+ 498              		.align	2
+ 501              	recv_data:
+ 502 0000 00000000 		.space	12
+ 502      00000000 
+ 502      00000000 
+ 503              		.section	.bss.vision_usart_instance,"aw",%nobits
+ 504              		.align	2
+ 507              	vision_usart_instance:
+ 508 0000 00000000 		.space	4
+ 509              		.text
+ARM GAS  /tmp/ccoWxfaH.s 			page 13
+
+
+ 510              	.Letext0:
+ 511              		.file 2 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/m
+ 512              		.file 3 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/s
+ 513              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h"
+ 514              		.file 5 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/lib/gcc/arm-none-eabi/1
+ 515              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 516              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 517              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 518              		.file 9 "bsp/usart/bsp_usart.h"
+ 519              		.file 10 "modules/master_machine/master_process.h"
+ 520              		.file 11 "modules/daemon/daemon.h"
+ 521              		.file 12 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
+ARM GAS  /tmp/ccoWxfaH.s 			page 14
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 master_process.c
-     /tmp/ccCXV3lW.s:20     .text.VisionOfflineCallback:00000000 $t
-     /tmp/ccCXV3lW.s:25     .text.VisionOfflineCallback:00000000 VisionOfflineCallback
-     /tmp/ccCXV3lW.s:51     .text.VisionOfflineCallback:0000000c $d
-     /tmp/ccCXV3lW.s:444    .bss.vision_usart_instance:00000000 vision_usart_instance
-     /tmp/ccCXV3lW.s:56     .text.DecodeVision:00000000 $t
-     /tmp/ccCXV3lW.s:61     .text.DecodeVision:00000000 DecodeVision
-     /tmp/ccCXV3lW.s:90     .text.DecodeVision:00000018 $d
-     /tmp/ccCXV3lW.s:426    .bss.vision_daemon_instance:00000000 vision_daemon_instance
-     /tmp/ccCXV3lW.s:438    .bss.recv_data:00000000 recv_data
-     /tmp/ccCXV3lW.s:97     .text.VisionSetFlag:00000000 $t
-     /tmp/ccCXV3lW.s:103    .text.VisionSetFlag:00000000 VisionSetFlag
-     /tmp/ccCXV3lW.s:126    .text.VisionSetFlag:0000000c $d
-     /tmp/ccCXV3lW.s:432    .bss.send_data:00000000 send_data
-     /tmp/ccCXV3lW.s:131    .text.VisionSetAltitude:00000000 $t
-     /tmp/ccCXV3lW.s:137    .text.VisionSetAltitude:00000000 VisionSetAltitude
-     /tmp/ccCXV3lW.s:163    .text.VisionSetAltitude:0000001c $d
-     /tmp/ccCXV3lW.s:168    .text.VisionInit:00000000 $t
-     /tmp/ccCXV3lW.s:174    .text.VisionInit:00000000 VisionInit
-     /tmp/ccCXV3lW.s:241    .text.VisionInit:00000040 $d
-     /tmp/ccCXV3lW.s:250    .text.send_info_to_minipc:00000000 $t
-     /tmp/ccCXV3lW.s:256    .text.send_info_to_minipc:00000000 send_info_to_minipc
-     /tmp/ccCXV3lW.s:336    .text.send_info_to_minipc:00000058 $d
-     /tmp/ccCXV3lW.s:402    .bss.vision_send_data.0:00000000 vision_send_data.0
-     /tmp/ccCXV3lW.s:341    .text.VisionSend:00000000 $t
-     /tmp/ccCXV3lW.s:347    .text.VisionSend:00000000 VisionSend
-     /tmp/ccCXV3lW.s:390    .text.VisionSend:00000028 $d
-     /tmp/ccCXV3lW.s:414    .bss.tx_len.2:00000000 tx_len.2
-     /tmp/ccCXV3lW.s:420    .bss.send_buff.3:00000000 send_buff.3
-     /tmp/ccCXV3lW.s:408    .bss.vision_send_count.1:00000000 vision_send_count.1
-     /tmp/ccCXV3lW.s:399    .bss.vision_send_data.0:00000000 $d
-     /tmp/ccCXV3lW.s:405    .bss.vision_send_count.1:00000000 $d
-     /tmp/ccCXV3lW.s:411    .bss.tx_len.2:00000000 $d
-     /tmp/ccCXV3lW.s:417    .bss.send_buff.3:00000000 $d
-     /tmp/ccCXV3lW.s:423    .bss.vision_daemon_instance:00000000 $d
-     /tmp/ccCXV3lW.s:429    .bss.send_data:00000000 $d
-     /tmp/ccCXV3lW.s:435    .bss.recv_data:00000000 $d
-     /tmp/ccCXV3lW.s:441    .bss.vision_usart_instance:00000000 $d
+     /tmp/ccoWxfaH.s:20     .text.VisionOfflineCallback:00000000 $t
+     /tmp/ccoWxfaH.s:25     .text.VisionOfflineCallback:00000000 VisionOfflineCallback
+     /tmp/ccoWxfaH.s:51     .text.VisionOfflineCallback:0000000c $d
+     /tmp/ccoWxfaH.s:507    .bss.vision_usart_instance:00000000 vision_usart_instance
+     /tmp/ccoWxfaH.s:56     .text.VisionSetFlag:00000000 $t
+     /tmp/ccoWxfaH.s:62     .text.VisionSetFlag:00000000 VisionSetFlag
+     /tmp/ccoWxfaH.s:85     .text.VisionSetFlag:0000000c $d
+     /tmp/ccoWxfaH.s:495    .bss.send_data:00000000 send_data
+     /tmp/ccoWxfaH.s:90     .text.VisionSetAltitude:00000000 $t
+     /tmp/ccoWxfaH.s:96     .text.VisionSetAltitude:00000000 VisionSetAltitude
+     /tmp/ccoWxfaH.s:122    .text.VisionSetAltitude:0000001c $d
+     /tmp/ccoWxfaH.s:127    .text.VisionInit:00000000 $t
+     /tmp/ccoWxfaH.s:133    .text.VisionInit:00000000 VisionInit
+     /tmp/ccoWxfaH.s:205    .text.VisionInit:00000044 $d
+     /tmp/ccoWxfaH.s:426    .text.DecodeVision:00000000 DecodeVision
+     /tmp/ccoWxfaH.s:489    .bss.vision_daemon_instance:00000000 vision_daemon_instance
+     /tmp/ccoWxfaH.s:501    .bss.recv_data:00000000 recv_data
+     /tmp/ccoWxfaH.s:214    .text.send_info_to_minipc:00000000 $t
+     /tmp/ccoWxfaH.s:220    .text.send_info_to_minipc:00000000 send_info_to_minipc
+     /tmp/ccoWxfaH.s:300    .text.send_info_to_minipc:00000058 $d
+     /tmp/ccoWxfaH.s:465    .bss.vision_send_data.0:00000000 vision_send_data.0
+     /tmp/ccoWxfaH.s:305    .text.VisionSend:00000000 $t
+     /tmp/ccoWxfaH.s:311    .text.VisionSend:00000000 VisionSend
+     /tmp/ccoWxfaH.s:354    .text.VisionSend:00000028 $d
+     /tmp/ccoWxfaH.s:477    .bss.tx_len.2:00000000 tx_len.2
+     /tmp/ccoWxfaH.s:483    .bss.send_buff.3:00000000 send_buff.3
+     /tmp/ccoWxfaH.s:471    .bss.vision_send_count.1:00000000 vision_send_count.1
+     /tmp/ccoWxfaH.s:363    .text.get_minipc_info:00000000 $t
+     /tmp/ccoWxfaH.s:369    .text.get_minipc_info:00000000 get_minipc_info
+     /tmp/ccoWxfaH.s:416    .text.get_minipc_info:00000020 $d
+     /tmp/ccoWxfaH.s:421    .text.DecodeVision:00000000 $t
+     /tmp/ccoWxfaH.s:455    .text.DecodeVision:00000018 $d
+     /tmp/ccoWxfaH.s:462    .bss.vision_send_data.0:00000000 $d
+     /tmp/ccoWxfaH.s:468    .bss.vision_send_count.1:00000000 $d
+     /tmp/ccoWxfaH.s:474    .bss.tx_len.2:00000000 $d
+     /tmp/ccoWxfaH.s:480    .bss.send_buff.3:00000000 $d
+     /tmp/ccoWxfaH.s:486    .bss.vision_daemon_instance:00000000 $d
+     /tmp/ccoWxfaH.s:492    .bss.send_data:00000000 $d
+     /tmp/ccoWxfaH.s:498    .bss.recv_data:00000000 $d
+     /tmp/ccoWxfaH.s:504    .bss.vision_usart_instance:00000000 $d
 
 UNDEFINED SYMBOLS
 USARTServiceInit
-DaemonReload
-get_minipc_info
 USARTRegister
 DaemonRegister
 crc_16
 USARTSend
+DaemonReload

@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccZLnUZt.s 			page 1
+ARM GAS  /tmp/ccuNpUPK.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
   18:application/shoot/shoot.c **** // dwt定时,计算冷却用
   19:application/shoot/shoot.c **** static float hibernate_time = 0, dead_time = 0;
   20:application/shoot/shoot.c **** 
-ARM GAS  /tmp/ccZLnUZt.s 			page 2
+ARM GAS  /tmp/ccuNpUPK.s 			page 2
 
 
   21:application/shoot/shoot.c **** #define Loader_reverse_angle 15   //拨盘反转角度
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
   75 003c 8DF84451 		strb	r5, [sp, #324]
   76 0040 4FF00308 		mov	r8, #3
   77 0044 8DF84581 		strb	r8, [sp, #325]
-ARM GAS  /tmp/ccZLnUZt.s 			page 3
+ARM GAS  /tmp/ccuNpUPK.s 			page 3
 
 
   78 0048 8DF84B51 		strb	r5, [sp, #331]
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
   70:application/shoot/shoot.c ****     friction_r = DJIMotorInit(&friction_config);
   97              		.loc 1 70 5 is_stmt 1 view .LVU11
   98              		.loc 1 70 18 is_stmt 0 view .LVU12
-ARM GAS  /tmp/ccZLnUZt.s 			page 4
+ARM GAS  /tmp/ccuNpUPK.s 			page 4
 
 
   99 0064 0DEB0A00 		add	r0, sp, r10
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
   91:application/shoot/shoot.c ****                 .IntegralLimit = 5000,
   92:application/shoot/shoot.c ****                 .MaxOut = 10000,
   93:application/shoot/shoot.c ****             },
-ARM GAS  /tmp/ccZLnUZt.s 			page 5
+ARM GAS  /tmp/ccuNpUPK.s 			page 5
 
 
   94:application/shoot/shoot.c ****             .current_PID = {
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  164 00d6 BDE8F087 		pop	{r4, r5, r6, r7, r8, r9, r10, pc}
  165              	.L4:
  166 00da 00BF     		.align	2
-ARM GAS  /tmp/ccZLnUZt.s 			page 6
+ARM GAS  /tmp/ccuNpUPK.s 			page 6
 
 
  167              	.L3:
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  145:application/shoot/shoot.c ****     case LOAD_STOP:
  146:application/shoot/shoot.c ****         DJIMotorOuterLoop(loader, SPEED_LOOP); // 切换到速度环
  147:application/shoot/shoot.c ****         DJIMotorSetRef(loader, 0);             // 同时设定参考值为0,这样停止的速度�
-ARM GAS  /tmp/ccZLnUZt.s 			page 7
+ARM GAS  /tmp/ccuNpUPK.s 			page 7
 
 
  148:application/shoot/shoot.c ****         // loader->motor_controller.speed_PID.Iout=0;
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  202:application/shoot/shoot.c ****             DJIMotorSetRef(friction_l, 0);
  203:application/shoot/shoot.c ****             DJIMotorSetRef(friction_r, 0);
  204:application/shoot/shoot.c ****             break;
-ARM GAS  /tmp/ccZLnUZt.s 			page 8
+ARM GAS  /tmp/ccuNpUPK.s 			page 8
 
 
  205:application/shoot/shoot.c ****         case SMALL_AMU_30:
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  235:application/shoot/shoot.c ****       loader_block_cnt=0;
  236:application/shoot/shoot.c ****     }
  237:application/shoot/shoot.c **** 
-ARM GAS  /tmp/ccZLnUZt.s 			page 9
+ARM GAS  /tmp/ccuNpUPK.s 			page 9
 
 
  238:application/shoot/shoot.c ****     if(loader_block_cnt>=60)//中科大参考阈值0.3s
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  255 0038 0022     		movs	r2, #0
  256 003a 1A80     		strh	r2, [r3]	@ movhi
  242:application/shoot/shoot.c ****        loader_block_start_time=DWT_GetTimeline_ms();//获取卡弹触发时的时间
-ARM GAS  /tmp/ccZLnUZt.s 			page 10
+ARM GAS  /tmp/ccuNpUPK.s 			page 10
 
 
  257              		.loc 1 242 8 is_stmt 1 view .LVU46
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  307              		.loc 1 122 5 view .LVU53
  308 0006 934C     		ldr	r4, .L37
  309 0008 2146     		mov	r1, r4
-ARM GAS  /tmp/ccZLnUZt.s 			page 11
+ARM GAS  /tmp/ccuNpUPK.s 			page 11
 
 
  310 000a 934B     		ldr	r3, .L37+4
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  354 0049 00       		.p2align 1
  355              	.L16:
  133:application/shoot/shoot.c ****         DJIMotorEnable(friction_l);
-ARM GAS  /tmp/ccZLnUZt.s 			page 12
+ARM GAS  /tmp/ccuNpUPK.s 			page 12
 
 
  356              		.loc 1 133 9 is_stmt 1 view .LVU64
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  399 0088 00F09A80 		beq	.L29
  400 008c 1E2B     		cmp	r3, #30
  401 008e 00F0A680 		beq	.L30
-ARM GAS  /tmp/ccZLnUZt.s 			page 13
+ARM GAS  /tmp/ccuNpUPK.s 			page 13
 
 
  402 0092 0F2B     		cmp	r3, #15
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  445 00ea 2068     		ldr	r0, [r4]
  446 00ec FFF7FEFF 		bl	DJIMotorOuterLoop
  447              	.LVL24:
-ARM GAS  /tmp/ccZLnUZt.s 			page 14
+ARM GAS  /tmp/ccuNpUPK.s 			page 14
 
 
  157:application/shoot/shoot.c ****             DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_R
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  488 0130 FFF7FEFF 		bl	DWT_GetTimeline_ms
  489              	.LVL29:
  166:application/shoot/shoot.c ****         hibernate_time = DWT_GetTimeline_ms();                                                  // 
-ARM GAS  /tmp/ccZLnUZt.s 			page 15
+ARM GAS  /tmp/ccuNpUPK.s 			page 15
 
 
  490              		.loc 1 166 24 discriminator 1 view .LVU101
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  178:application/shoot/shoot.c ****         DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
  533              		.loc 1 178 9 view .LVU113
  534 0180 9FED430A 		vldr.32	s0, .L37+60
-ARM GAS  /tmp/ccZLnUZt.s 			page 16
+ARM GAS  /tmp/ccuNpUPK.s 			page 16
 
 
  535 0184 2068     		ldr	r0, [r4]
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  577              		.loc 1 203 13 view .LVU125
  578 01d0 B0EE480A 		vmov.f32	s0, s16
  579 01d4 224B     		ldr	r3, .L37+12
-ARM GAS  /tmp/ccZLnUZt.s 			page 17
+ARM GAS  /tmp/ccuNpUPK.s 			page 17
 
 
  580 01d6 1868     		ldr	r0, [r3]
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  622              		.loc 1 212 32 view .LVU137
  623 021c F1EE677A 		vneg.f32	s15, s15
  212:application/shoot/shoot.c ****             test_speed_measure=-friction_l->measure.speed_aps;
-ARM GAS  /tmp/ccZLnUZt.s 			page 18
+ARM GAS  /tmp/ccuNpUPK.s 			page 18
 
 
  624              		.loc 1 212 31 view .LVU138
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  673 0288 0000B443 		.word	1135869952
  674 028c 0000B442 		.word	1119092736
  675 0290 00803BC5 		.word	-985956352
-ARM GAS  /tmp/ccZLnUZt.s 			page 19
+ARM GAS  /tmp/ccuNpUPK.s 			page 19
 
 
  676 0294 00000000 		.word	loader_block_start_time
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  751              		.align	2
  754              	shoot_cmd_recv:
  755 0000 00000000 		.space	10
-ARM GAS  /tmp/ccZLnUZt.s 			page 20
+ARM GAS  /tmp/ccuNpUPK.s 			page 20
 
 
  755      00000000 
@@ -1178,53 +1178,53 @@ ARM GAS  /tmp/ccZLnUZt.s 			page 1
  796              		.file 16 "Core/Inc/fdcan.h"
  797              		.file 17 "bsp/dwt/bsp_dwt.h"
  798              		.file 18 "<built-in>"
-ARM GAS  /tmp/ccZLnUZt.s 			page 21
+ARM GAS  /tmp/ccuNpUPK.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 shoot.c
-     /tmp/ccZLnUZt.s:20     .rodata.ShootInit.str1.4:00000000 $d
-     /tmp/ccZLnUZt.s:27     .text.ShootInit:00000000 $t
-     /tmp/ccZLnUZt.s:33     .text.ShootInit:00000000 ShootInit
-     /tmp/ccZLnUZt.s:168    .text.ShootInit:000000dc $d
-     /tmp/ccZLnUZt.s:778    .bss.friction_l:00000000 friction_l
-     /tmp/ccZLnUZt.s:772    .bss.friction_r:00000000 friction_r
-     /tmp/ccZLnUZt.s:766    .bss.loader:00000000 loader
-     /tmp/ccZLnUZt.s:760    .bss.shoot_pub:00000000 shoot_pub
-     /tmp/ccZLnUZt.s:748    .bss.shoot_sub:00000000 shoot_sub
-     /tmp/ccZLnUZt.s:186    .text.Current_detect:00000000 $t
-     /tmp/ccZLnUZt.s:192    .text.Current_detect:00000000 Current_detect
-     /tmp/ccZLnUZt.s:277    .text.Current_detect:00000054 $d
-     /tmp/ccZLnUZt.s:725    .bss.loader_block_cnt:00000000 loader_block_cnt
-     /tmp/ccZLnUZt.s:718    .bss.loader_block_flag:00000000 loader_block_flag
-     /tmp/ccZLnUZt.s:712    .bss.loader_block_start_time:00000000 loader_block_start_time
-     /tmp/ccZLnUZt.s:754    .bss.shoot_cmd_recv:00000000 shoot_cmd_recv
-     /tmp/ccZLnUZt.s:285    .text.ShootTask:00000000 $t
-     /tmp/ccZLnUZt.s:291    .text.ShootTask:00000000 ShootTask
-     /tmp/ccZLnUZt.s:349    .text.ShootTask:00000044 $d
-     /tmp/ccZLnUZt.s:660    .text.ShootTask:00000254 $d
-     /tmp/ccZLnUZt.s:737    .bss.hibernate_time:00000000 hibernate_time
-     /tmp/ccZLnUZt.s:731    .bss.dead_time:00000000 dead_time
-     /tmp/ccZLnUZt.s:698    .bss.danfa_cnt:00000000 danfa_cnt
-     /tmp/ccZLnUZt.s:691    .bss.test_speed_measure:00000000 test_speed_measure
-     /tmp/ccZLnUZt.s:743    .bss.shoot_feedback_data:00000000 shoot_feedback_data
-     /tmp/ccZLnUZt.s:688    .bss.test_speed_measure:00000000 $d
-     /tmp/ccZLnUZt.s:695    .bss.danfa_cnt:00000000 $d
-     /tmp/ccZLnUZt.s:705    .bss.test_loader_speed:00000000 test_loader_speed
-     /tmp/ccZLnUZt.s:702    .bss.test_loader_speed:00000000 $d
-     /tmp/ccZLnUZt.s:709    .bss.loader_block_start_time:00000000 $d
-     /tmp/ccZLnUZt.s:719    .bss.loader_block_flag:00000000 $d
-     /tmp/ccZLnUZt.s:722    .bss.loader_block_cnt:00000000 $d
-     /tmp/ccZLnUZt.s:728    .bss.dead_time:00000000 $d
-     /tmp/ccZLnUZt.s:734    .bss.hibernate_time:00000000 $d
-     /tmp/ccZLnUZt.s:745    .bss.shoot_sub:00000000 $d
-     /tmp/ccZLnUZt.s:751    .bss.shoot_cmd_recv:00000000 $d
-     /tmp/ccZLnUZt.s:757    .bss.shoot_pub:00000000 $d
-     /tmp/ccZLnUZt.s:763    .bss.loader:00000000 $d
-     /tmp/ccZLnUZt.s:769    .bss.friction_r:00000000 $d
-     /tmp/ccZLnUZt.s:775    .bss.friction_l:00000000 $d
-     /tmp/ccZLnUZt.s:354    .text.ShootTask:00000049 $d
-     /tmp/ccZLnUZt.s:354    .text.ShootTask:0000004a $t
+     /tmp/ccuNpUPK.s:20     .rodata.ShootInit.str1.4:00000000 $d
+     /tmp/ccuNpUPK.s:27     .text.ShootInit:00000000 $t
+     /tmp/ccuNpUPK.s:33     .text.ShootInit:00000000 ShootInit
+     /tmp/ccuNpUPK.s:168    .text.ShootInit:000000dc $d
+     /tmp/ccuNpUPK.s:778    .bss.friction_l:00000000 friction_l
+     /tmp/ccuNpUPK.s:772    .bss.friction_r:00000000 friction_r
+     /tmp/ccuNpUPK.s:766    .bss.loader:00000000 loader
+     /tmp/ccuNpUPK.s:760    .bss.shoot_pub:00000000 shoot_pub
+     /tmp/ccuNpUPK.s:748    .bss.shoot_sub:00000000 shoot_sub
+     /tmp/ccuNpUPK.s:186    .text.Current_detect:00000000 $t
+     /tmp/ccuNpUPK.s:192    .text.Current_detect:00000000 Current_detect
+     /tmp/ccuNpUPK.s:277    .text.Current_detect:00000054 $d
+     /tmp/ccuNpUPK.s:725    .bss.loader_block_cnt:00000000 loader_block_cnt
+     /tmp/ccuNpUPK.s:718    .bss.loader_block_flag:00000000 loader_block_flag
+     /tmp/ccuNpUPK.s:712    .bss.loader_block_start_time:00000000 loader_block_start_time
+     /tmp/ccuNpUPK.s:754    .bss.shoot_cmd_recv:00000000 shoot_cmd_recv
+     /tmp/ccuNpUPK.s:285    .text.ShootTask:00000000 $t
+     /tmp/ccuNpUPK.s:291    .text.ShootTask:00000000 ShootTask
+     /tmp/ccuNpUPK.s:349    .text.ShootTask:00000044 $d
+     /tmp/ccuNpUPK.s:660    .text.ShootTask:00000254 $d
+     /tmp/ccuNpUPK.s:737    .bss.hibernate_time:00000000 hibernate_time
+     /tmp/ccuNpUPK.s:731    .bss.dead_time:00000000 dead_time
+     /tmp/ccuNpUPK.s:698    .bss.danfa_cnt:00000000 danfa_cnt
+     /tmp/ccuNpUPK.s:691    .bss.test_speed_measure:00000000 test_speed_measure
+     /tmp/ccuNpUPK.s:743    .bss.shoot_feedback_data:00000000 shoot_feedback_data
+     /tmp/ccuNpUPK.s:688    .bss.test_speed_measure:00000000 $d
+     /tmp/ccuNpUPK.s:695    .bss.danfa_cnt:00000000 $d
+     /tmp/ccuNpUPK.s:705    .bss.test_loader_speed:00000000 test_loader_speed
+     /tmp/ccuNpUPK.s:702    .bss.test_loader_speed:00000000 $d
+     /tmp/ccuNpUPK.s:709    .bss.loader_block_start_time:00000000 $d
+     /tmp/ccuNpUPK.s:719    .bss.loader_block_flag:00000000 $d
+     /tmp/ccuNpUPK.s:722    .bss.loader_block_cnt:00000000 $d
+     /tmp/ccuNpUPK.s:728    .bss.dead_time:00000000 $d
+     /tmp/ccuNpUPK.s:734    .bss.hibernate_time:00000000 $d
+     /tmp/ccuNpUPK.s:745    .bss.shoot_sub:00000000 $d
+     /tmp/ccuNpUPK.s:751    .bss.shoot_cmd_recv:00000000 $d
+     /tmp/ccuNpUPK.s:757    .bss.shoot_pub:00000000 $d
+     /tmp/ccuNpUPK.s:763    .bss.loader:00000000 $d
+     /tmp/ccuNpUPK.s:769    .bss.friction_r:00000000 $d
+     /tmp/ccuNpUPK.s:775    .bss.friction_l:00000000 $d
+     /tmp/ccuNpUPK.s:354    .text.ShootTask:00000049 $d
+     /tmp/ccuNpUPK.s:354    .text.ShootTask:0000004a $t
 
 UNDEFINED SYMBOLS
 memset
@@ -1238,7 +1238,7 @@ DJIMotorStop
 DJIMotorEnable
 DJIMotorOuterLoop
 DJIMotorSetRef
-ARM GAS  /tmp/ccZLnUZt.s 			page 22
+ARM GAS  /tmp/ccuNpUPK.s 			page 22
 
 
 PubPushMessage
