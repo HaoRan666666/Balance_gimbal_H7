@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccacDxNy.s 			page 1
+ARM GAS  /tmp/ccKfNcVr.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   29:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****  * Portions Copyright © 2016 STMicroelectronics International N.V. All rights reserved.
   30:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****  * Portions Copyright (c) 2013 ARM LIMITED
   31:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****  * All rights reserved.
-ARM GAS  /tmp/ccacDxNy.s 			page 2
+ARM GAS  /tmp/ccKfNcVr.s 			page 2
 
 
   32:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****  * Redistribution and use in source and binary forms, with or without
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   86:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
   87:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   #ifndef   __ASM
   88:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     #define __ASM                     __asm
-ARM GAS  /tmp/ccacDxNy.s 			page 3
+ARM GAS  /tmp/ccKfNcVr.s 			page 3
 
 
   89:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   #endif
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   58              		.thumb
   59              		.thumb_func
   61              	makeCmsisPriority:
-ARM GAS  /tmp/ccacDxNy.s 			page 4
+ARM GAS  /tmp/ccKfNcVr.s 			page 4
 
 
   62              	.LVL4:
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  128:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
  129:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** /* Determine whether we are in thread mode or handler mode. */
  130:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** static int inHandlerMode (void)
-ARM GAS  /tmp/ccacDxNy.s 			page 5
+ARM GAS  /tmp/ccKfNcVr.s 			page 5
 
 
  131:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** {
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   44:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __INLINE                               inline
   45:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
   46:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_INLINE
-ARM GAS  /tmp/ccacDxNy.s 			page 6
+ARM GAS  /tmp/ccKfNcVr.s 			page 6
 
 
   47:Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_INLINE                        static inline
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  101:Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
  102:Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_READ
  103:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
-ARM GAS  /tmp/ccacDxNy.s 			page 7
+ARM GAS  /tmp/ccKfNcVr.s 			page 7
 
 
  104:Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  158:Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
  159:Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = 0u;
  160:Drivers/CMSIS/Include/cmsis_gcc.h ****     }
-ARM GAS  /tmp/ccacDxNy.s 			page 8
+ARM GAS  /tmp/ccKfNcVr.s 			page 8
 
 
  161:Drivers/CMSIS/Include/cmsis_gcc.h ****   }
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  215:Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Returns the content of the Control Register.
  216:Drivers/CMSIS/Include/cmsis_gcc.h ****   \return               Control Register value
  217:Drivers/CMSIS/Include/cmsis_gcc.h ****  */
-ARM GAS  /tmp/ccacDxNy.s 			page 9
+ARM GAS  /tmp/ccKfNcVr.s 			page 9
 
 
  218:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __get_CONTROL(void)
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  272:Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE uint32_t __get_IPSR(void)
  111              		.loc 2 272 31 view .LVU23
  112              	.LBB9:
-ARM GAS  /tmp/ccacDxNy.s 			page 10
+ARM GAS  /tmp/ccKfNcVr.s 			page 10
 
 
  273:Drivers/CMSIS/Include/cmsis_gcc.h **** {
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  145              		@ args = 0, pretend = 0, frame = 0
  146              		@ frame_needed = 0, uses_anonymous_args = 0
  147 0000 08B5     		push	{r3, lr}
-ARM GAS  /tmp/ccacDxNy.s 			page 11
+ARM GAS  /tmp/ccKfNcVr.s 			page 11
 
 
  148              	.LCFI0:
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  169:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return 0;
  170:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   else
  171:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return 1;
-ARM GAS  /tmp/ccacDxNy.s 			page 12
+ARM GAS  /tmp/ccKfNcVr.s 			page 12
 
 
  187              		.loc 1 171 12 view .LVU37
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  226              	.LVL13:
  227              	.L15:
  188:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
-ARM GAS  /tmp/ccacDxNy.s 			page 13
+ARM GAS  /tmp/ccKfNcVr.s 			page 13
 
 
  189:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   else {
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  267 0006 0E46     		mov	r6, r1
  204:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   TaskHandle_t handle;
  268              		.loc 1 204 3 is_stmt 1 view .LVU51
-ARM GAS  /tmp/ccacDxNy.s 			page 14
+ARM GAS  /tmp/ccKfNcVr.s 			page 14
 
 
  205:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  220:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
  221:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     handle = xTaskCreateStatic((TaskFunction_t)thread_def->pthread,(const portCHAR *)thread_def->na
  222:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****               thread_def->stacksize, argument, makeFreeRtosPriority(thread_def->tpriority),
-ARM GAS  /tmp/ccacDxNy.s 			page 15
+ARM GAS  /tmp/ccKfNcVr.s 			page 15
 
 
  223:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****               thread_def->buffer, thread_def->controlblock);
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  340 005a FFF7FEFF 		bl	xTaskCreate
  341              	.LVL22:
  213:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****               thread_def->stacksize, argument, makeFreeRtosPriority(thread_def->tpriority),
-ARM GAS  /tmp/ccacDxNy.s 			page 16
+ARM GAS  /tmp/ccKfNcVr.s 			page 16
 
 
  342              		.loc 1 213 8 discriminator 2 view .LVU75
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  385              	osThreadTerminate:
  386              	.LVL24:
  387              	.LFB117:
-ARM GAS  /tmp/ccacDxNy.s 			page 17
+ARM GAS  /tmp/ccKfNcVr.s 			page 17
 
 
  248:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
@@ -1018,7 +1018,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  420              		@ frame_needed = 0, uses_anonymous_args = 0
  421              		@ link register save eliminated.
  272:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   taskYIELD();
-ARM GAS  /tmp/ccacDxNy.s 			page 18
+ARM GAS  /tmp/ccKfNcVr.s 			page 18
 
 
  422              		.loc 1 272 3 view .LVU87
@@ -1078,7 +1078,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  465 0002 0446     		mov	r4, r0
  286:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #if (INCLUDE_vTaskPrioritySet == 1)
  287:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   vTaskPrioritySet(thread_id, makeFreeRtosPriority(priority));
-ARM GAS  /tmp/ccacDxNy.s 			page 19
+ARM GAS  /tmp/ccKfNcVr.s 			page 19
 
 
  466              		.loc 1 287 3 is_stmt 1 view .LVU95
@@ -1138,7 +1138,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  303:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   if (inHandlerMode())
  507              		.loc 1 303 3 is_stmt 1 view .LVU104
  508              		.loc 1 303 7 is_stmt 0 view .LVU105
-ARM GAS  /tmp/ccacDxNy.s 			page 20
+ARM GAS  /tmp/ccKfNcVr.s 			page 20
 
 
  509 0004 FFF7FEFF 		bl	inHandlerMode
@@ -1198,7 +1198,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  316:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** /*********************** Generic Wait Functions *******************************/
  317:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** /**
  318:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @brief   Wait for Timeout (Time Delay)
-ARM GAS  /tmp/ccacDxNy.s 			page 21
+ARM GAS  /tmp/ccKfNcVr.s 			page 21
 
 
  319:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @param   millisec      time delay value
@@ -1258,7 +1258,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  588              	osTimerCreate:
  589              	.LVL41:
  590              	.LFB122:
-ARM GAS  /tmp/ccacDxNy.s 			page 22
+ARM GAS  /tmp/ccKfNcVr.s 			page 22
 
 
  336:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
@@ -1318,7 +1318,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  617              	.L42:
  364:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****                       1, // period should be filled when starting the Timer using osTimerStart
  365:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****                       (type == osTimerPeriodic) ? pdTRUE : pdFALSE,
-ARM GAS  /tmp/ccacDxNy.s 			page 23
+ARM GAS  /tmp/ccKfNcVr.s 			page 23
 
 
  366:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****                       (void *) argument,
@@ -1378,7 +1378,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  640              	.LCFI15:
  641              		.cfi_restore_state
  363:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****                       1, // period should be filled when starting the Timer using osTimerStart
-ARM GAS  /tmp/ccacDxNy.s 			page 24
+ARM GAS  /tmp/ccKfNcVr.s 			page 24
 
 
  642              		.loc 1 363 12 discriminator 1 view .LVU135
@@ -1438,7 +1438,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  687              		.syntax unified
  688              		.thumb
  689              		.thumb_func
-ARM GAS  /tmp/ccacDxNy.s 			page 25
+ARM GAS  /tmp/ccKfNcVr.s 			page 25
 
 
  691              	osTimerStart:
@@ -1498,7 +1498,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  726              		.loc 1 414 7 is_stmt 0 view .LVU156
  727 0010 FFF7FEFF 		bl	inHandlerMode
  728              	.LVL59:
-ARM GAS  /tmp/ccacDxNy.s 			page 26
+ARM GAS  /tmp/ccKfNcVr.s 			page 26
 
 
  729              		.loc 1 414 6 discriminator 1 view .LVU157
@@ -1558,7 +1558,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  761 0032 C3B1     		cbz	r3, .L58
  422:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
  762              		.loc 1 422 7 discriminator 1 view .LVU164
-ARM GAS  /tmp/ccacDxNy.s 			page 27
+ARM GAS  /tmp/ccKfNcVr.s 			page 27
 
 
  763 0034 4FF0E023 		mov	r3, #-536813568
@@ -1618,7 +1618,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  806 0066 0020     		movs	r0, #0
  807 0068 E0E7     		b	.L52
  808              		.cfi_endproc
-ARM GAS  /tmp/ccacDxNy.s 			page 28
+ARM GAS  /tmp/ccKfNcVr.s 			page 28
 
 
  809              	.LFE123:
@@ -1678,7 +1678,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  850 0012 0092     		str	r2, [sp]
  851 0014 03AB     		add	r3, sp, #12
  852 0016 0821     		movs	r1, #8
-ARM GAS  /tmp/ccacDxNy.s 			page 29
+ARM GAS  /tmp/ccKfNcVr.s 			page 29
 
 
  853 0018 2046     		mov	r0, r4
@@ -1738,7 +1738,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  460:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #else 
  461:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   result = osErrorOS;
  462:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #endif 
-ARM GAS  /tmp/ccacDxNy.s 			page 30
+ARM GAS  /tmp/ccKfNcVr.s 			page 30
 
 
  463:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   return result;
@@ -1798,7 +1798,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  939              		.cfi_def_cfa_offset 8
  940              		.cfi_offset 4, -8
  941              		.cfi_offset 14, -4
-ARM GAS  /tmp/ccacDxNy.s 			page 31
+ARM GAS  /tmp/ccKfNcVr.s 			page 31
 
 
  942 0002 82B0     		sub	sp, sp, #8
@@ -1858,7 +1858,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  486:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     
  487:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #else 
  488:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   result = osErrorOS;
-ARM GAS  /tmp/ccacDxNy.s 			page 32
+ARM GAS  /tmp/ccKfNcVr.s 			page 32
 
 
  489:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #endif 
@@ -1918,7 +1918,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1021 000a 0393     		str	r3, [sp, #12]
  506:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   uint32_t ulPreviousNotificationValue = 0;
  1022              		.loc 1 506 3 is_stmt 1 view .LVU219
-ARM GAS  /tmp/ccacDxNy.s 			page 33
+ARM GAS  /tmp/ccKfNcVr.s 			page 33
 
 
  1023              		.loc 1 506 12 is_stmt 0 view .LVU220
@@ -1978,7 +1978,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1068 0046 2946     		mov	r1, r5
  1069 0048 2046     		mov	r0, r4
  1070 004a FFF7FEFF 		bl	xTaskGenericNotify
-ARM GAS  /tmp/ccacDxNy.s 			page 34
+ARM GAS  /tmp/ccKfNcVr.s 			page 34
 
 
  1071              	.LVL83:
@@ -2038,7 +2038,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  530:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @param  signals    specifies the signal flags of the thread that shall be cleared.
  531:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @retval  previous signal flags of the specified thread or 0x80000000 in case of incorrect paramet
  532:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @note   MUST REMAIN UNCHANGED: \b osSignalClear shall be consistent in every CMSIS-RTOS.
-ARM GAS  /tmp/ccacDxNy.s 			page 35
+ARM GAS  /tmp/ccKfNcVr.s 			page 35
 
 
  533:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
@@ -2098,7 +2098,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  559:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       ticks = 1;
  560:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
  561:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }  
-ARM GAS  /tmp/ccacDxNy.s 			page 36
+ARM GAS  /tmp/ccKfNcVr.s 			page 36
 
 
  562:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
@@ -2158,7 +2158,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1166              		.cfi_restore_state
  569:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     {
  1167              		.loc 1 569 5 is_stmt 1 view .LVU256
-ARM GAS  /tmp/ccacDxNy.s 			page 37
+ARM GAS  /tmp/ccKfNcVr.s 			page 37
 
 
  569:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     {
@@ -2218,7 +2218,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1207 0052 8623     		movs	r3, #134
  1208 0054 0193     		str	r3, [sp, #4]
  1209 0056 DFE7     		b	.L86
-ARM GAS  /tmp/ccacDxNy.s 			page 38
+ARM GAS  /tmp/ccKfNcVr.s 			page 38
 
 
  1210              		.cfi_endproc
@@ -2278,7 +2278,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  609:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #elif ( configSUPPORT_STATIC_ALLOCATION == 1 )
  610:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   return xSemaphoreCreateMutexStatic( mutex_def->controlblock );
  611:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #else  
-ARM GAS  /tmp/ccacDxNy.s 			page 39
+ARM GAS  /tmp/ccKfNcVr.s 			page 39
 
 
  612:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return xSemaphoreCreateMutex(); 
@@ -2338,7 +2338,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1283              	.LCFI37:
  1284              		.cfi_def_cfa_offset 24
  628:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   TickType_t ticks;
-ARM GAS  /tmp/ccacDxNy.s 			page 40
+ARM GAS  /tmp/ccKfNcVr.s 			page 40
 
 
  1285              		.loc 1 628 3 is_stmt 1 view .LVU286
@@ -2398,7 +2398,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1316 0022 019B     		ldr	r3, [sp, #4]
  1317 0024 C3B1     		cbz	r3, .L101
  1318              		.loc 1 651 2 discriminator 1 view .LVU301
-ARM GAS  /tmp/ccacDxNy.s 			page 41
+ARM GAS  /tmp/ccKfNcVr.s 			page 41
 
 
  1319 0026 4FF0E023 		mov	r3, #-536813568
@@ -2458,7 +2458,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1362 0050 8020     		movs	r0, #128
  1363              	.LVL103:
  633:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
-ARM GAS  /tmp/ccacDxNy.s 			page 42
+ARM GAS  /tmp/ccKfNcVr.s 			page 42
 
 
  1364              		.loc 1 633 12 view .LVU311
@@ -2518,7 +2518,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1407              	.LVL106:
  669:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   portBASE_TYPE taskWoken = pdFALSE;
  1408              		.loc 1 669 3 view .LVU318
-ARM GAS  /tmp/ccacDxNy.s 			page 43
+ARM GAS  /tmp/ccKfNcVr.s 			page 43
 
 
  1409              		.loc 1 669 17 is_stmt 0 view .LVU319
@@ -2578,7 +2578,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1454 003e 2046     		mov	r0, r4
  1455 0040 FFF7FEFF 		bl	xQueueGenericSend
  1456              	.LVL109:
-ARM GAS  /tmp/ccacDxNy.s 			page 44
+ARM GAS  /tmp/ccKfNcVr.s 			page 44
 
 
  1457              		.loc 1 677 11 discriminator 1 view .LVU333
@@ -2638,7 +2638,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  689:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
  690:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osStatus osMutexDelete (osMutexId mutex_id)
  691:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** {
-ARM GAS  /tmp/ccacDxNy.s 			page 45
+ARM GAS  /tmp/ccKfNcVr.s 			page 45
 
 
  1499              		.loc 1 691 1 is_stmt 1 view -0
@@ -2698,7 +2698,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  702:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
  703:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #if (defined (osFeature_Semaphore)  &&  (osFeature_Semaphore != 0))
  704:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
-ARM GAS  /tmp/ccacDxNy.s 			page 46
+ARM GAS  /tmp/ccKfNcVr.s 			page 46
 
 
  705:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** /**
@@ -2758,7 +2758,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  726:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       return NULL;
  727:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** #endif
  728:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
-ARM GAS  /tmp/ccacDxNy.s 			page 47
+ARM GAS  /tmp/ccKfNcVr.s 			page 47
 
 
  729:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
@@ -2818,7 +2818,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  720:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       return xSemaphoreCreateBinaryStatic( semaphore_def->controlblock );
  1589              		.loc 1 720 7 is_stmt 1 view .LVU362
  720:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       return xSemaphoreCreateBinaryStatic( semaphore_def->controlblock );
-ARM GAS  /tmp/ccacDxNy.s 			page 48
+ARM GAS  /tmp/ccKfNcVr.s 			page 48
 
 
  1590              		.loc 1 720 14 is_stmt 0 view .LVU363
@@ -2878,7 +2878,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  732:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       return sema;
  1633              		.loc 1 732 7 is_stmt 1 discriminator 1 view .LVU375
  1634 0046 0446     		mov	r4, r0
-ARM GAS  /tmp/ccacDxNy.s 			page 49
+ARM GAS  /tmp/ccKfNcVr.s 			page 49
 
 
  1635 0048 0028     		cmp	r0, #0
@@ -2938,7 +2938,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  782:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   portBASE_TYPE taskWoken = pdFALSE;  
  1676              		.loc 1 782 3 view .LVU383
  1677              		.loc 1 782 17 is_stmt 0 view .LVU384
-ARM GAS  /tmp/ccacDxNy.s 			page 50
+ARM GAS  /tmp/ccKfNcVr.s 			page 50
 
 
  1678 0004 0023     		movs	r3, #0
@@ -2998,7 +2998,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1710 0028 4FF0E023 		mov	r3, #-536813568
  1711 002c 4FF08052 		mov	r2, #268435456
  1712 0030 C3F8042D 		str	r2, [r3, #3332]
-ARM GAS  /tmp/ccacDxNy.s 			page 51
+ARM GAS  /tmp/ccKfNcVr.s 			page 51
 
 
  1713              		.loc 1 804 2 discriminator 1 view .LVU398
@@ -3058,7 +3058,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  802:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
  1756              		.loc 1 802 14 view .LVU406
  1757 0056 FF25     		movs	r5, #255
-ARM GAS  /tmp/ccacDxNy.s 			page 52
+ARM GAS  /tmp/ccKfNcVr.s 			page 52
 
 
  1758 0058 F8E7     		b	.L125
@@ -3118,7 +3118,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1799              	.LVL141:
  1800              		.loc 1 825 6 discriminator 1 view .LVU415
  1801 000e 98B1     		cbz	r0, .L134
-ARM GAS  /tmp/ccacDxNy.s 			page 53
+ARM GAS  /tmp/ccKfNcVr.s 			page 53
 
 
  826:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     if (xSemaphoreGiveFromISR(semaphore_id, &taskWoken) != pdTRUE) {
@@ -3178,7 +3178,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1847              	.L133:
  834:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
  835:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
-ARM GAS  /tmp/ccacDxNy.s 			page 54
+ARM GAS  /tmp/ccKfNcVr.s 			page 54
 
 
  836:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
@@ -3238,7 +3238,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  1889              	.LCFI57:
  1890              		.cfi_def_cfa_offset 8
  1891              		.cfi_offset 4, -8
-ARM GAS  /tmp/ccacDxNy.s 			page 55
+ARM GAS  /tmp/ccKfNcVr.s 			page 55
 
 
  1892              		.cfi_offset 14, -4
@@ -3298,7 +3298,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  867:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** 
  868:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** typedef struct os_pool_cb {
  869:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   void *pool;
-ARM GAS  /tmp/ccacDxNy.s 			page 56
+ARM GAS  /tmp/ccKfNcVr.s 			page 56
 
 
  870:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   uint8_t *markers;
@@ -3358,7 +3358,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  893:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
  894:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   if (thePool) {
  1959              		.loc 1 894 3 is_stmt 1 view .LVU452
-ARM GAS  /tmp/ccacDxNy.s 			page 57
+ARM GAS  /tmp/ccKfNcVr.s 			page 57
 
 
  1960              		.loc 1 894 6 is_stmt 0 view .LVU453
@@ -3418,7 +3418,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  907:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****         for (i = 0; i < pool_def->pool_sz; i++) {
  2002              		.loc 1 907 16 view .LVU473
  2003 003c 0023     		movs	r3, #0
-ARM GAS  /tmp/ccacDxNy.s 			page 58
+ARM GAS  /tmp/ccKfNcVr.s 			page 58
 
 
  2004 003e 03E0     		b	.L148
@@ -3478,7 +3478,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2032 0054 FFF7FEFF 		bl	vPortFree
  2033              	.LVL162:
  913:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****         thePool = NULL;
-ARM GAS  /tmp/ccacDxNy.s 			page 59
+ARM GAS  /tmp/ccKfNcVr.s 			page 59
 
 
  2034              		.loc 1 913 9 view .LVU483
@@ -3538,7 +3538,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2074              	.LCFI59:
  2075              		.cfi_def_cfa_offset 16
  2076              		.cfi_offset 4, -16
-ARM GAS  /tmp/ccacDxNy.s 			page 60
+ARM GAS  /tmp/ccKfNcVr.s 			page 60
 
 
  2077              		.cfi_offset 5, -12
@@ -3598,7 +3598,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   29:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** #ifndef PORTMACRO_H
   30:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** #define PORTMACRO_H
   31:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 
-ARM GAS  /tmp/ccacDxNy.s 			page 61
+ARM GAS  /tmp/ccKfNcVr.s 			page 61
 
 
   32:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** #ifdef __cplusplus
@@ -3658,7 +3658,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
   86:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	__asm volatile( "dsb" ::: "memory" );										\
   87:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	__asm volatile( "isb" );													\
   88:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** }
-ARM GAS  /tmp/ccacDxNy.s 			page 62
+ARM GAS  /tmp/ccKfNcVr.s 			page 62
 
 
   89:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -3718,7 +3718,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  143:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	/* Store/clear the ready priorities in a bit map. */
  144:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	#define portRECORD_READY_PRIORITY( uxPriority, uxReadyPriorities ) ( uxReadyPriorities ) |= ( 1UL 
  145:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	#define portRESET_READY_PRIORITY( uxPriority, uxReadyPriorities ) ( uxReadyPriorities ) &= ~( 1UL 
-ARM GAS  /tmp/ccacDxNy.s 			page 63
+ARM GAS  /tmp/ccKfNcVr.s 			page 63
 
 
  146:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 
@@ -3778,7 +3778,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  200:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 		"	dsb														\n" \
  201:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 		:"=r" (ulNewBASEPRI) : "i" ( configMAX_SYSCALL_INTERRUPT_PRIORITY ) : "memory"
  202:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** 	);
-ARM GAS  /tmp/ccacDxNy.s 			page 64
+ARM GAS  /tmp/ccKfNcVr.s 			page 64
 
 
  203:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h **** }
@@ -3838,7 +3838,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2123              	.L156:
  2124              		.loc 1 950 3 view .LVU509
  2125 0022 0546     		mov	r5, r0
-ARM GAS  /tmp/ccacDxNy.s 			page 65
+ARM GAS  /tmp/ccKfNcVr.s 			page 65
 
 
  947:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
@@ -3898,7 +3898,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2173              		.loc 1 956 7 is_stmt 1 view .LVU530
  2174              		.loc 1 956 29 is_stmt 0 view .LVU531
  2175 0052 2361     		str	r3, [r4, #16]
-ARM GAS  /tmp/ccacDxNy.s 			page 66
+ARM GAS  /tmp/ccKfNcVr.s 			page 66
 
 
  957:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       break;
@@ -3958,7 +3958,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2210 0064 70BD     		pop	{r4, r5, r6, pc}
  2211              	.LVL183:
  2212              	.L162:
-ARM GAS  /tmp/ccacDxNy.s 			page 67
+ARM GAS  /tmp/ccKfNcVr.s 			page 67
 
 
  965:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
@@ -4018,7 +4018,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  984:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
  985:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
  986:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   return p;
-ARM GAS  /tmp/ccacDxNy.s 			page 68
+ARM GAS  /tmp/ccKfNcVr.s 			page 68
 
 
  2252              		.loc 1 986 3 view .LVU552
@@ -4078,7 +4078,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2286 0008 8A42     		cmp	r2, r1
  2287 000a 13D8     		bhi	.L173
 1009:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return osErrorParameter;
-ARM GAS  /tmp/ccacDxNy.s 			page 69
+ARM GAS  /tmp/ccKfNcVr.s 			page 69
 
 
 1010:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
@@ -4138,7 +4138,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1001:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
  2327              		.loc 1 1001 12 view .LVU581
  2328 002e 7047     		bx	lr
-ARM GAS  /tmp/ccacDxNy.s 			page 70
+ARM GAS  /tmp/ccKfNcVr.s 			page 70
 
 
  2329              	.LVL194:
@@ -4198,7 +4198,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1037:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @retval  message queue ID for reference by other functions or NULL in case of error.
 1038:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @note   MUST REMAIN UNCHANGED: \b osMessageCreate shall be consistent in every CMSIS-RTOS.
 1039:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
-ARM GAS  /tmp/ccacDxNy.s 			page 71
+ARM GAS  /tmp/ccKfNcVr.s 			page 71
 
 
 1040:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osMessageQId osMessageCreate (const osMessageQDef_t *queue_def, osThreadId thread_id)
@@ -4258,7 +4258,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2409 001e 0068     		ldr	r0, [r0]
  2410              	.LVL205:
  2411              		.loc 1 1050 12 view .LVU604
-ARM GAS  /tmp/ccacDxNy.s 			page 72
+ARM GAS  /tmp/ccKfNcVr.s 			page 72
 
 
  2412 0020 FFF7FEFF 		bl	xQueueGenericCreate
@@ -4318,7 +4318,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1069:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   portBASE_TYPE taskWoken = pdFALSE;
  2450              		.loc 1 1069 3 is_stmt 1 view .LVU608
  2451              		.loc 1 1069 17 is_stmt 0 view .LVU609
-ARM GAS  /tmp/ccacDxNy.s 			page 73
+ARM GAS  /tmp/ccKfNcVr.s 			page 73
 
 
  2452 0008 0023     		movs	r3, #0
@@ -4378,7 +4378,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2494              		.loc 1 1081 5 discriminator 1 view .LVU624
  2495              	@ 1081 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c" 1
  2496 003c BFF36F8F 		isb
-ARM GAS  /tmp/ccacDxNy.s 			page 74
+ARM GAS  /tmp/ccKfNcVr.s 			page 74
 
 
  2497              	@ 0 "" 2
@@ -4438,7 +4438,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1085:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
  2537              		.loc 1 1085 14 view .LVU633
  2538 0062 FF20     		movs	r0, #255
-ARM GAS  /tmp/ccacDxNy.s 			page 75
+ARM GAS  /tmp/ccKfNcVr.s 			page 75
 
 
  2539 0064 F7E7     		b	.L180
@@ -4498,7 +4498,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1107:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
 1108:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   if (queue_id == NULL) {
  2579              		.loc 1 1108 3 is_stmt 1 view .LVU643
-ARM GAS  /tmp/ccacDxNy.s 			page 76
+ARM GAS  /tmp/ccKfNcVr.s 			page 76
 
 
  2580              		.loc 1 1108 6 is_stmt 0 view .LVU644
@@ -4558,7 +4558,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2610 002a 0023     		movs	r3, #0
  2611 002c 0093     		str	r3, [sp]
  2612              	.L194:
-ARM GAS  /tmp/ccacDxNy.s 			page 77
+ARM GAS  /tmp/ccKfNcVr.s 			page 77
 
 
 1133:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
@@ -4618,7 +4618,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2655              		.loc 1 1137 9 is_stmt 0 view .LVU670
  2656 005e 3246     		mov	r2, r6
  2657 0060 01A9     		add	r1, sp, #4
-ARM GAS  /tmp/ccacDxNy.s 			page 78
+ARM GAS  /tmp/ccKfNcVr.s 			page 78
 
 
  2658 0062 2846     		mov	r0, r5
@@ -4678,7 +4678,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2701              		.section	.text.osMailCreate,"ax",%progbits
  2702              		.align	1
  2703              		.global	osMailCreate
-ARM GAS  /tmp/ccacDxNy.s 			page 79
+ARM GAS  /tmp/ccKfNcVr.s 			page 79
 
 
  2704              		.syntax unified
@@ -4738,7 +4738,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2733              		.loc 1 1173 57 view .LVU687
  2734 000a 4368     		ldr	r3, [r0, #4]
  2735              		.loc 1 1173 15 view .LVU688
-ARM GAS  /tmp/ccacDxNy.s 			page 80
+ARM GAS  /tmp/ccKfNcVr.s 			page 80
 
 
  2736 000c 0293     		str	r3, [sp, #8]
@@ -4798,7 +4798,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2775 0034 A368     		ldr	r3, [r4, #8]
  2776              		.loc 1 1188 8 view .LVU707
  2777 0036 1E68     		ldr	r6, [r3]
-ARM GAS  /tmp/ccacDxNy.s 			page 81
+ARM GAS  /tmp/ccKfNcVr.s 			page 81
 
 
  2778              		.loc 1 1188 25 view .LVU708
@@ -4858,7 +4858,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2814 0054 FFF7FEFF 		bl	vPortFree
  2815              	.LVL232:
 1190:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
-ARM GAS  /tmp/ccacDxNy.s 			page 82
+ARM GAS  /tmp/ccKfNcVr.s 			page 82
 
 
  2816              		.loc 1 1190 5 view .LVU720
@@ -4918,7 +4918,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1220:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   if (queue_id == NULL) {
  2854              		.loc 1 1220 3 view .LVU729
  2855              		.loc 1 1220 6 is_stmt 0 view .LVU730
-ARM GAS  /tmp/ccacDxNy.s 			page 83
+ARM GAS  /tmp/ccKfNcVr.s 			page 83
 
 
  2856 0002 10B1     		cbz	r0, .L209
@@ -4978,7 +4978,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2893              		.loc 1 1239 3 view .LVU739
  2894              		.loc 1 1239 13 is_stmt 0 view .LVU740
  2895 0004 FFF7FEFF 		bl	osMailAlloc
-ARM GAS  /tmp/ccacDxNy.s 			page 84
+ARM GAS  /tmp/ccKfNcVr.s 			page 84
 
 
  2896              	.LVL239:
@@ -5038,7 +5038,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2937              		.thumb
  2938              		.thumb_func
  2940              	osMailPut:
-ARM GAS  /tmp/ccacDxNy.s 			page 85
+ARM GAS  /tmp/ccKfNcVr.s 			page 85
 
 
  2941              	.LVL244:
@@ -5098,7 +5098,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  2974 0014 0023     		movs	r3, #0
  2975 0016 03AA     		add	r2, sp, #12
  2976 0018 01A9     		add	r1, sp, #4
-ARM GAS  /tmp/ccacDxNy.s 			page 86
+ARM GAS  /tmp/ccKfNcVr.s 			page 86
 
 
  2977 001a 6068     		ldr	r0, [r4, #4]
@@ -5158,7 +5158,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3017 0050 0020     		movs	r0, #0
  3018              	.LVL248:
  3019              	.L219:
-ARM GAS  /tmp/ccacDxNy.s 			page 87
+ARM GAS  /tmp/ccKfNcVr.s 			page 87
 
 
 1281:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** }
@@ -5218,7 +5218,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1290:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osEvent osMailGet (osMailQId queue_id, uint32_t millisec)
 1291:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** {
  3062              		.loc 1 1291 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccacDxNy.s 			page 88
+ARM GAS  /tmp/ccKfNcVr.s 			page 88
 
 
  3063              		.cfi_startproc
@@ -5278,7 +5278,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1312:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****       ticks = 1;
 1313:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     }
 1314:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
-ARM GAS  /tmp/ccacDxNy.s 			page 89
+ARM GAS  /tmp/ccKfNcVr.s 			page 89
 
 
 1315:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
@@ -5338,7 +5338,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1299:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return event;
  3140              		.loc 1 1299 18 is_stmt 0 view .LVU809
  3141 0044 8023     		movs	r3, #128
-ARM GAS  /tmp/ccacDxNy.s 			page 90
+ARM GAS  /tmp/ccKfNcVr.s 			page 90
 
 
  3142 0046 0093     		str	r3, [sp]
@@ -5398,7 +5398,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3179              		.loc 1 1336 3 is_stmt 1 view .LVU822
  3180              		.loc 1 1336 10 is_stmt 0 view .LVU823
  3181 006e 6B46     		mov	r3, sp
-ARM GAS  /tmp/ccacDxNy.s 			page 91
+ARM GAS  /tmp/ccKfNcVr.s 			page 91
 
 
  3182 0070 93E80700 		ldm	r3, {r0, r1, r2}
@@ -5458,7 +5458,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3223              		.loc 1 1347 1 view .LVU830
  3224 0002 08B5     		push	{r3, lr}
  3225              	.LCFI86:
-ARM GAS  /tmp/ccacDxNy.s 			page 92
+ARM GAS  /tmp/ccKfNcVr.s 			page 92
 
 
  3226              		.cfi_def_cfa_offset 8
@@ -5518,7 +5518,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3266              	.LCFI88:
  3267              		.cfi_def_cfa_offset 8
  3268              		.cfi_offset 3, -8
-ARM GAS  /tmp/ccacDxNy.s 			page 93
+ARM GAS  /tmp/ccKfNcVr.s 			page 93
 
 
  3269              		.cfi_offset 14, -4
@@ -5578,7 +5578,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1389:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   {
 1390:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   case eRunning :
 1391:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     result = osThreadRunning;
-ARM GAS  /tmp/ccacDxNy.s 			page 94
+ARM GAS  /tmp/ccKfNcVr.s 			page 94
 
 
 1392:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     break;
@@ -5638,7 +5638,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3309              		.loc 1 1435 5 is_stmt 1 view .LVU846
  3310 0002 FFF7FEFF 		bl	vTaskSuspend
  3311              	.LVL271:
-ARM GAS  /tmp/ccacDxNy.s 			page 95
+ARM GAS  /tmp/ccKfNcVr.s 			page 95
 
 
 1436:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   
@@ -5698,7 +5698,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3350              	.LVL274:
  3351              		.loc 1 1453 8 discriminator 1 view .LVU856
  3352 0010 0128     		cmp	r0, #1
-ARM GAS  /tmp/ccacDxNy.s 			page 96
+ARM GAS  /tmp/ccKfNcVr.s 			page 96
 
 
  3353 0012 0DD1     		bne	.L256
@@ -5758,7 +5758,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1469:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @brief  Suspend execution of a all active threads.
 1470:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @retval  status code that indicates the execution status of the function.
 1471:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
-ARM GAS  /tmp/ccacDxNy.s 			page 97
+ARM GAS  /tmp/ccKfNcVr.s 			page 97
 
 
 1472:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osStatus osThreadSuspendAll (void)
@@ -5818,7 +5818,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3436 0006 0128     		cmp	r0, #1
  3437 0008 01D0     		beq	.L264
 1486:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return osOK;
-ARM GAS  /tmp/ccacDxNy.s 			page 98
+ARM GAS  /tmp/ccKfNcVr.s 			page 98
 
 
 1487:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   else
@@ -5878,7 +5878,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3475 0004 0121     		movs	r1, #1
  3476              	.LVL280:
  3477              	.L266:
-ARM GAS  /tmp/ccacDxNy.s 			page 99
+ARM GAS  /tmp/ccKfNcVr.s 			page 99
 
 
  3478              		.loc 1 1504 3 discriminator 4 view .LVU881
@@ -5938,7 +5938,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3506 0000 8120     		movs	r0, #129
  3507              	.LVL283:
  3508              		.loc 1 1532 1 view .LVU888
-ARM GAS  /tmp/ccacDxNy.s 			page 100
+ARM GAS  /tmp/ccKfNcVr.s 			page 100
 
 
  3509 0002 7047     		bx	lr
@@ -5998,7 +5998,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1553:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @retval event information that includes status code.
 1554:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
 1555:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osEvent osMessagePeek (osMessageQId queue_id, uint32_t millisec)
-ARM GAS  /tmp/ccacDxNy.s 			page 101
+ARM GAS  /tmp/ccKfNcVr.s 			page 101
 
 
 1556:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** {
@@ -6058,7 +6058,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3578              		.loc 1 1578 3 view .LVU905
  3579              		.loc 1 1578 7 is_stmt 0 view .LVU906
  3580 000e 02A9     		add	r1, sp, #8
-ARM GAS  /tmp/ccacDxNy.s 			page 102
+ARM GAS  /tmp/ccKfNcVr.s 			page 102
 
 
  3581              	.LVL289:
@@ -6118,7 +6118,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3621              		.loc 1 1564 5 is_stmt 1 view .LVU918
 1564:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****   }
  3622              		.loc 1 1564 12 is_stmt 0 view .LVU919
-ARM GAS  /tmp/ccacDxNy.s 			page 103
+ARM GAS  /tmp/ccKfNcVr.s 			page 103
 
 
  3623 0032 04AB     		add	r3, sp, #16
@@ -6178,7 +6178,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3666              		.loc 1 1599 5 is_stmt 1 view .LVU928
  3667              		.loc 1 1599 12 is_stmt 0 view .LVU929
  3668 000a 2046     		mov	r0, r4
-ARM GAS  /tmp/ccacDxNy.s 			page 104
+ARM GAS  /tmp/ccKfNcVr.s 			page 104
 
 
  3669 000c FFF7FEFF 		bl	uxQueueMessagesWaitingFromISR
@@ -6238,7 +6238,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3708              	.LVL302:
 1615:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** }
  3709              		.loc 1 1615 1 view .LVU937
-ARM GAS  /tmp/ccacDxNy.s 			page 105
+ARM GAS  /tmp/ccKfNcVr.s 			page 105
 
 
  3710 0006 08BD     		pop	{r3, pc}
@@ -6298,7 +6298,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3750 0012 10BD     		pop	{r4, pc}
  3751              	.LVL306:
  3752              	.L289:
-ARM GAS  /tmp/ccacDxNy.s 			page 106
+ARM GAS  /tmp/ccKfNcVr.s 			page 106
 
 
 1625:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c ****     return osErrorISR;
@@ -6358,7 +6358,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3783              		.section	.text.osRecursiveMutexRelease,"ax",%progbits
  3784              		.align	1
  3785              		.global	osRecursiveMutexRelease
-ARM GAS  /tmp/ccacDxNy.s 			page 107
+ARM GAS  /tmp/ccKfNcVr.s 			page 107
 
 
  3786              		.syntax unified
@@ -6418,7 +6418,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1684:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** */
 1685:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** osStatus osRecursiveMutexWait (osMutexId mutex_id, uint32_t millisec)
 1686:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** {
-ARM GAS  /tmp/ccacDxNy.s 			page 108
+ARM GAS  /tmp/ccKfNcVr.s 			page 108
 
 
  3817              		.loc 1 1686 1 is_stmt 1 view -0
@@ -6478,7 +6478,7 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
 1719:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** /**
 1720:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @brief  Returns the current count value of a counting semaphore
 1721:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @param  semaphore_id  semaphore_id ID obtained by \ref osSemaphoreCreate.
-ARM GAS  /tmp/ccacDxNy.s 			page 109
+ARM GAS  /tmp/ccKfNcVr.s 			page 109
 
 
 1722:Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.c **** * @retval  count value
@@ -6519,131 +6519,131 @@ ARM GAS  /tmp/ccacDxNy.s 			page 1
  3871              		.file 13 "Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h"
  3872              		.file 14 "/home/xhr/armgcc/arm-gnu-toolchain-13.2.Rel1-x86_64-arm-none-eabi/arm-none-eabi/include/
  3873              		.file 15 "Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
-ARM GAS  /tmp/ccacDxNy.s 			page 110
+ARM GAS  /tmp/ccKfNcVr.s 			page 110
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 cmsis_os.c
-     /tmp/ccacDxNy.s:20     .text.makeFreeRtosPriority:00000000 $t
-     /tmp/ccacDxNy.s:25     .text.makeFreeRtosPriority:00000000 makeFreeRtosPriority
-     /tmp/ccacDxNy.s:56     .text.makeCmsisPriority:00000000 $t
-     /tmp/ccacDxNy.s:61     .text.makeCmsisPriority:00000000 makeCmsisPriority
-     /tmp/ccacDxNy.s:95     .text.inHandlerMode:00000000 $t
-     /tmp/ccacDxNy.s:100    .text.inHandlerMode:00000000 inHandlerMode
-     /tmp/ccacDxNy.s:135    .text.osKernelStart:00000000 $t
-     /tmp/ccacDxNy.s:141    .text.osKernelStart:00000000 osKernelStart
-     /tmp/ccacDxNy.s:163    .text.osKernelRunning:00000000 $t
-     /tmp/ccacDxNy.s:169    .text.osKernelRunning:00000000 osKernelRunning
-     /tmp/ccacDxNy.s:200    .text.osKernelSysTick:00000000 $t
-     /tmp/ccacDxNy.s:206    .text.osKernelSysTick:00000000 osKernelSysTick
-     /tmp/ccacDxNy.s:240    .text.osThreadCreate:00000000 $t
-     /tmp/ccacDxNy.s:246    .text.osThreadCreate:00000000 osThreadCreate
-     /tmp/ccacDxNy.s:352    .text.osThreadGetId:00000000 $t
-     /tmp/ccacDxNy.s:358    .text.osThreadGetId:00000000 osThreadGetId
-     /tmp/ccacDxNy.s:379    .text.osThreadTerminate:00000000 $t
-     /tmp/ccacDxNy.s:385    .text.osThreadTerminate:00000000 osThreadTerminate
-     /tmp/ccacDxNy.s:409    .text.osThreadYield:00000000 $t
-     /tmp/ccacDxNy.s:415    .text.osThreadYield:00000000 osThreadYield
-     /tmp/ccacDxNy.s:446    .text.osThreadSetPriority:00000000 $t
-     /tmp/ccacDxNy.s:452    .text.osThreadSetPriority:00000000 osThreadSetPriority
-     /tmp/ccacDxNy.s:487    .text.osThreadGetPriority:00000000 $t
-     /tmp/ccacDxNy.s:493    .text.osThreadGetPriority:00000000 osThreadGetPriority
-     /tmp/ccacDxNy.s:540    .text.osDelay:00000000 $t
-     /tmp/ccacDxNy.s:546    .text.osDelay:00000000 osDelay
-     /tmp/ccacDxNy.s:578    .rodata.osTimerCreate.str1.4:00000000 $d
-     /tmp/ccacDxNy.s:582    .text.osTimerCreate:00000000 $t
-     /tmp/ccacDxNy.s:588    .text.osTimerCreate:00000000 osTimerCreate
-     /tmp/ccacDxNy.s:680    .text.osTimerCreate:00000040 $d
-     /tmp/ccacDxNy.s:685    .text.osTimerStart:00000000 $t
-     /tmp/ccacDxNy.s:691    .text.osTimerStart:00000000 osTimerStart
-     /tmp/ccacDxNy.s:812    .text.osTimerStop:00000000 $t
-     /tmp/ccacDxNy.s:818    .text.osTimerStop:00000000 osTimerStop
-     /tmp/ccacDxNy.s:923    .text.osTimerDelete:00000000 $t
-     /tmp/ccacDxNy.s:929    .text.osTimerDelete:00000000 osTimerDelete
-     /tmp/ccacDxNy.s:993    .text.osSignalSet:00000000 $t
-     /tmp/ccacDxNy.s:999    .text.osSignalSet:00000000 osSignalSet
-     /tmp/ccacDxNy.s:1102   .text.osSignalWait:00000000 $t
-     /tmp/ccacDxNy.s:1108   .text.osSignalWait:00000000 osSignalWait
-     /tmp/ccacDxNy.s:1214   .text.osMutexCreate:00000000 $t
-     /tmp/ccacDxNy.s:1220   .text.osMutexCreate:00000000 osMutexCreate
-     /tmp/ccacDxNy.s:1262   .text.osMutexWait:00000000 $t
-     /tmp/ccacDxNy.s:1268   .text.osMutexWait:00000000 osMutexWait
-     /tmp/ccacDxNy.s:1383   .text.osMutexRelease:00000000 $t
-     /tmp/ccacDxNy.s:1389   .text.osMutexRelease:00000000 osMutexRelease
-     /tmp/ccacDxNy.s:1490   .text.osMutexDelete:00000000 $t
-     /tmp/ccacDxNy.s:1496   .text.osMutexDelete:00000000 osMutexDelete
-     /tmp/ccacDxNy.s:1535   .text.osSemaphoreCreate:00000000 $t
-     /tmp/ccacDxNy.s:1541   .text.osSemaphoreCreate:00000000 osSemaphoreCreate
-     /tmp/ccacDxNy.s:1651   .text.osSemaphoreWait:00000000 $t
-     /tmp/ccacDxNy.s:1657   .text.osSemaphoreWait:00000000 osSemaphoreWait
-     /tmp/ccacDxNy.s:1767   .text.osSemaphoreRelease:00000000 $t
-     /tmp/ccacDxNy.s:1773   .text.osSemaphoreRelease:00000000 osSemaphoreRelease
-     /tmp/ccacDxNy.s:1874   .text.osSemaphoreDelete:00000000 $t
-ARM GAS  /tmp/ccacDxNy.s 			page 111
+     /tmp/ccKfNcVr.s:20     .text.makeFreeRtosPriority:00000000 $t
+     /tmp/ccKfNcVr.s:25     .text.makeFreeRtosPriority:00000000 makeFreeRtosPriority
+     /tmp/ccKfNcVr.s:56     .text.makeCmsisPriority:00000000 $t
+     /tmp/ccKfNcVr.s:61     .text.makeCmsisPriority:00000000 makeCmsisPriority
+     /tmp/ccKfNcVr.s:95     .text.inHandlerMode:00000000 $t
+     /tmp/ccKfNcVr.s:100    .text.inHandlerMode:00000000 inHandlerMode
+     /tmp/ccKfNcVr.s:135    .text.osKernelStart:00000000 $t
+     /tmp/ccKfNcVr.s:141    .text.osKernelStart:00000000 osKernelStart
+     /tmp/ccKfNcVr.s:163    .text.osKernelRunning:00000000 $t
+     /tmp/ccKfNcVr.s:169    .text.osKernelRunning:00000000 osKernelRunning
+     /tmp/ccKfNcVr.s:200    .text.osKernelSysTick:00000000 $t
+     /tmp/ccKfNcVr.s:206    .text.osKernelSysTick:00000000 osKernelSysTick
+     /tmp/ccKfNcVr.s:240    .text.osThreadCreate:00000000 $t
+     /tmp/ccKfNcVr.s:246    .text.osThreadCreate:00000000 osThreadCreate
+     /tmp/ccKfNcVr.s:352    .text.osThreadGetId:00000000 $t
+     /tmp/ccKfNcVr.s:358    .text.osThreadGetId:00000000 osThreadGetId
+     /tmp/ccKfNcVr.s:379    .text.osThreadTerminate:00000000 $t
+     /tmp/ccKfNcVr.s:385    .text.osThreadTerminate:00000000 osThreadTerminate
+     /tmp/ccKfNcVr.s:409    .text.osThreadYield:00000000 $t
+     /tmp/ccKfNcVr.s:415    .text.osThreadYield:00000000 osThreadYield
+     /tmp/ccKfNcVr.s:446    .text.osThreadSetPriority:00000000 $t
+     /tmp/ccKfNcVr.s:452    .text.osThreadSetPriority:00000000 osThreadSetPriority
+     /tmp/ccKfNcVr.s:487    .text.osThreadGetPriority:00000000 $t
+     /tmp/ccKfNcVr.s:493    .text.osThreadGetPriority:00000000 osThreadGetPriority
+     /tmp/ccKfNcVr.s:540    .text.osDelay:00000000 $t
+     /tmp/ccKfNcVr.s:546    .text.osDelay:00000000 osDelay
+     /tmp/ccKfNcVr.s:578    .rodata.osTimerCreate.str1.4:00000000 $d
+     /tmp/ccKfNcVr.s:582    .text.osTimerCreate:00000000 $t
+     /tmp/ccKfNcVr.s:588    .text.osTimerCreate:00000000 osTimerCreate
+     /tmp/ccKfNcVr.s:680    .text.osTimerCreate:00000040 $d
+     /tmp/ccKfNcVr.s:685    .text.osTimerStart:00000000 $t
+     /tmp/ccKfNcVr.s:691    .text.osTimerStart:00000000 osTimerStart
+     /tmp/ccKfNcVr.s:812    .text.osTimerStop:00000000 $t
+     /tmp/ccKfNcVr.s:818    .text.osTimerStop:00000000 osTimerStop
+     /tmp/ccKfNcVr.s:923    .text.osTimerDelete:00000000 $t
+     /tmp/ccKfNcVr.s:929    .text.osTimerDelete:00000000 osTimerDelete
+     /tmp/ccKfNcVr.s:993    .text.osSignalSet:00000000 $t
+     /tmp/ccKfNcVr.s:999    .text.osSignalSet:00000000 osSignalSet
+     /tmp/ccKfNcVr.s:1102   .text.osSignalWait:00000000 $t
+     /tmp/ccKfNcVr.s:1108   .text.osSignalWait:00000000 osSignalWait
+     /tmp/ccKfNcVr.s:1214   .text.osMutexCreate:00000000 $t
+     /tmp/ccKfNcVr.s:1220   .text.osMutexCreate:00000000 osMutexCreate
+     /tmp/ccKfNcVr.s:1262   .text.osMutexWait:00000000 $t
+     /tmp/ccKfNcVr.s:1268   .text.osMutexWait:00000000 osMutexWait
+     /tmp/ccKfNcVr.s:1383   .text.osMutexRelease:00000000 $t
+     /tmp/ccKfNcVr.s:1389   .text.osMutexRelease:00000000 osMutexRelease
+     /tmp/ccKfNcVr.s:1490   .text.osMutexDelete:00000000 $t
+     /tmp/ccKfNcVr.s:1496   .text.osMutexDelete:00000000 osMutexDelete
+     /tmp/ccKfNcVr.s:1535   .text.osSemaphoreCreate:00000000 $t
+     /tmp/ccKfNcVr.s:1541   .text.osSemaphoreCreate:00000000 osSemaphoreCreate
+     /tmp/ccKfNcVr.s:1651   .text.osSemaphoreWait:00000000 $t
+     /tmp/ccKfNcVr.s:1657   .text.osSemaphoreWait:00000000 osSemaphoreWait
+     /tmp/ccKfNcVr.s:1767   .text.osSemaphoreRelease:00000000 $t
+     /tmp/ccKfNcVr.s:1773   .text.osSemaphoreRelease:00000000 osSemaphoreRelease
+     /tmp/ccKfNcVr.s:1874   .text.osSemaphoreDelete:00000000 $t
+ARM GAS  /tmp/ccKfNcVr.s 			page 111
 
 
-     /tmp/ccacDxNy.s:1880   .text.osSemaphoreDelete:00000000 osSemaphoreDelete
-     /tmp/ccacDxNy.s:1919   .text.osPoolCreate:00000000 $t
-     /tmp/ccacDxNy.s:1925   .text.osPoolCreate:00000000 osPoolCreate
-     /tmp/ccacDxNy.s:2059   .text.osPoolAlloc:00000000 $t
-     /tmp/ccacDxNy.s:2065   .text.osPoolAlloc:00000000 osPoolAlloc
-     /tmp/ccacDxNy.s:2223   .text.osPoolCAlloc:00000000 $t
-     /tmp/ccacDxNy.s:2229   .text.osPoolCAlloc:00000000 osPoolCAlloc
-     /tmp/ccacDxNy.s:2260   .text.osPoolFree:00000000 $t
-     /tmp/ccacDxNy.s:2266   .text.osPoolFree:00000000 osPoolFree
-     /tmp/ccacDxNy.s:2357   .text.osMessageCreate:00000000 $t
-     /tmp/ccacDxNy.s:2363   .text.osMessageCreate:00000000 osMessageCreate
-     /tmp/ccacDxNy.s:2425   .text.osMessagePut:00000000 $t
-     /tmp/ccacDxNy.s:2431   .text.osMessagePut:00000000 osMessagePut
-     /tmp/ccacDxNy.s:2544   .text.osMessageGet:00000000 $t
-     /tmp/ccacDxNy.s:2550   .text.osMessageGet:00000000 osMessageGet
-     /tmp/ccacDxNy.s:2702   .text.osMailCreate:00000000 $t
-     /tmp/ccacDxNy.s:2708   .text.osMailCreate:00000000 osMailCreate
-     /tmp/ccacDxNy.s:2833   .text.osMailAlloc:00000000 $t
-     /tmp/ccacDxNy.s:2839   .text.osMailAlloc:00000000 osMailAlloc
-     /tmp/ccacDxNy.s:2872   .text.osMailCAlloc:00000000 $t
-     /tmp/ccacDxNy.s:2878   .text.osMailCAlloc:00000000 osMailCAlloc
-     /tmp/ccacDxNy.s:2934   .text.osMailPut:00000000 $t
-     /tmp/ccacDxNy.s:2940   .text.osMailPut:00000000 osMailPut
-     /tmp/ccacDxNy.s:3053   .text.osMailGet:00000000 $t
-     /tmp/ccacDxNy.s:3059   .text.osMailGet:00000000 osMailGet
-     /tmp/ccacDxNy.s:3207   .text.osMailFree:00000000 $t
-     /tmp/ccacDxNy.s:3213   .text.osMailFree:00000000 osMailFree
-     /tmp/ccacDxNy.s:3253   .text.osSystickHandler:00000000 $t
-     /tmp/ccacDxNy.s:3259   .text.osSystickHandler:00000000 osSystickHandler
-     /tmp/ccacDxNy.s:3290   .text.osThreadSuspend:00000000 $t
-     /tmp/ccacDxNy.s:3296   .text.osThreadSuspend:00000000 osThreadSuspend
-     /tmp/ccacDxNy.s:3320   .text.osThreadResume:00000000 $t
-     /tmp/ccacDxNy.s:3326   .text.osThreadResume:00000000 osThreadResume
-     /tmp/ccacDxNy.s:3386   .text.osThreadSuspendAll:00000000 $t
-     /tmp/ccacDxNy.s:3392   .text.osThreadSuspendAll:00000000 osThreadSuspendAll
-     /tmp/ccacDxNy.s:3414   .text.osThreadResumeAll:00000000 $t
-     /tmp/ccacDxNy.s:3420   .text.osThreadResumeAll:00000000 osThreadResumeAll
-     /tmp/ccacDxNy.s:3451   .text.osDelayUntil:00000000 $t
-     /tmp/ccacDxNy.s:3457   .text.osDelayUntil:00000000 osDelayUntil
-     /tmp/ccacDxNy.s:3489   .text.osAbortDelay:00000000 $t
-     /tmp/ccacDxNy.s:3495   .text.osAbortDelay:00000000 osAbortDelay
-     /tmp/ccacDxNy.s:3514   .text.osThreadList:00000000 $t
-     /tmp/ccacDxNy.s:3520   .text.osThreadList:00000000 osThreadList
-     /tmp/ccacDxNy.s:3538   .text.osMessagePeek:00000000 $t
-     /tmp/ccacDxNy.s:3544   .text.osMessagePeek:00000000 osMessagePeek
-     /tmp/ccacDxNy.s:3640   .text.osMessageWaiting:00000000 $t
-     /tmp/ccacDxNy.s:3646   .text.osMessageWaiting:00000000 osMessageWaiting
-     /tmp/ccacDxNy.s:3686   .text.osMessageAvailableSpace:00000000 $t
-     /tmp/ccacDxNy.s:3692   .text.osMessageAvailableSpace:00000000 osMessageAvailableSpace
-     /tmp/ccacDxNy.s:3715   .text.osMessageDelete:00000000 $t
-     /tmp/ccacDxNy.s:3721   .text.osMessageDelete:00000000 osMessageDelete
-     /tmp/ccacDxNy.s:3760   .text.osRecursiveMutexCreate:00000000 $t
-     /tmp/ccacDxNy.s:3766   .text.osRecursiveMutexCreate:00000000 osRecursiveMutexCreate
-     /tmp/ccacDxNy.s:3784   .text.osRecursiveMutexRelease:00000000 $t
-     /tmp/ccacDxNy.s:3790   .text.osRecursiveMutexRelease:00000000 osRecursiveMutexRelease
-     /tmp/ccacDxNy.s:3808   .text.osRecursiveMutexWait:00000000 $t
-     /tmp/ccacDxNy.s:3814   .text.osRecursiveMutexWait:00000000 osRecursiveMutexWait
-ARM GAS  /tmp/ccacDxNy.s 			page 112
+     /tmp/ccKfNcVr.s:1880   .text.osSemaphoreDelete:00000000 osSemaphoreDelete
+     /tmp/ccKfNcVr.s:1919   .text.osPoolCreate:00000000 $t
+     /tmp/ccKfNcVr.s:1925   .text.osPoolCreate:00000000 osPoolCreate
+     /tmp/ccKfNcVr.s:2059   .text.osPoolAlloc:00000000 $t
+     /tmp/ccKfNcVr.s:2065   .text.osPoolAlloc:00000000 osPoolAlloc
+     /tmp/ccKfNcVr.s:2223   .text.osPoolCAlloc:00000000 $t
+     /tmp/ccKfNcVr.s:2229   .text.osPoolCAlloc:00000000 osPoolCAlloc
+     /tmp/ccKfNcVr.s:2260   .text.osPoolFree:00000000 $t
+     /tmp/ccKfNcVr.s:2266   .text.osPoolFree:00000000 osPoolFree
+     /tmp/ccKfNcVr.s:2357   .text.osMessageCreate:00000000 $t
+     /tmp/ccKfNcVr.s:2363   .text.osMessageCreate:00000000 osMessageCreate
+     /tmp/ccKfNcVr.s:2425   .text.osMessagePut:00000000 $t
+     /tmp/ccKfNcVr.s:2431   .text.osMessagePut:00000000 osMessagePut
+     /tmp/ccKfNcVr.s:2544   .text.osMessageGet:00000000 $t
+     /tmp/ccKfNcVr.s:2550   .text.osMessageGet:00000000 osMessageGet
+     /tmp/ccKfNcVr.s:2702   .text.osMailCreate:00000000 $t
+     /tmp/ccKfNcVr.s:2708   .text.osMailCreate:00000000 osMailCreate
+     /tmp/ccKfNcVr.s:2833   .text.osMailAlloc:00000000 $t
+     /tmp/ccKfNcVr.s:2839   .text.osMailAlloc:00000000 osMailAlloc
+     /tmp/ccKfNcVr.s:2872   .text.osMailCAlloc:00000000 $t
+     /tmp/ccKfNcVr.s:2878   .text.osMailCAlloc:00000000 osMailCAlloc
+     /tmp/ccKfNcVr.s:2934   .text.osMailPut:00000000 $t
+     /tmp/ccKfNcVr.s:2940   .text.osMailPut:00000000 osMailPut
+     /tmp/ccKfNcVr.s:3053   .text.osMailGet:00000000 $t
+     /tmp/ccKfNcVr.s:3059   .text.osMailGet:00000000 osMailGet
+     /tmp/ccKfNcVr.s:3207   .text.osMailFree:00000000 $t
+     /tmp/ccKfNcVr.s:3213   .text.osMailFree:00000000 osMailFree
+     /tmp/ccKfNcVr.s:3253   .text.osSystickHandler:00000000 $t
+     /tmp/ccKfNcVr.s:3259   .text.osSystickHandler:00000000 osSystickHandler
+     /tmp/ccKfNcVr.s:3290   .text.osThreadSuspend:00000000 $t
+     /tmp/ccKfNcVr.s:3296   .text.osThreadSuspend:00000000 osThreadSuspend
+     /tmp/ccKfNcVr.s:3320   .text.osThreadResume:00000000 $t
+     /tmp/ccKfNcVr.s:3326   .text.osThreadResume:00000000 osThreadResume
+     /tmp/ccKfNcVr.s:3386   .text.osThreadSuspendAll:00000000 $t
+     /tmp/ccKfNcVr.s:3392   .text.osThreadSuspendAll:00000000 osThreadSuspendAll
+     /tmp/ccKfNcVr.s:3414   .text.osThreadResumeAll:00000000 $t
+     /tmp/ccKfNcVr.s:3420   .text.osThreadResumeAll:00000000 osThreadResumeAll
+     /tmp/ccKfNcVr.s:3451   .text.osDelayUntil:00000000 $t
+     /tmp/ccKfNcVr.s:3457   .text.osDelayUntil:00000000 osDelayUntil
+     /tmp/ccKfNcVr.s:3489   .text.osAbortDelay:00000000 $t
+     /tmp/ccKfNcVr.s:3495   .text.osAbortDelay:00000000 osAbortDelay
+     /tmp/ccKfNcVr.s:3514   .text.osThreadList:00000000 $t
+     /tmp/ccKfNcVr.s:3520   .text.osThreadList:00000000 osThreadList
+     /tmp/ccKfNcVr.s:3538   .text.osMessagePeek:00000000 $t
+     /tmp/ccKfNcVr.s:3544   .text.osMessagePeek:00000000 osMessagePeek
+     /tmp/ccKfNcVr.s:3640   .text.osMessageWaiting:00000000 $t
+     /tmp/ccKfNcVr.s:3646   .text.osMessageWaiting:00000000 osMessageWaiting
+     /tmp/ccKfNcVr.s:3686   .text.osMessageAvailableSpace:00000000 $t
+     /tmp/ccKfNcVr.s:3692   .text.osMessageAvailableSpace:00000000 osMessageAvailableSpace
+     /tmp/ccKfNcVr.s:3715   .text.osMessageDelete:00000000 $t
+     /tmp/ccKfNcVr.s:3721   .text.osMessageDelete:00000000 osMessageDelete
+     /tmp/ccKfNcVr.s:3760   .text.osRecursiveMutexCreate:00000000 $t
+     /tmp/ccKfNcVr.s:3766   .text.osRecursiveMutexCreate:00000000 osRecursiveMutexCreate
+     /tmp/ccKfNcVr.s:3784   .text.osRecursiveMutexRelease:00000000 $t
+     /tmp/ccKfNcVr.s:3790   .text.osRecursiveMutexRelease:00000000 osRecursiveMutexRelease
+     /tmp/ccKfNcVr.s:3808   .text.osRecursiveMutexWait:00000000 $t
+     /tmp/ccKfNcVr.s:3814   .text.osRecursiveMutexWait:00000000 osRecursiveMutexWait
+ARM GAS  /tmp/ccKfNcVr.s 			page 112
 
 
-     /tmp/ccacDxNy.s:3832   .text.osSemaphoreGetCount:00000000 $t
-     /tmp/ccacDxNy.s:3838   .text.osSemaphoreGetCount:00000000 osSemaphoreGetCount
+     /tmp/ccKfNcVr.s:3832   .text.osSemaphoreGetCount:00000000 $t
+     /tmp/ccKfNcVr.s:3838   .text.osSemaphoreGetCount:00000000 osSemaphoreGetCount
 
 UNDEFINED SYMBOLS
 vTaskStartScheduler

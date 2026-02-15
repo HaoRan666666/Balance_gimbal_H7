@@ -1,4 +1,4 @@
-ARM GAS  /tmp/ccFHYgoi.s 			page 1
+ARM GAS  /tmp/ccTSI7O9.s 			page 1
 
 
    1              		.cpu cortex-m7
@@ -58,7 +58,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
   28:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   */
   29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** 
   30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** /** @defgroup PCDEx PCDEx
-ARM GAS  /tmp/ccFHYgoi.s 			page 2
+ARM GAS  /tmp/ccTSI7O9.s 			page 2
 
 
   31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   * @brief PCD Extended HAL module driver
@@ -118,7 +118,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
   40              		.loc 1 73 3 view .LVU3
   74:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** 
   75:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   /*  TXn min size = 16 words. (n  : Transmit FIFO index)
-ARM GAS  /tmp/ccFHYgoi.s 			page 3
+ARM GAS  /tmp/ccTSI7O9.s 			page 3
 
 
   76:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****       When a TxFIFO is not used, the Configuration should be as follows:
@@ -178,7 +178,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
   66 0014 7047     		bx	lr
   67              	.LVL4:
   68              	.L2:
-ARM GAS  /tmp/ccFHYgoi.s 			page 4
+ARM GAS  /tmp/ccTSI7O9.s 			page 4
 
 
   69              	.LCFI2:
@@ -238,7 +238,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  100:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   }
  108              		.loc 1 100 65 is_stmt 0 view .LVU30
  109 003c 40EA0240 		orr	r0, r0, r2, lsl #16
-ARM GAS  /tmp/ccFHYgoi.s 			page 5
+ARM GAS  /tmp/ccTSI7O9.s 			page 5
 
 
  110              	.LVL10:
@@ -298,7 +298,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  153              		.thumb_func
  155              	HAL_PCDEx_ActivateLPM:
  156              	.LVL13:
-ARM GAS  /tmp/ccFHYgoi.s 			page 6
+ARM GAS  /tmp/ccTSI7O9.s 			page 6
 
 
  157              	.LFB352:
@@ -358,7 +358,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  194              		.loc 1 134 1 is_stmt 0 view .LVU55
  195 0020 7047     		bx	lr
  196              	.L10:
-ARM GAS  /tmp/ccFHYgoi.s 			page 7
+ARM GAS  /tmp/ccTSI7O9.s 			page 7
 
 
  197 0022 00BF     		.align	2
@@ -418,7 +418,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  240              		.loc 1 147 17 view .LVU68
  241 0014 014A     		ldr	r2, .L12
  242 0016 0A40     		ands	r2, r2, r1
-ARM GAS  /tmp/ccFHYgoi.s 			page 8
+ARM GAS  /tmp/ccTSI7O9.s 			page 8
 
 
  243 0018 5A65     		str	r2, [r3, #84]
@@ -478,7 +478,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   USBx->GCCFG |= USB_OTG_GCCFG_PDEN;
  184:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   HAL_Delay(50U);
  185:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** 
-ARM GAS  /tmp/ccFHYgoi.s 			page 9
+ARM GAS  /tmp/ccTSI7O9.s 			page 9
 
 
  186:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   if ((USBx->GCCFG & USB_OTG_GCCFG_PDET) == 0U)
@@ -538,7 +538,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  240:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** #else
  241:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****     HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_DISCOVERY_COMPLETED);
  242:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
-ARM GAS  /tmp/ccFHYgoi.s 			page 10
+ARM GAS  /tmp/ccTSI7O9.s 			page 10
 
 
  243:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   }
@@ -598,7 +598,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  264:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 1U;
  297              		.loc 1 264 3 is_stmt 1 view .LVU86
  298              		.loc 1 264 33 is_stmt 0 view .LVU87
-ARM GAS  /tmp/ccFHYgoi.s 			page 11
+ARM GAS  /tmp/ccTSI7O9.s 			page 11
 
 
  299 0022 0123     		movs	r3, #1
@@ -658,7 +658,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  340              		.loc 1 279 7 is_stmt 0 view .LVU100
  341 000c 996B     		ldr	r1, [r3, #56]
  342              		.loc 1 279 15 view .LVU101
-ARM GAS  /tmp/ccFHYgoi.s 			page 12
+ARM GAS  /tmp/ccTSI7O9.s 			page 12
 
 
  343 000e 21F40021 		bic	r1, r1, #524288
@@ -718,7 +718,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  378              		.loc 1 300 3 view .LVU111
  301:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   UNUSED(msg);
  379              		.loc 1 301 3 view .LVU112
-ARM GAS  /tmp/ccFHYgoi.s 			page 13
+ARM GAS  /tmp/ccTSI7O9.s 			page 13
 
 
  302:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c **** 
@@ -778,7 +778,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  416              	.LFB354:
  159:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
  417              		.loc 1 159 1 is_stmt 1 view -0
-ARM GAS  /tmp/ccFHYgoi.s 			page 14
+ARM GAS  /tmp/ccTSI7O9.s 			page 14
 
 
  418              		.cfi_startproc
@@ -838,7 +838,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  458 0022 23D1     		bne	.L26
  459              	.L19:
  181:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   HAL_Delay(50U);
-ARM GAS  /tmp/ccFHYgoi.s 			page 15
+ARM GAS  /tmp/ccTSI7O9.s 			page 15
 
 
  460              		.loc 1 181 3 is_stmt 1 view .LVU133
@@ -898,7 +898,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  499 0056 FFF7FEFF 		bl	HAL_GetTick
  500              	.LVL40:
  228:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****   {
-ARM GAS  /tmp/ccFHYgoi.s 			page 16
+ARM GAS  /tmp/ccTSI7O9.s 			page 16
 
 
  501              		.loc 1 228 22 discriminator 1 view .LVU149
@@ -958,7 +958,7 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  204:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****     {
  543              		.loc 1 204 5 view .LVU162
  204:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pcd_ex.c ****     {
-ARM GAS  /tmp/ccFHYgoi.s 			page 17
+ARM GAS  /tmp/ccTSI7O9.s 			page 17
 
 
  544              		.loc 1 204 14 is_stmt 0 view .LVU163
@@ -1003,31 +1003,31 @@ ARM GAS  /tmp/ccFHYgoi.s 			page 1
  579              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_usb.h"
  580              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd.h"
  581              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
-ARM GAS  /tmp/ccFHYgoi.s 			page 18
+ARM GAS  /tmp/ccTSI7O9.s 			page 18
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32h7xx_hal_pcd_ex.c
-     /tmp/ccFHYgoi.s:20     .text.HAL_PCDEx_SetTxFiFo:00000000 $t
-     /tmp/ccFHYgoi.s:26     .text.HAL_PCDEx_SetTxFiFo:00000000 HAL_PCDEx_SetTxFiFo
-     /tmp/ccFHYgoi.s:120    .text.HAL_PCDEx_SetRxFiFo:00000000 $t
-     /tmp/ccFHYgoi.s:126    .text.HAL_PCDEx_SetRxFiFo:00000000 HAL_PCDEx_SetRxFiFo
-     /tmp/ccFHYgoi.s:149    .text.HAL_PCDEx_ActivateLPM:00000000 $t
-     /tmp/ccFHYgoi.s:155    .text.HAL_PCDEx_ActivateLPM:00000000 HAL_PCDEx_ActivateLPM
-     /tmp/ccFHYgoi.s:199    .text.HAL_PCDEx_ActivateLPM:00000024 $d
-     /tmp/ccFHYgoi.s:204    .text.HAL_PCDEx_DeActivateLPM:00000000 $t
-     /tmp/ccFHYgoi.s:210    .text.HAL_PCDEx_DeActivateLPM:00000000 HAL_PCDEx_DeActivateLPM
-     /tmp/ccFHYgoi.s:250    .text.HAL_PCDEx_DeActivateLPM:0000001c $d
-     /tmp/ccFHYgoi.s:255    .text.HAL_PCDEx_ActivateBCD:00000000 $t
-     /tmp/ccFHYgoi.s:261    .text.HAL_PCDEx_ActivateBCD:00000000 HAL_PCDEx_ActivateBCD
-     /tmp/ccFHYgoi.s:313    .text.HAL_PCDEx_DeActivateBCD:00000000 $t
-     /tmp/ccFHYgoi.s:319    .text.HAL_PCDEx_DeActivateBCD:00000000 HAL_PCDEx_DeActivateBCD
-     /tmp/ccFHYgoi.s:364    .text.HAL_PCDEx_LPM_Callback:00000000 $t
-     /tmp/ccFHYgoi.s:370    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
-     /tmp/ccFHYgoi.s:386    .text.HAL_PCDEx_BCD_Callback:00000000 $t
-     /tmp/ccFHYgoi.s:392    .text.HAL_PCDEx_BCD_Callback:00000000 HAL_PCDEx_BCD_Callback
-     /tmp/ccFHYgoi.s:408    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 $t
-     /tmp/ccFHYgoi.s:414    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 HAL_PCDEx_BCD_VBUSDetect
+     /tmp/ccTSI7O9.s:20     .text.HAL_PCDEx_SetTxFiFo:00000000 $t
+     /tmp/ccTSI7O9.s:26     .text.HAL_PCDEx_SetTxFiFo:00000000 HAL_PCDEx_SetTxFiFo
+     /tmp/ccTSI7O9.s:120    .text.HAL_PCDEx_SetRxFiFo:00000000 $t
+     /tmp/ccTSI7O9.s:126    .text.HAL_PCDEx_SetRxFiFo:00000000 HAL_PCDEx_SetRxFiFo
+     /tmp/ccTSI7O9.s:149    .text.HAL_PCDEx_ActivateLPM:00000000 $t
+     /tmp/ccTSI7O9.s:155    .text.HAL_PCDEx_ActivateLPM:00000000 HAL_PCDEx_ActivateLPM
+     /tmp/ccTSI7O9.s:199    .text.HAL_PCDEx_ActivateLPM:00000024 $d
+     /tmp/ccTSI7O9.s:204    .text.HAL_PCDEx_DeActivateLPM:00000000 $t
+     /tmp/ccTSI7O9.s:210    .text.HAL_PCDEx_DeActivateLPM:00000000 HAL_PCDEx_DeActivateLPM
+     /tmp/ccTSI7O9.s:250    .text.HAL_PCDEx_DeActivateLPM:0000001c $d
+     /tmp/ccTSI7O9.s:255    .text.HAL_PCDEx_ActivateBCD:00000000 $t
+     /tmp/ccTSI7O9.s:261    .text.HAL_PCDEx_ActivateBCD:00000000 HAL_PCDEx_ActivateBCD
+     /tmp/ccTSI7O9.s:313    .text.HAL_PCDEx_DeActivateBCD:00000000 $t
+     /tmp/ccTSI7O9.s:319    .text.HAL_PCDEx_DeActivateBCD:00000000 HAL_PCDEx_DeActivateBCD
+     /tmp/ccTSI7O9.s:364    .text.HAL_PCDEx_LPM_Callback:00000000 $t
+     /tmp/ccTSI7O9.s:370    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
+     /tmp/ccTSI7O9.s:386    .text.HAL_PCDEx_BCD_Callback:00000000 $t
+     /tmp/ccTSI7O9.s:392    .text.HAL_PCDEx_BCD_Callback:00000000 HAL_PCDEx_BCD_Callback
+     /tmp/ccTSI7O9.s:408    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 $t
+     /tmp/ccTSI7O9.s:414    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 HAL_PCDEx_BCD_VBUSDetect
 
 UNDEFINED SYMBOLS
 HAL_GetTick

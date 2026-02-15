@@ -165,22 +165,20 @@ static void RemoteControlSet()
         vision_send_data.bullet_speed = shoot_cmd_send.bullet_speed;
         // 待添加,视觉会发来和目标的误差,同样将其转化为total angle的增量进行控制
         // ...
+      gimbal_cmd_send.pitch += (vision_recv_data->pitch/2.5); // 视觉反馈pitch进行修正,系数待调试
     }
-    else if (switch_is_down(rc_data[TEMP].rc.switch_left)) //左侧开关状态为[下],遥控器控制模式
-    {
+    // else if (switch_is_down(rc_data[TEMP].rc.switch_left)) //左侧开关状态为[下],遥控器控制模式
+    // {
         
-    }
-
-    // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
-    // if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TARGET)
-    // { // 按照摇杆的输出大小进行角度增量,增益系数需调整
-    //调时阶段只使用遥控器控制
-        gimbal_cmd_send.yaw += 0.005f * (float)rc_data[TEMP].rc.rocker_r_;
-        gimbal_cmd_send.pitch -= 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
     // }
-
     
-        gimbal_cmd_send.pitch += (vision_recv_data->pitch/2.5);
+    // 左侧开关状态为[下],或视觉未识别到目标,纯遥控器拨杆控制
+    if (switch_is_down(rc_data[TEMP].rc.switch_left) || vision_recv_data->target_state == NO_TARGET)
+    { // 按照摇杆的输出大小进行角度增量,增益系数需调整
+      // 调时阶段只使用遥控器控制
+        gimbal_cmd_send.yaw -= 0.0005f * (float)rc_data[TEMP].rc.rocker_r_;
+        gimbal_cmd_send.pitch -= 0.0001f * (float)rc_data[TEMP].rc.rocker_r1;
+    }
 
     // 云台pitch软件限位
     if(gimbal_cmd_send.pitch>PITCH_MAX_ANGLE) 
@@ -194,7 +192,7 @@ static void RemoteControlSet()
 
 
     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
-    chassis_cmd_send.vx = 10.0f * (float)rc_data[TEMP].rc.rocker_l1; //左竖直
+    chassis_cmd_send.vx =(float)rc_data[TEMP].rc.rocker_l1/660.0f; //左竖直
     //角速度在底盘板中处理
     // chassis_cmd_send.wz = -0.1f * (float)rc_data[TEMP].rc.rocker_l_; //左水平
     // 发射参数

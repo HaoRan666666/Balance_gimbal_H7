@@ -109,6 +109,7 @@ typedef enum
     LK9025,
     HT04,
     MTX4_10,
+    DM_4310,
 } Motor_Type_e;
 
 /**

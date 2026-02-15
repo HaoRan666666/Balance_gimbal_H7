@@ -88,7 +88,7 @@ Vision_Recv_s *VisionInit(UART_HandleTypeDef *_handle)
     };
     vision_daemon_instance = DaemonRegister(&daemon_conf);
 
-    memset(&recv_data,0,sizeof(recv_data));
+    // memset(&recv_data,0,sizeof(recv_data));
 
     return &recv_data;
 }
@@ -144,7 +144,7 @@ void get_minipc_info(Vision_Recv_s *recv, uint8_t *rx_buf, uint16_t data_length)
 {
     if(rx_buf[0]==0xA5)//帧头校验
     {
-         uint16_t checksum=crc_16(rx_buf,data_length-2);
+        uint16_t checksum=crc_16(rx_buf,data_length-2);
         // if(rx_buf[data_length-2]==((checksum&0xFF00)>>8)&&(rx_buf[data_length-1]==(checksum&0x00FF)))//帧尾校验
         {
             memcpy(&recv_data,rx_buf,sizeof(recv_data));

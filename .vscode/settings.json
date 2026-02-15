@@ -2,6 +2,9 @@
     "files.associations": {
         "compare": "c",
         "message_center.h": "c",
-        "master_process.h": "c"
+        "master_process.h": "c",
+        "crc16.h": "c",
+        "motor_task.h": "c",
+        "dmmotor.h": "c"
     }
 }

@@ -62,7 +62,7 @@ void ShootInit()
             .motor_reverse_flag = MOTOR_DIRECTION_NORMAL,
         },
         .motor_type = M3508};
-    friction_config.can_init_config.tx_id = 1,
+    friction_config.can_init_config.tx_id = 1;
     friction_l = DJIMotorInit(&friction_config);
 
     friction_config.can_init_config.tx_id = 2; // 右摩擦轮,改txid和方向就行
@@ -72,7 +72,7 @@ void ShootInit()
     // 拨盘电机
     Motor_Init_Config_s loader_config = {
         .can_init_config = {
-            .can_handle = &hcan1,
+            .can_handle = &hcan2,
             .tx_id = 4,
         },
         .controller_param_init_config = {
@@ -226,7 +226,7 @@ void ShootTask()
 //电流检测函数
 void Current_detect(DJIMotorInstance* loader)
 {
-  if(loader->measure.real_current>=9000)//中科大参考阈值9.5A 
+  if(loader->measure.real_current>=4500)//阈值4.5A 
     {
       loader_block_cnt++;
     }
@@ -235,7 +235,7 @@ void Current_detect(DJIMotorInstance* loader)
       loader_block_cnt=0;
     }
 
-    if(loader_block_cnt>=60)//中科大参考阈值0.3s
+    if(loader_block_cnt>=60)
     {
        loader_block_flag=1;
        loader_block_cnt=0;

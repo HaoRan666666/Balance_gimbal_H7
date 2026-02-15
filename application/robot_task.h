@@ -14,6 +14,7 @@
 #include "daemon.h"
 #include "HT04.h"
 #include "buzzer.h"
+#include "dmmotor.h"
 
 #include "bsp_log.h"
 
@@ -50,7 +51,10 @@ void OSTaskInit()
 
     // osThreadDef(uitask, StartUITASK, osPriorityNormal, 0, 512);
     // uiTaskHandle = osThreadCreate(osThread(uitask), NULL); //暂时注释
-    MTMotorControlInit();
+
+    // MTMotorControlInit();
+    DMMotorControlInit();
+
 }
 
 __attribute__((noreturn)) void StartINSTASK(void const *argument)

@@ -73,8 +73,9 @@ build/robot.o: application/robot.c bsp/bsp_init.h bsp/bsp_init.h \
  modules/algorithm/controller.h modules/motor/motor_def.h \
  modules/alarm/buzzer.h bsp/pwm/bsp_pwm.h Core/Inc/tim.h \
  Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h \
- application/gimbal/gimbal.h application/shoot/shoot.h \
- modules/motor/DJImotor/dji_motor.h application/cmd/robot_cmd.h
+ modules/motor/DMmotor/dmmotor.h application/gimbal/gimbal.h \
+ application/shoot/shoot.h modules/motor/DJImotor/dji_motor.h \
+ application/cmd/robot_cmd.h
 bsp/bsp_init.h:
 bsp/bsp_init.h:
 bsp/log/bsp_log.h:
@@ -170,6 +171,7 @@ modules/alarm/buzzer.h:
 bsp/pwm/bsp_pwm.h:
 Core/Inc/tim.h:
 Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h:
+modules/motor/DMmotor/dmmotor.h:
 application/gimbal/gimbal.h:
 application/shoot/shoot.h:
 modules/motor/DJImotor/dji_motor.h:

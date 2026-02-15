@@ -40,14 +40,14 @@ typedef struct
 
   uint8_t header;     //0xA5
 
-	Fire_Mode_e fire_mode;
-	// Target_State_e target_state;
-	// Target_Type_e target_type;
+  Fire_Mode_e fire_mode;
+  Target_State_e target_state;
+  Target_Type_e target_type;
 
-	float pitch;
-	float yaw;
+  float pitch;
+  float yaw;
 
-    uint16_t checksum;
+  uint16_t checksum;
 } Vision_Recv_s;
 
 typedef enum
