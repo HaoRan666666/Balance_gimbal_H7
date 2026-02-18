@@ -149,7 +149,7 @@ static void RemoteControlSet()
     }
     else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台分离,底盘保持不转动，并开启摩擦轮
     {
-        chassis_cmd_send.chassis_mode = CHASSIS_NO_FOLLOW;
+        chassis_cmd_send.chassis_mode = CHASSIS_ROTATE;
         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
         shoot_cmd_send.friction_mode = FRICTION_ON;
     }
@@ -209,6 +209,10 @@ static void RemoteControlSet()
     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
     shoot_cmd_send.shoot_rate = 6;
 
+    //腿长控制
+    if(rc_data[TEMP].rc.dial <=-100) chassis_cmd_send.Leg_length_flag=1;//向上拨超过100,伸长
+    else if(rc_data[TEMP].rc.dial>=100) chassis_cmd_send.Leg_length_flag=2;//向下拨超过100,缩短
+    else chassis_cmd_send.Leg_length_flag=0;//拨轮在中间位置,不改变腿长
 }
 
 /**
@@ -346,7 +350,8 @@ void RobotCMDTask()
     // else if (switch_is_up(rc_data[TEMP].rc.switch_left)) // 遥控器左侧开关状态为[上],键盘控制
     //     MouseKeySet();   //先不用键鼠控制
 
-    EmergencyHandler(); // 处理模块离线和遥控器急停等紧急情况
+    // 暂时注释
+    // EmergencyHandler(); // 处理模块离线和遥控器急停等紧急情况
 
     // 设置视觉发送数据,还需增加加速度和角速度数据
     // VisionSetFlag(chassis_fetch_data.enemy_color,chassis_fetch_data.work_mode,chassis_fetch_data.bullet_speed);
