@@ -147,7 +147,7 @@ static void RemoteControlSet()
         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
         shoot_cmd_send.friction_mode = FRICTION_OFF;
     }
-    else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台分离,底盘保持不转动，并开启摩擦轮
+    else if (switch_is_up(rc_data[TEMP].rc.switch_right))// 右侧开关状态[上],底盘和云台分离,底盘小陀螺，并开启摩擦轮
     {
         chassis_cmd_send.chassis_mode = CHASSIS_ROTATE;
         gimbal_cmd_send.gimbal_mode = GIMBAL_FREE_MODE;
@@ -194,7 +194,7 @@ static void RemoteControlSet()
     // 底盘参数,目前没有加入小陀螺(调试似乎暂时没有必要),系数需要调整
     chassis_cmd_send.vx =(float)rc_data[TEMP].rc.rocker_l1/660.0f; //左竖直
     //角速度在底盘板中处理
-    // chassis_cmd_send.wz = -0.1f * (float)rc_data[TEMP].rc.rocker_l_; //左水平
+    chassis_cmd_send.wz = 0.003f * (float)rc_data[TEMP].rc.rocker_r_; //左水平
     // 发射参数
 
     // 摩擦轮控制,拨轮向上打为负,向下为正
@@ -207,7 +207,7 @@ static void RemoteControlSet()
         shoot_cmd_send.load_mode = LOAD_BURSTFIRE;
 
     // 射频控制,固定每秒2发,后续可以根据左侧拨轮的值大小切换射频,
-    shoot_cmd_send.shoot_rate = 6;
+    shoot_cmd_send.shoot_rate = 15;
 
     //腿长控制
     if(rc_data[TEMP].rc.dial <=-100) chassis_cmd_send.Leg_length_flag=1;//向上拨超过100,伸长

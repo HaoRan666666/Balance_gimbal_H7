@@ -154,7 +154,7 @@ void ShootTask()
     {                                                                 // 激活能量机关/干扰对方用,英雄用.
         danfa_cnt++;
             DJIMotorOuterLoop(loader, ANGLE_LOOP);                                              // 切换到角度环
-            DJIMotorSetRef(loader, loader->measure.total_angle + ONE_BULLET_DELTA_ANGLE*REDUCTION_RATIO_LOADER); // 控制量增加一发弹丸的角度
+            DJIMotorSetRef(loader, loader->measure.total_angle - ONE_BULLET_DELTA_ANGLE*REDUCTION_RATIO_LOADER); // 控制量增加一发弹丸的角度
             hibernate_time = DWT_GetTimeline_ms();                                              // 记录触发指令的时间
             dead_time = 1000;                                                                   // 两次发射间隔的时间 1s
     }
@@ -162,21 +162,21 @@ void ShootTask()
     // 三连发,如果不需要后续可能删除
     case LOAD_3_BULLET:
         DJIMotorOuterLoop(loader, ANGLE_LOOP);                                                  // 切换到速度环
-        DJIMotorSetRef(loader, loader->measure.total_angle + 3 * ONE_BULLET_DELTA_ANGLE); // 增加3发
+        DJIMotorSetRef(loader, loader->measure.total_angle - 3 * ONE_BULLET_DELTA_ANGLE); // 增加3发
         hibernate_time = DWT_GetTimeline_ms();                                                  // 记录触发指令的时间
         dead_time = 300;                                                                        // 完成3发弹丸发射的时间
         break;
     // 连发模式,对速度闭环,射频后续修改为可变,目前固定为1Hz
     case LOAD_BURSTFIRE:
         DJIMotorOuterLoop(loader,SPEED_LOOP);
-        DJIMotorSetRef(loader, shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_CIRCLE);//单位是度/s
+        DJIMotorSetRef(loader, -shoot_cmd_recv.shoot_rate * 360 * REDUCTION_RATIO_LOADER / NUM_PER_CIRCLE);//单位是度/s
         // x颗/秒换算成速度: 已知一圈的载弹量,由此计算出1s需要转的角度,注意换算角速度(DJIMotor的速度单位是angle per second)
         break;
     // 拨盘反转,对速度闭环,增加卡弹检测
     case LOAD_REVERSE:
         DJIMotorOuterLoop(loader, SPEED_LOOP);
-        DJIMotorSetRef(loader,-3000);//位置环使拨盘反转15度
-        if(DWT_GetTimeline_ms()-loader_block_start_time>=60&&loader_block_flag==1)//中科大参考阈值0.2s
+        DJIMotorSetRef(loader,30000);//位置环使拨盘反转15度
+        if(DWT_GetTimeline_ms()-loader_block_start_time>=80&&loader_block_flag==1)//中科大参考阈值0.2s
         {
              loader_block_flag=0;
         }
@@ -226,7 +226,7 @@ void ShootTask()
 //电流检测函数
 void Current_detect(DJIMotorInstance* loader)
 {
-  if(loader->measure.real_current>=4500)//阈值4.5A 
+  if(fabs(loader->measure.real_current)>=9500)//阈值9.5A
     {
       loader_block_cnt++;
     }
